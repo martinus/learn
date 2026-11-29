@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What should children learn for a life with AI?</title>
+<script type="application/json" id="explainer-meta">
+{
+ "title": {"en": "What should children learn for a life with AI?"},
+ "summary": {"en": "A child of kindergarten or primary school age starts work in the 2030s or 2040s, and no forecast of AI reaches that far. An economic model from Google DeepMind, payroll data of 2026 and experiments on learning show which abilities keep their value in several scenarios, how an AI tool can harm learning, and what a parent can do."},
+ "published": "2026-11-29",
+ "updated": "2026-11-29",
+ "languages": ["en"],
+ "tags": ["ai"],
+ "model": "Claude Fable 5.2"
+}
+</script>
+<!-- learn:head -->
+<style>
+/* Styles that only this explainer uses. Shared parts are in assets/theme.css. */
+.fig-seg{flex-wrap:wrap;border-radius:14px;align-self:flex-start}
+.fig-seg button{padding:.62rem .8rem;font-size:.86rem}
+.hb .bar{fill:var(--c1)} .hb .bar.hi{fill:var(--c3)}
+.hb .hollow{fill:none;stroke:var(--c1);stroke-width:1.6}
+.hb .hollow.hi{stroke:var(--c3)}
+.hb .val{fill:var(--ink);font:500 11px var(--font-body)}
+.hb .cat{fill:var(--ink);font:500 12px var(--font-body);paint-order:stroke;stroke:var(--surface);stroke-width:4}
+.hb .cat2{fill:var(--muted);font:11px var(--font-body)}
+.hb .sel{fill:var(--tint)}
+.l-ref{stroke:var(--muted);stroke-width:1.3;stroke-dasharray:2 3}
+.l-mark{stroke:var(--c3);stroke-width:1.5;stroke-dasharray:4 3}
+.halo{paint-order:stroke;stroke:var(--surface);stroke-width:4}
+.sw.sol{height:10px;width:14px;border:0;background:var(--c1)}
+.sw.sol.hi{background:var(--c3)}
+.sw.hol{height:10px;width:14px;border:1.6px solid var(--c1);background:none}
+.sw.hol.hi{border-color:var(--c3)}
+.sw.dot{border-top:2px dotted var(--muted)}
+.sw.mark{border-top:2px dashed var(--c3)}
+.stats.s3{grid-template-columns:repeat(3,1fr)}
+@media (max-width:460px){.stats.s3{grid-template-columns:repeat(2,1fr)}}
+.ages{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.75rem}
+.ages .world ul{padding-left:1.1rem;display:flex;flex-direction:column;gap:.35rem}
+</style>
+</head>
+<body>
+<!-- learn:header -->
+<main class="explainer">
+
+<header>
+  <span class="eyebrow">AI and work &middot; status of 29 November 2026</span>
+  <h1>What should children learn for a life with AI?</h1>
+  <!-- learn:byline -->
+  <p class="lead">A child who is in kindergarten or primary school in 2026 starts work between the middle of the 2030s and the middle of the 2040s. Nobody knows which jobs exist then, and the forecasts of AI differ by decades. This page asks a narrower question that has evidence behind it: which abilities keep their value in several scenarios, and what can a parent do for them? It uses an economic model that researchers of Google DeepMind published in October 2026, payroll data up to June 2026, and experiments on learning with AI. It also says how strong each piece of evidence is.</p>
+  <div class="guess">
+    <p>Before you read on, write your guess. Tested alone, an AI scores higher than each worker of a team. How can the team still do better work than copies of this AI? And pupils practise mathematics with a chatbot that gives them the answers: how does their next exam go without it?</p>
+  </div>
+  <div class="short">
+    <div><h3>The horizon</h3><span>In a survey of spring 2026, AI experts put the median year for an AI that beats good professionals in every office job at 2050. They see one chance in four that it comes by 2039. Children of kindergarten and primary school age finish their education shortly before or inside this window.</span></div>
+    <div><h3>What stays scarce</h3><span>In an economic model from Google DeepMind, people keep value through strengths that differ from those of the AI and of their colleagues, and through the skill to make a group work. In the model, wages fall before jobs disappear, and no single skill is safe in every scenario.</span></div>
+    <div><h3>Who does the thinking</h3><span>In a trial with nearly 1,000 pupils, a chatbot that gave answers raised the practice scores by 48&nbsp;% and lowered the next exam by 17&nbsp;%. A version that gave only hints did no harm. The pupils did not notice the difference.</span></div>
+  </div>
+</header>
+
+<section>
+  <span class="num">01</span>
+  <h2>No forecast reaches the 2040s</h2>
+  <p>The <a href="https://forecastingresearch.org/">Forecasting Research Institute</a> asks the same panel of experts about AI every few months. The panel has the name <a class="term" href="#t-leap">LEAP</a>. Its eighth round ran from 20 April to 11 May 2026 and has answers from 205 experts: computer scientists, people from the AI industry, economists and policy researchers. For comparison, 52 <a class="term" href="#t-superforecaster">superforecasters</a> and 601 members of the public answered the same questions.</p>
+  <p>One question was about <a class="term" href="#t-agi">AGI</a>, artificial general intelligence. The survey defined it strictly: an AI system on the market that beats a professional of the best 10&nbsp;% in every mainly non-physical occupation, on at least 90&nbsp;% of the useful tasks, at no more than five times the cost of human work. The median expert gave an 80&nbsp;% chance that the panel will agree before 2100 that such a system exists. If it comes, the median expert expects it by 2050 and sees a 25&nbsp;% chance for 2039 or earlier.</p>
+
+  <figure>
+    <div class="fig-title">The forecast window and the education of one child</div>
+    <div class="ctl">
+      <label for="ageS"><span>Age of the child in 2026</span> <output id="ageOut">6 years</output></label>
+      <input type="range" id="ageS" min="2" max="12" step="1" value="6">
+    </div>
+    <div class="legend">
+      <span><i class="sw sol hi"></i><span>AGI: from a 25&nbsp;% chance to the median year</span></span>
+      <span><i class="sw sol"></i><span>the child: school and work</span></span>
+      <span><i class="sw hol"></i><span>the child: apprenticeship, upper school or study</span></span>
+      <span><i class="sw mark"></i><span>2039 and 2050, the window of the experts</span></span>
+    </div>
+    <svg class="chart hb" id="cTime" role="img" aria-label="A time axis from 2026 to 2070. Three bars show the forecast window for AGI: 2039 to 2050 for AI experts, 2036 to 2047 for superforecasters and 2042 to 2055 for the public. Below, bars show the compulsory school years, the years of further education and the working life of a child whose age the slider sets."></svg>
+    <div class="stats">
+      <div><small>The child turns 15 in</small><b id="rT15">2035</b></div>
+      <div><small>The child turns 24 in</small><b id="rT24">2044</b></div>
+      <div><small>Age in 2039</small><b id="rA39">19</b></div>
+      <div><small>Age in 2050</small><b id="rA50">30</b></div>
+    </div>
+    <figcaption>Each forecast bar starts at the year for which the median member of the group sees a 25&nbsp;% chance and ends at the group&rsquo;s median year. Both hold only if AGI comes before 2100. Source: LEAP, wave 8, survey of 20 April to 11 May 2026. The ages are computed on this page. In Austria, compulsory school ends at about 15, and a master&rsquo;s degree at about 24.</figcaption>
+  </figure>
+
+  <p>The experts also disagree about the cause of the spread. One side extends the fast progress of the last years. The other side separates what AI can do from how fast firms, rules and habits change. One of these respondents wrote that electricity needed more than 50 years from the first commercial power plant to its full effect. For the effect on society by 2040, the experts gave the highest probability, 35&nbsp;% on average, to a technology of the century such as electricity. They gave 24&nbsp;% to the next level, a technology of the millennium such as agriculture, and less than 10&nbsp;% to the two lowest levels together.</p>
+  <p>These numbers are opinions of a selected panel and no measurements. This page infers one thing from them: a choice of profession for a small child cannot rest on a forecast. The next sections look for abilities that keep their value in more than one scenario.</p>
+</section>
+
+<section>
+  <span class="num">02</span>
+  <h2>A team can beat an AI that beats each member</h2>
+  <p>The paper <a href="https://arxiv.org/abs/2611.05417">Organizing Intelligence</a> by Alex Imas, Andrew Koh and Shane Legg of Google DeepMind is dated 31 October 2026. It is a preprint in economic theory and has no peer review. It builds a mathematical model of firms that hire people and rent copies of an AI. The authors state several times that their scenarios follow from the assumptions and are no forecasts. The model is still useful here, because it shows through which mechanisms human work keeps or loses its price.</p>
+  <p>Its first point is the unit of the comparison. Tests compare one AI with one person. In a market, firms compete, and a firm combines people. The paper gives each worker one skill value for each task. Its example has two tasks, coding and writing. A coder has the skills 9 and 1, a writer 1 and 9. The <a class="term" href="#t-competence">competence</a> <math><mi data-term="t-competence" tabindex="0">L</mi></math> of a firm is the harmonic mean of its mean skills <math><msub><mi data-term="t-s" tabindex="0">s</mi><mn>1</mn></msub></math> and <math><msub><mi data-term="t-s" tabindex="0">s</mi><mn>2</mn></msub></math> in the two tasks:</p>
+  <div class="formula"><math display="block">
+    <mi data-term="t-competence" tabindex="0">L</mi><mo>=</mo>
+    <mfrac><mn>2</mn><mrow><mfrac><mn>1</mn><msub><mi data-term="t-s" tabindex="0">s</mi><mn>1</mn></msub></mfrac><mo>+</mo><mfrac><mn>1</mn><msub><mi data-term="t-s" tabindex="0">s</mi><mn>2</mn></msub></mfrac></mrow></mfrac>
+  </math></div>
+  <p>The harmonic mean punishes the weak task. This fits a product that needs both tasks done. The paper takes this form from earlier models of production in which the weakest step limits the output. A coder who works alone has <math><mi>L</mi><mo>=</mo><mn>2</mn><mo>/</mo><mo stretchy="false">(</mo><mn>1</mn><mo>/</mo><mn>9</mn><mo>+</mo><mn>1</mn><mo>/</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1.8</mn></math>. Now an AI enters that has the skill 4 in both tasks. Copies of it cost a fixed price and are available in any number.</p>
+
+  <figure>
+    <div class="fig-title">Competence of a team of coders and writers, and of an AI</div>
+    <div class="ask" id="a-mosaic" data-right="3">
+      <p>Before you look at the chart: who has the highest competence <math><mi>L</mi></math>?</p>
+      <ol>
+        <li>The single coder, because 9 is the highest skill value of all.</li>
+        <li>The AI, because it has the skill 4 in both tasks.</li>
+        <li>A team with as many coders as writers.</li>
+      </ol>
+      <p class="why">The team is highest. Its mean skills are 5 and 5, so its competence is 5. The AI has 4, and one coder alone has 1.8.</p>
+    </div>
+    <div class="ctl">
+      <label for="aiS"><span>Skill of the AI in both tasks</span> <output id="aiOut">4.0</output></label>
+      <input type="range" id="aiS" min="2" max="10" step="0.1" value="4">
+    </div>
+    <div class="legend">
+      <span><i class="sw"></i><span>team of people, by its mix</span></span>
+      <span><i class="sw c3"></i><span>the AI, the same for every copy</span></span>
+    </div>
+    <svg class="chart" id="cMos" role="img" aria-label="Competence on the vertical axis against the share of coders in a team on the horizontal axis. The curve of the team rises from 1.8 for writers only to 5 for an even mix and falls back to 1.8 for coders only. A horizontal line marks the competence of the AI, which the slider sets."></svg>
+    <div class="stats">
+      <div><small>One person alone</small><b>1.8</b></div>
+      <div><small>Best team</small><b>5.0</b></div>
+      <div><small>The AI</small><b id="rAi">4.0</b></div>
+      <div><small>Team mixes that beat the AI</small><b id="rMix">22 % to 78 % coders</b></div>
+    </div>
+    <figcaption>In the start position, the AI is better than every single person and worse than every team that has between 22&nbsp;% and 78&nbsp;% coders. Skill values of the people: Imas, Koh and Legg, 31 October 2026. The curve and the range are computed on this page with the formula above.</figcaption>
+  </figure>
+
+  <p>The team with as many coders as writers has the mean skills 5 and 5 and so the competence 5. No member has both skills. The paper calls this <a class="term" href="#t-mosaic">mosaic intelligence</a>. The AI cannot copy the trick: all its copies have the same strengths and the same gaps, so one more copy adds capacity and no breadth. People differ from each other in different directions.</p>
+  <p>The mechanism has limits. Move the slider past 5 and no mix of people wins. Competence is also only one factor of three: the model multiplies it by a factor for the size of the firm (section 03) and compares the result with the cost. And the model contains only one type of AI. This page notes that two AI models with different strengths could form a mosaic as well. The paper does not model that case.</p>
+  <p class="aside">This page infers a first point for a child from the mechanism. In this model, a strength that is far from the average, and that differs from the strengths of the AI, is worth more than being moderately good at everything. The paper itself gives no advice on education.</p>
+</section>
+
+<section>
+  <span class="num">03</span>
+  <h2>No skill is safe in every scenario</h2>
+  <p>The second ability in the model is <a class="term" href="#t-coordination">coordination</a> <math><mi data-term="t-coordination" tabindex="0">c</mi></math>: how well the members of a firm work together. It covers lost information at each handover, limited attention and interests that pull apart. A larger firm can divide the work more finely, and each member must coordinate with more colleagues. In the example of the paper, these two forces give a best firm size <math><mi data-term="t-m" tabindex="0">m</mi></math>:</p>
+  <div class="formula"><math display="block">
+    <mi data-term="t-m" tabindex="0">m</mi><mo>=</mo><mfrac><mn>1.75</mn><mrow><mn>1</mn><mo>&minus;</mo><mi data-term="t-coordination" tabindex="0">c</mi></mrow></mfrac><mo>&minus;</mo><mn>1</mn>
+  </math></div>
+  <p>The constant 1.75 belongs to this example, and the authors call their choice of functions &ldquo;a little &lsquo;ad hoc&rsquo;&rdquo;. Coders and writers have <math><mi>c</mi><mo>=</mo><mn>0.75</mn></math>, so their best firm has 6 members. The example has a third type of worker, the coordinator: skill 1 in both tasks and <math><mi>c</mi><mo>=</mo><mn>0.97</mn></math>. Alone, a coordinator would earn 0.70. In a team of three coders and three writers, one coordinator raises the mean coordination, the best size becomes 7, and every member produces more. The coordinator then earns 2.41 and each specialist 4.15. The unit is the price of one AI copy. A person without a job in a firm gets 0.25, the <a class="term" href="#t-outside">outside option</a>.</p>
+  <p>The formula shows where the model tips. At <math><mi>c</mi><mo>=</mo><mn>0.95</mn></math> the best firm has 34 members, at 0.99 it has 174. From 1 on there is no best size: each new member makes all the others more productive, and one firm can serve a whole large market. The paper asks what follows when an AI crosses this line. It computes four <a class="term" href="#t-regime">regimes</a> for an economy of 6 coders, 6 writers and 2 coordinators with a large market and a small one. Their names are minimal AGI, supercompetent AI, supercooperative AI and <a class="term" href="#t-regime">ASI</a>, artificial superintelligence.</p>
+
+  <figure>
+    <div class="fig-title">Wages of the people in the example economy</div>
+    <div class="ctl">
+      <div class="seg fig-seg" role="group" aria-label="Select the regime" id="regSeg">
+        <button type="button" data-v="0" aria-pressed="false">No AI</button>
+        <button type="button" data-v="1" aria-pressed="true">Minimal AGI</button>
+        <button type="button" data-v="2" aria-pressed="false">Supercompetent</button>
+        <button type="button" data-v="3" aria-pressed="false">Supercooperative</button>
+        <button type="button" data-v="4" aria-pressed="false">ASI</button>
+      </div>
+    </div>
+    <div class="legend">
+      <span><i class="sw sol"></i><span>specialist (coder or writer)</span></span>
+      <span><i class="sw hol"></i><span>coordinator</span></span>
+      <span><i class="sw dot"></i><span>outside option, 0.25</span></span>
+    </div>
+    <svg class="chart hb" id="cReg" role="img" aria-label="Wages of specialists and coordinators in five cases. Without AI 4.15 and 2.41. Minimal AGI 2.90 and 1.30. Supercompetent AI 0.39 and 0.48. Supercooperative AI 0.41 and 0.25. ASI 0.27 and 0.25. The outside option is 0.25."></svg>
+    <div class="stats s3">
+      <div><small>Specialists with a job</small><b id="rSp">12 of 12</b></div>
+      <div><small>Coordinators with a job</small><b id="rCo">2 of 2</b></div>
+      <div><small>The AI in this regime</small><b id="rAiReg">as good as the average person alone</b></div>
+    </div>
+    <figcaption>The unit is the price of one AI copy. A coordinator without a job gets the outside option. The model allows fractions of a job, so 0.97 of 2 coordinators can be employed. Source: Imas, Koh and Legg, 31 October 2026, section 2 and table 4.</figcaption>
+  </figure>
+
+  <ul class="plain">
+    <li><strong><a class="term" href="#t-regime">Minimal AGI</a>.</strong> The AI is as good as the average person alone, in tasks and in coordination. All 14 people keep their jobs, because their combined skills are still worth more than those of the copies. The copies make the product cheap, and wages follow: 30&nbsp;% less for specialists and 46&nbsp;% less for coordinators, as computed on this page from the values of the paper.</li>
+    <li><strong>Supercompetent AI.</strong> The AI is better than every person at both tasks and coordinates no better than people. Firms stay small. The specialists move to the small market and earn 0.39. The coordinators direct teams of AI copies and earn 0.48, now more than the specialists.</li>
+    <li><strong>Supercooperative AI.</strong> The AI has modest task skills and crosses the line at <math><mi>c</mi><mo>=</mo><mn>1</mn></math>. One giant AI firm serves the large market. The coordinators lose first: half of their jobs go, because the AI now coordinates itself. All specialists still work, in the small market, for 0.41.</li>
+    <li><strong>ASI,</strong> artificial superintelligence, has both advantages. No coordinator has a job. The specialists still work for 0.27, a little above the outside option. The reason is <a class="term" href="#t-compadv">comparative advantage</a>: a person stays worth hiring as long as the wage is low enough against the cost of compute. The paper does not look at an ASI that improves further.</li>
+  </ul>
+  <p>So the advice to rely on one kind of skill holds in one regime only. Expert knowledge loses most of its price as soon as the AI is supercompetent. The skill to coordinate people and AI copies is the best paid human skill in that regime and the first without a job in the next.</p>
+  <p>A <a href="https://institute.deepmind.com/essays/the-economics-of-intelligence/">companion essay</a> of the same authors, dated 29 October 2026, names a third place for human work, the <a class="term" href="#t-relational">relational sector</a>. It means services in which a person is part of the value, such as health care, teaching and craft. The authors call it one possibility that spending moves there when other goods become cheap, and that this sector then employs much of the workforce at high real wages. This part is not in the mathematical model.</p>
+  <p>Where is AI today? The paper places the current systems below the line: often better than experts at single tasks, weak at coordination. It cites measurements in which the output of a group of AI agents grows more slowly than the number of agents. The exponent of this growth was between 0.48 and 0.68, and the line is at 1. Whether and when an AI crosses it is open, the authors write.</p>
+</section>
+
+<section>
+  <span class="num">04</span>
+  <h2>What payroll data show in 2026</h2>
+  <p>The <a href="https://digitaleconomy.stanford.edu/">Stanford Digital Economy Lab</a> uses the payroll records of <a class="term" href="#t-adp">ADP</a>, a firm that runs the payroll for millions of workers in the USA. The analysis of Erik Brynjolfsson, Bharat Chandar and Ruyu Chen of August 2026 covers the time up to June 2026. It sorts occupations into five groups by their <a class="term" href="#t-exposed">exposure to AI</a>, and it compares age groups.</p>
+
+  <figure>
+    <div class="fig-title">Change of employment, November 2022 to June 2026</div>
+    <svg class="chart hb" id="cCan" role="img" aria-label="Three bars. Workers aged 22 to 25 in the most exposed occupations: minus 11 percent. Workers aged 22 to 25 in the least exposed occupations: plus 10 percent. Workers aged 35 to 49 in the most exposed occupations: plus 10 percent."></svg>
+    <figcaption>&ldquo;Most exposed&rdquo; means the two of five groups of occupations with the highest exposure to AI, &ldquo;least exposed&rdquo; the other three. All values are rounded in the source (&ldquo;about&rdquo;). Source: Brynjolfsson, Chandar and Chen, August 2026, payroll data of ADP for the USA up to June 2026.</figcaption>
+  </figure>
+
+  <p>The authors find no job loss across the whole economy. They find a gap for the youngest group. Employment of workers aged 22 to 25 in the exposed occupations is 19&nbsp;% below the level it would have if it had grown like that of their less exposed peers. With data up to July 2025, this gap was 15&nbsp;%. Experienced workers show no such gap: employment of those aged 35 to 49 in the exposed occupations grew by about 10&nbsp;%. Firms did not dismiss more young workers. They hired fewer.</p>
+  <p>The authors offer a mechanism and call the evidence for it suggestive. AI replaces <a class="term" href="#t-codified">codified knowledge</a>, the kind that books and formal education teach. It supports <a class="term" href="#t-codified">tacit knowledge</a>, the kind that comes from practice and from work with other people. Entry jobs consist largely of tasks of the first kind.</p>
+  <p>Two things limit these numbers. They describe and do not prove a cause: the gap shrinks when the analysis controls for education, part of the trend began before 2022, and national surveys show a smaller gap than the ADP records. And they come from the USA. One search for a comparable analysis of Austrian data, made for this page on 29 November 2026, found none.</p>
+  <p class="aside">This page notes a tension with section 03. The first regime of the model predicts lower wages at full employment. In the US data, base pay hardly differs between exposed and other jobs, and the change runs through hiring. The authors add that base pay excludes bonuses and shares, so a part of the pay is not visible.</p>
+</section>
+
+<section>
+  <span class="num">05</span>
+  <h2>Abilities with evidence behind them</h2>
+  <p>The model points to coordination, and older labour data point the same way. The economist David Deming compared the tasks of occupations in the USA from 1980 to 2012. His study appeared in the Quarterly Journal of Economics in 2017.</p>
+
+  <figure>
+    <div class="fig-title">Change in the share of all US jobs, 1980 to 2012</div>
+    <svg class="chart hb" id="cDem" role="img" aria-label="Two bars. Jobs that need much social interaction: plus 11.8 percentage points. Jobs that need much mathematics and little social interaction: minus 3.3 percentage points."></svg>
+    <figcaption>The unit is percentage points. Jobs that need much mathematics and much social interaction grew particularly strongly, the study adds. Source: Deming, working paper of the National Bureau of Economic Research, published in 2017. The data end in 2012, ten years before ChatGPT appeared.</figcaption>
+  </figure>
+
+  <p>Deming explains the shift with the same mechanism as section 03. In his model, social skills lower the cost of coordination, so workers can specialise and exchange tasks. The limit for this page is the date: the data cannot show what happens when an AI coordinates well.</p>
+  <p>A second ability is <a class="term" href="#t-ef">self-control</a>. Moffitt and colleagues followed 1,000 children from birth to the age of 32 and reported in 2011. Self-control in childhood predicted health, money problems and criminal offences of the adults, also after the researchers accounted for intelligence and social class. In a second group of 500 pairs of siblings, the sibling with less self-control did worse, although both grew up in the same family. The study observes. It does not show that training a child changes the outcome.</p>
+  <p>Can a parent train it? A review by Adele Diamond and Kathleen Lee in the journal Science, also of 2011, collected programmes that improved the <a class="term" href="#t-ef">executive functions</a> of children aged 4 to 12. This term covers self-control, working memory and flexible thinking. The programmes that worked had two things in common: repeated practice, and a challenge that kept rising. The list includes school programmes built on pretend play with roles, traditional martial arts and computer training.</p>
+  <p>A later analysis is more sober. A <a class="term" href="#t-meta">meta-analysis</a> by Kassai and colleagues combined the experiments in 2019. Training one of these functions improved that function, with an <a class="term" href="#t-g">effect size</a> of 0.44 from 43 results. It did not clearly improve the functions that were not trained: the effect size was 0.11 from 17 results and not statistically significant. Diamond and Lee had already written that the <a class="term" href="#t-transfer">transfer</a> is narrow. So an app that trains one mental function alone has little support. Activities that demand self-control together with body and social life have more, from older and fewer studies.</p>
+</section>
+
+<section>
+  <span class="num">06</span>
+  <h2>The same tool helps or harms learning</h2>
+  <p>The strongest experiment on learning with a chatbot is by Hamsa Bastani and colleagues, published in the journal <a href="https://doi.org/10.1073/pnas.2422633122">PNAS</a>, the Proceedings of the National Academy of Sciences of the USA, in June 2025. It is a <a class="term" href="#t-rct">randomised controlled trial</a> at a large high school in Turkey in autumn 2023, with nearly 1,000 pupils of grades 9 to 11. In four sessions of 90 minutes, a teacher first repeated a topic of mathematics. Then the pupils practised, and at the end they wrote an exam without any aid.</p>
+  <p>The classes differed only in the practice part. One group of classes had books and notes. A second group had &ldquo;GPT Base&rdquo;, a plain chat window with GPT-4. A third group had &ldquo;GPT Tutor&rdquo;: the same model, but its instructions contained the solution of each exercise and the order to give hints and never the whole answer. With GPT Base, the practice scores were 48&nbsp;% higher than with books.</p>
+
+  <figure>
+    <div class="fig-title">Mean score of the three groups, as a share of all points</div>
+    <div class="ask" id="a-exam" data-right="2">
+      <p>Before you look at the chart: how did the pupils who had practised with GPT Base score in the exam without it, compared with the pupils who had only books?</p>
+      <ol>
+        <li>Clearly better. Most of the gain from the practice stayed.</li>
+        <li>Worse. They scored 17&nbsp;% lower than the group with books.</li>
+        <li>About the same. The gain from the practice was gone.</li>
+      </ol>
+      <p class="why">They scored 17&nbsp;% lower than the pupils with books. The group with GPT Tutor scored about the same as the group with books.</p>
+    </div>
+    <div class="ctl">
+      <div class="seg fig-seg" role="group" aria-label="Select the part of the session" id="exSeg">
+        <button type="button" data-v="0" aria-pressed="false">Practice, with the tool</button>
+        <button type="button" data-v="1" aria-pressed="true">Exam, without the tool</button>
+      </div>
+    </div>
+    <svg class="chart hb" id="cEx" role="img" aria-label="Bars for three groups. In the practice part: books 0.28, GPT Base 0.42, GPT Tutor 0.65. In the exam: books 0.32, GPT Base 0.27, GPT Tutor 0.32."></svg>
+    <div class="stats s3">
+      <div><small>GPT Base against books</small><b id="rEx1">&minus;17 %</b></div>
+      <div><small>GPT Tutor against books</small><b id="rEx2">&minus;1 %, not significant</b></div>
+      <div><small>Part of the session</small><b id="rEx3">exam</b></div>
+    </div>
+    <figcaption>The bar of the group with books is its mean score. The other bars add the effect that the study estimates to this mean. Source: Bastani and colleagues, PNAS, June 2025, table 1. The trial ran in autumn 2023.</figcaption>
+  </figure>
+
+  <p>Press &ldquo;Practice, with the tool&rdquo;. GPT Tutor raised the practice scores by 127&nbsp;% and GPT Base by 48&nbsp;%. In the exam, the group with GPT Base fell 17&nbsp;% below the group with books. The group with GPT Tutor ended level with the books. The authors looked for the cause. The message that pupils sent most often to GPT Base was the request for the answer. GPT Base also made errors, but the errors did not explain the lower exam scores. The authors conclude that the pupils used the tool as a crutch and skipped the thinking that builds the skill.</p>
+  <p>The pupils did not see this. Those with GPT Base did not believe that they had learned less. Those with GPT Tutor believed that they had done better in the exam, and they had not. A parent who asks a child whether the tool helps gets an answer of little worth.</p>
+  <p>The authors name the limits: one school, one subject, a model of 2023 and only short-term effects. Newer work points the same way and adds a positive side. A preprint by Zara Contractor and Germ&aacute;n Reyes, revised in October 2026, tested university students with a normal chatbot. Access to the AI raised their scores in a later test without AI. The gain stayed for students who used the AI as a tutor and faded for those who let it write. This page has read only the abstract of that preprint.</p>
+  <p>For children under 10 there is no result yet. A registered trial in the province of Hunan in China will compare an AI that gives answers with an AI that leads step by step, in 80 classes of grades 3 and 4. According to its registry entry, it runs from February to June 2027. Until then, what this section says about children of 4 or 8 is an inference from pupils of 15 and older.</p>
+</section>
+
+<section>
+  <span class="num">07</span>
+  <h2>What a parent can do</h2>
+  <p>No study tests advice for parents against the working life of 2045. Such a study cannot exist yet. The list orders what a parent can do by the kind of evidence behind it. Each step from a source to a small child is an inference of this page.</p>
+  <ul class="checks">
+    <li><span class="pill done">Experiment</span>
+        <span><span><strong>Keep the thinking with the child.</strong> A tool that gives answers raised the practice scores and lowered the exam. A tool that asks and gives hints did no harm. The child&rsquo;s own impression is no guide.</span><span class="d">Section 06. Tested with pupils of grades 9 to 11, inferred for younger children.</span></span></li>
+    <li><span class="pill done">Experiment</span>
+        <span><span><strong>Choose activities that raise the challenge step by step.</strong> Self-control grows with repeated practice at a rising level, best in activities that also involve the body and other children. Training one mental function alone transfers little.</span><span class="d">Section 05. The reviews are of 2011 and 2019.</span></span></li>
+    <li><span class="pill rep">Data</span>
+        <span><span><strong>Give room for work in groups.</strong> Jobs with much social interaction grew for three decades, and the coordinator is the best paid human in one regime of the model. A sports team, a music group or a shared project needs this skill.</span><span class="d">Sections 03 and 05. That such activities build the skill is an inference.</span></span></li>
+    <li><span class="pill rep">Data</span>
+        <span><span><strong>Value what comes from doing.</strong> So far AI has replaced knowledge from books more than knowledge from practice and from work with people.</span><span class="d">Section 04. US data, and the authors call the mechanism suggestive.</span></span></li>
+    <li><span class="pill prog">Model</span>
+        <span><span><strong>Let one strength grow far.</strong> In the model, a team wins through members whose strengths differ from each other and from the AI. A strong interest that a child follows for years builds such a profile.</span><span class="d">Section 02. A theoretical model, and the step to a child is an inference.</span></span></li>
+    <li><span class="pill no">Open</span>
+        <span><span><strong>Leave the choice of profession open.</strong> Expert knowledge, coordination and work with people each win in one scenario and lose in another. No source of this page names a safe occupation.</span><span class="d">Sections 01 and 03.</span></span></li>
+  </ul>
+
+  <p>The review of Diamond and Lee gives two hints by age.</p>
+  <div class="ages">
+    <div class="world a">
+      <span class="tag">Kindergarten age</span>
+      <h3>About 4 to 6</h3>
+      <ul>
+        <li>Executive functions can be improved already at 4 to 5, in normal groups and without costly equipment.</li>
+        <li>The programmes that worked used pretend play: a child holds a role, remembers the roles of the others and follows the rules of the game.</li>
+        <li>The children with the weakest self-control gained most.</li>
+      </ul>
+    </div>
+    <div class="world b">
+      <span class="tag">Primary school age</span>
+      <h3>About 6 to 10</h3>
+      <ul>
+        <li>Computer training and martial arts may help children of 8 to 12 more than children of 4 to 5.</li>
+        <li>Traditional martial arts improved self-control more than normal physical education in one study of the review.</li>
+        <li>Reading, writing and arithmetic are skills that the child builds by doing them. This page infers from section 06 that an AI should not do them for the child.</li>
+      </ul>
+    </div>
+  </div>
+
+  <p>The use of AI tools itself becomes a school subject. On 7 July 2026 the National Council, the main chamber of the Austrian parliament, passed the law for two new subjects in the upper cycle of the academic secondary school (AHS-Oberstufe): &ldquo;Informatik und K&uuml;nstliche Intelligenz&rdquo; and &ldquo;Medien und Demokratie&rdquo;. <a href="https://orf.at/stories/3418609/">ORF</a> reported in January 2026 that they start in the school year 2027/28. The number of hours and the content come later by regulation, and the opposition criticised in the debate that both were still unknown. On 18 June 2026 the European Commission and the <a class="term" href="#t-oecd">OECD</a> presented an <a href="https://education.ec.europa.eu/whats-new/news/new-ai-literacy-framework-helps-schools-prepare-learners-for-the-age-of-artificial-intelligence">AI literacy framework</a> for primary and secondary schools with 19 competences. This page infers that a parent does not need to hurry here: the tools of 2026 will be replaced several times before these children work.</p>
+  <p>One part is outside the reach of a parent. In the model, the wage for every skill that an AI matches moves towards the cost of compute, while goods become cheap. Whether the children of today then live well depends on how a society shares this gain. The essay of the authors treats the good outcome as one possibility. That is a question of policy and not of education, and this page does not answer it.</p>
+</section>
+
+<section>
+  <span class="num">08</span>
+  <h2>Test yourself</h2>
+  <div class="study">
+    <details class="q" id="q-mosaic">
+      <summary>An AI scores higher than every single worker. Why can a team of these workers still have the higher competence in the model?</summary>
+      <p>The competence of a firm is the harmonic mean of its mean skills, so the weakest task limits it. A team of coders and writers has the mean skills 5 and 5 and the competence 5, although each member alone has 1.8. Copies of one AI all have the same profile, here 4, so more copies add no breadth.</p>
+    </details>
+    <details class="q" id="q-coordinator">
+      <summary>Why is the coordinator the best paid person in one regime of the model and the first without a job in the next?</summary>
+      <p>With a supercompetent AI, the copies do the tasks better than any person, but they coordinate no better than people. A human coordinator raises the output of a team of copies and earns 0.48, more than a specialist with 0.39. When the AI crosses the line at coordination 1, it coordinates itself, and this contribution has no price.</p>
+    </details>
+    <details class="q" id="q-crutch">
+      <summary>Why did the pupils with the answer-giving chatbot do worse in the exam, although their practice scores were higher?</summary>
+      <p>They mostly asked the chatbot for the answer and skipped their own work on the exercises. The authors call this use a crutch. The errors of the chatbot did not explain the result, and a version that gave only hints caused no loss.</p>
+    </details>
+    <details class="q" id="q-source">
+      <summary>Check one number at its source: open the <a href="https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf">paper of Brynjolfsson, Chandar and Chen</a> and find in the abstract how far the employment of workers aged 22 to 25 in AI-exposed occupations lies below that of their less exposed peers.</summary>
+      <p>19&nbsp;%, in payroll data for the USA up to June 2026. The abstract also says that experienced workers show no comparable gap.</p>
+    </details>
+    <div class="ask" id="a-false" data-right="2">
+      <p>One of these statements is false. Which one?</p>
+      <ol>
+        <li>In the first AI regime of the model, all 14 people keep their jobs and their wages fall.</li>
+        <li>In the US payroll data, young workers in exposed jobs kept their jobs and lost base pay.</li>
+        <li>The chatbot that gave only hints raised the practice scores more than the one that gave answers.</li>
+      </ol>
+      <p class="why">The second statement is false. The data show the reverse: base pay hardly differs, and employment of the young workers fell because firms hired fewer of them. The other two are true: wages fall by 30&nbsp;% and 46&nbsp;% at full employment in the model, and the practice gains were 127&nbsp;% against 48&nbsp;%.</p>
+    </div>
+    <div class="debate">
+      <p>A position to argue against: <q>The safest plan is to train a child early in the use of AI tools, because these are the skills of the future.</q></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="num">09</span>
+  <h2>Terms</h2>
+  <dl class="gloss">
+    <div id="t-adp"><dt>ADP</dt><dd>A company in the USA that runs the payroll for other firms. Its records show each month who is employed where and at which base pay.</dd></div>
+    <div id="t-agi"><dt>AGI (artificial general intelligence)</dt><dd>An AI that does most mental work as well as people. Each source defines it differently. The survey in section 01 demands that it beats a professional of the best 10&nbsp;% in every mainly non-physical occupation.</dd></div>
+    <div id="t-codified"><dt>Codified and tacit knowledge</dt><dd>Codified knowledge is written down and can be taught from books and procedures. Tacit knowledge comes from practice, from mentors and from repeated real situations, and is hard to write down. <a href="https://en.wikipedia.org/wiki/Tacit_knowledge">Wikipedia: Tacit knowledge</a></dd></div>
+    <div id="t-compadv"><dt>Comparative advantage</dt><dd>A principle from economics: it pays to give a task to the worker with the lowest cost for it relative to the other tasks, also when another worker is better at everything. <a href="https://en.wikipedia.org/wiki/Comparative_advantage">Wikipedia: Comparative advantage</a></dd></div>
+    <div id="t-competence"><dt>Competence <math><mi>L</mi></math></dt><dd>In the DeepMind model, the output per worker that the skills of a firm allow before its size counts. In the example it is the harmonic mean of the firm&rsquo;s mean skills in the two tasks.</dd></div>
+    <div id="t-coordination"><dt>Coordination <math><mi>c</mi></math></dt><dd>In the DeepMind model, the ability of the members of a firm to work together. It sets how the output per worker changes with the size of the firm. From the value 1 on, a larger firm is always more productive. The paper writes this value as y with a star.</dd></div>
+    <div id="t-g"><dt>Effect size</dt><dd>The difference between the trained group and the comparison group, divided by the spread of the scores. The value 0.2 counts as small and 0.5 as medium. The analysis in section 05 uses the variant with the letter g.</dd></div>
+    <div id="t-ef"><dt>Executive functions and self-control</dt><dd>Executive functions are the mental abilities that control attention and behaviour: holding information in mind, stopping an impulse, switching between tasks. Self-control is one of them. <a href="https://en.wikipedia.org/wiki/Executive_functions">Wikipedia: Executive functions</a></dd></div>
+    <div id="t-exposed"><dt>Exposure to AI</dt><dd>A measure of how large a part of the tasks of an occupation an AI system can do or speed up. Researchers compute it from task lists of occupations.</dd></div>
+    <div id="t-m"><dt>Firm size <math><mi>m</mi></math></dt><dd>The number of workers of a firm, people and AI copies together. The formula in section 03 gives the size with the highest output per worker.</dd></div>
+    <div id="t-leap"><dt>LEAP (Longitudinal Expert AI Panel)</dt><dd>A project of the Forecasting Research Institute that runs for three years. It asks the same experts repeatedly for forecasts about AI and publishes each round. <a href="https://leap.forecastingresearch.org/">LEAP</a></dd></div>
+    <div id="t-s"><dt>Mean skill <math><msub><mi>s</mi><mn>1</mn></msub></math>, <math><msub><mi>s</mi><mn>2</mn></msub></math></dt><dd>The average skill value of all members of a firm in task 1 and in task 2. The paper writes it as y with a bar.</dd></div>
+    <div id="t-meta"><dt>Meta-analysis</dt><dd>A study that combines the results of many experiments on the same question into one estimate.</dd></div>
+    <div id="t-mosaic"><dt>Mosaic intelligence</dt><dd>The term of the DeepMind paper for the ability of a group whose members have different strengths. The group covers each task with the member who is good at it.</dd></div>
+    <div id="t-oecd"><dt>OECD</dt><dd>Organisation for Economic Co-operation and Development, an organisation of industrial states with its seat in Paris. It also runs the school test PISA.</dd></div>
+    <div id="t-outside"><dt>Outside option</dt><dd>What a person gets without a job in a firm of the model. No firm can pay less, because the person would leave.</dd></div>
+    <div id="t-rct"><dt>Randomised controlled trial</dt><dd>An experiment in which chance decides who gets the treatment. The groups then differ only in the treatment, so a difference in the result can be read as its effect.</dd></div>
+    <div id="t-regime"><dt>Regime</dt><dd>One of four states of the DeepMind model, named by what the AI can do. Minimal AGI: as good as the average person. Supercompetent: better than every person at each task. Supercooperative: coordination above 1. ASI (artificial superintelligence): both.</dd></div>
+    <div id="t-relational"><dt>Relational sector</dt><dd>The term of the DeepMind essay for goods and services in which the work of a person is part of the value for the buyer.</dd></div>
+    <div id="t-superforecaster"><dt>Superforecaster</dt><dd>A person with a measured record of accurate forecasts in forecasting tournaments, in most cases no expert of the field in question.</dd></div>
+    <div id="t-transfer"><dt>Transfer</dt><dd>The effect of a training on a task that was not trained. Near transfer reaches similar tasks, far transfer reaches different abilities.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <span class="num">10</span>
+  <h2>How sure is this?</h2>
+  <ul class="checks">
+    <li><span class="pill done">Sourced</span>
+        <span><span>The forecasts, the model with all its numbers, the payroll data, the trial with the chatbot, the review of executive functions and the two Austrian and European school decisions come from primary sources that were read in full.</span><span class="d">The start of the new Austrian subjects in 2027/28 rests on a report of ORF. The measurements of AI coordination in section 03 are given as the DeepMind paper cites them.</span></span></li>
+    <li><span class="pill rep">Inferred</span>
+        <span><span>Every step from a source to a child of kindergarten or primary school age is an inference of this page, and so is the whole list in section 07. No source tested young children with AI tools, and no source gives advice on raising children.</span><span class="d">Computed on this page: the ages in figure 1, the curve and the range in figure 2, the wage losses of 30&nbsp;% and 46&nbsp;%, and the bars of the two AI groups in figure 6 (mean of the comparison group plus the estimated effect). The note on several AI models in section 02 and the tension in section 04 are observations of this page. School ages in Austria come from the model&rsquo;s own knowledge.</span></span></li>
+    <li><span class="pill prog">Uncertain</span>
+        <span><span>When AI reaches which regime, and whether it crosses the coordination line at all. The DeepMind model is a preprint without peer review, published four weeks before this page, and the searches for this page found no published response of other economists. Its numbers illustrate mechanisms and forecast nothing.</span><span class="d">The essay says that specialists and coordinators can earn more under minimal AGI, while both wages fall in the example of the paper. This page follows the paper. The payroll data are from the USA and descriptive. The trial with the chatbot covers one school and a model of 2023. Read as abstract only: Moffitt and colleagues, Kassai and colleagues, Contractor and Reyes.</span></span></li>
+  </ul>
+</section>
+
+<section>
+  <span class="num">11</span>
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://arxiv.org/abs/2611.05417">Imas, Koh, Legg (Google DeepMind): Organizing Intelligence</a> &middot; preprint, economic theory, 31 October 2026</li>
+    <li><a href="https://institute.deepmind.com/essays/the-economics-of-intelligence/">Imas, Koh, Legg: The Economics of Intelligence</a> &middot; essay of the authors, DeepMind Institute, 29 October 2026</li>
+    <li><a href="https://leap.forecastingresearch.org/reports/wave8">Forecasting Research Institute: LEAP, Wave 8: Timelines</a> &middot; survey report, published 1 June 2026, answers of 20 April to 11 May 2026</li>
+    <li><a href="https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf">Brynjolfsson, Chandar, Chen: Canaries in the Coal Mine? Six Facts about the Recent Employment Effects of Artificial Intelligence</a> &middot; working paper, August 2026, data up to June 2026</li>
+    <li><a href="https://doi.org/10.1073/pnas.2422633122">Bastani, Bastani, Sungu, Ge, Kabakc&#305;, Mariman: Generative AI without guardrails can harm learning</a> &middot; reviewed paper, PNAS, 25 June 2025, trial of autumn 2023, full text read at Europe PMC</li>
+    <li><a href="https://www.nber.org/papers/w21473">Deming: The Growing Importance of Social Skills in the Labor Market</a> &middot; working paper of the NBER, published in the Quarterly Journal of Economics in 2017, data of 1980 to 2012</li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3159917/">Diamond, Lee: Interventions shown to aid executive function development in children 4 to 12 years old</a> &middot; review, Science, August 2011, author manuscript</li>
+    <li><a href="https://doi.org/10.1073/pnas.1010076108">Moffitt and colleagues: A gradient of childhood self-control predicts health, wealth, and public safety</a> &middot; reviewed paper, PNAS, January 2011, abstract only</li>
+    <li><a href="https://doi.org/10.1037/bul0000180">Kassai, Futo, Demetrovics, Takacs: A meta-analysis of the experimental evidence on the near- and far-transfer effects among children&rsquo;s executive function skills</a> &middot; reviewed paper, Psychological Bulletin, 2019, abstract only</li>
+    <li><a href="https://arxiv.org/abs/2607.08849">Contractor, Reyes: Experimental Evidence on the Learning Impact of Generative AI</a> &middot; preprint, 9 July 2026, revised 4 October 2026, abstract only</li>
+    <li><a href="https://www.socialscienceregistry.org/trials/20058">AEA RCT Registry: AI-Assisted Tutoring and Child Development, a randomized experiment in rural China</a> &middot; registry entry of a planned trial, read on 29 November 2026</li>
+    <li><a href="https://www.parlament.gv.at/aktuelles/pk/jahr_2026/pk0699">Parlament &Ouml;sterreich: Nationalrat beschlie&szlig;t zwei neue Unterrichtsf&auml;cher</a> &middot; official report of the parliament, in German, 7 July 2026</li>
+    <li><a href="https://education.ec.europa.eu/whats-new/news/new-ai-literacy-framework-helps-schools-prepare-learners-for-the-age-of-artificial-intelligence">European Commission: New AI Literacy Framework helps schools prepare learners for the age of artificial intelligence</a> &middot; official notice, 18 June 2026</li>
+    <li><a href="https://orf.at/stories/3418609/">ORF: Neue Lehrpl&auml;ne: Weniger Latein und mehr KI geplant</a> &middot; reporting, in German, 29 January 2026</li>
+  </ul>
+</section>
+
+<p class="page-note">This page simplifies the DeepMind model to its worked example with two tasks and three types of workers. The general model, its proofs and its second example on task automation are left out. The page covers work and learning, and a good life has more parts than these. It gives no advice on money, health or the choice of a school. Status of the facts: 29 November 2026.</p>
+
+</main>
+<!-- learn:footer -->
+<script>
+(function(){
+'use strict';
+var L=window.Learn,mk=L.mk,frame=L.frame,press=L.press;
+function $(id){return document.getElementById(id);}
+function txt(svg,x,y,s,cls,anchor){return L.label(svg,x,y,s,cls,anchor);}
+
+/* ---------- shared: horizontal bars, also for negative values ---------- */
+/* o.rows: [{cat, cat2, sel, bars:[{v, cls, lab}]}], o.min, o.max, o.ticks, o.tick(v), o.ref */
+function hbars(svg,o){
+  var bh=12,gap=5,pad=8,top=8,l=8,r=o.right||52,hh=0;
+  o.rows.forEach(function(rw){hh+=20+rw.bars.length*(bh+gap)+pad;});
+  var h=top+hh+24,w=frame(svg,h),yb=top+hh;
+  function sx(v){return l+(v-o.min)/(o.max-o.min)*(w-l-r);}
+  var y=top;
+  o.rows.forEach(function(rw){
+    var rhh=20+rw.bars.length*(bh+gap)+pad;
+    if(rw.sel)mk('rect',{x:0,y:y-4,width:w,height:rhh-2,rx:4,'class':'sel'},svg);
+    y+=rhh;
+  });
+  var g=mk('g',{'class':'ax'},svg);
+  o.ticks.forEach(function(v,i){
+    mk('line',{x1:sx(v),x2:sx(v),y1:top,y2:yb},g);
+    mk('text',{x:sx(v),y:yb+16,'text-anchor':i===0?'start':'middle'},g).textContent=o.tick(v);
+  });
+  y=top;
+  o.rows.forEach(function(rw){
+    var t=mk('text',{x:l,y:y+13,'class':'cat'},svg);t.textContent=rw.cat;
+    if(rw.cat2){var s=mk('tspan',{'class':'cat2',dx:6},t);s.textContent=rw.cat2;}
+    y+=20;
+    var y0=y-2;
+    rw.bars.forEach(function(b){
+      var a=sx(Math.min(0,b.v)),e=sx(Math.max(0,b.v)),hol=b.cls.indexOf('hollow')>=0;
+      if(hol)mk('rect',{x:a+0.8,y:y+0.8,width:Math.max(1.5,e-a-1.6),height:bh-1.6,'class':b.cls},svg);
+      else mk('rect',{x:a,y:y,width:Math.max(1.5,e-a),height:bh,'class':b.cls},svg);
+      if(b.v<0&&b.right)mk('text',{x:e+5,y:y+10,'class':'val'},svg).textContent=b.lab;
+      else if(b.v<0)mk('text',{x:a-5,y:y+10,'class':'val','text-anchor':'end'},svg).textContent=b.lab;
+      else mk('text',{x:e+5,y:y+10,'class':'val'},svg).textContent=b.lab;
+      y+=bh+gap;
+    });
+    if(o.min<0)mk('line',{x1:sx(0),x2:sx(0),y1:y0,y2:y-gap+2,'class':'l-base'},svg);
+    if(o.ref!==undefined)mk('line',{x1:sx(o.ref),x2:sx(o.ref),y1:y0,y2:y-gap+2,'class':'l-ref'},svg);
+    y+=pad;
+  });
+}
+
+/* ---------- figure 1: forecast window and the child ---------- */
+/* LEAP wave 8, question "Expert AGI": year with a 25 % chance and median year, median of each group */
+var FC=[['AI experts',2039,2050],['Superforecasters',2036,2047],['Public',2042,2055]];
+var ageS=$('ageS');
+function drawTime(){
+  var age=+ageS.value,born=2026-age;
+  $('ageOut').textContent=age+' years';
+  var svg=$('cTime'),rh=38,top=8,n=6,h=top+n*rh+24,w=frame(svg,h),l=8,r=14,x0=2026,x1=2070,yb=top+n*rh;
+  function sx(v){return l+(Math.max(x0,Math.min(x1,v))-x0)/(x1-x0)*(w-l-r);}
+  var g=mk('g',{'class':'ax'},svg);
+  [2026,2030,2040,2050,2060,2070].forEach(function(v){
+    if(v!==2026)mk('line',{x1:sx(v),x2:sx(v),y1:top,y2:yb},g);
+    if(v!==2030)mk('text',{x:sx(v),y:yb+16,'text-anchor':v===2026?'start':v===2070?'end':'middle'},g).textContent=String(v);
+  });
+  FC.forEach(function(f,i){
+    var y=top+i*rh;
+    var t=mk('text',{x:l,y:y+13,'class':'cat'},svg);t.textContent=f[0];
+    var s=mk('tspan',{'class':'cat2',dx:6},t);s.textContent=f[1]+' to '+f[2];
+    mk('rect',{x:sx(f[1]),y:y+19,width:sx(f[2])-sx(f[1]),height:12,'class':'bar hi'},svg);
+  });
+  var rows=[
+    ['Compulsory school','age 6 to 15',born+6,born+15,'bar'],
+    ['Apprenticeship, upper school or study','15 to 24',born+15,born+24,'hollow'],
+    ['Work after a master’s degree','earlier after an apprenticeship',born+24,x1,'bar']
+  ];
+  rows.forEach(function(rw,i){
+    var y=top+(i+3)*rh;
+    var t=mk('text',{x:l,y:y+13,'class':'cat'},svg);t.textContent=rw[0];
+    var s=mk('tspan',{'class':'cat2',dx:6},t);s.textContent=rw[1];
+    var a=sx(rw[2]),e=sx(rw[3]);
+    if(e-a<1)return;
+    if(rw[4]==='hollow')mk('rect',{x:a+0.8,y:y+19.8,width:e-a-1.6,height:10.4,'class':'hollow'},svg);
+    else mk('rect',{x:a,y:y+19,width:e-a,height:12,'class':'bar'},svg);
+    [2039,2050].forEach(function(v){mk('line',{x1:sx(v),x2:sx(v),y1:y+16,y2:y+34,'class':'l-mark'},svg);});
+  });
+  $('rT15').textContent=String(born+15);
+  $('rT24').textContent=String(born+24);
+  $('rA39').textContent=String(2039-born);
+  $('rA50').textContent=String(2050-born);
+}
+ageS.addEventListener('input',drawTime);
+
+/* ---------- figure 2: mosaic ---------- */
+/* Skills of the example: coder (9, 1), writer (1, 9). arXiv:2611.05417v1, table 1 and section 2.1. */
+function teamL(s){var a=1+8*s,b=9-8*s;return 2/(1/a+1/b);} /* s = share of coders */
+var aiS=$('aiS');
+function drawMos(){
+  var th=+aiS.value;
+  $('aiOut').textContent=L.sgn(th,1);
+  var svg=$('cMos'),p=L.plot(svg,{h:250,x0:0,x1:100,y0:0,y1:10});
+  var d='';
+  for(var i=0;i<=100;i++){d+=(i?'L':'M')+p.sx(i).toFixed(1)+' '+p.sy(teamL(i/100)).toFixed(1);}
+  mk('path',{d:d,'class':'l-c1'},svg);
+  mk('line',{x1:p.sx(0),x2:p.sx(100),y1:p.sy(th),y2:p.sy(th),'class':'l-c3'},svg);
+  mk('circle',{cx:p.sx(0),cy:p.sy(1.8),r:4,'class':'d-c1'},svg);
+  mk('circle',{cx:p.sx(100),cy:p.sy(1.8),r:4,'class':'d-c1'},svg);
+  mk('circle',{cx:p.sx(50),cy:p.sy(5),r:4,'class':'d-c1'},svg);
+  /* the label of the AI sits inside the arch below 5 and above the line from 5 on */
+  txt(svg,p.sx(50),p.sy(th)+(th<5||th>9.3?15:-7),'AI: '+L.sgn(th,1),'t-c3 halo','middle');
+  txt(svg,p.sx(50),p.sy(5)+(th>=5&&th<6.6?17:-9),'even mix: 5.0','lbl halo','middle');
+  txt(svg,p.sx(0)+7,p.sy(1.8)+16,'writers only: 1.8','lbl halo','start');
+  txt(svg,p.sx(100)-7,p.sy(1.8)+16,'coders only: 1.8','lbl halo','end');
+  txt(svg,p.sx(50),p.h-p.m.b-5,'share of coders in the team, in %','lbl halo','middle');
+  $('rAi').textContent=L.sgn(th,1);
+  var out;
+  if(th>=5)out='none';
+  else if(th<1.8)out='every mix';
+  else{var q=Math.sqrt(6400-1280*th)/128;out=Math.round(100*(0.5-q))+' % to '+Math.round(100*(0.5+q))+' % coders';}
+  $('rMix').textContent=out;
+}
+aiS.addEventListener('input',drawMos);
+
+/* ---------- figure 3: wages in the regimes ---------- */
+/* arXiv:2611.05417v1: sections 2.2 and E.3 (no AI), table 4 (the four regimes) */
+var REG=[
+  ['No AI','two human firms of 7',4.15,2.41,'12 of 12','2 of 2','none'],
+  ['Minimal AGI','skill 1.69, coordination 0.78',2.90072,1.29801,'12 of 12','2 of 2','as good as the average person alone'],
+  ['Supercompetent AI','skill 12, coordination 0.78',0.39428,0.47561,'12 of 12','2 of 2','better than every person at each task'],
+  ['Supercooperative AI','skill 1.69, coordination 1.60',0.41443,0.25,'12 of 12','0.97 of 2','larger AI firms are always more productive'],
+  ['ASI','skill 12, coordination 1.05',0.26896,0.25,'12 of 12','0 of 2','both advantages']
+];
+var regSel=1,regSeg=$('regSeg');
+[].forEach.call(regSeg.querySelectorAll('button'),function(b){b.addEventListener('click',function(){regSel=+b.getAttribute('data-v');press(regSeg,b);drawReg();});});
+function drawReg(){
+  hbars($('cReg'),{min:0,max:4.5,ticks:[0,1,2,3,4],tick:function(v){return String(v);},ref:0.25,right:40,
+    rows:REG.map(function(rg,i){return {cat:rg[0],cat2:rg[1],sel:i===regSel,bars:[{v:rg[2],cls:'bar',lab:L.sgn(rg[2],2)},{v:rg[3],cls:'hollow',lab:L.sgn(rg[3],2)}]};})});
+  var rg=REG[regSel];
+  $('rSp').textContent=rg[4];
+  $('rCo').textContent=rg[5];
+  $('rAiReg').textContent=rg[6];
+}
+
+/* ---------- figure 4: employment by age and exposure ---------- */
+/* Brynjolfsson, Chandar, Chen, August 2026, section 2.2: "about 11 %", "about 10 %", "about 10 %" */
+function plus(v,d){return (v>0?'+':'')+L.sgn(v,d);}
+function pctLab(v){return plus(v,0)+' %';}
+function drawCan(){
+  hbars($('cCan'),{min:-15,max:15,ticks:[-15,-10,-5,0,5,10,15],tick:function(v){return plus(v,0);},right:20,
+    rows:[
+      {cat:'Age 22 to 25',cat2:'most exposed occupations',bars:[{v:-11,cls:'bar hi',lab:pctLab(-11)}]},
+      {cat:'Age 22 to 25',cat2:'least exposed occupations',bars:[{v:10,cls:'bar',lab:pctLab(10)}]},
+      {cat:'Age 35 to 49',cat2:'most exposed occupations',bars:[{v:10,cls:'bar',lab:pctLab(10)}]}
+    ]});
+}
+
+/* ---------- figure 5: social skills ---------- */
+/* Deming, NBER working paper 21473, abstract: 11.8 and 3.3 percentage points */
+function drawDem(){
+  hbars($('cDem'),{min:-5,max:15,ticks:[-5,0,5,10,15],tick:function(v){return plus(v,0);},right:20,
+    rows:[
+      {cat:'Much social interaction',cat2:'',bars:[{v:11.8,cls:'bar',lab:plus(11.8,1)+' points'}]},
+      {cat:'Much mathematics, little social interaction',cat2:'',bars:[{v:-3.3,cls:'bar hi',right:true,lab:plus(-3.3,1)+' points'}]}
+    ]});
+}
+
+/* ---------- figure 6: practice and exam ---------- */
+/* Bastani et al., PNAS 2025, table 1: mean of the control arm and estimated effects (out of 1) */
+var EX=[
+  {name:'practice',ctrl:0.284,base:0.137,tutor:0.361,sig:true},
+  {name:'exam',ctrl:0.321,base:-0.054,tutor:-0.004,sig:false}
+];
+var exSel=1,exSeg=$('exSeg');
+[].forEach.call(exSeg.querySelectorAll('button'),function(b){b.addEventListener('click',function(){exSel=+b.getAttribute('data-v');press(exSeg,b);drawEx();});});
+function rel(e,x){return plus(100*x/e.ctrl,0)+' %';}
+function drawEx(){
+  var e=EX[exSel];
+  function lab(v){return L.sgn(v,2);}
+  hbars($('cEx'),{min:0,max:0.8,ticks:[0,0.2,0.4,0.6,0.8],tick:function(v){return v?L.sgn(v,1):'0';},right:40,
+    rows:[
+      {cat:'Books and notes',cat2:'the comparison group',bars:[{v:e.ctrl,cls:'bar',lab:lab(e.ctrl)}]},
+      {cat:'GPT Base',cat2:'gives answers',bars:[{v:e.ctrl+e.base,cls:'bar hi',lab:lab(e.ctrl+e.base)}]},
+      {cat:'GPT Tutor',cat2:'gives hints',bars:[{v:e.ctrl+e.tutor,cls:'hollow hi',lab:lab(e.ctrl+e.tutor)}]}
+    ]});
+  $('rEx1').textContent=rel(e,e.base);
+  $('rEx2').textContent=rel(e,e.tutor)+(e.sig?'':', not significant');
+  $('rEx3').textContent=e.name;
+}
+
+/* Learn.onChange calls the function at the start, and again when the page width changes. */
+L.onChange(function(){drawTime();drawMos();drawReg();drawCan();drawDem();drawEx();});
+})();
+</script>
+</body>
+</html>
