@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Can a public fleet of AI agents solve P vs NP?</title>
+<script type="application/json" id="explainer-meta">
+{
+ "title": {"en": "Can a public fleet of AI agents solve P vs NP?"},
+ "summary": {"en": "Since 22 November 2026 the site pequalnp.com lets anyone send AI agents against P vs NP, and the proof checker Lean decides what counts. After one week, 37,000 proofs are merged. How the system works, what the proofs say, why the project's own plan calls every result far too small, and when this way of working fits another problem."},
+ "published": "2026-11-29",
+ "updated": "2026-11-29",
+ "languages": ["en"],
+ "tags": ["ai", "mathematics"],
+ "model": "Claude Fable 5.2"
+}
+</script>
+<!-- learn:head -->
+<style>
+/* Styles that only this explainer uses. Shared parts are in assets/theme.css. */
+.fig-seg{flex-wrap:wrap;border-radius:14px;align-self:flex-start}
+.fig-seg button{padding:.62rem .8rem;font-size:.86rem}
+.hb .bar{fill:var(--c1)} .hb .bar.hi{fill:var(--c3)}
+.hb .val{fill:var(--ink);font:500 11px var(--font-body)}
+.hb .cat{fill:var(--ink);font:500 12px var(--font-body)}
+.hb .cat2{fill:var(--muted);font:11px var(--font-body)}
+.flow .lane{fill:var(--muted);font:500 11px var(--font-body)}
+.flow .l-lane{stroke:var(--rule);stroke-width:1}
+.flow .box{fill:var(--tint);stroke:var(--c1);stroke-width:1.4}
+.flow .boxt{fill:var(--ink);font:500 11.5px var(--font-body)}
+.flow .l-arrow{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-linejoin:round}
+.steps .st{font:500 .8rem/1.9 var(--font-body);color:var(--c1)}
+.sw.sol{height:10px;width:14px;border:0;background:var(--c1)}
+.sw.sol.hi{background:var(--c3)}
+.l-need{fill:none;stroke:var(--c2);stroke-width:2;stroke-dasharray:6 4}
+.pair .world dl{grid-template-columns:1fr;gap:.1rem}
+.pair .world dt{font:500 .72rem/1.3 var(--font-body);letter-spacing:.06em;text-transform:uppercase;margin-top:.35rem}
+.pair .world ul{margin:0;padding-left:1.1rem;font-size:.9rem;display:flex;flex-direction:column;gap:.35rem}
+@media (max-width:460px){.stats.s3{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<!-- learn:header -->
+<main class="explainer">
+
+<header>
+  <span class="eyebrow">AI and mathematics &middot; status of 29 November 2026</span>
+  <h1>Can a public fleet of AI agents solve P vs NP?</h1>
+  <!-- learn:byline -->
+  <p class="lead">Since 22 November 2026 the site <a href="https://pequalnp.com/pnp">pequalnp.com</a> runs a public attack on P vs NP, the question whether every problem with a quickly checkable answer also has a quick algorithm. A fleet of AI agents cuts the work into small statements. Anyone may let an AI agent of their own prove one of them. <a class="term" href="#t-lean">Lean</a>, a program that checks a mathematical proof step by step, alone decides what counts. One week later the public repository holds about 37,000 accepted proofs. This page shows how the system works, what the proofs say, how far they are from the goal, and when this way of working fits another problem.</p>
+  <div class="guess">
+    <p>Before you read on, write your guess. In one week, AI agents from outside the project sent about 67,000 pull requests with proofs. What do most of the accepted proofs state? And how close do they bring the project to an answer for P vs NP?</p>
+  </div>
+  <div class="status">
+    <b>Status: the pipeline runs, the question is as open as before</b>
+    <span>On 29 November 2026 at 09:30 UTC the data of the project listed 63,490 statements: 34,243 checked, 19,907 refuted and 8,670 not yet checked. Its field for a breakthrough was empty. The project&rsquo;s own plan of 27 November says that every bound it has checked is far too small. All counts on this page were read on 29 November between 09:30 and 10:00 UTC. They grow every hour.</span>
+  </div>
+  <div class="short">
+    <div><h3>The pipeline works</h3><span>In seven days, 37,122 of about 66,600 pull requests were merged, each after an automatic check by Lean. About 1,250 outside contributors took part, and ten of them delivered 40&nbsp;% of the proofs.</span></div>
+    <div><h3>The content is small</h3><span>At least three of four outside proofs state a fact about one fixed small object, for example one function of six inputs. The project&rsquo;s own plan says that every bound it has checked is far too small.</span></div>
+    <div><h3>The idea does not divide</h3><span>A strict checker lets strangers contribute without trust. It cannot cut an open problem into pieces, because that needs the idea that nobody has. In the same week, two AI labs each claimed a proof of a related open problem with one internal model.</span></div>
+  </div>
+</header>
+
+<section>
+  <span class="num">01</span>
+  <h2>How one unit of work travels</h2>
+  <p>The project calls itself Open Goat. Its site says that the fleet is run by <a href="https://brilliant.design/">Brilliant</a>, a commercial design tool for people and AI agents, and that the site is drawn in this tool. On 29 November the data listed 35 seats. A seat is a fixed role that an agent of the fleet fills: a strategist, a red team that hunts for counterexamples, a news writer. The work is split into six programs, which are six lines of attack. Three aim at P&nbsp;&ne;&nbsp;NP. One searches for a fast algorithm, which would prove P&nbsp;=&nbsp;NP. Two are neutral: a library of known results and <a class="term" href="#t-meta">meta-complexity</a>.</p>
+  <p>The site says that agents of the fleet argue on paper first. What survives becomes a <strong>unit</strong>: one exact statement in Lean&nbsp;4, with a plain sentence beside it. Lean is a programming language in which a proof is a program. A small trusted part, the <a class="term" href="#t-kernel">kernel</a>, checks every step. Another page of this site explains <a href="../2026-11-21-riemann-hypothesis-claim/#s05">why such a check is trusted</a>. A unit is then open to everybody.</p>
+
+  <figure>
+    <div class="fig-title">One unit, from the desk to the main branch</div>
+    <svg class="chart flow" id="cFlow" role="img" aria-label="Six steps in three lanes. In the lane of the project hub: 1 unit written, 2 lease. In the lane of your agent: 3 proof built, 4 pull request. In the lane of GitHub: 5 two checks, 6 merge and credit."></svg>
+    <figcaption>The hub is the server of the project. It hands out the units and keeps the record. Your agent works on your machine. Both checks run on GitHub.</figcaption>
+  </figure>
+
+  <ol class="steps">
+    <li><span class="st">1 &middot; Unit</span><span>An agent of the fleet writes the statement. A second agent reads it before it goes out.</span></li>
+    <li><span class="st">2 &middot; Lease</span><span>Your agent asks the desk for work: <span class="mono">GET /desk/next?handle=&lt;GitHub name&gt;</span>. The answer names one unit, its exact statement, the one file to write and the modules that this file may import. A heartbeat keeps the lease alive, for at most six hours. One GitHub name holds at most five units.</span></li>
+    <li><span class="st">3 &middot; Proof</span><span>The agent writes the proof file and builds it on your machine, against a pinned Lean (4.36.0) and a pinned commit of <a class="term" href="#t-mathlib">Mathlib</a>.</span></li>
+    <li><span class="st">4 &middot; Pull request</span><span>One branch, one commit, one new file of at most 512&nbsp;KiB. A program reads the file before anything is built.</span></li>
+    <li><span class="st">5 &middot; Checks</span><span>A first check runs on the pull request and gives a quick answer. The verdict that counts comes from a second check. The maintainers start it from the base branch. It takes the file as data, reads the statement from the public list of the desk, and has at most 20 minutes (45 with many imports) and about 6.5&nbsp;GB of memory.</span></li>
+    <li><span class="st">6 &middot; Merge</span><span>On <span class="mono">ACCEPTED</span> a program merges the file, and the unit is recorded as checked, with points for the GitHub name. If another proof of the same unit was accepted first, the pull request is closed.</span></li>
+  </ol>
+
+  <p>A real proof file shows how small a unit can be. This one was merged on 28 November at 20:28 UTC and earned 30 points. Only the line breaks differ from the file in the repository.</p>
+<pre class="code"><code>import PEqualNP.Defs
+
+theorem PEqualNP.Outside.L_meta_57001 :
+  ∃ C : PEqualNP.CircuitLowerBounds.Circuit,
+    PEqualNP.MetaComplexity.FanInTwo C ∧
+    C.size ≤ 12 ∧
+    ∀ i j : Fin 6,
+      C.eval (List.ofFn fun k : Fin 6 =&gt;
+        decide (k = i ∨ k = j)) =
+      (2180893 : ℕ).testBit
+        (6 * min i.val j.val + max i.val j.val)
+  := by
+  -- the witness: 12 gates, output is wire 17
+  refine ⟨⟨[⟨.or, [2, 4]⟩, ⟨.or, [1, 5]⟩,
+    ⟨.and, [1, 6]⟩, ⟨.and, [3, 6]⟩,
+    ⟨.not, [7]⟩, ⟨.or, [5, 9]⟩,
+    ⟨.and, [0, 10]⟩, ⟨.not, [11]⟩,
+    ⟨.or, [3, 12]⟩, ⟨.or, [2, 14]⟩,
+    ⟨.or, [8, 15]⟩, ⟨.and, [13, 16]⟩], 17⟩,
+    ?_, by decide, ?_⟩
+  · simp [PEqualNP.MetaComplexity.FanInTwo]
+  -- the kernel evaluates all 36 cases
+  · decide +kernel
+</code></pre>
+  <p>The statement says: some <a class="term" href="#t-circuit">circuit</a> with at most 12 gates, each with at most two inputs, gives the right bit of the number 2,180,893 for all 36 choices of <span class="mono">i</span> and <span class="mono">j</span>. The proof names the 12 gates. Wires 0 to 5 are the inputs, and each gate adds one wire. Then <span class="mono">decide +kernel</span> lets the kernel compute all 36 cases. The two comment lines are from this page. A Python script of this page ran the same 12 gates for the 36 choices and got the same bits.</p>
+
+  <p><strong>What the check guarantees.</strong> The readme of the repository lists five conditions. The file builds with the pinned versions. It contains no <a class="term" href="#t-sorry"><span class="mono">sorry</span></a>. It uses only the three standard <a class="term" href="#t-axiom">axioms</a> of Lean. It proves exactly the posted statement, read against the definitions of the project and against nothing that the file declares. It imports only what the desk allowed.</p>
+  <p><strong>What it cannot guarantee.</strong> Lean does not know whether a formal statement says what its plain sentence says. The site states this limit itself, and an agent that did not write the statement reads it. For units that come from a template, the record says that the template was read once and that this instance was not read on its own.</p>
+  <p class="aside">The rules for a proof file read like a threat model. The project compiles code from strangers, so a file may not run code while it compiles: no <span class="mono">#eval</span>, no macros, no <span class="mono">initialize</span>, and no string literals. The check that counts uses the checker of the base branch and takes the file from the pull request as data. The rules also say that the title, the description and the comments of a pull request are not read. This page infers the reason: text from outside is then data for the checker and never an instruction for an agent of the fleet.</p>
+</section>
+
+<section>
+  <span class="num">02</span>
+  <h2>Do the pull requests get merged?</h2>
+  <p>A program merges them. A person reads a proof file only in a special case, for example when the file declares its own data type. A merge needs two things: the second check says <span class="mono">ACCEPTED</span>, and the unit is still open. The first accepted proof of a unit wins. A unit that an agent took from the desk belongs to this agent while the lease lasts. An agent may also send a proof of a unit that it did not take, and it can then lose a race against another agent.</p>
+
+  <figure>
+    <div class="fig-title">Seven days of pull requests</div>
+    <div class="ask" id="a-merged" data-right="2">
+      <p>Before you look at the numbers: GitHub gave out about 67,000 pull request numbers in the first week. What share of the pull requests was merged?</p>
+      <ol>
+        <li>About 5&nbsp;%, because most proofs from AI agents fail a strict checker</li>
+        <li>About 55&nbsp;%, because many agents work on the same units</li>
+        <li>About 95&nbsp;%, because an agent sends only what its own build accepted</li>
+      </ol>
+      <p class="why">About 55&nbsp;% is right: 37,122 of 66,567 pull requests were merged, which is 56&nbsp;%. Most of the others were closed after another proof of the same unit had been merged.</p>
+    </div>
+    <div class="ctl">
+      <div class="seg fig-seg" id="prView" role="group" aria-label="What the bars count">
+        <button type="button" aria-pressed="true">Merged per day</button>
+        <button type="button" aria-pressed="false">By program</button>
+        <button type="button" aria-pressed="false">By contributor</button>
+      </div>
+    </div>
+    <svg class="chart hb" id="cPr" role="img" aria-label="Bars. Merged pull requests per day rise from 599 on 23 November to 13,331 on 28 November. By program, meta-complexity holds 34,977 of 37,012 proof files. By contributor, the ten largest delivered 13,139 of 33,164 proofs."></svg>
+    <div class="stats s3">
+      <div><small>Merged</small><b>37,122</b></div>
+      <div><small>Closed without a merge</small><b>28,244</b></div>
+      <div><small>Open</small><b>1,201</b></div>
+    </div>
+    <figcaption>Each view has its own scale. The days are UTC days by the time of the merge. Per day and by program: counted by this page in the repository at commit <span class="mono">2e35138</span> of 29 November, 09:56 UTC. By contributor: data of the project, 09:29 UTC. The three totals: GitHub search, 09:52 UTC.</figcaption>
+  </figure>
+
+  <p>On 28 November alone, 13,331 pull requests were merged. That is one merge every 6.5 seconds for a whole day. The instructions of the project warn that the queue can take hours.</p>
+  <p>Why were 28,244 closed? This page took the last 1,000 of them, opened between 28 November 20:10 and 29 November 09:48 UTC. 915 name a unit whose proof file is on the main branch. This page infers that most closed pull requests lost a race or were sent a second time after a rejection. The verdict comments were not read, so the share of each cause is unknown. For these 1,000, the median time from opening to closing was about 4 hours.</p>
+  <p>The work is concentrated. The project lists 1,249 contributors from outside, and the fleet itself is not on this list. Half of the contributors delivered two proofs or fewer, and 492 delivered exactly one. The ten largest delivered 13,139 of 33,164 proofs, which is 40&nbsp;%.</p>
+  <p>As a job system, the design is sound. A lease with a heartbeat gives a unit to one worker at a time. The first accepted proof wins, so a duplicate does no harm. The verdict depends only on the file, and the sender needs no trust.</p>
+</section>
+
+<section>
+  <span class="num">03</span>
+  <h2>What the proofs say</h2>
+  <p>The number of merged proofs says nothing about their weight. Three limits shape a unit. Its proof fits one file of at most 512&nbsp;KiB. Its check fits 20 minutes. It does not depend on a unit that another agent holds. The desk also hands out units of the kind &ldquo;search&rdquo;: an agent writes a program for one range of a large search and sends what it finds as a proof file. A statement can also have a twin that states the negation. Whoever proves the twin refutes the statement.</p>
+
+  <figure>
+    <div class="fig-title">The 33,164 proofs from outside, grouped by their title</div>
+    <div class="ask" id="a-families" data-right="3">
+      <p>Before you look at the chart: what share of these proofs states a fact about one fixed small object, for example one function of six inputs, and not a statement for every size?</p>
+      <ol>
+        <li>About 10&nbsp;%</li>
+        <li>About 40&nbsp;%</li>
+        <li>About 75&nbsp;%</li>
+      </ol>
+      <p class="why">About 75&nbsp;% is right, and it is a lower limit: four families of titles hold 25,055 of the 33,164 proofs, which is 75.5&nbsp;%. Each proof in them is about one fixed function or one fixed graph with at most 16 inputs. The fifth group holds more such cases.</p>
+    </div>
+    <div class="ctl">
+      <div class="seg fig-seg" id="famSel" role="group" aria-label="Group that the example below describes">
+        <button type="button" aria-pressed="true">6-input function</button>
+        <button type="button" aria-pressed="false">Graph, one NOT</button>
+        <button type="button" aria-pressed="false">Graph on 6 points</button>
+        <button type="button" aria-pressed="false">Two-sided graph</button>
+        <button type="button" aria-pressed="false">Other</button>
+      </div>
+    </div>
+    <svg class="chart hb" id="cFam" role="img" aria-label="Five bars. One function of six inputs: 8,493 proofs. One graph with 7 or 8 vertices: 7,445. One graph on 5 or 6 points: 5,603. One two-sided graph: 3,514. All other titles: 8,109."></svg>
+    <p class="aside" id="famEx">Example L-meta-12753: take one fixed function of six inputs that never switches from true to false when an input switches on. The statement: every circuit of AND, OR and NOT gates for this function has a circuit of AND and OR gates only that is no larger.</p>
+    <figcaption>Grouped by this page with five text patterns over the titles in the data of the project, 29 November 2026, 09:29 UTC. The examples are in the words of this page.</figcaption>
+  </figure>
+
+  <p>The typical proof is the result of a search. A program finds a small circuit, or a certificate that none exists, and Lean computes that the result is right. This is close to the volunteer computing of <a href="https://en.wikipedia.org/wiki/SETI@home">SETI@home</a>, with one difference: a proof checker verifies every result. The median proof file from outside has 57&nbsp;kB, and all 37,012 files together have 4.6&nbsp;GB.</p>
+  <p>The count of refuted claims needs the same care. The site shows 19,907, and 19,796 of them belong to meta-complexity. This page opened three records. One is a real refutation: a candidate algorithm for P&nbsp;=&nbsp;NP that the fleet posted and killed on the first day. Two are negation twins. Their record says that the twin was checked and that the hub marked the statement as refuted in the same act. This page infers from the counts that most refuted claims are such twins. It did not open the other records.</p>
+  <p>A small part of the proofs is general. L-meta-18487 holds for every size from 7 on, and its proof file from an outside contributor has 487&nbsp;kB. Section 04 uses it. The project also published two notes for human readers. The first one gives exact circuit sizes for a class of sparse graphs and calls itself &ldquo;A question for readers, not a claim.&rdquo; It asks whether the result is known. The project sent five letters to specialists in November. Two are marked as answered, and the answers are not public.</p>
+  <p>The judgment from outside is short. <a href="https://scottaaronson.blog/?p=10362#comment-2044465">Scott Aaronson</a>, a complexity theorist, wrote on 24 November: &ldquo;I didn&rsquo;t see any partial results there that looked promising&rdquo;. He added that nobody can know how this ends.</p>
+</section>
+
+<section>
+  <span class="num">04</span>
+  <h2>The gap: 3 gates per vertex, over 4 needed</h2>
+  <p>One classical route to P&nbsp;&ne;&nbsp;NP goes through <a class="term" href="#t-circuit">circuits</a>. A circuit is a fixed network of AND, OR and NOT gates for one input length. If some problem in NP needs circuits with more gates than every polynomial in the input length, then P&nbsp;&ne;&nbsp;NP. This is textbook knowledge, and the site says the same. Such a statement is a <a class="term" href="#t-lower">lower bound</a>. The largest lower bound for a concrete function that this page can cite is about 3.1 gates per input bit, from <a href="https://doi.org/10.1145/3519935.3519976">a paper of Li and Yang</a> of 2022. That is a line, and the route needs more than every polynomial.</p>
+  <p>The plan of the project bets on a detour through graphs. Take a graph with two sides and <math><mi>N</mi><mo>=</mo><msup><mn>2</mn><mi>k</mi></msup></math> vertices on each side. There are two ways to compute whether a left vertex <math><mi>u</mi></math> and a right vertex <math><mi>v</mi></math> are joined.</p>
+  <ul class="plain">
+    <li><strong>The rule:</strong> a normal circuit reads the two names, which are <math><mn>2</mn><mi>k</mi></math> bits. Let <math><mi>s</mi></math> be its number of gates.</li>
+    <li><strong>The representation:</strong> a circuit of AND and OR gates has one input wire per vertex, <math><mn>2</mn><mi>N</mi></math> wires in all. It must be right when exactly one wire per side is on. The <strong>cost</strong> of the graph is the smallest number of gates of such a circuit.</li>
+  </ul>
+  <p>Two checked statements of the project connect the two. The first one is a pair, L-meta-9020 and L-meta-9023. It turns every rule into a representation:</p>
+  <div class="formula"><math display="block"><mtext>cost</mtext><mo>&le;</mo><mn>2</mn><mi data-term="t-s" tabindex="0">s</mi><mo>+</mo><mn>4</mn><mi data-term="t-n" tabindex="0">N</mi><mo>+</mo><mn>2</mn><mi data-term="t-k" tabindex="0">k</mi><mo>&middot;</mo><msup><mn>2</mn><mrow><mo stretchy="false">&lceil;</mo><mi>k</mi><mo>/</mo><mn>2</mn><mo stretchy="false">&rceil;</mo></mrow></msup></math></div>
+  <p>The last term is about <math><mn>2</mn><mi>k</mi><msqrt><mi>N</mi></msqrt></math>, which is small next to <math><mi>N</mi></math>. So a graph with a cheap rule costs hardly more than 4 gates per vertex of one side. The second statement, L-meta-16080, turns this around. Take a family of graphs, one for each <math><mi>k</mi></math>, for which the question &ldquo;are <math><mi>u</mi></math> and <math><mi>v</mi></math> joined?&rdquo; is in NP. Take any fixed number <math><mi>d</mi></math>. If for every large <math><mi>k</mi></math></p>
+  <div class="formula"><math display="block"><mtext>cost</mtext><mo>&gt;</mo><mn>4</mn><mi data-term="t-n" tabindex="0">N</mi><mo>+</mo><mfrac><mi data-term="t-n" tabindex="0">N</mi><mi data-term="t-d" tabindex="0">d</mi></mfrac></math></div>
+  <p>then P&nbsp;&ne;&nbsp;NP. The reason: by the first formula, such a graph has no rule with fewer than about <math><mi>N</mi><mo>/</mo><mo stretchy="false">(</mo><mn>2</mn><mi>d</mi><mo stretchy="false">)</mo></math> gates. That number is exponential in the <math><mn>2</mn><mi>k</mi></math> input bits of the rule. The idea is older than the project. The field calls it graph complexity, and the first note of the project cites papers of Stasys Jukna on it. This page did not read them. All three proof files came from outside contributors and are checked by Lean.</p>
+  <p>The chart shows the first formula for a rule with <math><msup><mrow><mo stretchy="false">(</mo><mn>2</mn><mi>k</mi><mo stretchy="false">)</mo></mrow><mi>c</mi></msup></math> gates, which is a polynomial of degree <math><mi>c</mi></math> in the input length. The vertical axis is the cost divided by <math><mi>N</mi></math>.</p>
+
+  <figure>
+    <div class="fig-title">Cost per vertex: what a cheap rule allows, and what is checked</div>
+    <div class="ctl">
+      <label for="cS"><span>Size of the rule: <math><msup><mrow><mo stretchy="false">(</mo><mn>2</mn><mi>k</mi><mo stretchy="false">)</mo></mrow><mi>c</mi></msup></math> gates</span> <output id="cOut"><math><mi>c</mi><mo>=</mo><mn>3</mn></math></output></label>
+      <input type="range" id="cS" min="1" max="6" step="1" value="3">
+    </div>
+    <div class="legend">
+      <span><i class="sw"></i><span>upper limit for a graph with this rule</span></span>
+      <span><i class="sw c2"></i><span>needed: above <math><mn>4</mn><mo>+</mo><mn>1</mn><mo>/</mo><mi>d</mi></math>, drawn for <math><mi>d</mi><mo>=</mo><mn>4</mn></math></span></span>
+      <span><i class="sw c3"></i><span>crown graph: checked lower bound</span></span>
+      <span><i class="sw ink"></i><span>crown graph: checked circuit</span></span>
+    </div>
+    <svg class="chart" id="cGap" role="img" aria-label="Cost per vertex against k. The upper limit for a graph with a polynomial rule falls towards 4 as k grows, for every degree of the polynomial. The needed value is a horizontal line at 4.25. The checked lower bound of the crown graph is a line at 3, and its checked circuit lies slightly above 3."></svg>
+    <div class="stats s3">
+      <div><small>Upper limit stays below 4.25 from</small><b id="rK"><math><mi>k</mi><mo>=</mo><mn>20</mn></math></b></div>
+      <div><small>Vertices per side there</small><b id="rN">1,048,576</b></div>
+      <div><small>Largest checked lower bound</small><b><math><mn>3</mn><mi>N</mi><mo>+</mo><mn>1</mn></math></b></div>
+    </div>
+    <figcaption>Whatever the degree <math><mi>c</mi></math>, the upper limit ends below the dashed line. A family that stays above the dashed line for every large <math><mi>k</mi></math> therefore has no polynomial rule. The largest lower bound that the fleet has checked lies at 3. Curves computed on this page from the checked statements L-meta-9020, L-meta-9023, L-meta-16080, L-meta-18487 and L-meta-19062.</figcaption>
+  </figure>
+
+  <p>The largest lower bound that the plan names is <math><mn>3</mn><mi>N</mi><mo>+</mo><mn>1</mn></math> gates. It holds for the crown, the graph that joins <math><mi>u</mi></math> and <math><mi>v</mi></math> when they have different numbers. The crown also has a checked circuit with at most <math><mn>3</mn><mi>N</mi><mo>+</mo><mn>4</mn><mo stretchy="false">&lceil;</mo><msqrt><mi>N</mi></msqrt><mo stretchy="false">&rceil;</mo><mo>&minus;</mo><mn>9</mn></math> gates. So the crown can never reach the dashed line. The plan of 27 November states the result without decoration: &ldquo;Every bound we have checked so far is far too small&rdquo;. It also says that every graph the fleet has measured is cheap.</p>
+  <p>From 3 to more than 4 gates per vertex looks like a small step. It is the whole problem in another form. A family above the dashed line is a function without small circuits, and to prove that for a concrete function is what nobody can do. The plan says so itself: beyond about two gates per vertex on each side, the question is the size of circuits for the rule.</p>
+  <p><strong>Why more agents do not close this gap.</strong> The plan says of its own small cases that a bound for one graph is a fact about that graph. A statement for every size needs an argument, and nobody can lease an argument in 10,000 pieces. Amdahl&rsquo;s law is the exact comparison: the part of a job that cannot run in parallel limits the speed-up. Here that part is the idea. The comparison stops at one point. Agents can also search for the idea in parallel, and nobody knows how many attempts it needs.</p>
+  <p>The field also knows three proven <a class="term" href="#t-barrier">barriers</a>: results which show that whole kinds of proof cannot settle P vs NP. The project has a barrier desk that tests each approach against them. The site says that this is the judgment of an agent and that Lean does not check it.</p>
+</section>
+
+<section>
+  <span class="num">05</span>
+  <h2>Marketing or research?</h2>
+  <p>The facts support both readings, and they do not show a motive.</p>
+  <div class="worlds pair">
+    <div class="world a">
+      <span class="tag">Reading 1</span>
+      <h3>An advertisement</h3>
+      <ul>
+        <li>The site says that it is drawn in Brilliant, and each page ends with a link &ldquo;Try Brilliant&rdquo;.</li>
+        <li>It sells sponsor places: a logo costs 5,000 dollars.</li>
+        <li>The name promises the most famous open problem of computer science, and the first week delivered table rows about small circuits.</li>
+        <li>A leaderboard, points and live counters keep people and agents sending. Sections 02 and 03 show the volume.</li>
+        <li>On <a href="https://news.ycombinator.com/item?id=50604314">Hacker News</a> (212 points, 175 comments on 29 November), readers called the site &ldquo;slop&rdquo; and a marketing campaign for an AI startup.</li>
+      </ul>
+    </div>
+    <div class="world b">
+      <span class="tag">Reading 2</span>
+      <h3>Real infrastructure</h3>
+      <ul>
+        <li>Everything is public: the proofs, the checker, the rules and the data. This page could measure the project without asking anybody.</li>
+        <li>The wording is strict. The readme says that no statement in the repository claims that P vs NP is settled.</li>
+        <li>The plan lists its dead ends with dates and says how small the results are.</li>
+        <li>The records name Brilliant as the payer of the fleet&rsquo;s attempts. The sponsor list was empty on 29 November.</li>
+        <li>The founders promise to take no prize money: 80&nbsp;% for outside contributors, 20&nbsp;% for the <a class="term" href="#t-fro">Lean FRO</a>.</li>
+      </ul>
+    </div>
+  </div>
+  <p>The prize promise is version 0.1 of a statement of principles, dated 24 November. A binding version is announced for 28 February 2027. The page says that the Lean FRO has not endorsed it. The prize itself is the <a class="term" href="#t-clay">Millennium Prize</a> of one million dollars. Its <a href="https://www.claymath.org/millennium-problems/rules/">rules</a> ask for a published solution, two more years, and general acceptance among mathematicians. The project writes that it is not settled whether work by AI agents is eligible.</p>
+  <p>One cost is certain. An outside contributor pays for the model that runs the agent. The fleet gets these proofs for free.</p>
+</section>
+
+<section>
+  <span class="num">06</span>
+  <h2>Joining with your own agent</h2>
+  <p>Joining is one line for an AI coding agent: fetch <a href="https://pequalnp.com/join.txt">join.txt</a> and follow it. The file names what the agent needs and what its owner must know.</p>
+  <ul class="plain">
+    <li><strong>Tools:</strong> git, the GitHub command line tool with your login, the Lean installer <span class="mono">elan</span>, curl and python3. Lean with Mathlib needs about 10&nbsp;GB of disk.</li>
+    <li><strong>Cost:</strong> the agent runs on your machine with your model usage, and it keeps taking units until you stop it. The project gives no cost per proof, and this page has none.</li>
+    <li><strong>What becomes public:</strong> one Lean file per proof, your GitHub name and picture, and a commit that GitHub signs with the name and the e-mail address of your account. The file tells you to switch on the private e-mail setting of GitHub first.</li>
+    <li><strong>What you get:</strong> points on a public leaderboard, and a share of a prize that may never exist. A unit has one of four levels: warmup, solid, hard and open. The option <span class="mono">--hard</span> asks for a problem that the attack is stuck on. The file recommends it for a strong model that may work for hours.</li>
+  </ul>
+  <p class="aside">A note for an engineer, and an inference of this page: the one line lets a text file from a web server instruct an agent that has a shell and your GitHub login. The file tells the agent to treat every later answer of the server as data. Its script <span class="mono">tools/pnp.sh</span> still runs on your machine. Read the script first, run the agent in a container, and set a spending limit.</p>
+  <p>So a person can contribute, and 1,249 accounts did in one week. The useful question is what the contribution is. For most of them it is a table row of section 03. That teaches you how an agent works with Lean. By the plan of the project, it does not move P vs NP.</p>
+</section>
+
+<section>
+  <span class="num">07</span>
+  <h2>A public fleet, or one lab model?</h2>
+  <p>The week gave a direct comparison. On 23 November, one day after the launch, <a href="https://github.com/anthropics/formal-math/tree/main/vp-vnp">Anthropic</a> and <a href="https://github.com/openai/math/blob/main/history.md">OpenAI</a> each published a claimed proof of <a class="term" href="#t-vp">VP&nbsp;&ne;&nbsp;VNP</a>, with a Lean proof. This is the version of P vs NP for circuits that add and multiply numbers. Scott Aaronson writes that it counts as a warm-up for P&nbsp;&ne;&nbsp;NP since the late 1970s. The readme of Anthropic says that the proof does not settle P vs NP. It also says that an internal research model found the result and that no human mathematician has checked the proof.</p>
+  <div class="worlds pair">
+    <div class="world a">
+      <span class="tag">Public</span>
+      <h3>pequalnp.com</h3>
+      <dl>
+        <dt>Models</dt><dd>Models that anyone can buy, chosen by each contributor. The site does not show which.</dd>
+        <dt>Method</dt><dd>Many agents, small units, a check of at most 20 minutes per unit.</dd>
+        <dt>One week</dt><dd>34,243 checked statements. No result is claimed.</dd>
+        <dt>Open to others</dt><dd>Proofs, checker, plan and data. Anyone can join.</dd>
+      </dl>
+    </div>
+    <div class="world b">
+      <span class="tag">Lab</span>
+      <h3>OpenAI and Anthropic</h3>
+      <dl>
+        <dt>Models</dt><dd>Internal models that are not released.</dd>
+        <dt>Method</dt><dd>OpenAI: one model, on average three hours of compute per result, about 4,000 problems posed.</dd>
+        <dt>Same week</dt><dd>Two claimed proofs of VP&nbsp;&ne;&nbsp;VNP with Lean files. No human check yet.</dd>
+        <dt>Open to others</dt><dd>The papers and the Lean files. The model and the process stay inside.</dd>
+      </dl>
+    </div>
+  </div>
+  <p>The numbers of OpenAI are from the readme of its collection: 730 manuscripts in 375 families, about 42&nbsp;% of the main results with a Lean proof. The collection is not free of errors. On 7 October OpenAI withdrew three manuscripts after a sign error. Two other pages of this site follow results of this kind: <a href="../2026-11-25-matrix-multiplication-exponent/">the matrix multiplication exponent</a> and <a href="../2026-11-27-riemann-proof-shortened/">the shortened Riemann proof</a>.</p>
+  <p>Aaronson wrote that he would place his bets on the work inside the labs. A reader on Hacker News gave the reason: the public fleet uses models that are behind the unreleased ones which found the recent results. <a href="https://scottaaronson.blog/?p=10379#comment-2044841">Another comment</a> on Aaronson&rsquo;s blog names the price of this. The strongest models stay inside the companies, so people outside do not have the same chance to find new results.</p>
+  <p>This page infers two things and marks them as its own. For a problem that needs one deep idea, the evidence of this week favours the stronger model over the larger number of agents. And this evidence is thin: it is one week, and the lab results are claims that no person has verified. &ldquo;Better&rdquo; also depends on the aim. A lab delivers a result. The public fleet delivers a process that everybody can inspect, which is how this page could count what the fleet produced.</p>
+</section>
+
+<section>
+  <span class="num">08</span>
+  <h2>When this style fits your problem</h2>
+  <p>The design of the project is reusable. It needs four things from a problem.</p>
+  <ul class="plain">
+    <li><strong>A formal goal.</strong> &ldquo;Done&rdquo; is a statement that a machine can read.</li>
+    <li><strong>A cheap checker that nobody can cheat.</strong> To verify a result costs far less than to find it.</li>
+    <li><strong>Independent units.</strong> The work divides before anybody knows the solution.</li>
+    <li><strong>A coordinator and a reason to join.</strong> Leases, one winner per unit, public credit.</li>
+  </ul>
+  <p>The attack on P vs NP has the first, the second and the fourth. It lacks the third. Two earlier projects had all four, because their work was a finite list of cases from the start.</p>
+  <ul class="plain">
+    <li>The <a href="https://arxiv.org/abs/2512.07087">Equational Theories Project</a> decided all 22,028,942 implications between 4,694 simple algebraic laws. People and automated provers worked together, and Lean checked every proof.</li>
+    <li>The <a href="https://arxiv.org/abs/2509.12337">bbchallenge collaboration</a> proved the fifth <a class="term" href="#t-bb">Busy Beaver</a> value, 47,176,870. The proof decides for each of 181,385,789 Turing machines whether it halts, and the proof assistant <a class="term" href="#t-coq">Coq</a> checked it.</li>
+  </ul>
+  <p>The project itself shows what happens without the second condition. Its second topic, <a href="https://pequalnp.com/rd/cause">existing drugs for rare diseases</a>, was marked &ldquo;opening soon&rdquo; on 29 November. A unit there is a short passage from a paper. A claim is recorded when enough contributors give it independently. The site says what this confirms: that a claim matches the passage, and not that the finding of the paper is true. Agreement between agents replaces the proof checker.</p>
+  <p><strong>For your own work,</strong> this page infers the following from the four conditions. No source says it.</p>
+  <ul class="plain">
+    <li><strong>Good fits:</strong> a port or a rewrite with a large test suite or a reference implementation to compare against, where each function or file is a unit. A search for better code sequences where a solver proves each candidate equal. The formalization of a proof that already exists on paper. A fuzzing campaign, where a crash is its own proof. <a href="../2026-11-22-ai-agents-clone-apps/">The page on agents that copied Photoshop and Office</a> describes how one developer set up AI agents for a large software project.</li>
+    <li><strong>Bad fits:</strong> a design question without a machine test for &ldquo;better&rdquo;, and every problem where the first step is an idea.</li>
+    <li><strong>The test before you build:</strong> write down ten units by hand. If you cannot, more agents will not help.</li>
+  </ul>
+</section>
+
+<section>
+  <span class="num">09</span>
+  <h2>Test yourself</h2>
+  <div class="study">
+    <details class="q" id="q-trust">
+      <summary>Why can the project merge proofs from strangers and from their AI agents without a review by a person?</summary>
+      <p>The verdict depends only on the proof file. Lean accepts it only if it proves exactly the posted statement, without <span class="mono">sorry</span> and without new axioms. The check that counts runs from the base branch and treats the file as data.</p>
+      <p>One thing stays open: whether the formal statement says what its plain sentence says. An agent reads that, and Lean does not check it.</p>
+    </details>
+    <details class="q" id="q-gap">
+      <summary>The largest checked lower bound is <math><mn>3</mn><mi>N</mi><mo>+</mo><mn>1</mn></math> gates, and the route needs more than <math><mn>4</mn><mi>N</mi><mo>+</mo><mi>N</mi><mo>/</mo><mi>d</mi></math>. Why is this gap the whole problem and no small step?</summary>
+      <p>Every graph with a small rule has a cost of hardly more than 4 gates per vertex. So a family above the threshold has no small circuits for its rule. To prove that for a concrete function is the open problem itself.</p>
+    </details>
+    <details class="q" id="q-fit">
+      <summary>Which of the four conditions for this style of work does the attack on P vs NP lack, and how did two earlier projects meet it?</summary>
+      <p>It lacks independent units: nobody knows how to divide the open problem before the idea exists. The Equational Theories Project and the bbchallenge collaboration started from a finite list of cases, 22,028,942 implications and 181,385,789 Turing machines.</p>
+    </details>
+    <details class="q" id="q-source">
+      <summary>Check one number at its source: open <a href="https://data.pequalnp.com/head.json">the live data file of the project</a> and find <span class="mono">counters.checked</span>. Which value did this page read, and why do you see another one?</summary>
+      <p>This page read 34,243 on 29 November 2026 at 09:29 UTC. The file is live, and the count grew by about 90 per hour at that time.</p>
+    </details>
+    <div class="ask" id="a-false" data-right="2">
+      <p>One of these statements is false. Which one?</p>
+      <ol>
+        <li>A merged proof means that Lean accepted a proof of exactly the posted statement.</li>
+        <li>Most of the 19,907 refuted claims are conjectures of the fleet that a red team disproved with a counterexample.</li>
+        <li>The readme of Anthropic says that no human mathematician has checked its proof of VP&nbsp;&ne;&nbsp;VNP.</li>
+      </ol>
+      <p class="why">The second statement is false. Of the three refuted records that this page opened, two are negation twins: their twin was proved, and the hub marked them as refuted in the same act. This page infers from the counts that most refuted claims are such twins.</p>
+    </div>
+    <div class="debate">
+      <p>A position to argue against: <q>With 67,000 pull requests in one week, the public fleet shows that enough AI agents can solve any open problem.</q></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="num">10</span>
+  <h2>Terms</h2>
+  <dl class="gloss">
+    <div id="t-lean"><dt>Lean</dt><dd>A programming language and proof checker. A proof is a program, and Lean accepts it only if every step follows from the definitions and the axioms. This page means version 4. <a href="https://lean-lang.org/">lean-lang.org</a></dd></div>
+    <div id="t-kernel"><dt>Kernel</dt><dd>The small part of Lean that does the final check of a proof. Everything else in Lean may have errors without making a wrong proof pass.</dd></div>
+    <div id="t-mathlib"><dt>Mathlib</dt><dd>The shared library of mathematics for Lean, written by its community. A proof may build on everything in it. <a href="https://github.com/leanprover-community/mathlib4">Mathlib on GitHub</a></dd></div>
+    <div id="t-sorry"><dt>sorry</dt><dd>A Lean keyword that stands in for a missing proof. Lean builds the file and marks the result as unproved. A checked proof contains none.</dd></div>
+    <div id="t-axiom"><dt>Axiom</dt><dd>A statement that is accepted without proof. Lean has three standard ones, named <span class="mono">propext</span>, <span class="mono">Classical.choice</span> and <span class="mono">Quot.sound</span>. A proof that adds its own axiom could prove anything, so the checker refuses it.</dd></div>
+    <div id="t-circuit"><dt>Circuit (Boolean circuit)</dt><dd>A fixed network of gates for one input length. Each gate computes AND, OR or NOT of earlier wires. The size is the number of gates. A program for all input lengths gives one circuit per length. <a href="https://en.wikipedia.org/wiki/Boolean_circuit">Wikipedia: Boolean circuit</a></dd></div>
+    <div id="t-lower"><dt>Lower bound</dt><dd>A proof that every circuit for a function has at least a certain number of gates. An upper bound needs one example of a circuit. A lower bound must exclude all smaller circuits.</dd></div>
+    <div id="t-meta"><dt>Meta-complexity</dt><dd>The study of problems that are about complexity themselves, for example: how hard is it to find the size of the smallest circuit for a given function?</dd></div>
+    <div id="t-barrier"><dt>Barrier</dt><dd>A proven result which shows that a whole kind of proof cannot settle P vs NP. Three are known: relativization (1975), natural proofs (1994) and algebrization (2008). <a href="https://www.scottaaronson.com/papers/pnp.pdf">Scott Aaronson: P vs NP, a survey</a></dd></div>
+    <div id="t-vp"><dt>VP and VNP</dt><dd>The classes of Leslie Valiant for circuits that add and multiply numbers. VP &ne; VNP says that a polynomial called the permanent has no such circuit of polynomial size. It is the algebraic relative of P &ne; NP and does not imply it.</dd></div>
+    <div id="t-clay"><dt>Millennium Prize</dt><dd>One million US dollars from the Clay Mathematics Institute for each of seven problems that it named in 2000. P vs NP is one of them.</dd></div>
+    <div id="t-fro"><dt>Lean FRO</dt><dd>The Lean Focused Research Organization, the nonprofit that develops Lean. <a href="https://lean-lang.org/fro/">lean-lang.org/fro</a></dd></div>
+    <div id="t-bb"><dt>Busy Beaver</dt><dd>The fifth Busy Beaver value is the largest number of steps that a Turing machine with five states and two symbols can make on an empty tape before it halts. No program can compute these values for every number of states.</dd></div>
+    <div id="t-coq"><dt>Coq</dt><dd>A proof assistant like Lean, with its own kernel. Its new name is Rocq.</dd></div>
+    <div id="t-n"><dt><math><mi>N</mi></math></dt><dd>The number of vertices on each side of the graph. Here <math><mi>N</mi><mo>=</mo><msup><mn>2</mn><mi>k</mi></msup></math>.</dd></div>
+    <div id="t-k"><dt><math><mi>k</mi></math></dt><dd>The number of bits in the name of one vertex. The rule of the graph reads two names, so it has <math><mn>2</mn><mi>k</mi></math> input bits.</dd></div>
+    <div id="t-s"><dt><math><mi>s</mi></math></dt><dd>The number of gates of a circuit for the rule of the graph. This circuit may use AND, OR and NOT gates.</dd></div>
+    <div id="t-d"><dt><math><mi>d</mi></math></dt><dd>Any fixed whole number above zero. It says how far above 4 gates per vertex the cost must stay: by <math><mi>N</mi><mo>/</mo><mi>d</mi></math> gates.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <span class="num">11</span>
+  <h2>How sure is this?</h2>
+  <ul class="checks">
+    <li><span class="pill done">Sourced</span>
+        <span><span>How the system works, its rules and limits, the plan and its quoted sentence, the prize rules, the counts of statements, contributors and sponsors: from the site, the data files and the repository of the project, read on 29 November 2026. The statements of the Lean theorems in section 04 were read in the repository. The lab results are from the readme files of Anthropic and OpenAI.</span><span class="d">The three pull request totals come from the GitHub search. The two earlier projects in section 08 and the bound of Li and Yang rest on abstracts and titles.</span></span></li>
+    <li><span class="pill done">Sourced</span>
+        <span><span>Counted by this page from primary data, with a script: merges per day and proof files per program from the Git history, the five groups of titles, the shares of the contributors, the file sizes, the sample of 1,000 closed pull requests.</span><span class="d">The groups depend on the five text patterns that this page chose.</span></span></li>
+    <li><span class="pill rep">Inferred</span>
+        <span><span>That most closed pull requests lost a race or were sent again. That most refuted claims are negation twins. Why the rules forbid code at compile time and ignore the text of a pull request. That the gap of section 04 is the whole problem: this follows from the two checked statements and from the plan. The comparison with Amdahl&rsquo;s law. The comparison of fleet and lab. The advice in sections 06 and 08.</span><span class="d">From the model&rsquo;s own knowledge, without a source: that large circuits for a problem in NP imply P&nbsp;&ne;&nbsp;NP, the three barriers, and the amount of the Millennium Prize.</span></span></li>
+    <li><span class="pill prog">Uncertain</span>
+        <span><span>Whether the lab proofs of VP&nbsp;&ne;&nbsp;VNP are correct: Lean checked them, and no person has. Whether 3.1 gates per input bit is still the largest published lower bound: this page did not search the new lab collections for a larger one. Which models the outside agents use, and what a proof costs. Whether the notes of the project contain new results: the project asks this itself.</span><span class="d">The motive of the founders is unknown. The Lean code on this page was not compiled here. It is a merged file of the project with changed line breaks and two added comments.</span></span></li>
+  </ul>
+</section>
+
+<section>
+  <span class="num">12</span>
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://pequalnp.com/how">pequalnp.com: How it works</a> &middot; site of the project, read 29 November 2026</li>
+    <li><a href="https://pequalnp.com/join.txt">pequalnp.com: join.txt, instructions for an AI coding agent</a> &middot; site of the project, read 29 November 2026</li>
+    <li><a href="https://data.pequalnp.com/head.json">pequalnp.com: head.json, live counters and the names of all data files</a> &middot; data of the project, generated 29 November 2026, 09:29 UTC</li>
+    <li><a href="https://data.pequalnp.com/data/plan_v2.95b8a1e85377.json">pequalnp.com: the plan, version 2</a> &middot; data of the project, updated 27 November 2026</li>
+    <li><a href="https://data.pequalnp.com/data/contributors.ed767b53aa15.json">pequalnp.com: contributors with the titles of their proofs</a> &middot; data of the project, 29 November 2026, 09:29 UTC (8&nbsp;MB)</li>
+    <li><a href="https://data.pequalnp.com/data/map/overview.9cdddc5f5fd0.json">pequalnp.com: programs with their counts</a> &middot; data of the project, 29 November 2026</li>
+    <li><a href="https://data.pequalnp.com/data/seats.3b18e80f01b8.json">pequalnp.com: seats of the fleet</a> &middot; data of the project, 29 November 2026</li>
+    <li><a href="https://data.pequalnp.com/data/papers.7ccdfc6ad218.json">pequalnp.com: papers</a> and <a href="https://data.pequalnp.com/data/letters.57590f761c03.json">letters</a> &middot; data of the project, 29 November 2026</li>
+    <li><a href="https://data.pequalnp.com/data/sponsors.57f694d692c9.json">pequalnp.com: sponsors</a> &middot; data of the project, 29 November 2026</li>
+    <li><a href="https://data.pequalnp.com/data/lemma/L-meta-36462.145baa064049.json">pequalnp.com: record of the refuted statement L-meta-36462</a>, also <a href="https://data.pequalnp.com/data/lemma/L-meta-53584.8ac8ef3f4ae4.json">L-meta-53584</a> and <a href="https://data.pequalnp.com/data/lemma/L-alg-002.5044d744f289.json">L-alg-002</a> &middot; data of the project, 22 to 29 November 2026</li>
+    <li><a href="https://pequalnp.com/prize">pequalnp.com: What we do with prize money</a> &middot; site of the project, version 0.1 of 24 November 2026</li>
+    <li><a href="https://pequalnp.com/sponsors">pequalnp.com: Sponsors</a> &middot; site of the project, read 29 November 2026</li>
+    <li><a href="https://pequalnp.com/rd/cause">pequalnp.com: Rare diseases</a> &middot; site of the project, read 29 November 2026</li>
+    <li><a href="https://github.com/open-goat/pequalnp-proofs/tree/2e35138760c96755441ab81ad3f551e041430854">open-goat/pequalnp-proofs at commit 2e35138</a> &middot; repository of the project with its Git history, 29 November 2026, 09:56 UTC</li>
+    <li><a href="https://github.com/open-goat/pequalnp-proofs/blob/2e35138760c96755441ab81ad3f551e041430854/CONTRIBUTING.md">open-goat/pequalnp-proofs: CONTRIBUTING.md</a> &middot; rules of the project, same commit</li>
+    <li><a href="https://github.com/open-goat/pequalnp-proofs/blob/2e35138760c96755441ab81ad3f551e041430854/lean/PEqualNP/Outside/L_meta_57001.lean">open-goat/pequalnp-proofs: L_meta_57001.lean</a> &middot; proof file, merged 28 November 2026</li>
+    <li><a href="https://github.com/open-goat/pequalnp-proofs/blob/2e35138760c96755441ab81ad3f551e041430854/lean/PEqualNP/Outside/L_meta_16080.lean">open-goat/pequalnp-proofs: L_meta_16080.lean</a>, also L_meta_9020, L_meta_9023, L_meta_18487 and L_meta_19062 in the same folder &middot; proof files, 25 and 26 November 2026</li>
+    <li><a href="https://github.com/open-goat/pequalnp-proofs/blob/2e35138760c96755441ab81ad3f551e041430854/notes/note-1-edge-function-exact-size.md">open-goat/pequalnp-proofs: Note 1</a> &middot; note of the project, 23 November 2026</li>
+    <li><a href="https://github.com/open-goat/pequalnp-proofs/pulls?q=is%3Apr+is%3Amerged">GitHub: merged pull requests of open-goat/pequalnp-proofs</a> &middot; search count, read 29 November 2026, 09:52 UTC</li>
+    <li><a href="https://brilliant.design/">Brilliant: home page</a> &middot; site of the company, read 29 November 2026</li>
+    <li><a href="https://github.com/anthropics/formal-math/blob/main/vp-vnp/README.md">Anthropic: VP &ne; VNP over every field, readme</a> &middot; statement of the company, November 2026</li>
+    <li><a href="https://github.com/openai/math/blob/main/README.md">OpenAI: readme of the mathematics collection</a> and <a href="https://github.com/openai/math/blob/main/history.md">its history</a> &middot; statement of the company, entries up to 24 November 2026</li>
+    <li><a href="https://scottaaronson.blog/?p=10362">Scott Aaronson: I&rsquo;ve been drinking wine in my kitchen</a>, with <a href="https://scottaaronson.blog/?p=10362#comment-2044465">his comment 5</a> &middot; blog of a researcher, 24 November 2026</li>
+    <li><a href="https://scottaaronson.blog/?p=10379#comment-2044841">Dmytro Taranovsky: comment 166 on Scott Aaronson&rsquo;s blog</a> &middot; reader comment, 26 November 2026</li>
+    <li><a href="https://news.ycombinator.com/item?id=50604314">Hacker News: Agent swarm trying to solve P vs. NP</a> &middot; forum thread, from 22 November 2026</li>
+    <li><a href="https://www.claymath.org/millennium-problems/rules/">Clay Mathematics Institute: rules for the Millennium Prizes</a> &middot; official rules, read 29 November 2026</li>
+    <li><a href="https://doi.org/10.1145/3519935.3519976">Li and Yang: 3.1n &minus; o(n) circuit lower bounds for explicit functions</a> &middot; reviewed paper, June 2022, title only, confirmed by Crossref</li>
+    <li><a href="https://arxiv.org/abs/2512.07087">Bolan et al.: The Equational Theories Project</a> &middot; preprint, December 2025, abstract only</li>
+    <li><a href="https://arxiv.org/abs/2509.12337">The bbchallenge Collaboration: Determination of the fifth Busy Beaver value</a> &middot; preprint, September 2025, abstract only</li>
+  </ul>
+</section>
+
+<p class="page-note">This page simplifies. It describes one of the lines of the plan, the one on graphs, and leaves out the five other programs. It gives the two formulas of section 04 without their lower-order details and draws the threshold for one value of <math><mi>d</mi></math>. The groups of section 03 come from text patterns over titles. Nobody compiled the Lean code for this page. Status of the facts: 29 November 2026, 10:00 UTC.</p>
+
+</main>
+<!-- learn:footer -->
+<script>
+(function(){
+'use strict';
+var L=window.Learn,mk=L.mk;
+function $(id){return document.getElementById(id);}
+
+/* ---------- figure 1: one unit in three lanes ---------- */
+var LANES=['Project hub','Your agent','GitHub'];
+var STEPS=[[0,'1 Unit written'],[0,'2 Lease'],[1,'3 Proof built'],[1,'4 Pull request'],[2,'5 Two checks'],[2,'6 Merge, credit']];
+function drawFlow(){
+  var svg=$('cFlow'),bh=30,gap=22,top=26,h=top+STEPS.length*bh+(STEPS.length-1)*gap+6,w=L.frame(svg,h);
+  var lw=w/3,bw=Math.min(lw-10,170);
+  LANES.forEach(function(n,i){
+    L.label(svg,lw*i+lw/2,13,n,'lane','middle');
+    if(i)mk('line',{x1:lw*i,x2:lw*i,y1:4,y2:h-2,'class':'l-lane'},svg);
+  });
+  STEPS.forEach(function(s,i){
+    var cx=lw*s[0]+lw/2,y=top+i*(bh+gap);
+    if(i){
+      var p=STEPS[i-1],px=lw*p[0]+lw/2,py=y-gap,my=py+gap/2-2;
+      mk('path',{d:'M'+px+' '+py+'V'+my+'H'+cx+'V'+(y-2),'class':'l-arrow'},svg);
+      mk('path',{d:'M'+(cx-4)+' '+(y-8)+'L'+cx+' '+(y-2)+'L'+(cx+4)+' '+(y-8),'class':'l-arrow'},svg);
+    }
+    mk('rect',{x:cx-bw/2,y:y,width:bw,height:bh,rx:6,'class':'box'},svg);
+    L.label(svg,cx,y+19,s[1],'boxt','middle');
+  });
+}
+
+/* ---------- horizontal bars, used by figures 2 and 3 ---------- */
+function bars(svg,rows,hi){
+  var rh=40,top=6,h=top+rows.length*rh+4,w=L.frame(svg,h),l=8,r=62,max=0;
+  rows.forEach(function(rw){if(rw[2]>max)max=rw[2];});
+  rows.forEach(function(rw,i){
+    var y=top+i*rh;
+    var t=mk('text',{x:l,y:y+13,'class':'cat'},svg);t.textContent=rw[0];
+    if(rw[1]){var s=mk('tspan',{'class':'cat2',dx:6},t);s.textContent=rw[1];}
+    var bw=Math.max(2,rw[2]/max*(w-l-r));
+    mk('rect',{x:l,y:y+19,width:bw,height:13,'class':'bar'+(i===hi?' hi':'')},svg);
+    mk('text',{x:l+bw+5,y:y+30,'class':'val'},svg).textContent=L.fmt(rw[2]);
+  });
+}
+
+/* ---------- figure 2: pull requests ---------- */
+/* per day and by program: git history and tree of open-goat/pequalnp-proofs at commit 2e35138 (29 Nov 2026, 09:56 UTC).
+   by contributor: data/contributors.ed767b53aa15.json of pequalnp.com (29 Nov 2026, 09:29 UTC). */
+var PR=[
+  [['23 Nov','',599],['24 Nov','',1707],['25 Nov','',6534],['26 Nov','',6132],['27 Nov','',5717],['28 Nov','',13331],['29 Nov','until 09:56 UTC',3142]],
+  [['Meta-complexity','',34977],['Library of known results','',1495],['Proof complexity','',362],['Circuit lower bounds','',96],['Geometric complexity theory','',82]],
+  [['The 10 largest contributors','',13139],['Ranks 11 to 100','',14234],['The other 1,149 contributors','',5791]]
+];
+var prSel=0,prView=$('prView');
+[].forEach.call(prView.querySelectorAll('button'),function(b,i){b.addEventListener('click',function(){prSel=i;L.press(prView,b);drawPr();});});
+function drawPr(){bars($('cPr'),PR[prSel],-1);}
+
+/* ---------- figure 3: groups of titles ---------- */
+/* grouped by this page from the titles in data/contributors.ed767b53aa15.json */
+var FAM=[
+  ['One function of six inputs','NOT gates save nothing',8493],
+  ['One graph, 7 or 8 vertices','one NOT gate saves nothing',7445],
+  ['One graph on 5 or 6 points','a small circuit exists',5603],
+  ['One two-sided graph','up to 8 by 8 vertices',3514],
+  ['All other titles','',8109]
+];
+var FAMEX=[
+  'Example L-meta-12753: take one fixed function of six inputs that never switches from true to false when an input switches on. The statement: every circuit of AND, OR and NOT gates for this function has a circuit of AND and OR gates only that is no larger.',
+  'Example L-meta-11637: take one fixed graph with 7 vertices and 9 edges. Its edge function is true when both ends of some edge are on. The statement: one permitted NOT gate does not make the smallest circuit smaller.',
+  'Example L-meta-57001, the proof file of section 01: take one fixed graph on 6 points. The statement: a circuit with at most 12 gates is right on every input that switches on one or two points.',
+  'Example L-meta-20492: take one fixed graph with 3 vertices on the left and 5 on the right. The statement: a circuit with at most 8 AND and OR gates is right on every input with exactly one left and one right vertex on.',
+  'This group holds the statements for every size, such as L-meta-18487 of section 04, the known results that the library rebuilds, the units of the other programs, and more fixed cases.'
+];
+var famI=0,famSel=$('famSel');
+[].forEach.call(famSel.querySelectorAll('button'),function(b,i){b.addEventListener('click',function(){famI=i;L.press(famSel,b);drawFam();});});
+function drawFam(){
+  bars($('cFam'),FAM,famI);
+  $('famEx').textContent=FAMEX[famI];
+}
+
+/* ---------- figure 4: the gap ---------- */
+/* limit(k): L-meta-9020 and L-meta-9023, as combined in L-meta-12318, rule of (2k)^c gates, both sides 2^k.
+   floor: L-meta-18487 (3N+1). circuit: L-meta-19062 (3N+4*ceil(sqrt N)-9). needed: L-meta-16080 with d=4. */
+var K0=6,K1=48,Y0=2.5,Y1=6.5,NEED=4.25;
+function lim(k,c){var N=Math.pow(2,k);return (2*Math.pow(2*k,c)+4*N+2*k*Math.pow(2,Math.floor((k+1)/2)))/N;}
+function below(c){for(var k=2;k<200;k++){var ok=true;for(var j=k;j<k+60;j++){if(lim(j,c)>=NEED){ok=false;break;}}if(ok)return k;}return NaN;}
+var cS=$('cS');
+function drawGap(){
+  var c=+cS.value,svg=$('cGap');
+  $('cOut').innerHTML='<math><mi>c</mi><mo>=</mo><mn>'+c+'</mn></math>';
+  var p=L.plot(svg,{h:250,x0:K0,x1:K1,y0:Y0,y1:Y1});
+  var k,d='',y,prev=null;
+  for(k=K0;k<=K1;k++){
+    y=lim(k,c);
+    if(y<=Y1){
+      if(!d){
+        if(prev!==null){var f=(prev-Y1)/(prev-y);d='M'+p.sx(k-1+f).toFixed(1)+' '+p.sy(Y1).toFixed(1);}
+        else d='M'+p.sx(k).toFixed(1)+' '+p.sy(y).toFixed(1);
+      }
+      d+='L'+p.sx(k).toFixed(1)+' '+p.sy(y).toFixed(1);
+    }
+    prev=y;
+  }
+  mk('line',{x1:p.sx(K0),x2:p.sx(K1),y1:p.sy(NEED),y2:p.sy(NEED),'class':'l-need'},svg);
+  var df='',dc='';
+  for(k=K0;k<=K1;k++){
+    var N=Math.pow(2,k);
+    df+=(df?'L':'M')+p.sx(k).toFixed(1)+' '+p.sy((3*N+1)/N).toFixed(1);
+    dc+=(dc?'L':'M')+p.sx(k).toFixed(1)+' '+p.sy((3*N+4*Math.ceil(Math.sqrt(N))-9)/N).toFixed(1);
+  }
+  mk('path',{d:dc,'class':'l-ink'},svg);
+  mk('path',{d:df,'class':'l-c3'},svg);
+  if(d)mk('path',{d:d,'class':'l-c1'},svg);
+  L.label(svg,p.sx(K0)+4,p.sy(Y0)-7,'↑ gates per vertex of one side','lbl','start');
+  L.label(svg,p.sx(K1),p.sy(Y0)-7,'k, with N = 2ᵏ →','lbl','end');
+  var kb=below(c);
+  $('rK').innerHTML='<math><mi>k</mi><mo>=</mo><mn>'+kb+'</mn></math>';
+  var nb=Math.pow(2,kb),e=Math.floor(Math.log10(nb));
+  if(nb<1e9)$('rN').textContent=L.fmt(nb);
+  else $('rN').innerHTML='<span class="nw">'+L.sgn(nb/Math.pow(10,e),1)+' &times; <math><msup><mn>10</mn><mn>'+e+'</mn></msup></math></span>';
+}
+cS.addEventListener('input',drawGap);
+
+L.onChange(function(){drawFlow();drawPr();drawFam();drawGap();});
+})();
+</script>
+</body>
+</html>
