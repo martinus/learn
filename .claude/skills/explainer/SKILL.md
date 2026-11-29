@@ -124,7 +124,7 @@ Then go through "Done when".
 
 ### 9. Hand over
 
-Branch `explainer/<slug>`, commit, push, open a pull request. The description gives: the question, the sources, what is sourced, what is inferred, what is uncertain, and what you could not check or test (a link that did not open, a paywall, controls nobody used, code that was not compiled).
+Branch `explainer/<slug>`, commit, push, open a pull request. A cloud session that may push only to its own branch uses that branch. If that branch still holds the history of a merged pull request, join it with `git merge -s ours origin/<branch>` and push then, because a force push is refused there and this merge changes no file. The description gives: the question, the sources, what is sourced, what is inferred, what is uncertain, and what you could not check or test (a link that did not open, a paywall, controls nobody used, code that was not compiled).
 
 ### 10. Reflect
 
