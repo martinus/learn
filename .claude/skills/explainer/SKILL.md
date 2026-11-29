@@ -11,6 +11,7 @@ An explainer is one self-contained page that answers one question: `site/YYYY-MM
 - **Reader:** one person. A software engineer, 45, long C++ experience, lives in Austria. Skip what this reader knows and explain the mechanism. Profile: `references/writing.md`.
 - **Language:** English only. German only on explicit request ("Add German").
 - **Evidence:** current sources, searched in this session. The reader can tell for every statement whether it is sourced, inferred or uncertain.
+- **Learning:** the page makes the reader produce answers: a guess before the text, a prediction before a figure, and questions at the end that come back after some days.
 
 ## Constraints
 
@@ -74,6 +75,7 @@ Decide before you write HTML:
 - A rough number of words for each section, as a plan and not as a limit. The length in `references/writing.md` is a guide, and `texts` also counts captions, tables, number boxes and timelines.
 - Where a formula or code explains faster than prose: a formula for a mathematical relation, code for an algorithm, a data layout or an interface.
 - Where the page simplifies, and what is uncertain.
+- The learning parts (`writing.md`, "Questions for learning"): the question for the guess, the figure that gets a prediction, the questions of "Test yourself" and the position to argue against. Plan them with the sections, because a prediction needs text above its figure that lets the reader reason and does not give the answer.
 - The terms that get a tip, and the pages that the text links to (`writing.md`, "Terms and comparisons" and "Links").
 
 ### 4. Scaffold
@@ -86,7 +88,7 @@ Decide before you write HTML:
 - No `data-i18n` attributes. They belong to pages with German text, and `check` rejects them on an English page.
 - Mark every inference and every uncertain statement in its own sentence.
 - Mark each term from outside software as a term tip, with its entry in the "Terms" section. Link the first mention of a project, organisation, paper or tool to its own page.
-- The last three sections are "Terms", "How sure is this?" and "Sources" (`<ul class="sources">`), followed by `<p class="page-note">`.
+- The last four sections are "Test yourself", "Terms", "How sure is this?" and "Sources" (`<ul class="sources">`), followed by `<p class="page-note">`. Markup of the learning parts: "Learning parts" in `components.md`.
 
 ### 6. Graphics
 
@@ -112,8 +114,8 @@ Repeat until a full pass finds nothing: run, look, fix.
 1. `python3 tools/learn.py check` reports no errors.
 2. `python3 tools/learn.py shots <slug>`, then open every picture in `_shots/<slug>/`. Files are `<width>-<mode>-<lang>-<part>.png`: 390 px light, 390 px dark, 1440 px light, for `top` and each section. Every earlier page had a layout fault that `check` did not catch and the pictures showed. Your image tool scales down a picture that is taller than about 2,000 px, and small faults then disappear. Cut such a picture into parts first, for example `magick in.png -crop 390x1250 +repage part-%d.png`. Then join the parts side by side, so that one look covers a whole section: `magick part-*.png -background gray +smush 12 sheet.png`.
 3. Open `_site/<slug>/share.png` if the build wrote it. The title fits and the cover is clear.
-4. The pictures show the page at rest. For each control, also take pictures of its end positions, both in one call: `python3 tools/learn.py shots <slug> "id:min,id:min" "id:max,id:max"`, with the id of a slider and a value, or the id of a button group and the number of the button. The files end with `-set1` and `-set2`. A moving line that crosses a label, and a drawing that leaves its frame, show only there. `python3 tools/learn.py try <slug>` uses every slider and button once at 390 px. It reports script errors, a result that is not a number, a term tip that does not open, a formula, a code block or a table that is wider than its block, a line that breaks next to a formula, a number in the page source that differs from what the script writes at the start, a chart label that lies under a line or under another label in any position it sets, and a page that is wider than the window. Run it before the first `shots`, because it is faster and each fault it names saves one round of pictures. Read its lines: each control must change what its figure shows. With a browser tool, also run `serve`, scroll at 390 px and open the section list under the site bar. Without one, say in the pull request that nobody scrolled the page by hand.
-5. Second fact check. Re-open every source and compare every fact, number, name and date on the page with it. Include summary cards, captions, glossary entries and `aria-label` texts, and compare what a caption says about a chart with the data in the page script. Remove what you cannot confirm. Search once more for news that is newer than your sources.
+4. The pictures show the page at rest. For each control, also take pictures of its end positions, both in one call: `python3 tools/learn.py shots <slug> "id:min,id:min" "id:max,id:max"`, with the id of a slider and a value, or the id of a button group and the number of the button. The files end with `-set1` and `-set2`. A moving line that crosses a label, and a drawing that leaves its frame, show only there. `python3 tools/learn.py try <slug>` uses every slider and button once at 390 px. It reports script errors, a result that is not a number, a term tip that does not open, a formula, a code block or a table that is wider than its block, a line that breaks next to a formula, a number in the page source that differs from what the script writes at the start, a chart label that lies under a line or under another label in any position it sets, and a page that is wider than the window. Run it before the first `shots`, because it is faster and each fault it names saves one round of pictures. Read its lines: each control must change what its figure shows, and each question must mark the answer that you mean as right. With a browser tool, also run `serve`, scroll at 390 px and open the section list under the site bar. Without one, say in the pull request that nobody scrolled the page by hand.
+5. Second fact check. Re-open every source and compare every fact, number, name and date on the page with it. Include summary cards, captions, glossary entries, `aria-label` texts and every question with its answers, and compare what a caption says about a chart with the data in the page script. Remove what you cannot confirm. Search once more for news that is newer than your sources.
 6. Find every statement without a source. It is marked as an inference, or it is stable textbook knowledge. Otherwise find a source or delete it.
 7. `python3 tools/learn.py texts <slug>` and read the whole text as the reader. Each sentence is clear without the sentences after it. Each section tells this reader something new. The last line gives the number of words. Give it in the pull request. Do not cut a fact to reach a number: the length in `references/writing.md` is a guide. Then `python3 tools/learn.py terms <slug>`: for each abbreviation and symbol in its list, the sentence shown or the one before it says what the term means, and the term has `tip`. Then look for terms that the list cannot find, such as "optical depth", and give them a tip too. Read the opening and the cards once more alone: they need no knowledge from a section.
 8. Compile and run every code example if a compiler is available. If the page script simulates what the example does, let the compiled example count the same thing and compare. Two implementations that agree check each other, and a number that neither of them gives is wrong: on one page this test showed that an explanation in the text was false.
@@ -143,6 +145,7 @@ Only on request. The tool supports `en` and `de`. Any other language first needs
 - **Small correction:** fix the text and set `updated` to today.
 - **New state of a story:** research first (step 2). Then revise every place that repeats the state: status box, summary cards, lists, body text, `summary` in the metadata, "How sure is this?" and the page note. They must agree, so re-read the whole page instead of appending a paragraph. Update every "status of ..." date, add an entry at the top of the change list (`details.changes`; add the list if the page has none), and set `updated` to today.
 - **A page that has German text keeps it.** Change the German value of a key in the same commit as the English text. `check` finds a missing key but not a stale translation. Remove German only on request.
+- **A page from before 29 November 2026 has no learning parts.** Add them with an update that brings a new state of a story, or on request. A small correction leaves them out. Once a page has them, an update keeps the id of each question and corrects each answer that the new state changes.
 - **A new section in the middle** shifts the numbers of all later sections. Search the page for `section 0`, and with German text for `Abschnitt 0`, and correct every reference, also in the old entries of the change list. `check` cannot see a reference to the wrong section.
 - **Keep the reader of the page.** The two older pages address a lay reader. New text on them keeps that level and uses their pictures and terms, because two levels on one page serve neither reader.
 - The folder name never changes, because it is the URL.
@@ -163,7 +166,7 @@ The reader writes comments on a live page (footer button "Comment on this page")
 
 ## Change the theme or the tool
 
-- `site/assets/theme.css` and `theme.js` affect every page. Run `python3 tools/learn.py shots` (no slug) on `main` first and then with your change. The second run lists the pictures that have another size, where a part moved, and those that have other content. Look at each picture in the list, or at a sample of each kind if the list is the same for all pages. A list that is longer than your change explains is a fault. Each run takes a few minutes, so start it in the background. Also run `try` for one page: a script error in `theme.js` stops every page, and only the browser console shows it.
+- `site/assets/theme.css`, `theme.js` and `study.js` (the learning parts) affect every page. Run `python3 tools/learn.py shots` (no slug) on `main` first and then with your change. The second run lists the pictures that have another size, where a part moved, and those that have other content. Look at each picture in the list, or at a sample of each kind if the list is the same for all pages. A list that is longer than your change explains is a fault. Each run takes a few minutes, so start it in the background. Also run `try` for one page: a script error in `theme.js` stops every page, and only the browser console shows it. `shots` and `try` never show a figure that waits for an answer, the guess form in use, a stored answer or the review page. After a change of `study.js`, use them in a browser on `serve`, or with a short script for the installed Chromium.
 - A new part goes into the theme only when a second page needs it. Until then it lives in the `<style>` of its page.
 - Document every shared part in `references/components.md`.
 - Keep the names of the colour variables, because pages use them.
@@ -203,6 +206,7 @@ Keep no list of lessons and no log of sessions: a lesson that is not a rule or a
 - [ ] Every code example is correct, and was compiled or is reported as not compiled.
 - [ ] Every term, abbreviation and symbol from outside software is explained where the reader first meets it, and has a term tip (`terms`).
 - [ ] Every link in the text and in the glossary opens the exact page it names.
+- [ ] The guess, each prediction and each question of "Test yourself" can be answered from the page, and each answer says what the page says.
 - [ ] Section headings are short enough for the navigation.
 - [ ] The page note says where the page simplifies and gives the date of the facts.
 - [ ] `updated` is today.

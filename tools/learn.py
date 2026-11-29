@@ -18,12 +18,13 @@
   python3 tools/learn.py terms SLUG       list each abbreviation and each Greek or mathematical symbol of one
                                           explainer with the sentence where it first occurs
   python3 tools/learn.py try SLUG         use every slider and button of one explainer once (needs Chrome)
-                                          and report script errors and a page wider than a phone
+                                          and answer every question once. Report script errors and a page wider than a phone
 
 An explainer is a folder site/YYYY-MM-DD-slug/ with index.html and cover.svg.
 The build puts the shared head, site bar, byline and footer into each page
 (at the comment markers "learn:head", "learn:header", "learn:byline", "learn:footer")
-and writes the home page, the privacy page, sitemap.xml and 404.html.
+and writes the home page, the privacy page, the review page, sitemap.xml and 404.html.
+The review page holds the questions of all explainers (the blocks <div class="study">).
 
 If Chrome or Chromium is installed, the build also writes a preview picture
 (share.png) for each page. Social networks and chat programs show it for a link.
@@ -65,6 +66,10 @@ MONTHS = {
            "August", "September", "Oktober", "November", "Dezember"],
 }
 WORDS_PER_MINUTE = 200
+# A page published on this day or later must have the learning parts (components.md, "Learning parts").
+# An older page gets them when it is updated.
+STUDY_SINCE = "2026-11-29"
+QUESTION_RE = re.compile(r'<div class="ask"([^>]*)>(.*?)</div>|<details class="q"([^>]*)>(.*?)</details>', re.S)
 
 
 def marker(name):
@@ -98,7 +103,7 @@ def fmt_date(iso, lang):
 
 def asset_version():
     h = hashlib.sha256()
-    for p in sorted((SITE / "assets").glob("theme.*")):
+    for p in sorted(list((SITE / "assets").glob("theme.*")) + [SITE / "assets" / "study.js"]):
         h.update(p.read_bytes())
     return h.hexdigest()[:10]
 
@@ -117,6 +122,7 @@ class Explainer:
         self.source = ""
         self.meta = {}
         self.minutes = 1
+        self.questions = []  # (id, HTML) of each question in <div class="study">, for the review page
         self.load()
 
     def err(self, text):
@@ -219,6 +225,7 @@ class Explainer:
                 self.err('placeholder text found: "%s"' % bad)
 
         self.check_links(src, nums)
+        self.check_study(src)
 
         keys = set(re.findall(r'data-i18n="([^"]+)"', src)) | set(re.findall(r'data-i18n-aria="([^"]+)"', src))
         dm = re.search(r'<script type="application/json" id="i18n-de">(.*?)</script>', src, re.S)
@@ -291,6 +298,67 @@ class Explainer:
                 self.err('a link points to "../%s/", but the site has no page with this folder name' % folder)
         for url in set(re.findall(r'href="(http://[^"]*)"', text)):
             self.err("the link %s uses http. Use https, or leave the link out if the site has no https" % url)
+
+    def check_study(self, src):
+        """The learning parts. assets/study.js reads them, and a fault in one of them shows only when a reader
+        answers the question: a wrong number of the right answer would teach a false fact."""
+        body = re.search(r'<main class="explainer">(.*?)</main>', src, re.S)
+        if not body:
+            return
+        main = body.group(1)
+        found = list(QUESTION_RE.finditer(main))
+        if len(re.findall(r'class="(?:ask|q)"', main)) != len(found):
+            self.err('write a question exactly as <div class="ask" id="a-x" data-right="N"> ... </div> or '
+                     '<details class="q" id="q-x"> ... </details>, with no <div> inside')
+        for m in found:
+            ask = m.group(1) is not None
+            attrs, inner = (m.group(1), m.group(2)) if ask else (m.group(3), m.group(4))
+            i = re.search(r'\bid="([^"]*)"', attrs)
+            name = i.group(1) if i else ""
+            if not name.startswith("a-" if ask else "q-"):
+                self.err('the question "%s" needs an id that starts with "%s". The browser stores the answer of the '
+                         'reader under this id, so do not change it later' % (" ".join(strip_tags(inner).split())[:40], "a-" if ask else "q-"))
+            if ask:
+                n = len(re.findall(r"<li\b", inner))
+                r = re.search(r'\bdata-right="(\d+)"', attrs)
+                if not re.search(r"<p\b[^>]*>.*?</p>\s*<ol>.*?</ol>\s*<p class=\"why\"", inner, re.S) or not 2 <= n <= 5:
+                    self.err('the question %s must hold a <p> with the question, an <ol> with 2 to 5 answers and '
+                             '<p class="why"> with the explanation, in this order' % name)
+                elif not r or not 1 <= int(r.group(1)) <= n:
+                    self.err('the question %s needs data-right with the number of the right answer, from 1 to %d' % (name, n))
+            elif not re.match(r"\s*<summary>.*?</summary>\s*<", inner, re.S):
+                self.err("the question %s must start with <summary> and then give the answer" % name)
+        # A question is in a figure (asked one time) or in the block of the section "Test yourself" (repeated).
+        study = re.search(r'<div class="study">(.*?)</div>\s*</section>', main, re.S)
+        if 'class="study"' in main and not study:
+            self.err('<div class="study"> must be the last element of its section, and a page has one such block')
+        block = study.group(1) if study else ""
+        rest = re.sub(r"<figure\b.*?</figure>", " ", main.replace(block, " "), flags=re.S)
+        if QUESTION_RE.search(rest):
+            self.err('a question is outside a <figure> and outside <div class="study">. Only these two places work')
+        if QUESTION_RE.search(" ".join(re.findall(r"<figure\b.*?</figure>", block, re.S))):
+            self.err('a question in <div class="study"> is inside a <figure>. Put it directly into the block')
+        if re.search(r'<details class="q"', main.replace(block, " ")):
+            self.err('<details class="q"> is only for <div class="study">. In a figure, use <div class="ask">')
+        self.questions = [(re.search(r'\bid="([^"]*)"', m.group(1) or m.group(3) or "").group(1), m.group(0))
+                          for m in QUESTION_RE.finditer(block) if re.search(r'\bid="', m.group(1) or m.group(3) or "")]
+        if block and not re.search(r'<div class="debate">\s*<p>.*?<q>.+?</q>', block, re.S) and 'class="debate"' in block:
+            self.err('<div class="debate"> must hold one <p> with the position in <q>')
+        if str(self.meta.get("published", "")) < STUDY_SINCE:
+            return
+        head = re.search(r"<header>(.*?)</header>", main, re.S)
+        head = head.group(1) if head else ""
+        if not re.search(r'<p class="lead">.*?<div class="guess">\s*<p>', head, re.S):
+            self.err('the question for a guess is missing: <div class="guess"><p>...</p></div> in <header>, directly after the lead')
+        if '<div class="short">' not in head:
+            self.err('the summary cards (<div class="short">) are missing in <header>. "Explain it back" compares with them')
+        if not re.search(r"<h2>Test yourself</h2>\s*<div class=\"study\">", main):
+            self.err('the section "Test yourself" is missing: <h2>Test yourself</h2> and then <div class="study">, before the section "Terms"')
+        kinds = [q.startswith("<details") for _, q in self.questions]
+        if kinds.count(True) < 3 or kinds.count(False) < 1 or 'class="debate"' not in block:
+            self.err('<div class="study"> needs 3 or more <details class="q">, 1 or more <div class="ask"> and one <div class="debate">')
+        if not any('class="ask"' in f for f in re.findall(r"<figure\b.*?</figure>", main, re.S)):
+            self.err('no figure asks for a prediction: put one <div class="ask"> into the figure with the least expected result')
 
     # ----- output -----
     def langs(self):
@@ -391,6 +459,20 @@ def read_next(others):
         '    <h2><span class="l-en">Read next</span><span class="l-de">Weiterlesen</span></h2>\n'
         '    <div class="cards">\n%s\n    </div>\n  </div>\n</aside>\n'
     ) % "\n".join(o.card(root="../", heading="h3") for o in others)
+
+
+def review_data(items):
+    """The questions of all pages as JSON, for the review page. A question stands alone there, so a term loses
+    its tip, and a link into its page gets the address of the page. The review page shows the English text."""
+    out = []
+    for it in sorted(items, key=lambda it: it.slug):
+        for qid, frag in it.questions:
+            frag = re.sub(r'<a\b[^>]*\bclass="term"[^>]*>(.*?)</a>', r"\1", frag, flags=re.S)
+            frag = re.sub(r'\s(?:data-term|data-i18n|tabindex)="[^"]*"', "", frag)
+            frag = frag.replace('href="#', 'href="../%s/#' % it.slug)
+            out.append({"slug": it.slug, "title": it.text("title", "en"), "id": qid, "html": " ".join(frag.split())})
+    # "</" would end the <script> element that holds the data.
+    return json.dumps(out, ensure_ascii=False).replace("</", "<\\/")
 
 
 def og_image_tags(url):
@@ -559,6 +641,10 @@ def cmd_build():
     privacy = site_page("privacy.html", version, {"publisher": esc(CFG["publisher"]), "email": esc(CFG["contact_email"])},
                         CFG["url"] + "/privacy/", "Privacy", root="../", title_de="Datenschutz", wide=False)
     (OUT / "privacy" / "index.html").write_text(privacy, encoding="utf-8")
+    (OUT / "review").mkdir()
+    review = site_page("review.html", version, {"data": review_data(items)}, CFG["url"] + "/review/", "Review",
+                       root="../", title_de="Wiederholen", wide=False)
+    (OUT / "review" / "index.html").write_text(review, encoding="utf-8")
     urls = [(CFG["url"] + "/", max([it.meta["updated"] for it in items] or [datetime.date.today().isoformat()]))]
     urls += [("%s/%s/" % (CFG["url"], it.slug), it.meta["updated"]) for it in items]
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -841,7 +927,27 @@ setTimeout(function () {
         labels(e.closest('figure'), 'select #' + e.id + ' = ' + o.value);
       });
     });
+    /* The learning parts (assets/study.js): answer each question once. A question whose right answer is not marked
+       afterwards has a wrong data-right, or the script did not build it. */
+    [].forEach.call(d.querySelectorAll('main .ask'), function (a) {
+      var opts = a.querySelectorAll('.ask-opt'), level = a.querySelector('.ask-level'), why = a.querySelector('.why');
+      if (!opts.length || !level) { log.push('ERROR the question #' + a.id + ' has no buttons: the script did not build it'); return; }
+      opts[0].click(); level.click();
+      var right = a.querySelectorAll('.ask-opt.is-right');
+      if (right.length !== 1 || !why || why.hidden) log.push('ERROR the question #' + a.id + ' does not show its answer after a click');
+      else log.push('question #' + a.id + ': answered, "' + right[0].textContent.trim().slice(0, 40) + '" is marked as right');
+      labels(a.closest('figure'), 'after the question #' + a.id);
+    });
+    [].forEach.call(d.querySelectorAll('main details.q'), function (q) {
+      q.open = true;
+      var b = q.querySelector('.q-rate button');
+      if (!b) { log.push('ERROR the question #' + q.id + ' has no buttons under its answer'); return; }
+      b.click();
+      log.push('question #' + q.id + ': opened and answered');
+    });
+    [].forEach.call(d.querySelectorAll('main .guess button, main .study > .st-box button, main .debate button'), function (e) { e.click(); });
     [].forEach.call(d.querySelectorAll('main figure button, main input[type=checkbox], main details > summary'), function (e) {
+      if (e.closest('.ask, details.q')) return;
       e.click();
       log.push((e.tagName === 'SUMMARY' ? 'list' : e.tagName === 'INPUT' ? 'checkbox' : 'button') + name(e) + ': ' + state(e));
       labels(e.closest('figure'), 'after ' + name(e));
@@ -883,6 +989,7 @@ def cmd_try(slug):
     The pictures from "shots" show the page at rest. This command finds what they cannot show, or show only to a
     careful eye: a script error, a control without effect, a result that is not a number, a formula, a code block
     or a table that is too wide,
+    a question that does not show its answer,
     a number in the page source that differs from what the script writes, a line that breaks next to a formula,
     and a chart label under a line or under another label, at the start and in each position of a control."""
     chrome = find_chrome()
@@ -900,7 +1007,8 @@ def cmd_try(slug):
     for lang in items[0].langs():
         with tempfile.TemporaryDirectory() as profile, tempfile.TemporaryDirectory() as work:
             wrap = Path(work) / "try.html"
-            wrap.write_text(TRY % html.escape(built.as_uri() + "?lang=" + lang), encoding="utf-8")
+            # study=open: no figure waits for an answer, so the checks of the charts see every chart.
+            wrap.write_text(TRY % html.escape(built.as_uri() + "?study=open&lang=" + lang), encoding="utf-8")
             # --enable-logging sends the browser console to stderr. A script error of the page appears only there.
             run = subprocess.run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--virtual-time-budget=8000",
                                   "--user-data-dir=" + profile, "--allow-file-access-from-files", "--enable-logging=stderr",
@@ -945,18 +1053,18 @@ def cmd_texts(slug):
 
 
 def print_length(src):
-    """Print the number of English words from the title to the section "Terms", for the pull request.
+    """Print the number of English words from the title to the section "Test yourself" or "Terms", for the pull request.
     Captions and tables count. Code and the labels of charts for screen readers do not."""
     out = io.StringIO()
     with contextlib.redirect_stdout(out):
         print_plain_text(re.sub(r"<pre\b[^>]*>.*?</pre>", " ", src, flags=re.S | re.I))
     words = 0
     for line in out.getvalue().split("\n"):
-        if re.match(r"## \d+ (Terms|How sure is this\?|Sources)$", line):
+        if re.match(r"## \d+ (Test yourself|Terms|How sure is this\?|Sources)$", line):
             break
         if not line.startswith("(label for screen readers)"):
             words += len(line.split())
-    print('\n%s words from the title to the section "Terms", without code. A rough guide is 1,500 to 3,000. It is no limit (writing.md, "Page structure").' % f"{words:,}")
+    print('\n%s words from the title to the section "Test yourself" or "Terms", without code. A rough guide is 1,500 to 3,000. It is no limit (writing.md, "Page structure").' % f"{words:,}")
     return 0
 
 

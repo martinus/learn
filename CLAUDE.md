@@ -7,7 +7,7 @@ Source of https://learn.ankerl.com. The site consists of explainers: each is one
 Load it for these tasks. It holds the workflow, the source rules and the quality bar.
 
 - create, update, correct or translate a page under `site/`
-- change `site/assets/theme.css`, `site/assets/theme.js`, `templates/` or `tools/learn.py`
+- change `site/assets/theme.css`, `site/assets/theme.js`, `site/assets/study.js`, `templates/` or `tools/learn.py`
 
 ## Commands
 

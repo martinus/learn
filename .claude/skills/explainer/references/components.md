@@ -2,7 +2,7 @@
 
 All parts live in `site/assets/theme.css` and `site/assets/theme.js`. Use them as they are. `site/2026-11-21-riemann-hypothesis-claim/index.html` shows every part in use. That page has German text, so its elements carry `data-i18n` keys. An English page has none.
 
-Contents: Page frame · What the build adds · Colours · Text parts (with term tips and links) · Figures · Chart helpers · Rules for graphics · Pitfalls · A second language · Review mode · Cover
+Contents: Page frame · What the build adds · Colours · Text parts (with term tips and links) · Learning parts · Figures · Chart helpers · Rules for graphics · Pitfalls · A second language · Review mode · Cover
 
 ## Page frame
 
@@ -230,9 +230,72 @@ The section directly before "Sources". It uses the check list with three fixed p
 
 A phone shows about four short columns. The columns beyond that are hidden until the reader scrolls, and `try` reports such a table. If the last column carries the main point, make the table narrower: put a note under the text of the first column in `<small>` and keep only a word or a pill in the other cells.
 
+## Learning parts
+
+The reader produces something before and after reading: a guess, a prediction, answers from memory. `assets/study.js` adds the forms and buttons and stores the answers in the browser. Write only the HTML below. `writing.md` ("Questions for learning") says what a good question is. `check` requires all four parts on a page published from 29 November 2026 on, and tests their form on every page. The template holds one of each.
+
+**Guess before reading.** In `<header>`, directly after the lead. The status box, the change list and the summary cards stay hidden until the reader saves a guess or presses "Skip".
+
+```html
+<div class="guess">
+  <p>Before you read on, write your guess. How large is ...?</p>
+</div>
+```
+
+**Question with one right answer** (`ask`). `data-right` is the number of the right `<li>`, counted from 1. The reader picks an answer, says how sure it is, and then sees the result and `<p class="why">`.
+
+```html
+<div class="ask" id="a-leave" data-right="2">
+  <p>Before you look at the chart: what remains when the supernovae are left out?</p>
+  <ol>
+    <li>Less than 1σ.</li>
+    <li>Between 2σ and 3σ.</li>
+    <li>3.0σ or more.</li>
+  </ol>
+  <p class="why">Without the supernovae, 2.6σ remain.</p>
+</div>
+```
+
+- In a `<figure>`, directly after `fig-title`: a prediction. The rest of the figure stays hidden until the reader answers or presses "Show it without an answer". It is asked one time.
+- In the block `study`: a question that is repeated.
+- No `<div>` inside. 2 to 5 answers. `<p class="why">` names the right answer in words, because without script the page shows the list and this paragraph, and nothing marks an answer.
+
+**Question to answer from memory** (`q`). Only in the block `study`. The `<summary>` is the question, the elements after it are the answer. Under the open answer, the reader says "Yes", "Partly" or "No" to "Did you know it?".
+
+```html
+<details class="q" id="q-sigma">
+  <summary>What does 3.0σ mean here?</summary>
+  <p>99.73&nbsp;% of the distribution lies inside the contour ...</p>
+</details>
+```
+
+**The section "Test yourself",** directly before "Terms". The heading is exactly this, and `<div class="study">` follows it and is the last element of the section. It holds three or more `q`, one or more `ask`, and one position to argue against, in `<q>`:
+
+```html
+<section>
+  <span class="num">08</span>
+  <h2>Test yourself</h2>
+  <div class="study">
+    <details class="q" id="q-w"> ... </details>
+    <div class="ask" id="a-false" data-right="2"> ... </div>
+    <div class="debate">
+      <p>A position to argue against: <q>The final DES data prove that dark energy is fading.</q></p>
+    </div>
+  </div>
+</section>
+```
+
+The script adds to this block: the guess of the reader from the first screen, a box "Explain it back" that compares the text of the reader with the summary cards, two buttons that copy a prompt for an AI model (feedback on the explanation, and a debate about the position), and the record of the reader.
+
+- **Ids.** An `ask` id starts with `a-`, a `q` id with `q-`. The browser stores the answer under the folder name and this id. Never change the id of a published question. Give a question with a new meaning a new id.
+- **Repetition.** A question of the block that the reader answered is due again after 2 days, then after 7, 30, 90 and 180 days. A wrong answer makes it due on the next day. The site bar shows the number of due questions on every page, with a link to `/review/`. The build writes that page from the `study` blocks of all pages, in English.
+- **A term or a link in a question.** A term tip works on the page. On the review page the build removes the tip, and a link to `#s03` gets the address of the page.
+- **Pictures and `try`.** `shots` and `try` show every figure at once and store nothing (`?review`, `?only`, `?study=open`). `try` answers each question once and prints which answer the page marks as right: compare each line with the answer that you mean. For a picture of an answered question: `shots <slug> "a-leave:0,a-leave:3"`. The numbers count the buttons of the question from 0: first the answers, then "A guess", "Fairly sure", "Sure". To see a figure that waits, and the guess form, open the page with `serve`.
+- **German text.** Put `data-i18n` on the `<p>` of a question, each `<li>`, the `<summary>`, each answer paragraph and the `<q>`. The texts that the script adds follow the language of the page at load.
+
 ## Figures
 
-Every graphic sits in a `<figure>`. The order inside is fixed: title, controls, legend, chart, numbers, caption.
+Every graphic sits in a `<figure>`. The order inside is fixed: title, controls, legend, chart, numbers, caption. A prediction (`ask`, see "Learning parts") comes directly after the title.
 
 ```html
 <figure>
@@ -336,6 +399,7 @@ URL settings for screenshots. They apply to one page view and are not stored. Co
 | `?review=1` | the page writes its content height into `data-review-height` on `<html>` |
 | `?font=1.5` | text size: 0.875, 1, 1.125, 1.25, 1.375 or 1.5. Pictures for review ignore the size that the browser stored |
 | `?set=year:1950,orbitals:4` | move controls before the picture: the id of a slider or a select with its value, or the id of a button group with the number of the button, counted from 0 |
+| `?study=open` | the learning parts hide nothing and store nothing. `?review` and `?only` include this |
 
 ## Comments
 
