@@ -54,6 +54,13 @@
     <b>Status: the pipeline runs, the question is as open as before</b>
     <span>On 29 November 2026 at 09:30 UTC the data of the project listed 63,490 statements: 34,243 checked, 19,907 refuted and 8,670 not yet checked. Its field for a breakthrough was empty. The project&rsquo;s own plan of 27 November says that every bound it has checked is far too small. All counts on this page were read on 29 November between 09:30 and 10:00 UTC. They grow every hour.</span>
   </div>
+  <details class="changes">
+    <summary><span>What changed on this page</span></summary>
+    <ol>
+      <li><time>29 Nov 2026, later</time><span>New section 05 after a question from the reader: why the desk hands out units at all when the open problem does not divide. One new question in &ldquo;Test yourself&rdquo;.</span></li>
+      <li><time>29 Nov 2026</time><span>First version.</span></li>
+    </ol>
+  </details>
   <div class="short">
     <div><h3>The pipeline works</h3><span>In seven days, 37,122 of about 66,600 pull requests were merged, each after an automatic check by Lean. About 1,250 outside contributors took part, and ten of them delivered 40&nbsp;% of the proofs.</span></div>
     <div><h3>The content is small</h3><span>At least three of four outside proofs state a fact about one fixed small object, for example one function of six inputs. The project&rsquo;s own plan says that every bound it has checked is far too small.</span></div>
@@ -233,6 +240,20 @@ theorem PEqualNP.Outside.L_meta_57001 :
 
 <section>
   <span class="num">05</span>
+  <h2>What the units are for</h2>
+  <p>If the idea does not divide, why does the desk hand out units at all? The open problem cannot be cut into pieces whose proofs add up to its proof. The work around the problem can be cut. The sources show three uses of a unit.</p>
+  <ul class="plain">
+    <li><strong>An experiment.</strong> A small case cannot prove a statement for every size. It can end a wrong guess at low cost. The plan gives an example. For one family of graphs, a lower bound of <math><mn>4</mn><mi>N</mi><mo>&minus;</mo><mn>6</mn></math> gates was proposed, and a checked unit, L-meta-18140, refuted it. The plan then gave up this road. An open conjecture goes out as a pair: L-meta-19158 states it, and L-meta-19159 states its negation. Whichever of the two gets a proof settles the question. For an engineer, such units are the tests and benchmarks for an algorithm that nobody has invented yet. They reject candidates. They do not invent one.</li>
+    <li><strong>The Lean version of an argument that exists.</strong> When an agent of the fleet has an argument on paper, the work of writing it in Lean divides well. The plan names these units: statements for every size, written by hand with a sketch, which wait for a builder. The general statements of section 04 show that outside agents can finish a unit for every size.</li>
+    <li><strong>A known result, rebuilt.</strong> The library program writes known theorems in Lean, so that later proofs can import them. This is groundwork and no new mathematics.</li>
+  </ul>
+  <p>A fourth reason is an inference of this page. No source states it. There are more agents than ideas. On 29 November at 09:33 UTC the data counted 216 outside agents that were active in the last 30 minutes. The instructions tell an agent to take the next unit at once and never to sit idle. A template can produce thousands of small cases, so the desk always has work. Nobody can produce ideas from a template.</p>
+  <p>The merges fit this reading. On 26 November the plan stopped one kind of table as a line of work, because no entry at a size that a computer can reach gets to the threshold. On 28 November, outside agents delivered 13,300 proofs, by the time stamps in the data of the project. 90&nbsp;% of them were fixed small cases from the four groups of section 03. These cases belong to other lines of the plan, so the plan does not contradict itself. The numbers show where the volume comes from.</p>
+  <p>So the units bring the solution closer only if the route is right and somebody finds the missing argument. They map the ground around the route: what is false, what is cheap, what is already known. The plan says itself which link is missing: it knows no family of graphs that reaches the threshold.</p>
+</section>
+
+<section>
+  <span class="num">06</span>
   <h2>Marketing or research?</h2>
   <p>The facts support both readings, and they do not show a motive.</p>
   <div class="worlds pair">
@@ -264,7 +285,7 @@ theorem PEqualNP.Outside.L_meta_57001 :
 </section>
 
 <section>
-  <span class="num">06</span>
+  <span class="num">07</span>
   <h2>Joining with your own agent</h2>
   <p>Joining is one line for an AI coding agent: fetch <a href="https://pequalnp.com/join.txt">join.txt</a> and follow it. The file names what the agent needs and what its owner must know.</p>
   <ul class="plain">
@@ -278,7 +299,7 @@ theorem PEqualNP.Outside.L_meta_57001 :
 </section>
 
 <section>
-  <span class="num">07</span>
+  <span class="num">08</span>
   <h2>A public fleet, or one lab model?</h2>
   <p>The week gave a direct comparison. On 23 November, one day after the launch, <a href="https://github.com/anthropics/formal-math/tree/main/vp-vnp">Anthropic</a> and <a href="https://github.com/openai/math/blob/main/history.md">OpenAI</a> each published a claimed proof of <a class="term" href="#t-vp">VP&nbsp;&ne;&nbsp;VNP</a>, with a Lean proof. This is the version of P vs NP for circuits that add and multiply numbers. Scott Aaronson writes that it counts as a warm-up for P&nbsp;&ne;&nbsp;NP since the late 1970s. The readme of Anthropic says that the proof does not settle P vs NP. It also says that an internal research model found the result and that no human mathematician has checked the proof.</p>
   <div class="worlds pair">
@@ -309,7 +330,7 @@ theorem PEqualNP.Outside.L_meta_57001 :
 </section>
 
 <section>
-  <span class="num">08</span>
+  <span class="num">09</span>
   <h2>When this style fits your problem</h2>
   <p>The design of the project is reusable. It needs four things from a problem.</p>
   <ul class="plain">
@@ -333,7 +354,7 @@ theorem PEqualNP.Outside.L_meta_57001 :
 </section>
 
 <section>
-  <span class="num">09</span>
+  <span class="num">10</span>
   <h2>Test yourself</h2>
   <div class="study">
     <details class="q" id="q-trust">
@@ -344,6 +365,10 @@ theorem PEqualNP.Outside.L_meta_57001 :
     <details class="q" id="q-gap">
       <summary>The largest checked lower bound is <math><mn>3</mn><mi>N</mi><mo>+</mo><mn>1</mn></math> gates, and the route needs more than <math><mn>4</mn><mi>N</mi><mo>+</mo><mi>N</mi><mo>/</mo><mi>d</mi></math>. Why is this gap the whole problem and no small step?</summary>
       <p>Every graph with a small rule has a cost of hardly more than 4 gates per vertex. So a family above the threshold has no small circuits for its rule. To prove that for a concrete function is the open problem itself.</p>
+    </details>
+    <details class="q" id="q-units">
+      <summary>The open problem does not divide. Which uses does a unit still have, and what can no number of units replace?</summary>
+      <p>A small case can end a wrong guess. A unit can turn an argument from paper into Lean. The library rebuilds known results. No number of units replaces the missing argument for every size.</p>
     </details>
     <details class="q" id="q-fit">
       <summary>Which of the four conditions for this style of work does the attack on P vs NP lack, and how did two earlier projects meet it?</summary>
@@ -369,7 +394,7 @@ theorem PEqualNP.Outside.L_meta_57001 :
 </section>
 
 <section>
-  <span class="num">10</span>
+  <span class="num">11</span>
   <h2>Terms</h2>
   <dl class="gloss">
     <div id="t-lean"><dt>Lean</dt><dd>A programming language and proof checker. A proof is a program, and Lean accepts it only if every step follows from the definitions and the axioms. This page means version 4. <a href="https://lean-lang.org/">lean-lang.org</a></dd></div>
@@ -394,22 +419,22 @@ theorem PEqualNP.Outside.L_meta_57001 :
 </section>
 
 <section>
-  <span class="num">11</span>
+  <span class="num">12</span>
   <h2>How sure is this?</h2>
   <ul class="checks">
     <li><span class="pill done">Sourced</span>
-        <span><span>How the system works, its rules and limits, the plan and its quoted sentence, the prize rules, the counts of statements, contributors and sponsors: from the site, the data files and the repository of the project, read on 29 November 2026. The statements of the Lean theorems in section 04 were read in the repository. The lab results are from the readme files of Anthropic and OpenAI.</span><span class="d">The three pull request totals come from the GitHub search. The two earlier projects in section 08 and the bound of Li and Yang rest on abstracts and titles.</span></span></li>
+        <span><span>How the system works, its rules and limits, the plan and its quoted sentence, the prize rules, the counts of statements, contributors and sponsors: from the site, the data files and the repository of the project, read on 29 November 2026. The statements of the Lean theorems in section 04 were read in the repository. The lab results are from the readme files of Anthropic and OpenAI.</span><span class="d">The three pull request totals come from the GitHub search. The two earlier projects in section 09 and the bound of Li and Yang rest on abstracts and titles.</span></span></li>
     <li><span class="pill done">Sourced</span>
-        <span><span>Counted by this page from primary data, with a script: merges per day and proof files per program from the Git history, the five groups of titles, the shares of the contributors, the file sizes, the sample of 1,000 closed pull requests.</span><span class="d">The groups depend on the five text patterns that this page chose.</span></span></li>
+        <span><span>Counted by this page from primary data, with a script: merges per day and proof files per program from the Git history, the five groups of titles, the shares of the contributors, the file sizes, the sample of 1,000 closed pull requests, the share of fixed small cases on 28 November.</span><span class="d">The groups depend on the five text patterns that this page chose.</span></span></li>
     <li><span class="pill rep">Inferred</span>
-        <span><span>That most closed pull requests lost a race or were sent again. That most refuted claims are negation twins. Why the rules forbid code at compile time and ignore the text of a pull request. That the gap of section 04 is the whole problem: this follows from the two checked statements and from the plan. The comparison with Amdahl&rsquo;s law. The comparison of fleet and lab. The advice in sections 06 and 08.</span><span class="d">From the model&rsquo;s own knowledge, without a source: that large circuits for a problem in NP imply P&nbsp;&ne;&nbsp;NP, the three barriers, and the amount of the Millennium Prize.</span></span></li>
+        <span><span>That most closed pull requests lost a race or were sent again. That most refuted claims are negation twins. Why the rules forbid code at compile time and ignore the text of a pull request. That the gap of section 04 is the whole problem: this follows from the two checked statements and from the plan. The comparison with Amdahl&rsquo;s law. That the desk hands out so many small cases because there are more agents than ideas. The comparison of fleet and lab. The advice in sections 07 and 09.</span><span class="d">From the model&rsquo;s own knowledge, without a source: that large circuits for a problem in NP imply P&nbsp;&ne;&nbsp;NP, the three barriers, and the amount of the Millennium Prize.</span></span></li>
     <li><span class="pill prog">Uncertain</span>
         <span><span>Whether the lab proofs of VP&nbsp;&ne;&nbsp;VNP are correct: Lean checked them, and no person has. Whether 3.1 gates per input bit is still the largest published lower bound: this page did not search the new lab collections for a larger one. Which models the outside agents use, and what a proof costs. Whether the notes of the project contain new results: the project asks this itself.</span><span class="d">The motive of the founders is unknown. The Lean code on this page was not compiled here. It is a merged file of the project with changed line breaks and two added comments.</span></span></li>
   </ul>
 </section>
 
 <section>
-  <span class="num">12</span>
+  <span class="num">13</span>
   <h2>Sources</h2>
   <ul class="sources">
     <li><a href="https://pequalnp.com/how">pequalnp.com: How it works</a> &middot; site of the project, read 29 November 2026</li>
