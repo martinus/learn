@@ -16,6 +16,8 @@
    Term tips: <a class="term" href="#t-x"> shows the glossary entry with id t-x in a small box (see initTips).
    Comments: the footer button [data-comments-on] loads comments.js and comments.css from this folder.
    The browser remembers that comments are on, and loads them again on the next explainer.
+   Learning parts: assets/study.js, loaded after this file. start() calls LearnStudy.init(). ?study=open shows every
+   figure at once and stores nothing, as the pictures for review do (tools/learn.py try uses it).
    Text of a page: English is in the HTML. German is in <script type="application/json" id="i18n-de">,
    with one entry for each data-i18n and data-i18n-aria key. */
 (function(){
@@ -274,6 +276,8 @@ function start(){
   EN_TITLE=document.title;
   var dj=document.getElementById('i18n-de');
   if(dj){try{DICT.de=JSON.parse(dj.textContent);}catch(e){DICT.de={};}}
+  /* The learning parts turn the answers of a question into buttons. This must occur before the text of the page is collected. */
+  if(window.LearnStudy){try{window.LearnStudy.init();}catch(e){if(window.console)console.error(e);}}
   i18nEls=[].slice.call(document.querySelectorAll('[data-i18n]'));
   ariaEls=[].slice.call(document.querySelectorAll('[data-i18n-aria]'));
   i18nEls.forEach(function(e){var k=e.getAttribute('data-i18n');if(!(k in EN))EN[k]=e.innerHTML;});

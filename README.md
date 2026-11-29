@@ -49,7 +49,7 @@ python3 tools/learn.py terms 2026-12-01-topic  # abbreviations and symbols of a 
 | Path | Content |
 |---|---|
 | `site/YYYY-MM-DD-slug/` | one explainer: `index.html` and `cover.svg` |
-| `site/assets/` | the shared theme (`theme.css`, `theme.js`) and the fonts |
+| `site/assets/` | the shared theme (`theme.css`, `theme.js`), the learning parts (`study.js`), the comments and the fonts |
 | `templates/` | page parts that the build inserts, and the start template |
 | `tools/learn.py` | the build tool |
 | `site.json` | name and address of the site, publisher, contact address, names of the tags |
@@ -57,7 +57,9 @@ python3 tools/learn.py terms 2026-12-01-topic  # abbreviations and symbols of a 
 | `docs/decisions.md` | decisions about the site, with reasons |
 | `docs/ideas.md` | things that are not built |
 
-The build puts the site bar, the byline, links to the sections, "Read next" cards and the footer into each page. It writes the home page, the privacy page, `sitemap.xml` and `404.html`.
+The build puts the site bar, the byline, links to the sections, "Read next" cards and the footer into each page. It writes the home page, the privacy page, the review page, `sitemap.xml` and `404.html`.
+
+Each new page asks the reader questions: a guess before the text, a prediction before a chart, and questions at the end. The browser stores the answers, and a question comes back on the page `/review/` after some days. `docs/decisions.md` gives the reasons.
 
 The build also writes a preview picture (`share.png`) for each page. Chat programs and social networks show it when a person shares a link. For this, the build uses Chrome or Chromium, if it is installed. Without it, the build works, but writes no preview pictures. On GitHub, Chrome is available. The check stops the build if a page has an error, for example a missing German text or a file that loads from a different server.
 
