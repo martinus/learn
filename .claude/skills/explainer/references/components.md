@@ -327,7 +327,7 @@ Every graphic sits in a `<figure>`. The order inside is fixed: title, controls, 
 
 ```js
 var L = window.Learn;
-L.fmt(1234567)                // "1,234,567"
+L.fmt(1234567)                // "1,234,567": a whole number, so L.fmt(4.4) is "4"
 L.sgn(-5.13, 1)               // "−5.1": fixed decimals, real minus sign
 L.short(250000)               // "250k": short axis label
 L.mk('path', {d: d, 'class': 'l-c1'}, svg)   // create an SVG element and append it
