@@ -326,7 +326,7 @@ class Explainer:
                              '<p class="why"> with the explanation, in this order' % name)
                 elif not r or not 1 <= int(r.group(1)) <= n:
                     self.err('the question %s needs data-right with the number of the right answer, from 1 to %d' % (name, n))
-            elif not re.match(r"\s*<summary>.*?</summary>\s*<", inner, re.S):
+            elif not re.match(r"\s*<summary\b[^>]*>.*?</summary>\s*<", inner, re.S):
                 self.err("the question %s must start with <summary> and then give the answer" % name)
         # A question is in a figure (asked one time) or in the block of the section "Test yourself" (repeated).
         study = re.search(r'<div class="study">(.*?)</div>\s*</section>', main, re.S)
@@ -342,17 +342,17 @@ class Explainer:
             self.err('<details class="q"> is only for <div class="study">. In a figure, use <div class="ask">')
         self.questions = [(re.search(r'\bid="([^"]*)"', m.group(1) or m.group(3) or "").group(1), m.group(0))
                           for m in QUESTION_RE.finditer(block) if re.search(r'\bid="', m.group(1) or m.group(3) or "")]
-        if block and not re.search(r'<div class="debate">\s*<p>.*?<q>.+?</q>', block, re.S) and 'class="debate"' in block:
+        if block and not re.search(r'<div class="debate">\s*<p\b[^>]*>.*?<q\b[^>]*>.+?</q>', block, re.S) and 'class="debate"' in block:
             self.err('<div class="debate"> must hold one <p> with the position in <q>')
         if str(self.meta.get("published", "")) < STUDY_SINCE:
             return
         head = re.search(r"<header>(.*?)</header>", main, re.S)
         head = head.group(1) if head else ""
-        if not re.search(r'<p class="lead">.*?<div class="guess">\s*<p>', head, re.S):
+        if not re.search(r'<p class="lead"[^>]*>.*?<div class="guess">\s*<p\b[^>]*>', head, re.S):
             self.err('the question for a guess is missing: <div class="guess"><p>...</p></div> in <header>, directly after the lead')
         if '<div class="short">' not in head:
             self.err('the summary cards (<div class="short">) are missing in <header>. "Explain it back" compares with them')
-        if not re.search(r"<h2>Test yourself</h2>\s*<div class=\"study\">", main):
+        if not re.search(r"<h2\b[^>]*>Test yourself</h2>\s*<div class=\"study\">", main):
             self.err('the section "Test yourself" is missing: <h2>Test yourself</h2> and then <div class="study">, before the section "Terms"')
         kinds = [q.startswith("<details") for _, q in self.questions]
         if kinds.count(True) < 3 or kinds.count(False) < 1 or 'class="debate"' not in block:
