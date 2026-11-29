@@ -6,9 +6,9 @@
 <script type="application/json" id="explainer-meta">
 {
  "title": {"en": "How a 17-million-line proof shrank to 113,000 lines"},
- "summary": {"en": "Five days after the machine-checked proof of the Riemann Hypothesis appeared, a team at Anthropic published the same five theorems in 1/154 of the text. What was cut, how it was cut, which checks each version has passed, and what the long and the short version teach about proofs written by AI."},
+ "summary": {"en": "Five days after the machine-checked proof of the Riemann Hypothesis appeared, a team at Anthropic published the same five theorems in 1/154 of the text. What was cut, how it was cut, which checks each version has passed, what the long and the short version teach about proofs written by AI, and what the four days after it added."},
  "published": "2026-11-27",
- "updated": "2026-11-27",
+ "updated": "2026-11-29",
  "languages": ["en"],
  "tags": ["mathematics", "ai"],
  "model": "Claude Fable 5.2"
@@ -41,17 +41,21 @@
 <main class="explainer">
 
 <header>
-  <span class="eyebrow">Mathematics &middot; status of 27 November 2026</span>
+  <span class="eyebrow">Mathematics &middot; status of 29 November 2026</span>
   <h1>How a 17-million-line proof shrank to 113,000 lines</h1>
   <!-- learn:byline -->
   <p class="lead">The <a class="term" href="#t-rh">Riemann Hypothesis</a> is a statement from 1859 about the zeros of one function. It fixes how evenly the prime numbers are spread. On 20 November 2026 Levent Alpöge published a proof that he found with the AI Claude: 17.4 million lines for the proof checker <a class="term" href="#t-lean">Lean</a>. Five days later a team at Anthropic published the same theorems in 112,827 lines. This page explains what was cut and how, which checks each version has passed, and what the two versions teach. The problem itself is the subject of <a href="../2026-11-21-riemann-hypothesis-claim/">an earlier page</a>.</p>
+  <div class="guess">
+    <p>Before you read on, write your guess. A proof of 17.4 million lines became one of 113,000 lines in five days. How was that possible? And what does the shorter proof change for the question whether the proof is right?</p>
+  </div>
   <div class="status">
     <b>Status: three versions that programs accept, none that a person has reviewed</b>
-    <span>The last check of the original proof finished on 25 November 2026 at 21:49 UTC. The checks of the two short editions finished on 26 November. No mathematician has read one of the three versions to the end, and the Clay institute lists the problem as &ldquo;Active&rdquo;, not as solved (read on 27 November).</span>
+    <span>The last check of the original proof finished on 25 November 2026 at 21:49 UTC. The checks of the two short editions finished on 26 November. On 28 November the mathematician Michael Rubinstein published an outline of the short proof. It states the three central theorems and does not prove them. No mathematician has read one of the three versions to the end, and the Clay institute lists the problem as &ldquo;Active&rdquo;, not as solved (read on 29 November).</span>
   </div>
   <details class="changes">
     <summary><span>What changed on this page</span></summary>
     <ol>
+      <li><time>29 Nov 2026</time><span>Four days after the short proof. Section 03 explains the idea of the argument after the outline of a mathematician, with a new chart. Section 04 has the new texts for people. Section 05 says what the community repository did after the switch. New parts for learning: a question for your guess, a question before two charts, and section 07 &ldquo;Test yourself&rdquo;.</span></li>
       <li><time>27 Nov 2026</time><span>After a comment of a reader: section 05 links the cleanup of the original and says how far it came, 21 % fewer lines in five days. Section 02 links the branch.</span></li>
       <li><time>27 Nov 2026</time><span>First version.</span></li>
     </ol>
@@ -85,6 +89,15 @@ theorem riemannHypothesis :
 
   <figure>
     <div class="fig-title">Three proofs of the same five theorems</div>
+    <div class="ask" id="a-export" data-right="3">
+      <p>Before you look at the chart: the compact edition has a quarter of the lines of the readable edition. The kernels do not check the source. They check an &ldquo;export&rdquo;, a file with the proof after Lean has expanded all automation. How large is the export of the compact edition?</p>
+      <ol>
+        <li>About a quarter of the readable export, like the source</li>
+        <li>About half of it, because both contain the same parts of Mathlib</li>
+        <li>Larger than the readable export</li>
+      </ol>
+      <p class="why">It is larger: 5.17 GB against 4.49 GB. Short source that leans on automation expands into larger proof terms. The view &ldquo;Export&rdquo; of the chart shows it.</p>
+    </div>
     <div class="ctl">
       <div class="seg" id="metric" role="group" aria-label="What the bars measure">
         <button type="button" aria-pressed="true">Lines</button>
@@ -122,6 +135,8 @@ theorem riemannHypothesis :
     <li><time>25 Nov, about 20:40 UTC</time><span>Sernau publishes the two short editions.</span></li>
     <li><time>25 Nov, 22:24 UTC</time><span>The community repository moves its main branch to the readable edition. The work on the original stays on the branch <a href="https://github.com/leanprover-community/riemann-hypothesis/tree/alpoge"><span class="mono">alpoge</span></a>.</span></li>
     <li><time>26 Nov</time><span>Independent checks of both short editions finish. A first text of the compact edition for people appears, written by AI.</span></li>
+    <li><time>27 Nov</time><span>The automatic builds of the community repository fall behind: a contributor counts 1,654 builds in the queue. The maintainers triple the build machines for outside contributors.</span></li>
+    <li><time>28 Nov, 02:56 UTC</time><span>Michael Rubinstein of the University of Waterloo publishes an outline of the short proof in 15 steps.</span></li>
   </ol>
 
   <h3>Why the first version was so long</h3>
@@ -183,6 +198,48 @@ theorem riemannHypothesis :
   <p>Divide by <span class="mono">m</span>: the error of the count is at most the budget divided by about <span class="nw"><math><msqrt><mi>x</mi></msqrt></math>.</span> A comment in the source says it in one phrase: <span class="mono">the saving x^(-1/2) is 1/m</span>.</p>
   <p>The inequality comes from one quantity that the proof bounds from two sides: the <a class="term" href="#t-covol">covolume</a> of a lattice of theta lifts. Theorems A and B of the source bound it from above. Theorem C bounds it from below. A large main amount appears in both bounds and cancels. The remainder is what is left.</p>
 
+  <h3>The idea, in the outline of a mathematician</h3>
+  <p>On 28 November <a href="https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf">Michael Rubinstein</a> published an outline of the short proof: 45 pages in 15 steps, in the language of classical number theory. He is one of the mathematicians who checked the Lean files (section 04). He writes that AI models did most of the writing and that he reshaped the text. The outline explains where the inequality above comes from. Its start is an old argument of Pafnuty Chebyshev, in the version of Paul Erd&#337;s.</p>
+  <p>Take the binomial coefficient &ldquo;<math><mn>2</mn><mi>n</mi></math> choose <math><mi>n</mi></math>&rdquo;. Every prime <math><mi>p</mi></math> above <math><mi>n</mi></math> and up to <math><mn>2</mn><mi>n</mi></math> divides it, because <math><mi>p</mi></math> divides <math><mo stretchy="false">(</mo><mn>2</mn><mi>n</mi><mo stretchy="false">)</mo><mo>!</mo></math> and does not divide <math><mi>n</mi><mo>!</mo></math>. And the coefficient is at most <math><msup><mn>4</mn><mi>n</mi></msup></math>, because it is one term of the sum <math><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn><mi>n</mi></mrow></msup></math>. Take logarithms:</p>
+  <div class="formula"><math display="block"><munder><mo>&sum;</mo><mrow><mi>n</mi><mo>&lt;</mo><mi>p</mi><mo>&le;</mo><mn>2</mn><mi>n</mi></mrow></munder><mi>ln</mi><mo>&#8289;</mo><mi>p</mi><mo>&le;</mo><mi>ln</mi><mo>&#8289;</mo><mrow><mo>(</mo><mfrac linethickness="0"><mrow><mn>2</mn><mi>n</mi></mrow><mi>n</mi></mfrac><mo>)</mo></mrow><mo>&le;</mo><mi>n</mi><mspace width="0.2em"></mspace><mi>ln</mi><mo>&#8289;</mo><mn>4</mn></math></div>
+  <p>So one whole number bounds a sum over primes from above: many primes divide it, and it is not too large. A bound from above is what Landau&rsquo;s theorem asks for. You can estimate the left side yourself. Near a number <math><mi>p</mi></math>, about one number in <math><mi>ln</mi><mo>&#8289;</mo><mi>p</mi></math> is prime. This is the prime number theorem of 1896.</p>
+
+  <figure>
+    <div class="fig-title">One whole number bounds the primes from above</div>
+    <div class="ask" id="a-cheb" data-right="2">
+      <p>Before you look at the chart: for <math><mi>n</mi><mo>=</mo><mn>1,000</mn></math> the right side of the formula is 1,386. How large is the left side, the sum of <math><mi>ln</mi><mo>&#8289;</mo><mi>p</mi></math> over the primes between 1,000 and 2,000?</p>
+      <ol>
+        <li>About 140, a tenth of the bound</li>
+        <li>About 980, seven tenths of the bound</li>
+        <li>About 1,380, almost the bound</li>
+      </ol>
+      <p class="why">It is about 980. About one number in <math><mi>ln</mi><mo>&#8289;</mo><mi>p</mi></math> is prime, and each prime adds <math><mi>ln</mi><mo>&#8289;</mo><mi>p</mi></math>. So the sum is close to the count of all numbers between 1,000 and 2,000, which is 1,000. The bound holds, and it is 41&nbsp;% too high.</p>
+    </div>
+    <div class="ctl">
+      <label for="nS"><span>Primes above <math><mi>n</mi></math> and up to <math><mn>2</mn><mi>n</mi></math></span> <output id="nOut"><math><mi>n</mi><mo>=</mo><mn>1,000</mn></math></output></label>
+      <input type="range" id="nS" min="10" max="2000" step="10" value="1000">
+    </div>
+    <div class="legend">
+      <span><i class="sw"></i><span>sum of <math><mi>ln</mi><mo>&#8289;</mo><mi>p</mi></math> over these primes</span></span>
+      <span><i class="sw c2"></i><span>bound <math><mi>n</mi><mspace width="0.2em"></mspace><mi>ln</mi><mo>&#8289;</mo><mn>4</mn></math></span></span>
+    </div>
+    <svg class="chart" id="cCheb" role="img" aria-label="Two lines against n from 0 to 2,000. The sum of the logarithms of the primes between n and 2n rises almost like n. The bound n times ln 4 rises faster and stays above it. At n = 1,000 the sum is 984 and the bound is 1,386."></svg>
+    <div class="stats">
+      <div><small>Sum of <math><mi>ln</mi><mo>&#8289;</mo><mi>p</mi></math></small><b id="cS">984</b></div>
+      <div><small>Bound</small><b id="cB">1,386</b></div>
+      <div><small>Sum &divide; bound</small><b id="cR">0.71</b></div>
+    </div>
+    <figcaption>The sum stays below the bound, and the gap does not close: the ratio stays near 0.7. Computed on this page with a sieve for the primes up to 4,000.</figcaption>
+  </figure>
+
+  <p>Chebyshev&rsquo;s bound is off by a constant factor. The Riemann Hypothesis needs a bound whose error is only about the square root of the main amount. The outline says how the proof gets there. This page repeats three of its steps and has not checked the mathematics.</p>
+  <ul class="plain">
+    <li>A determinant replaces the binomial coefficient. Its entries come from derivatives of theta functions with a special symmetry. Prescribed powers of many primes divide these numbers.</li>
+    <li>Two classical tools bound the size of the determinant: Hadamard&rsquo;s inequality from above, and the product formula from below. The outline calls the second one the version in many dimensions of the fact that a whole number other than zero is at least 1.</li>
+    <li>Each <a class="term" href="#t-theta">theta lift</a> adds the divisibility once more. The gain grows in proportion to the number of lifts <span class="mono">m</span>, and the cost of controlling denominators grows with its square. The two balance at about <math><msqrt><mi>x</mi></msqrt></math> lifts, and this gives the exponent 1/2 of the Riemann Hypothesis.</li>
+  </ul>
+  <p>The outline is honest about its limits. It proves or sketches the step from the Riemann Hypothesis to the prime sum, and it proves the step from Theorems A, B and C to the inequality. It states the three theorems and outlines their proofs without proving them: &ldquo;they are where the length of the Lean development lies&rdquo;. Rubinstein wrote in the <a href="https://leanprover.zulipchat.com/#narrow/channel/658556-Riemann-Hypothesis/topic/New.20proof.20in.20300k.20lines/near/644289007">forum</a> that the analytic side is easy for him to understand, and that he is still trying to understand how the determinant is built. He calls the text a work in progress.</p>
+
   <h3>What was cut</h3>
   <p>Sernau lists what the short proof no longer needs. This page does not explain these theories. Each of them was a dependency of the original.</p>
   <ul class="plain">
@@ -200,7 +257,7 @@ theorem riemannHypothesis :
   <p>A check by a program can fail in two ways: the files prove another statement than the one intended, or they assume something without proof. The table shows what covers these two risks for each version, and what covers the third risk, that nobody understands the result.</p>
 
   <figure>
-    <div class="fig-title">State of the checks on 27 November 2026</div>
+    <div class="fig-title">State of the checks on 29 November 2026</div>
     <div class="scroll-x">
     <table class="matrix">
       <thead><tr><th>Check</th><th>Original</th><th>Readable</th><th>Compact</th></tr></thead>
@@ -212,12 +269,12 @@ theorem riemannHypothesis :
         <tr><td>The statements equal the challenge (<a class="term" href="#t-comparator">Comparator</a>)<small>original: one run of 122 h 45 min. Readable: one machine, about 4 h. Compact: three machines, 2 to 5 h</small></td><td><span class="pill done">Passed</span></td><td><span class="pill done">Passed</span></td><td><span class="pill done">Passed</span></td></tr>
         <tr><td>Repeated by people outside the authors<small>original: several, and the joint statement of 21 Nov. Readable: Sutherland. Compact: Sutherland and Rubinstein</small></td><td><span class="pill done">Yes</span></td><td><span class="pill done">Yes</span></td><td><span class="pill done">Yes</span></td></tr>
         <tr><td>A consequence that does not mention the zeta function<small>original: the criterion of Robin. Compact: the bound of Schoenfeld</small></td><td><span class="pill done">Passed</span></td><td><span class="pill no">Not run</span></td><td><span class="pill done">Passed</span></td></tr>
-        <tr><td>A text for people<small>original: two texts, both with open steps. Compact: 1,356 pages made by AI, no human review</small></td><td><span class="pill prog">Partial</span></td><td><span class="pill no">None</span></td><td><span class="pill rep">Draft</span></td></tr>
+        <tr><td>A text for people<small>original: two texts, both with open steps. Compact: 1,356 pages made by AI, no human review. Short proof: since 28 Nov an outline of 45 pages, which leaves three theorems without proof</small></td><td><span class="pill prog">Partial</span></td><td><span class="pill no">None</span></td><td><span class="pill rep">Draft</span></td></tr>
         <tr><td>A mathematician has read the whole proof</td><td><span class="pill no">No</span></td><td><span class="pill no">No</span></td><td><span class="pill no">No</span></td></tr>
       </tbody>
     </table>
     </div>
-    <figcaption>Sources: the two check lists of Sutherland (last changed on 25 and 26 November), the check of Michael Rubinstein (26 November) and the repositories. The rows about the original repeat the <a href="../2026-11-21-riemann-hypothesis-claim/#s05">earlier page</a>.</figcaption>
+    <figcaption>Sources: the two check lists of Sutherland (last changed on 25 and 27 November), the check of Michael Rubinstein (26 November) and the repositories. The rows about the original repeat the <a href="../2026-11-21-riemann-hypothesis-claim/#s05">earlier page</a>.</figcaption>
   </figure>
 
   <p><strong>The wrong statement.</strong> Comparator takes a challenge file that states the five theorems with <span class="mono">sorry</span> in place of the proofs. It checks that the solution proves exactly these statements with the permitted axioms, and then runs the kernels. Sutherland reports that <span class="mono">Statements.lean</span> is the same file, byte for byte, in the two short editions, and that its four definitions equal those of the original as text.</p>
@@ -227,6 +284,7 @@ theorem riemannHypothesis :
   <div class="formula"><math display="block"><mfrac><mrow><msqrt><mi>x</mi></msqrt><mo>&sdot;</mo><msup><mrow><mo stretchy="false">(</mo><mi>ln</mi><mo>&#8289;</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mn>2</mn></msup></mrow><mrow><mn>8</mn><mi>&pi;</mi></mrow></mfrac></math></div>
   <p>The statement uses only primes, a square root, a logarithm and the number &pi;, so it does not depend on how Mathlib defines the zeta function. Lowell Schoenfeld showed in 1976 that the Riemann Hypothesis implies this bound. The combined proof passed Comparator on 26 November. AI agents wrote that project too.</p>
   <p><strong>What no program checks.</strong> The README of the short proof says it plainly: the proof has passed machine checks only, no mathematician has read it through, and no paper comes with it. Naskręcki published a text of the compact edition on 26 November. AI agents wrote it, other AI agents reviewed it, and its own README says that no person has refereed it. Kim Morrison, who moved the community repository to the short proof, wrote on 27 November about the many AI translations of this kind that there is &ldquo;zero evidence that anyone has read any of them&rdquo;.</p>
+  <p><strong>Two more texts, and a rule.</strong> Rubinstein&rsquo;s outline of 28 November (section 03) says for each part whether it proves it or only states it. On the same day a 40-page text appeared that one person had made with the AI Gemini. Its first page named Alpöge as the author. Mathematicians in the forum objected within the hour: a person who did not write a text must not stand on it as its author. The maintainer changed the first page on the same day, and the text now says on every page that no mathematician has checked it. Morrison asked all participants on 27 November to post no text from a language model in the forum without a clear mark.</p>
 </section>
 
 <section>
@@ -258,7 +316,7 @@ theorem riemannHypothesis :
   <p><strong>Dead code hides the dependencies.</strong> The unused Langlands structure of section 02 made the proof look as if it rested on one of the hardest recent theorems. It did not. For mathematicians, the list of what a proof needs is a result of its own.</p>
 
   <h3>From the short version</h3>
-  <p><strong>Fewer dependencies open new questions.</strong> In the <a href="https://rh-polymath.zulipchat.com/#narrow/channel/658843-Selmer-groups/topic/Simplified.20proof/near/643793640">forum of the Polymath project</a>, Loeffler notes that the short proof needs no form of Vandiver&rsquo;s conjecture and seems to need a second tool, Kato&rsquo;s Euler system, no longer. He calls these the two largest obstacles to extending the proof to a wider class of number fields.</p>
+  <p><strong>Fewer dependencies open new questions.</strong> In the <a href="https://rh-polymath.zulipchat.com/#narrow/channel/658843-Selmer-groups/topic/Simplified.20proof/near/643793640">forum of the Polymath project</a>, Loeffler notes that the short proof needs no form of Vandiver&rsquo;s conjecture and seems to need a second tool, Kato&rsquo;s Euler system, no longer. He calls these the two largest obstacles to extending the proof to a wider class of number fields. Rubinstein&rsquo;s outline lists what stays in the short proof: Galois representations, p-adic Hodge theory and Euler systems over cyclotomic fields. This page cannot judge how the two statements about Euler systems fit together.</p>
   <p><strong>The compact edition is near a floor for mechanical shortening.</strong> Vincent Zhang reported an experiment <a href="https://rh-polymath.zulipchat.com/#narrow/channel/658820-Lean-proof/topic/Shorter.20Lean.20proof/near/644052935">in the same forum</a> on 27 November. An AI agent tried to shorten the compact edition and to keep it valid. Result: from 76,206 to 76,199 lines of code. Replacing proof blocks by stronger automation worked in 0 of 370 attempts, and he found no dead code. A public variant with &ldquo;53,691 lines&rdquo; turned out to have renamed 841 declarations to two or three characters. The count of identifier tokens is almost the same in both: 710,957 and 710,651. This is one report by one person, and nobody has repeated it.</p>
   <p><strong>One definition can set the cost of a check.</strong> The checker lean4lean accepts the compact export in 29 minutes with 7 GB of memory. For the readable export it needs 2 hours 35 minutes and 332 GB. Of this time, 2 hours 12 minutes go to one definition, <span class="mono">tiltTheory</span>, which the compact edition defines in another way. Sernau found that moving one hypothesis into its own lemma removes the problem, and wrote that he does not know why.</p>
 
@@ -266,6 +324,12 @@ theorem riemannHypothesis :
   <p><strong>A fixed statement makes a rewrite safe.</strong> This page infers it from the timeline. The community moved its main branch from its cleaned copy of the original to 477,000 lines by other authors in less than two hours. This works because the same 16 lines of statements and the same Comparator run decide what counts. No review of the new text was needed for that decision.</p>
   <p><strong>The rewrite overtook the cleanup.</strong> For five days, many contributors with AI agents had removed code from the original, pull request by pull request. The result is public on the branch <a href="https://github.com/leanprover-community/riemann-hypothesis/tree/alpoge"><span class="mono">alpoge</span></a> of the community repository, and the <a href="https://github.com/leanprover-community/riemann-hypothesis/pulls?q=is%3Apr+is%3Amerged+merged%3A%3C2026-11-25T22%3A24%3A00Z">list of the merged pull requests</a> shows each step. This page counted on 27 November: 3,821 pull requests were merged before the switch. The cleaned proof then had 13,710,769 lines in 58,956 files. That is 21 % fewer lines and 66 % fewer files than the original. The short proof has 99 % fewer lines. The repository had 541 forks on 27 November. Some of them wrote that the short proof overtook this work. Daniel Ang asked whether a complete rethink can be crowdsourced at all, or needs a few people with much computing power.</p>
   <p><strong>The target was changed at once.</strong> One reader called the compact edition &ldquo;reward hacking for fewer lines&rdquo;. The community chose the readable edition, which is four times longer, as its base. Loeffler asked the maintainers to stop merging changes that save lines at the cost of readability.</p>
+
+  <h3>From the four days after</h3>
+  <p><strong>After the rewrite, the work changed its kind.</strong> From the switch to 29 November, 13:28 UTC, the community repository merged 3,606 more pull requests. Its main branch then had 478,929 lines in 803 files. That is 0.4&nbsp;% more than at the switch. This page infers from the two totals that the work no longer removes text. The <a href="https://leanprover.zulipchat.com/#narrow/channel/658556-Riemann-Hypothesis/topic/New.20proof.20in.20300k.20lines/near/644133982">forum</a> names other aims: comments, lemmas from the shared libraries in place of local copies, and faster checking. Loeffler and Michael Stoll told one contributor that a long lemma name is no problem for readability, because the name says what the lemma does.</p>
+  <p><strong>Review became the bottleneck, also for machines.</strong> A bot reviews each pull request, and a program merges the approved ones in batches. On 27 November a contributor counted 6 running builds and 1,654 in the queue. The maintainers tripled the build machines for outside contributors and started 130 cancelled builds again. On 28 November the queue was empty. Then the review bot lost its connection to GitHub, and a maintainer asked for experts who review by hand. On 29 November another contributor wrote that his swarm of agents can send more than 100 pull requests per minute and that the rate limit of the review bot holds it back. <a href="../2026-11-29-ai-fleet-p-vs-np/">The page on a public fleet of agents</a> shows the same pattern in another project.</p>
+  <p><strong>The proof tests the tools.</strong> One contributor, Jonathan Roy, lets agents profile the proof. He reports slow spots and bugs in Lean and Mathlib that they found. He writes that three fixes of Lean, not yet released, would cut the work of checking the proof by 12.2&nbsp;%, in Lean&rsquo;s own unit. On 29 November his agent suspected a soundness bug in Lean, which would mean that Lean accepts something false. Seven hours later he reported the result of his tests: no soundness bug, only a case where Lean fails on something valid. These are the reports of one person, who writes of himself that he is no mathematician.</p>
+  <p><strong>The background gets a home.</strong> Section 03 showed that two thirds of the compact edition are background that Mathlib lacks. The community has a second library for such material, <a href="https://github.com/TauCetiProject/TauCeti">Tau Ceti</a>. People own its roadmaps, and AI agents write and review all its code. The Lean FRO, the organization that develops Lean, and the Mathlib Initiative incubate it. Since 26 November it has a roadmap to rebuild the short proof there. This raised a question that nobody could ask before. Should later theorems now simply use the Generalized Riemann Hypothesis? In the <a href="https://leanprover.zulipchat.com/#narrow/channel/658556-Riemann-Hypothesis/topic/TauCeti.3A.20analytic.20number.20theory.20roadmaps.20and.20GRH/near/644419579">forum</a>, Damiano Testa wrote on 28 November that avoiding it matters less once a proof exists. Timothy Chow answered that it still improves understanding to know which assumptions a result needs.</p>
 </section>
 
 <section>
@@ -276,12 +340,47 @@ theorem riemannHypothesis :
   <ul class="plain">
     <li><strong>The first working version of an agent can be far from the smallest one.</strong> Here the factor was 154, and a second pass found it in days. The second pass was cheap to trust because a machine checks the specification completely. A test suite checks samples. The same rewrite of a program needs more care.</li>
     <li><strong>Measure what you want.</strong> Lines of code fell while the export grew, and a renaming pass produced a &ldquo;shorter&rdquo; proof with the same number of tokens. An agent that is rewarded for a number will move the number.</li>
-    <li><strong>Review is the scarce resource.</strong> In the week after the announcement, AI produced two shorter proofs, a text of 1,356 pages and many summaries. The number of people who can judge the mathematics did not change. Naskręcki, quoted by heise online, sees the limit no longer in the formal proof, but in the reading by people.</li>
+    <li><strong>Review is the scarce resource.</strong> In the week after the announcement, AI produced two shorter proofs, a text of 1,356 pages and many summaries. The number of people who can judge the mathematics did not change. Naskręcki, quoted by heise online, sees the limit no longer in the formal proof, but in the reading by people. Four days later the same holds one level lower: agents send changes faster than the review bot takes them.</li>
   </ul>
 </section>
 
 <section>
   <span class="num">07</span>
+  <h2>Test yourself</h2>
+  <div class="study">
+    <details class="q" id="q-long">
+      <summary>Why was the first version so much longer than needed? Give two reasons.</summary>
+      <p>The AI went for the goal and built no library, so the proof repeats work. It also carried dead code: a structure for a large theorem that about 6,000 files import and nothing needs. And it had many small files, 99 lines on average as computed on this page.</p>
+    </details>
+    <details class="q" id="q-switch">
+      <summary>Why could the community replace its main branch by 477,000 lines of other authors in less than two hours, without reading them?</summary>
+      <p>The same 16 lines of statements and the same Comparator run decide what counts as a proof. A program checks both completely. This page infers that no review of the new text was needed for this decision.</p>
+    </details>
+    <details class="q" id="q-cheb">
+      <summary>How can one whole number give an upper bound for a sum over primes? And what does the short proof use in place of the binomial coefficient, according to Rubinstein&rsquo;s outline?</summary>
+      <p>Many primes divide the number, and the number is not too large. So the logarithms of these primes add up to at most the logarithm of the number. The outline says that the proof uses a determinant built from derivatives of theta functions. This page has not checked that.</p>
+    </details>
+    <details class="q" id="q-source">
+      <summary>Check one number at its source: open <a href="https://math.mit.edu/~drew/shortgrh/">Sutherland&rsquo;s page about the shorter proof</a> and find the sizes of the two exports in the table &ldquo;What was verified&rdquo;.</summary>
+      <p>4,485,867,644 bytes for the readable edition and 5,172,274,528 bytes for the compact edition. The edition with less source has the larger export.</p>
+    </details>
+    <div class="ask" id="a-false" data-right="2">
+      <p>One of these statements is false. Which one?</p>
+      <ol>
+        <li>The compact edition has fewer lines than the readable edition and a larger export.</li>
+        <li>With Rubinstein&rsquo;s outline, a mathematician has read and confirmed the whole short proof.</li>
+        <li>After the switch the community repository merged more than 3,000 pull requests, and its number of lines hardly changed.</li>
+      </ol>
+      <p class="why">The second statement is false. The outline states the three central theorems and does not prove them, and its author wrote that he is still trying to understand one construction. No mathematician has read one of the versions to the end.</p>
+    </div>
+    <div class="debate">
+      <p>A position to argue against: <q>The proof has passed every machine check in three versions, so the reading by mathematicians is only a formality.</q></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="num">08</span>
   <h2>Terms</h2>
   <dl class="gloss">
     <div id="t-rh"><dt>Riemann Hypothesis</dt><dd>The conjecture of Bernhard Riemann from 1859: every zero of the zeta function, apart from the known ones at &minus;2, &minus;4, &hellip;, has the real part 1/2. It is equivalent to a sharp bound on how far the count of primes can differ from its prediction. <a href="../2026-11-21-riemann-hypothesis-claim/">The earlier page explains it</a></dd></div>
@@ -306,28 +405,34 @@ theorem riemannHypothesis :
 </section>
 
 <section>
-  <span class="num">08</span>
+  <span class="num">09</span>
   <h2>How sure is this?</h2>
   <ul class="checks">
     <li><span class="pill done">Sourced</span>
-        <span><span>The sizes, the theorem statements, the layout and the quoted lemma come from the repository of the short proof, which this page cloned and counted on 27 November 2026. The checks come from the published logs of Sutherland and Rubinstein. The statements about the method are Sernau&rsquo;s own posts.</span><span class="d">Only reported: the words of Naskręcki in section 06, by heise online. This page also counted the original and the cleanup branch of the community repository, as all Lean files of each version on GitHub. The count of the original equals Naskręcki&rsquo;s. The number of merged pull requests comes from the search of GitHub. The 1,356 pages are the page count of the PDF in his repository on 27 November. The Lean code on this page is quoted from the repository and was not compiled for this page.</span></span></li>
+        <span><span>The sizes, the theorem statements, the layout and the quoted lemma come from the repository of the short proof, which this page cloned and counted on 27 November 2026. The checks come from the published logs of Sutherland and Rubinstein. The statements about the method are Sernau&rsquo;s own posts. The steps of the argument in section 03 come from Rubinstein&rsquo;s outline. The events after 27 November come from forum posts, read in full on 29 November 2026.</span><span class="d">Only reported: the words of Naskręcki in section 06, by heise online. This page also counted the original and the cleanup branch of the community repository, as all Lean files of each version on GitHub. The count of the original equals Naskręcki&rsquo;s. The numbers of merged pull requests come from the search of GitHub, on 27 and 29 November. The lines of the main branch were counted by this page on 29 November. The 1,356 pages are the page count of the PDF in his repository on 27 November. The Lean code on this page is quoted from the repository and was not compiled for this page.</span></span></li>
     <li><span class="pill rep">Inferred</span>
-        <span><span>The average of 99 lines per file, the ratios in the first chart, the percentages of the cleanup in section 05, the lesson about the fixed statement in section 05 and all three points of section 06 are inferences of this page.</span><span class="d">From the knowledge of the model, without a source: the short descriptions of resolution of singularities and of the glossary terms, and the comparison with a compiler.</span></span></li>
+        <span><span>The average of 99 lines per file, the ratios in the first chart, the percentages of the cleanup in section 05, the lesson about the fixed statement in section 05, the statement that the work after the switch no longer removes text, and all three points of section 06 are inferences of this page. The second chart of section 03 is computed on this page.</span><span class="d">From the knowledge of the model, without a source: the short descriptions of resolution of singularities and of the glossary terms, the comparison with a compiler, the two facts about the binomial coefficient, the prime number theorem, and what a soundness bug is.</span></span></li>
     <li><span class="pill prog">Uncertain</span>
-        <span><span>Whether the proof is correct mathematics in the sense of the community: no person has reviewed any version. Whether the statements about the newer Mathlib equal those about the older one: not checked formally. How the short proof was made: the authors gave only an outline.</span><span class="d">Single sources: the experiment of Zhang, and each forum post. A forum post is evidence for what its author wrote, not for whether it is true. The mathematics in section 03 is simplified from comments in the source and was not checked by a mathematician.</span></span></li>
+        <span><span>Whether the proof is correct mathematics in the sense of the community: no person has reviewed any version. Whether the statements about the newer Mathlib equal those about the older one: not checked formally. How the short proof was made: the authors gave only an outline.</span><span class="d">Rubinstein&rsquo;s outline is a work in progress, written mostly by AI, and it leaves three theorems without proof. Single sources: the experiment of Zhang, the reports of Roy about Lean, the count of builds in the queue, and each forum post. A forum post is evidence for what its author wrote, not for whether it is true. The mathematics in section 03 is simplified from comments in the source and from the outline. No mathematician checked it for this page.</span></span></li>
   </ul>
 </section>
 
 <section>
-  <span class="num">09</span>
+  <span class="num">10</span>
   <h2>Sources</h2>
   <ul class="sources">
     <li><a href="https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207">Luke Sernau and colleagues at Anthropic, with Claude: lsernau/grh-lean, commit 72fead1</a> &middot; source code with README, guide and list of references, 25 November 2026</li>
-    <li><a href="https://leanprover.zulipchat.com/#narrow/channel/658556-Riemann-Hypothesis/topic/New.20proof.20in.20300k.20lines/near/643702366">Lean community forum: &ldquo;New proof in 300k lines&rdquo;</a> &middot; forum posts of Sernau, Loeffler, Murrills, Morrison, Ang and others, 25 to 27 November 2026</li>
-    <li><a href="https://math.mit.edu/~drew/shortgrh/">Andrew Sutherland, MIT: verification files for the shorter proof</a> &middot; logs and report, last changed 26 November 2026, 20:46 UTC</li>
+    <li><a href="https://leanprover.zulipchat.com/#narrow/channel/658556-Riemann-Hypothesis/topic/New.20proof.20in.20300k.20lines/near/643702366">Lean community forum: &ldquo;New proof in 300k lines&rdquo;</a> &middot; forum posts of Sernau, Loeffler, Murrills, Morrison, Ang, Rubinstein, Roy and others, 25 to 29 November 2026</li>
+    <li><a href="https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf">Michael Rubinstein: An outline of the shortened proof of the Riemann hypothesis</a> &middot; study guide of 45 pages, written mostly by AI under his direction, version 1.5.1 of 27 November 2026</li>
+    <li><a href="https://math.mit.edu/~drew/shortgrh/">Andrew Sutherland, MIT: verification files for the shorter proof</a> &middot; logs and report, last changed 27 November 2026, 17:27 UTC</li>
     <li><a href="https://math.mit.edu/~drew/grh/">Andrew Sutherland, MIT: verification files for the original proof</a> &middot; logs and report, last changed 25 November 2026, 22:05 UTC</li>
     <li><a href="https://mrubinst.github.io/grh-lean-compact-check/">Michael Rubinstein, University of Waterloo: check of the compact edition</a> &middot; logs and report, 26 November 2026</li>
-    <li><a href="https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/">Michael Rubinstein: page about the proof, with his guide of 265 pages</a> &middot; working draft of 22 November 2026</li>
+    <li><a href="https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/">Michael Rubinstein: page about the proof, with his guide of 265 pages</a> &middot; working draft of 22 November 2026; the page was read again on 29 November 2026</li>
+    <li><a href="https://github.com/leanprover-community/riemann-hypothesis/tree/3c4390f22a75b8bb51188586c5d7b42efd908d73">Lean community: main branch of the repository at commit 3c4390f</a> &middot; source code, 29 November 2026, 13:19 UTC</li>
+    <li><a href="https://github.com/leanprover-community/riemann-hypothesis/pulls?q=is%3Apr+is%3Amerged+merged%3A%3E2026-11-25T22%3A24%3A00Z">GitHub: pull requests of the community repository that were merged after the switch</a> &middot; search count, read on 29 November 2026, 13:28 UTC</li>
+    <li><a href="https://github.com/TauCetiProject/TauCeti">Tau Ceti: README of the library</a> &middot; statement of the project, read on 29 November 2026</li>
+    <li><a href="https://leanprover.zulipchat.com/#narrow/channel/658556-Riemann-Hypothesis/topic/TauCeti.3A.20analytic.20number.20theory.20roadmaps.20and.20GRH/near/644419579">Lean community forum: &ldquo;TauCeti: analytic number theory roadmaps and GRH&rdquo;</a> &middot; forum posts of Irving, Birkbeck, Testa and Chow, 28 November 2026</li>
+    <li><a href="https://github.com/sdyy1990/riemann-hypothesis">sdyy1990/riemann-hypothesis: the 40-page text made with Gemini</a> &middot; README of version 1.1, read on 29 November 2026; made by AI and not reviewed</li>
     <li><a href="https://alpo.ge/remark.pdf">Levent Alpöge: the note that announced the proof</a> &middot; 20 November 2026</li>
     <li><a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">Lean FRO and Mathlib Initiative: joint statement about the original proof</a> &middot; 21 November 2026</li>
     <li><a href="https://github.com/leanprover-community/riemann-hypothesis">Lean community: repository that maintains the proof</a> &middot; README, read on 27 November 2026</li>
@@ -337,12 +442,12 @@ theorem riemannHypothesis :
     <li><a href="https://terrytao.wordpress.com/2026/11/24/g-r-h-polymath/">Anurag Sahay, Will Sawin and Lior Silberman: G.R.H. Polymath</a> &middot; guest post on the blog of Terence Tao, 24 November 2026</li>
     <li><a href="https://rh-polymath.zulipchat.com/#narrow/channel/658820-Lean-proof/topic/Shorter.20Lean.20proof/near/644052935">Polymath forum: &ldquo;Shorter Lean proof&rdquo; and &ldquo;Simplified proof&rdquo;</a> &middot; forum posts of Zhang and Loeffler, 26 and 27 November 2026</li>
     <li><a href="https://galoisrepresentations.org/2026/11/25/bounds-on-k-groups-and-reducible-modularity-lifting/">Frank Calegari: Bounds on K-groups and reducible modularity lifting</a> &middot; blog post of a number theorist, 25 November 2026</li>
-    <li><a href="https://www.claymath.org/millennium/riemann-hypothesis/">Clay Mathematics Institute: its page about the Riemann Hypothesis</a> &middot; read on 27 November 2026</li>
+    <li><a href="https://www.claymath.org/millennium/riemann-hypothesis/">Clay Mathematics Institute: its page about the Riemann Hypothesis</a> &middot; read on 29 November 2026</li>
     <li><a href="https://www.heise.de/en/news/Riemann-hypothesis-Claude-cuts-AI-proof-by-more-than-99-11539304.html">heise online: Claude cuts AI proof by more than 99 %</a> &middot; reporting, 26 November 2026</li>
   </ul>
 </section>
 
-<p class="page-note">The charts take their numbers from the sources named in the captions. Section 03 simplifies advanced mathematics and follows the comments in the source code, which an AI wrote. Times of checks come from different machines and versions of Lean. Status of the facts: 27 November 2026.</p>
+<p class="page-note">The charts take their numbers from the sources named in the captions. Section 03 simplifies advanced mathematics. It follows the comments in the source code, which an AI wrote, and an outline that AI models wrote for a mathematician. Times of checks come from different machines and versions of Lean. Status of the facts: 29 November 2026. The counts of the short editions and of the cleanup are from 27 November.</p>
 
 </main>
 <!-- learn:footer -->
@@ -404,7 +509,32 @@ function drawFold(){
   b.addEventListener('click',function(){part=i;L.press($('part'),b);drawFold();});
 });
 
-L.onChange(function(){drawSize();drawFold();});
+/* Figure 3. Sum of ln p over the primes n < p <= 2n against the bound n ln 4, computed with a sieve. */
+var NMAX=2000,TH=(function(){
+  var N=2*NMAX,c=[],t=[0,0],i,j;
+  for(i=2;i<=N;i++){if(!c[i]){for(j=i*i;j<=N;j+=i)c[j]=true;}t[i]=t[i-1]+(c[i]?0:Math.log(i));}
+  return t;
+})();
+function chebSum(n){return TH[2*n]-TH[n];}
+var nS=$('nS');
+function drawCheb(){
+  var n=+nS.value,svg=$('cCheb'),p=L.plot(svg,{h:220,x0:0,x1:NMAX,y0:0,y1:3000}),d='',k;
+  for(k=1;k<=NMAX;k+=3)d+=(d?'L':'M')+p.sx(k).toFixed(1)+' '+p.sy(chebSum(k)).toFixed(1);
+  L.mk('line',{x1:p.sx(0),y1:p.sy(0),x2:p.sx(NMAX),y2:p.sy(NMAX*Math.log(4)),'class':'l-c2'},svg);
+  L.mk('path',{d:d,'class':'l-c1'},svg);
+  L.mk('line',{x1:p.sx(n),x2:p.sx(n),y1:p.sy(chebSum(n)),y2:p.sy(n*Math.log(4)),'class':'l-base'},svg);
+  L.mk('circle',{cx:p.sx(n),cy:p.sy(chebSum(n)),r:4,'class':'d-c1'},svg);
+  L.mk('circle',{cx:p.sx(n),cy:p.sy(n*Math.log(4)),r:4,'class':'d-c3'},svg);
+  L.label(svg,p.sx(0)+6,p.sy(3000)+12,'↑ sum of ln p','lbl','start');
+  L.label(svg,p.sx(NMAX),p.sy(0)-7,'n →','lbl','end');
+  $('nOut').innerHTML='<math><mi>n</mi><mo>=</mo><mn>'+L.fmt(n)+'</mn></math>';
+  $('cS').textContent=L.fmt(Math.round(chebSum(n)));
+  $('cB').textContent=L.fmt(Math.round(n*Math.log(4)));
+  $('cR').textContent=L.sgn(chebSum(n)/(n*Math.log(4)),2);
+}
+nS.addEventListener('input',drawCheb);
+
+L.onChange(function(){drawSize();drawFold();drawCheb();});
 })();
 </script>
 </body>
