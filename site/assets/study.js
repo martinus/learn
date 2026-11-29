@@ -18,8 +18,11 @@
      a link in the site bar with the number of questions that are due again
      the review page (templates/review.html): all due questions of all pages
 
-   Repetition: a good answer moves a question one step along STEPS (days until it is due again).
-   A wrong answer makes it due on the next day. A question in a figure is asked one time and is not repeated.
+   Repetition: each of the three answers to "Did you know it?" gives a different date.
+     "Yes" (or the right answer of an .ask): due after STEPS[step] days, and the question moves one step on.
+     "Partly": due after the days of the step before (2 days on the first step), and the question keeps its step.
+     "No" (or a wrong answer of an .ask): due on the next day, and the question starts again at the first step.
+   A question in a figure is asked one time and is not repeated.
 
    Storage: localStorage, one key "learn-study". Nothing goes to a server.
      {v:1, guess:{slug:{t:text}|{skip:1}}, recap:{slug:text},
@@ -32,7 +35,7 @@ var L=window.Learn;
 if(!L||window.LearnStudy)return;
 var root=document.documentElement;
 var KEY='learn-study';
-var STEPS=[2,7,30,90,180];
+var STEPS=[3,7,30,90,180];
 var FREE=/[?&](review|only)=|[?&]study=open/.test(location.search||'');
 var LEVELS=['guess','fair','sure'];
 
@@ -55,8 +58,9 @@ var TXT={
   k2:{en:'Yes',de:'Ja'},
   k1:{en:'Partly',de:'Teilweise'},
   k0:{en:'No',de:'Nein'},
-  again:{en:'This question comes again on {d}.',de:'Diese Frage kommt am {d} wieder.'},
-  intro:{en:'Answer each question from memory before you open it. A question that you answer comes back on the review page: after 2 days, then after 7, 30, 90 and 180 days.',de:'Beantworten Sie jede Frage aus dem Gedächtnis, bevor Sie sie öffnen. Eine beantwortete Frage kommt auf der Seite „Wiederholen“ wieder: nach 2 Tagen, dann nach 7, 30, 90 und 180 Tagen.'},
+  again:{en:'This question comes again in {n} days, on {d}.',de:'Diese Frage kommt in {n} Tagen wieder, am {d}.'},
+  again1:{en:'This question comes again tomorrow, on {d}.',de:'Diese Frage kommt morgen wieder, am {d}.'},
+  intro:{en:'Answer each question from memory before you open it. Then say if you knew it. After “Yes”, the question comes back on the review page in 3 days, and later after 7, 30, 90 and 180 days. After “Partly” it comes back sooner, and after “No” on the next day.',de:'Beantworten Sie jede Frage aus dem Gedächtnis, bevor Sie sie öffnen. Sagen Sie dann, ob Sie es gewusst haben. Nach „Ja“ kommt die Frage auf der Seite „Wiederholen“ in 3 Tagen wieder, später nach 7, 30, 90 und 180 Tagen. Nach „Teilweise“ kommt sie früher wieder, nach „Nein“ am nächsten Tag.'},
   recapH:{en:'Explain it back',de:'Zurück erklären'},
   recapP:{en:'Write the main points of this page from memory, in about five sentences. Do not scroll up.',de:'Schreiben Sie die Hauptpunkte dieser Seite aus dem Gedächtnis auf, in etwa fünf Sätzen. Scrollen Sie nicht nach oben.'},
   recapPh:{en:'Your explanation',de:'Ihre Erklärung'},
@@ -98,6 +102,7 @@ function load(){
 function change(fn){if(!FREE)load();fn();if(!FREE)L.store.set(KEY,JSON.stringify(data));}
 function today(){var d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5);}
 function dayText(day){return new Date(day*864e5).toLocaleDateString(L.lang()==='de'?'de-AT':'en-GB',{day:'numeric',month:'long',timeZone:'UTC'});}
+function againText(it){var n=it.due-today();return n>1?t('again',{n:n,d:dayText(it.due)}):t('again1',{d:dayText(it.due)});}
 function isDue(it){return it&&!it.fig&&it.due<=today();}
 function dueCount(){var n=0;for(var k in data.items)if(isDue(data.items[k]))n++;return n;}
 /* g: 2 known, 1 partly, 0 not known. An answer before the due date moves no date, except a wrong one. */
@@ -112,7 +117,7 @@ function grade(key,g,pick){
     if(g===0){it.s=0;it.due=now+1;}
     else if(!early){
       if(g===2){it.due=now+STEPS[s];it.s=Math.min(s+1,STEPS.length-1);}
-      else it.due=now+STEPS[Math.max(0,s-1)];
+      else it.due=now+(s?STEPS[s-1]:2);
     }
     data.items[key]=it;
   });
@@ -201,7 +206,7 @@ function initAsk(box,key){
     if(fig){change(function(){data.items[key]={fig:1,p:pick};});refresh();}
     else if(pick>=0)note(grade(key,ok?2:0,pick));
   }
-  function note(it){if(it&&it.due)el('p','st-next small',box,t('again',{d:dayText(it.due)}));}
+  function note(it){if(it&&it.due)el('p','st-next small',box,againText(it));}
   /* A question that is answered and not yet due shows its answer. A due question starts fresh. */
   var it=data.items[key];
   if(it&&(it.fig||it.due>today())){pick=it.p==null?-1:it.p;finish(null,true);if(!it.fig)note(it);}
@@ -211,7 +216,7 @@ function initAsk(box,key){
 function initQ(d,key){
   if(d.querySelector('.q-rate'))return;
   var row=el('div','q-rate',d);
-  function next(it){row.textContent='';el('span','small',row,t('again',{d:dayText(it.due)}));}
+  function next(it){row.textContent='';el('span','small',row,againText(it));}
   var it=data.items[key];
   if(it&&it.due>today()){next(it);return;}
   el('span',null,row,t('knew'));

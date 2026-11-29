@@ -938,12 +938,23 @@ setTimeout(function () {
       else log.push('question #' + a.id + ': answered, "' + right[0].textContent.trim().slice(0, 40) + '" is marked as right');
       labels(a.closest('figure'), 'after the question #' + a.id);
     });
-    [].forEach.call(d.querySelectorAll('main details.q'), function (q) {
+    /* Each question gets a different one of the answers "Yes", "Partly", "No". Each answer must give its own date:
+       two answers with the same date look to the reader as if the answer had no effect. */
+    var dates = {};
+    [].forEach.call(d.querySelectorAll('main details.q'), function (q, i) {
       q.open = true;
-      var b = q.querySelector('.q-rate button');
-      if (!b) { log.push('ERROR the question #' + q.id + ' has no buttons under its answer'); return; }
-      b.click();
-      log.push('question #' + q.id + ': opened and answered');
+      var bs = q.querySelectorAll('.q-rate button');
+      if (!bs.length) { log.push('ERROR the question #' + q.id + ' has no buttons under its answer'); return; }
+      var said = bs[i %% bs.length].textContent.trim();
+      bs[i %% bs.length].click();
+      dates[said] = q.querySelector('.q-rate').textContent.trim();
+      log.push('question #' + q.id + ': answered "' + said + '": ' + dates[said]);
+    });
+    var said = Object.keys(dates);
+    said.forEach(function (a, i) {
+      said.slice(i + 1).forEach(function (b) {
+        if (dates[a] === dates[b]) log.push('ERROR the answers "' + a + '" and "' + b + '" give the same result: ' + dates[a]);
+      });
     });
     [].forEach.call(d.querySelectorAll('main .guess button, main .study > .st-box button, main .debate button'), function (e) { e.click(); });
     [].forEach.call(d.querySelectorAll('main figure button, main input[type=checkbox], main details > summary'), function (e) {
