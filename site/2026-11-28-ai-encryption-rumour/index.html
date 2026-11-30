@@ -6,9 +6,9 @@
 <script type="application/json" id="explainer-meta">
 {
  "title": {"en": "Did AI break encryption? The rumour and the facts"},
- "summary": {"en": "Since 24 November 2026, a rumour says that AI models of OpenAI or Anthropic found a fast way to factor large numbers, which would break RSA. No lab has published or confirmed this. What the source of the rumour wrote, what is public, why a polynomial-time algorithm is not yet an attack, and which parts of TLS and SSH each kind of break would take down."},
+ "summary": {"en": "Since 24 November 2026, a rumour says that AI models of OpenAI or Anthropic found a fast way to factor large numbers, which would break RSA. On 29 November the trail moved to lattice problems, on which the post-quantum standards rest. No lab has published or confirmed an attack. What the sources wrote, what is public, why a faster class of algorithm is not yet an attack, and which parts of TLS and SSH each kind of break would take down."},
  "published": "2026-11-28",
- "updated": "2026-11-28",
+ "updated": "2026-11-30",
  "languages": ["en"],
  "tags": ["technology", "ai"],
  "model": "Claude Fable 5.2"
@@ -31,31 +31,35 @@
 <main class="explainer">
 
 <header>
-  <span class="eyebrow">Cryptography &middot; status of 28 November 2026</span>
+  <span class="eyebrow">Cryptography &middot; status of 30 November 2026</span>
   <h1>Did AI break encryption? The rumour and the facts</h1>
   <!-- learn:byline -->
-  <p class="lead">RSA keys are safe as long as nobody can factor a large number, which means to split it into its prime factors. Since 24 November 2026, a rumour says that AI models of OpenAI or Anthropic found a fast algorithm for this. News reports now warn of broken encryption on the whole internet. This page shows what the source of the rumour wrote, what is public, and what a fast algorithm would break.</p>
+  <p class="lead">RSA keys are safe as long as nobody can factor a large number, which means to split it into its prime factors. Since 24 November 2026, a rumour says that AI models of OpenAI or Anthropic found a fast algorithm for this. On 29 November, the trail moved to a second kind of problem: to find points in a regular grid of several hundred dimensions, which is called a lattice. The new standards that will replace RSA rest on such lattice problems. This page shows what is public, what is only claimed, and what each kind of result would break.</p>
+  <div class="guess">
+    <p>Before you read on, write your guess. How can a new algorithm be faster in theory and still be harmless for a real key? And which part of an encrypted connection do you expect to be hardest to replace after a break?</p>
+  </div>
   <div class="status">
-    <b>Status: a rumour, and no published attack</b>
-    <span>On 28 November 2026, no lab has published or confirmed a faster way to break a cryptosystem that is in use. The rumour goes back to the computer scientist Scott Aaronson. He writes that he expects a theoretical result that puts no system in use in danger, and that he cannot confirm more. He told the Guardian on 28 November that the AI companies have announced nothing concrete on encryption. This page found no statement on the news pages of OpenAI and Anthropic.</span>
+    <b>Status: an expected theoretical result, and no published attack</b>
+    <span>On 30 November 2026 at 06:30 UTC, no lab has published or confirmed a faster way to break a cryptosystem that is in use. The computer scientist Scott Aaronson is the first named source of the rumour. He wrote on 29 November that the result he knows of is closest to an algorithm for lattice problems that is faster only in theory, and he repeats that it puts no system in use in danger. A new group of 21 cryptographers lists a statement as forthcoming and has not published it. This page found no statement on the news pages of OpenAI and Anthropic.</span>
   </div>
   <details class="changes">
     <summary><span>What changed on this page</span></summary>
     <ol>
+      <li><time>30 Nov 2026</time><span>The trail now leads to lattice problems. The new section 02 covers a workshop at MIT, a review group of 21 cryptographers and Aaronson&rsquo;s comment of 29 November. The figure in section 05 now starts with lattices, and the other sections follow the new state. The page now has questions for learning.</span></li>
       <li><time>28 Nov 2026</time><span>First version.</span></li>
     </ol>
   </details>
   <div class="short">
-    <div><h3>The rumour</h3><span>On 24 November, Scott Aaronson wrote that he had heard many rumours of a fast factoring algorithm at the labs, and that he did not know how far to believe them. He later added that the part he is sure of is much smaller.</span></div>
-    <div><h3>The public record</h3><span>Papers of the same week prove new running times for factoring. At real key sizes, all of them are slower than the method known since the 1990s. The largest RSA number factored in public has 896 bits. A 2048-bit key needs about 35 billion times more work.</span></div>
-    <div><h3>What would break</h3><span>A fast factoring algorithm breaks RSA and nothing else directly. Over 65% of the human traffic to Cloudflare already uses a key exchange that does not depend on factoring. The signatures in certificates and software updates have no replacement in wide use.</span></div>
+    <div><h3>The rumour</h3><span>On 24 November, Scott Aaronson wrote that he had heard many rumours of a fast factoring algorithm at the labs, and that he did not know how far to believe them. On 29 November he wrote that the result he knows of is closest to an algorithm for lattice problems that is faster only in theory.</span></div>
+    <div><h3>The public record</h3><span>A workshop at MIT listed a panel with the title &ldquo;Understanding the Anthropic results&rdquo;, and a new group of 21 cryptographers lists a statement as forthcoming. Nobody has published what the results are. The papers on factoring of the week of 24 November are slower at real key sizes than the method known since the 1990s.</span></div>
+    <div><h3>What would break</h3><span>A fast factoring algorithm breaks RSA and nothing else directly. A fast lattice algorithm breaks the new standards where they work alone. Over 65% of the human traffic to Cloudflare uses a key exchange that combines a lattice scheme with an older scheme, and it holds while one of the two holds. The signatures in certificates and software updates have no replacement in wide use.</span></div>
   </div>
 </header>
 
 <section>
   <span class="num">01</span>
   <h2>What Aaronson wrote, in order</h2>
-  <p><a href="https://scottaaronson.blog/">Scott Aaronson</a> is a computer scientist at the University of Texas at Austin. His field is the theory of computation, and his blog is a meeting place for it. Every news report on the rumour that this page found goes back to him.</p>
+  <p><a href="https://scottaaronson.blog/">Scott Aaronson</a> is a computer scientist at the University of Texas at Austin. His field is the theory of computation, and his blog is a meeting place for it. Every news report on the rumour that this page found goes back to him. The rumour itself is older. Alex Thorn, a researcher at the company Galaxy Digital, <a href="https://x.com/intangiblecoins/status/2126856274004353453">writes</a> that it went around on the network X for days before Aaronson said anything. SiliconANGLE reports that Thorn traced it to a post of 15 November, which claimed without evidence that a lab had broken the signature scheme ECDSA.</p>
   <ol class="steps">
     <li><time>23 Nov</time><span>Anthropic and OpenAI each publish a proof of <a class="term" href="#t-vpvnp">VP&nbsp;&ne;&nbsp;VNP</a>, a conjecture from the late 1970s about the limits of computation. Each proof comes with a file for the proof checker <a class="term" href="#t-lean">Lean</a>.</span></li>
     <li><time>24 Nov</time><span>Under his post on these proofs, a reader asks whether factoring is easy and whether a lab knows it. Aaronson answers that he has heard many rumours of this for one or both labs, and that he does not know how far to believe them. He is almost certain only that the labs hold important results on cryptography. He adds that the details may have changed on the way from mouth to mouth.</span></li>
@@ -63,17 +67,48 @@
     <li><time>25 Nov</time><span>In a new post he repeats that he is almost certain, from several sources, that the labs hold &ldquo;one or more bombshells&rdquo; in cryptography. He writes that he is much less sure what they are, and that he does not want to spread rumours that nobody has checked.</span></li>
     <li><time>26 Nov</time><span><a href="https://www.nature.com/articles/d41586-026-03875-6">Nature</a> reports on the rumours and states that they could not be confirmed.</span></li>
     <li><time>by 27 Nov</time><span>Aaronson adds a note to his comment of 24 November: people should stop citing him as a witness for a fast factoring algorithm, because the parts he is sure of &ldquo;fall well short of Factoring in P&rdquo;. P is the class of problems with a polynomial-time algorithm.</span></li>
-    <li><time>27 Nov</time><span>In a third post, written as a satirical phone call, he says what he does know. The labs will soon release a &ldquo;major breakthrough in theoretical cryptanalysis&rdquo;, and it will not put any system in use in danger. About the rumours of more dangerous results he has no specific information.</span></li>
+    <li><time>27 Nov</time><span>In a third post, written as a satirical phone call, he says what he does know. The labs will soon release a &ldquo;major breakthrough in theoretical cryptanalysis&rdquo;, and it will not put any system in use in danger. <a class="term" href="#t-crypt">Cryptanalysis</a> is the search for attacks on cryptosystems. About the rumours of more dangerous results he has no specific information.</span></li>
     <li><time>28 Nov</time><span>The <a href="https://www.theguardian.com/technology/2026/nov/28/ai-artificial-intelligence-encryption-global-chaos">Guardian</a> quotes Aaronson: the AI companies have made no concrete announcement on encryption, and he calls the rumours well attested. In the same article, Alan Woodward of the University of Surrey says that a discovery would probably not undo encryption within days, and that hurdles remain before anyone could use it widely.</span></li>
+    <li><time>28 Nov</time><span>In a comment, Aaronson sums up his position. The labs hold a result in cryptanalysis that has no practical effect for now. He does not know how far to believe the rumours of more. He adds that hundreds of people know at least as much as he does and say nothing.</span></li>
+    <li><time>29 Nov</time><span>A reader lists four guesses for the theoretical result. <a href="https://scottaaronson.blog/?p=10387#comment-2045245">Aaronson answers</a> that the first guess is closest to what he knows: an algorithm for <a class="term" href="#t-lattice">lattice problems</a> that is <a class="term" href="#t-subexp">subexponential</a> and <a class="term" href="#t-galactic">galactic</a>. Such an algorithm belongs to a faster class and is too slow for every real input. Section 04 explains both words. He adds that he does not understand why the labs wait, when no system in use is in danger.</span></li>
   </ol>
-  <p>So the source makes two statements of different strength. He claims knowledge of a theoretical result that harms no system in use. He passes on, with open doubt, rumours of something worse. Most headlines join the two. The Guardian adds that the result could go either way: a new way to break encryption, or a proof that no shortcut exists.</p>
+  <p>So the source makes two statements of different strength. He claims knowledge of a theoretical result that harms no system in use, and since 29 November he places it at lattice problems and not at factoring. He passes on, with open doubt, rumours of something worse. Most headlines join the two. The Guardian adds that the result could go either way: a new way to break encryption, or a proof that no shortcut exists.</p>
   <p>Aaronson also says why he does not dismiss the rumours. Earlier rumours about mathematical results of the labs were correct. In the same weeks, the labs published proofs of old conjectures together with files for a proof checker, among them the <a href="../2026-11-21-riemann-hypothesis-claim/">Riemann Hypothesis</a> and the <a href="../2026-11-25-matrix-multiplication-exponent/">exponent of matrix multiplication</a>. He considers it unlikely that every cryptosystem in use survives such models without damage. This is his estimate, and no evidence of a break.</p>
-  <p>The rumours grow as they travel. A reader comment under the post of 25 November quotes a list from a social network: factoring, broken <a class="term" href="#t-ecc">elliptic curves</a>, a weakness in a <a class="term" href="#t-lattice">lattice problem</a>. Nobody gives evidence for any item on it.</p>
+  <p>The rumours grow as they travel. A reader comment under the post of 25 November quotes a list from a social network: factoring, broken <a class="term" href="#t-ecc">elliptic curves</a>, a weakness in a lattice problem. Nobody gives evidence for any item on it. On 29 November, Elon Musk <a href="https://x.com/elonmusk/status/2127095392907248028">answered</a> a post about rumours that a lab had broken 2048-bit RSA. He wrote that he had heard this from a few people. He named none of them.</p>
 </section>
 
 <section>
   <span class="num">02</span>
-  <h2>What is public on 28 November</h2>
+  <h2>The trail to lattices</h2>
+  <p>On 29 November at 19:49 UTC, the commentator <a href="https://x.com/AndrewCurran_/status/2127127873802911864">Andrew Curran</a> wrote on X that Anthropic has made a major breakthrough in theoretical cryptanalysis. He wrote that Anthropic presented the results on 17 November at a closed workshop at MIT. This page read the first 280 characters of his post and its picture, which shows the site of a new review group. It read the rest in reports. The evidence in them is public, and this page checked each piece at its origin. The times below are in UTC.</p>
+  <ol class="steps">
+    <li><time>16&ndash;17 Nov</time><span>The <a href="https://latticefrontier.org/">Lattice Frontier workshop</a> meets at CSAIL, the computer science laboratory of MIT. Its site calls it invitation-only. Most of its talks are about attacks on lattice problems, and several are about AI models: one has the title &ldquo;Probing Lattices with AI Models&rdquo;. A panel of the first day is about disclosure, and two of its members work at NIST, the US body that sets the standards for encryption.</span></li>
+    <li><time>16 Nov, 15:20</time><span>An organiser gives a panel of the second day its title: &ldquo;Understanding the Anthropic results&rdquo;. Before that, the entry said that the title would be announced. The programme names no speaker for this panel.</span></li>
+    <li><time>29 Nov, 08:29</time><span>Stephen Weis, an engineer at Anthropic, posts a link to the site of the <a class="term" href="#t-cirg">Cryptography Incident Review Group (CIRG)</a>. The site lists 21 cryptographers. It says that the group reviews advances in cryptanalysis and advises on how to disclose a break. It lists one &ldquo;Forthcoming statement&rdquo;, and the linked page says that the statement is not published yet.</span></li>
+    <li><time>29 Nov, 14:00</time><span><a href="https://x.com/Vinod_MIT/status/2127039884200468856">Vinod Vaikuntanathan</a> of MIT, a host of the workshop and a member of the group, writes about the speculation that AI labs break cryptography: &ldquo;Some are blown up, others flat out wrong.&rdquo; He does not say which claims he means.</span></li>
+    <li><time>29 Nov, 15:33</time><span>The same organiser renames the panel to &ldquo;Discussion&rdquo;. The change carries no explanation.</span></li>
+    <li><time>29 Nov, 16:25</time><span>Weis writes that the group is independent and no group of Anthropic, and that his post was no announcement.</span></li>
+  </ol>
+  <p>The post mixes facts that anyone can check with one claim that nobody has confirmed:</p>
+  <ul class="checks">
+    <li><span class="pill done">Confirmed</span>
+        <span><span>The panel carried the title &ldquo;Understanding the Anthropic results&rdquo; from 16 to 29 November.</span><span class="d">The site is built from a public repository, and its <a href="https://github.com/zkpstandard/latticefrontier/commits/main">change history</a> shows both changes with their times.</span></span></li>
+    <li><span class="pill done">Confirmed</span>
+        <span><span>The workshop and the group share most of their people. 14 of the 17 people that the programme names are among the 21 members of the group.</span><span class="d">Counted on this page from the two sites. The other three work at NIST and at Google DeepMind.</span></span></li>
+    <li><span class="pill rep">Claimed</span>
+        <span><span>Anthropic presented a major breakthrough at the workshop.</span><span class="d">No lab, no organiser and no participant has said this in public. The programme proves a title. It names no speaker and no result.</span></span></li>
+    <li><span class="pill rep">Claimed</span>
+        <span><span>An announcement will come as early as Monday, 30 November.</span><span class="d">This is Curran&rsquo;s expectation, as Cointelegraph reports it. At 06:30 UTC on that day, the statement of the group was not published, and the news and research pages of Anthropic carried no post on it.</span></span></li>
+    <li><span class="pill no">Denied</span>
+        <span><span>The review group belongs to Anthropic.</span><span class="d">Weis denies it. The site of the group says that its members serve in a personal capacity.</span></span></li>
+  </ul>
+  <p>The title of the panel allows two readings, and the public record cannot choose between them. This is an inference of this page. In the first reading, Anthropic showed a new result on lattice problems to the people who can judge it, and the group prepares its disclosure. Aaronson&rsquo;s comment of the same day supports this reading. In the second reading, the panel was about results that are public since July: Anthropic&rsquo;s attacks on HAWK, a signature scheme that rests on a lattice problem, and on a reduced version of the cipher AES. Section 03 describes them. Both readings fit a workshop on attacks on lattices with AI models.</p>
+  <p>The two readings agree on one point. Nobody in this chain claims an attack on a system in use. Curran writes, according to Cointelegraph, that the advance gives no practical attack on deployed systems yet.</p>
+</section>
+
+<section>
+  <span class="num">03</span>
+  <h2>What is public on 30 November</h2>
   <p>Several results of this autumn concern the two problems behind today&rsquo;s public-key cryptography. One is factoring. The other is the <a class="term" href="#t-dlog">discrete logarithm</a>, which protects Diffie-Hellman key exchange and elliptic-curve signatures. None of the results is an attack on a key size in use.</p>
   <div class="scroll-x"><table>
     <thead><tr><th>Result</th><th>Claimed running time</th><th>Keys in use</th></tr></thead>
@@ -84,27 +119,36 @@
       <tr><td>896-bit RSA number factored<br><small>Stephen Weis with Claude, 19 Sep</small></td><td>30 GPU-years, known method</td><td>1024 bits at risk, 2048 bits not</td></tr>
     </tbody>
   </table></div>
-  <p class="small"><math><mi>N</mi></math> is the number to factor, and <math><mi>b</mi></math> is the number of bits of the prime that defines the group. Section 03 explains the notation <span class="nw"><math><msub><mi>L</mi><mi>N</mi></msub></math>.</span></p>
+  <p class="small"><math><mi>N</mi></math> is the number to factor, and <math><mi>b</mi></math> is the number of bits of the prime that defines the group. Section 04 explains the notation <span class="nw"><math><msub><mi>L</mi><mi>N</mi></msub></math>.</span></p>
   <p><strong>The two Google papers</strong> come from <a href="https://github.com/google-research/google-research/tree/master/cogentic_research_papers">a list of papers</a> that an AI system named Cogentic wrote on top of the model Gemini 4. Neither makes factoring faster in practice. The standard method, the <a class="term" href="#t-gnfs">general number field sieve (GNFS)</a>, is fast in practice, but the proof of its running time rests on unproven assumptions about how often certain numbers have only small prime factors. The first paper proves the same kind of running time without these assumptions, and pays for it with a constant of 105 where the standard estimate has 1.923. The second paper gives a method without random numbers, with a bound far above both. The readme files say that a Lean proof exists and will follow. It is not public yet.</p>
-  <p><strong>The <a class="term" href="#t-preprint">preprint</a> from Zhejiang University</strong> gives a method for discrete logarithms that uses no random numbers, also for elliptic curves. Its abstract says that it depends on a construction that OpenAI published in October 2026, and that it follows the claimed refutations of the <a class="term" href="#t-eth">Exponential Time Hypothesis</a>. This page infers that the bound says nothing about a 256-bit curve. Take the hidden constant as 1 and base-2 logarithms, so that log log 256 = 3. The exponent is then 256 / &radic;3 &asymp; 148, above the 128 of the earlier methods, which need about <math><msup><mn>2</mn><mrow><mi>b</mi><mo>/</mo><mn>2</mn></mrow></msup></math> steps according to the abstract. The new bound would be the lower one only above 65,536 bits. The abstract gives no constant, so the real crossing point is unknown. This page read only the abstract.</p>
+  <p><strong>The <a class="term" href="#t-preprint">preprint</a> from Zhejiang University</strong> gives a method for discrete logarithms that uses no random numbers, also for elliptic curves. Its abstract says that it depends on a construction that OpenAI published in October 2026, and that it follows the claimed refutations of the <a class="term" href="#t-eth">Exponential Time Hypothesis</a>. This page infers that the bound says nothing about a 256-bit curve. Take the hidden constant as 1 and base-2 logarithms, so that log log 256 = 3. The exponent is then 256 / &radic;3 &asymp; 148, above the 128 of the earlier methods, which need about <math><msup><mn>2</mn><mrow><mi>b</mi><mo>/</mo><mn>2</mn></mrow></msup></math> steps according to the abstract. The new bound would be the lower one only above 65,536 bits. The abstract gives no constant, so the real crossing point is unknown. The abstract also states that Lean accepted all theorems of the paper, and links a site for this. This page read only the abstract and did not check the Lean files.</p>
   <p><strong>The factoring record</strong> moved twice in September 2026, from 829 to 862 and then to 896 bits. Both teams let AI agents port the GNFS software CADO-NFS to graphics processors. <a href="https://saweis.net/posts/rsa-896.html">Stephen Weis</a> of Anthropic writes that his run took 10 days on up to 2,048 GPUs and did not improve the algorithm. Eric Lu of Cognition, who set the 862-bit record, <a href="https://cognition.com/blog/factoring-rsa-260">estimates</a> that a 1024-bit key now costs about 30 million US dollars, and that a 2048-bit key is about a billion times harder than that.</p>
-  <p><strong>The lists of the two labs</strong> hold no factoring algorithm for normal computers. OpenAI&rsquo;s <a href="https://github.com/openai/math">collection of manuscripts</a> has two entries with the word factoring. One factors polynomials, and one is a circuit for a quantum computer. Anthropic&rsquo;s <a href="https://github.com/anthropics/formal-math">repository of formal proofs</a> lists four projects, none on cryptography. This page searched both on 28 November.</p>
-  <p>One earlier case shows how a lab handled such a result. In July 2026, <a href="https://www.anthropic.com/research/discovering-cryptographic-weaknesses">Anthropic published</a> an attack that a model had found on HAWK, a candidate for a future signature standard. Anthropic writes that it informed the authors in June and sent copies to the US government and industry partners before the release. No deployed system was affected. This page infers that a lab with a more serious result would again wait and coordinate first. To an outsider, that waiting looks the same as &ldquo;sitting on&rdquo; a result.</p>
+  <p><strong>The lists of the two labs</strong> hold no factoring algorithm for normal computers and no algorithm for a lattice problem of cryptography. OpenAI&rsquo;s <a href="https://github.com/openai/math">collection of manuscripts</a> has two entries on factoring. One factors polynomials, and one is a circuit for a quantum computer. Its entries with the word lattice belong to other fields, such as geometry and statistical physics, and none names a problem of cryptography. Anthropic&rsquo;s <a href="https://github.com/anthropics/formal-math">repository of formal proofs</a> lists four projects, none on cryptography. The news pages of both labs have no post on the rumour. This page searched all of them on 30 November.</p>
+  <p>One earlier case shows how a lab handled such a result. In July 2026, <a href="https://www.anthropic.com/research/discovering-cryptographic-weaknesses">Anthropic published</a> two attacks that a model had found. The first weakens HAWK, a candidate for a future signature standard that rests on a lattice problem. The second works on a version of the cipher AES with 7 of its 10 rounds. Anthropic writes that it informed the authors of HAWK in June and sent copies to the US government and industry partners before the release. No deployed system was affected. This page infers that a lab with a more serious result would again wait and coordinate first. To an outsider, that waiting looks the same as &ldquo;sitting on&rdquo; a result.</p>
 </section>
 
 <section>
-  <span class="num">03</span>
-  <h2>Why polynomial time is not yet an attack</h2>
-  <p>The rumour says &ldquo;factoring in polynomial time&rdquo;. The size of the input is the number of bits <math><mi>n</mi></math> of the key, so this means at most <math><mi>c</mi><mo>&sdot;</mo><msup><mi>n</mi><mi>k</mi></msup></math> steps. Nothing in the rumour gives the exponent <math><mi>k</mi></math> or the constant <span class="nw"><math><mi>c</mi></math>.</span></p>
+  <span class="num">04</span>
+  <h2>Why a faster class is not yet an attack</h2>
+  <p>The first rumour says &ldquo;factoring in polynomial time&rdquo;. The size of the input is the number of bits <math><mi>n</mi></math> of the key, so this means at most <math><mi>c</mi><mo>&sdot;</mo><msup><mi>n</mi><mi>k</mi></msup></math> steps. Nothing in the rumour gives the exponent <math><mi>k</mi></math> or the constant <span class="nw"><math><mi>c</mi></math>.</span></p>
   <p>Number theorists measure factoring algorithms on a scale between polynomial and exponential:</p>
   <div class="formula"><math display="block">
     <msub><mi data-term="t-lnot" tabindex="0">L</mi><mi>N</mi></msub><mo stretchy="false">[</mo><mi data-term="t-lnot" tabindex="0">&alpha;</mi><mo>,</mo><mi>c</mi><mo stretchy="false">]</mo><mo>=</mo><mi>exp</mi><mo stretchy="false">(</mo><mi>c</mi><mo>&sdot;</mo><msup><mrow><mo stretchy="false">(</mo><mi>ln</mi><mi>N</mi><mo stretchy="false">)</mo></mrow><mi>&alpha;</mi></msup><mo>&sdot;</mo><msup><mrow><mo stretchy="false">(</mo><mi>ln</mi><mi>ln</mi><mi>N</mi><mo stretchy="false">)</mo></mrow><mrow><mn>1</mn><mo>&minus;</mo><mi>&alpha;</mi></mrow></msup><mo stretchy="false">)</mo>
   </math></div>
   <p>Here <math><mi>N</mi></math> is the number to factor, and <math><mi>ln</mi><mi>N</mi></math> is about 0.69 times its number of bits. With <math><mi>&alpha;</mi><mo>=</mo><mn>1</mn></math> the formula gives <span class="nw"><math><msup><mi>N</mi><mi>c</mi></msup></math>,</span> which is exponential in the number of bits. With <math><mi>&alpha;</mi><mo>=</mo><mn>0</mn></math> it gives <span class="nw"><math><msup><mrow><mo stretchy="false">(</mo><mi>ln</mi><mi>N</mi><mo stretchy="false">)</mo></mrow><mi>c</mi></msup></math>,</span> which is polynomial. Everything between is called <a class="term" href="#t-subexp">subexponential</a>. The <a class="term" href="#t-gnfs">GNFS</a> stands at <math><mi>&alpha;</mi><mo>=</mo><mn>1</mn><mo>/</mo><mn>3</mn></math> with <span class="nw"><math><mi>c</mi><mo>&asymp;</mo><mn>1.923</mn></math>,</span> as the Google paper cites. The rumoured algorithm would stand at <span class="nw"><math><mi>&alpha;</mi><mo>=</mo><mn>0</mn></math>.</span></p>
-  <p>The chart puts the GNFS estimate next to a polynomial that you choose. The GNFS line fits the public numbers. It predicts that 896 bits cost 2.6 times the work of 862 bits. The two records took 30 and 13.5 GPU-years on different hardware, a ratio of 2.2.</p>
+  <p>The chart puts the GNFS estimate next to a polynomial that you choose. The GNFS line fits the public numbers. It predicts that 896 bits cost 2.6 times the work of 862 bits. The two records took 30 and 13.5 GPU-years on different hardware, a ratio of 2.2. For a 2,048-bit key, the line gives about <math><msup><mn>2</mn><mn>117</mn></msup></math> steps. This is about 35 billion times the work for the record of 896 bits.</p>
 
   <figure>
     <div class="fig-title">Steps to factor a key: known method and a polynomial one</div>
+    <div class="ask" id="a-poly" data-right="2">
+      <p>Before you look at the chart: a polynomial algorithm needs <math><msup><mi>n</mi><mi>k</mi></msup></math> steps for a key of <math><mi>n</mi></math> bits. Up to which exponent <math><mi>k</mi></math> is it faster than the GNFS at 2,048 bits?</p>
+      <ol>
+        <li>Up to about 4.</li>
+        <li>Up to about 10.</li>
+        <li>Up to about 117.</li>
+      </ol>
+      <p class="why">Up to about 10. The number 2,048 is <math><msup><mn>2</mn><mn>11</mn></msup></math>, so the algorithm needs <math><msup><mn>2</mn><mrow><mn>11</mn><mi>k</mi></mrow></msup></math> steps. This is below <math><msup><mn>2</mn><mn>117</mn></msup></math> only while <math><mi>k</mi></math> is below 10.6. Computed on this page.</p>
+    </div>
     <div class="ctl">
       <label for="kS"><span>Exponent of the polynomial algorithm</span> <output id="kOut"><math><msup><mi>n</mi><mn>12</mn></msup></math></output></label>
       <input type="range" id="kS" min="1" max="20" step="1" value="12">
@@ -135,38 +179,49 @@
   </ul>
   <p>An algorithm of the last kind is a <a class="term" href="#t-galactic">galactic algorithm</a>. Aaronson writes that he does not know whether a first polynomial algorithm for factoring would be one. He also writes that he would not want the security of the internet to rest on it. The security would then depend only on the hope that nobody lowers the constants. Nature adds a rule from experience: when a problem was shown to be in P, practical algorithms usually followed.</p>
   <p>The Google result shows the same gap from the other side. Its proven bound has the exponent <math><mi>&alpha;</mi><mo>=</mo><mn>1</mn><mo>/</mo><mn>3</mn></math> of the GNFS, and the best proven bound before it, of 1992, had <span class="nw"><math><mi>&alpha;</mi><mo>=</mo><mn>1</mn><mo>/</mo><mn>2</mn></math>.</span> This page put 2,048 bits into both formulas. The new bound gives <span class="nw"><math><msup><mn>2</mn><mn>6,382</mn></msup></math>,</span> and the old one gives <span class="nw"><math><msup><mn>2</mn><mn>146</mn></msup></math>.</span> The new bound is the lower one only for numbers of more than about <span class="nw">6 &times; <math><msup><mn>10</mn><mn>13</mn></msup></math>&nbsp;bits.</span> This is an illustration and no running time, because both formulas describe the limit of large numbers. It shows why &ldquo;asymptotically faster&rdquo; and &ldquo;dangerous for your key&rdquo; are different statements.</p>
+  <p>The same gap exists for lattice problems. The best known attacks on the lattice problems of <a class="term" href="#t-mlkem">ML-KEM</a>, the new standard for key exchange, need a time that grows exponentially with the dimension of the lattice. A subexponential algorithm would be the first of a faster class, like a step from <math><mi>&alpha;</mi><mo>=</mo><mn>1</mn></math> to a smaller <math><mi>&alpha;</mi></math> on the scale above. The class says nothing about one fixed dimension. The Zhejiang preprint of section 03 shows what such a result can look like: its bound is subexponential, and in the estimate of section 03 it lies above the old one at 256 bits. The word galactic adds that the constants make the algorithm useless for every input of real size.</p>
+  <p>This page infers what follows if the result is as Aaronson describes it. On the day of its release, it would change no key size of a scheme in use. It would end the assumption that these lattice problems need exponential time. What later work makes of it is open.</p>
 </section>
 
 <section>
-  <span class="num">04</span>
+  <span class="num">05</span>
   <h2>What each break would take down</h2>
-  <p>A cryptosystem is safe only while one mathematical problem stays hard. The systems in use rest on four problems. RSA rests on factoring. Classic Diffie-Hellman rests on the <a class="term" href="#t-dlog">discrete logarithm</a> in the integers modulo a prime. X25519, ECDSA and Ed25519 rest on the discrete logarithm on <a class="term" href="#t-ecc">elliptic curves</a>. The post-quantum standards <a class="term" href="#t-mlkem">ML-KEM and ML-DSA</a>, made to resist quantum computers, rest on <a class="term" href="#t-lattice">lattice problems</a>.</p>
+  <p>A cryptosystem is safe only while one mathematical problem stays hard. The systems in use rest on four problems. RSA rests on factoring. Classic Diffie-Hellman rests on the <a class="term" href="#t-dlog">discrete logarithm</a> in the integers modulo a prime. X25519, ECDSA and Ed25519 rest on the discrete logarithm on <a class="term" href="#t-ecc">elliptic curves</a>. The post-quantum standards <a class="term" href="#t-mlkem">ML-KEM and ML-DSA</a>, made to resist quantum computers, rest on <a class="term" href="#t-lattice">lattice problems</a>. A <a class="term" href="#t-hybrid">hybrid key exchange</a> runs X25519 and ML-KEM side by side and derives the session key from both results.</p>
   <p>What an attacker gains depends on the job of the broken part:</p>
   <ul class="plain">
     <li><strong>Key exchange.</strong> A break is retroactive. An attacker who recorded a session years ago can compute its key and read it. This is the &ldquo;<a class="term" href="#t-hndl">harvest now, decrypt later</a>&rdquo; attack.</li>
     <li><strong>Signature.</strong> A break works from that day on. An attacker can forge a certificate and pose as a server, or sign a false software update. Sessions of the past stay secret.</li>
   </ul>
-  <p>Choose below which problems become easy. The start position is the rumour: factoring alone.</p>
+  <p>Choose below which problems become easy. The start position takes the trail of section 02 further than any source does: it assumes a practical attack on lattice problems, and on nothing else.</p>
 
   <figure>
     <div class="fig-title">Which parts hold when a problem becomes easy</div>
+    <div class="ask" id="a-hybrid" data-right="1">
+      <p>Before you look at the list: assume a practical attack on lattice problems, and on nothing else. What happens to a recorded session that used the hybrid key exchange?</p>
+      <ol>
+        <li>It stays secret, because the attacker still needs the X25519 half.</li>
+        <li>It can be read, because ML-KEM is the half that protects the key.</li>
+        <li>It stays secret only if it is older than the attack.</li>
+      </ol>
+      <p class="why">It stays secret. The session key is derived from both results, so the attacker must also break X25519, which rests on elliptic curves.</p>
+    </div>
     <div class="ctl">
       <span>Assume a practical attack on one or more of</span>
       <div class="seg fig-seg" role="group" aria-label="Choose the problems that become easy" id="brk">
-        <button type="button" id="bF" data-k="F" aria-pressed="true">Factoring</button>
+        <button type="button" id="bF" data-k="F" aria-pressed="false">Factoring</button>
         <button type="button" id="bD" data-k="D" aria-pressed="false">Discrete log</button>
         <button type="button" id="bE" data-k="E" aria-pressed="false">Elliptic curves</button>
-        <button type="button" id="bL" data-k="L" aria-pressed="false">Lattices</button>
+        <button type="button" id="bL" data-k="L" aria-pressed="true">Lattices</button>
       </div>
     </div>
     <ul class="checks" id="fall"></ul>
     <div class="stats">
       <div><small>Parts that hold</small><b id="rHold">7 of 8</b></div>
-      <div><small>Certificate signatures in use</small><b id="rCert">ECDSA holds</b></div>
+      <div><small>Certificate signatures in use</small><b id="rCert">RSA and ECDSA hold</b></div>
       <div><small>Hybrid key exchange</small><b id="rHyb">holds</b></div>
       <div><small>Problems assumed easy</small><b id="rEasy">1 of 4</b></div>
     </div>
-    <figcaption>In the start position, factoring alone takes down RSA and leaves seven of the eight parts. The hybrid key exchange falls only when elliptic curves and lattices both fall. Each button is an assumption, and none of them is a known attack. Which problem each scheme rests on is textbook knowledge and stands in its standard.</figcaption>
+    <figcaption>In the start position, lattice problems alone take down ML-KEM and ML-DSA where they work without a second scheme, and seven of the eight parts hold. The hybrid key exchange loses one half and holds. It falls only when elliptic curves and lattices both fall. Factoring alone, the first rumour, takes down RSA and leaves the other seven parts. Each button is an assumption, and none of them is a known attack. Which problem each scheme rests on is textbook knowledge and stands in its standard.</figcaption>
   </figure>
 
   <p>The four buttons are less independent than they look. Aaronson writes that techniques for factoring would not unlikely carry over to the discrete logarithm, and from there perhaps to elliptic curves. The best known methods for the first two problems are already close relatives.</p>
@@ -174,21 +229,21 @@
 </section>
 
 <section>
-  <span class="num">05</span>
+  <span class="num">06</span>
   <h2>How this differs from the quantum threat</h2>
-  <p>The current move to new cryptography has one known enemy. <a class="term" href="#t-shor">Shor&rsquo;s algorithm</a> factors and computes discrete logarithms in polynomial time on a large quantum computer, and no such computer exists yet. The US standards body NIST published three standards against it in 2024. In October 2026 it set the schedule in the final version of its <a href="https://csrc.nist.gov/pubs/ir/8547/final">transition report</a>. RSA, Diffie-Hellman, ECDSA and EdDSA are deprecated after 2030 and disallowed after 2035.</p>
+  <p>The current move to new cryptography has one known enemy. <a class="term" href="#t-shor">Shor&rsquo;s algorithm</a> factors and computes discrete logarithms in polynomial time on a large quantum computer, and no such computer exists yet. NIST published three standards against it in 2024. In October 2026 it set the schedule in the final version of its <a href="https://csrc.nist.gov/pubs/ir/8547/final">transition report</a>. RSA, Diffie-Hellman, ECDSA and EdDSA are deprecated after 2030 and disallowed after 2035.</p>
   <p>The work started with key exchange, because of recorded traffic. It is far along. <a href="https://blog.cloudflare.com/post-quantum-roadmap/">Cloudflare wrote</a> in April 2026 that over 65% of the human traffic to its network is encrypted in a post-quantum way. OpenSSH uses a <a class="term" href="#t-hybrid">hybrid key exchange</a> by default since version 10.0 of April 2025.</p>
   <p>Signatures come later, because they need new certificates and new trust lists in every client. <a href="https://blog.cloudflare.com/pq-ca-with-mtcs/">Cloudflare aims</a> for early 2027 to have post-quantum certificates accepted by Chrome. OpenSSH enabled a hybrid signature scheme in version 10.6 of October 2026. Steven Murdoch of University College London tells the Guardian that this move was slow before the rumour: the target was about 2032, and he expected it to be missed.</p>
   <p>This page infers two differences between a break by a normal algorithm and the quantum threat:</p>
   <ul class="plain">
     <li><strong>No machine has to be built.</strong> A practical algorithm runs on existing computers on the day someone has it. The schedule to 2035 assumes years of warning.</li>
-    <li><strong>The new schemes are not exempt.</strong> They were chosen to resist Shor&rsquo;s algorithm. Nothing proves that lattice problems resist new mathematics. The HAWK attack of July 2026 hit a lattice scheme, although Anthropic writes that it does not carry over to lattice cryptography in general.</li>
+    <li><strong>The new schemes are not exempt.</strong> They were chosen to resist Shor&rsquo;s algorithm. Nothing proves that lattice problems resist new mathematics. The HAWK attack of July 2026 hit a lattice scheme, although Anthropic writes that it does not carry over to lattice cryptography in general. The result that Aaronson describes would concern lattice problems in general, as a statement about growth and not about a real key.</li>
   </ul>
   <p>The hybrid design is the answer to the second point. It combines an elliptic-curve exchange with ML-KEM, and the session key is safe while one of the two holds. NIST describes such hybrids as a hedge against a flaw in one of the parts, and as a temporary measure.</p>
 </section>
 
 <section>
-  <span class="num">06</span>
+  <span class="num">07</span>
   <h2>Would a proof of P&nbsp;&ne;&nbsp;NP save encryption?</h2>
   <p>Aaronson expects that AI models will prove P&nbsp;&ne;&nbsp;NP before long. He answers this question in his comments, and the answer is no.</p>
   <p>Factoring is not one of the hardest problems in NP. A claimed factorization is easy to check, and a claim that a number has no small factor can be checked too. Problems with both properties are not expected to be <a class="term" href="#t-npc">NP-complete</a>. So factoring can be easy while P&nbsp;&ne;&nbsp;NP holds. This part is textbook knowledge.</p>
@@ -197,22 +252,63 @@
 </section>
 
 <section>
-  <span class="num">07</span>
+  <span class="num">08</span>
   <h2>What this means in practice</h2>
-  <p>No published result of this week is a reason to replace a key today. This is an inference of this page from sections 02 and 03, and no authority has said it in these words. The steps below are sensible with or without the rumour, and the public results of 2026 support each of them.</p>
+  <p>On 30 November, no published result is a reason to replace a key. This is an inference of this page from sections 03 and 04, and no authority has said it in these words. The steps below are sensible with or without the rumour, and the public results of 2026 support each of them.</p>
   <ul class="plain">
     <li><strong>Remove 1024-bit RSA.</strong> This is no rumour. Two teams factored numbers of 862 and 896 bits in September 2026, and one of them estimates about 30 million US dollars for a 1024-bit key.</li>
-    <li><strong>Switch on hybrid key exchange.</strong> It protects recorded sessions if elliptic curves fall. In OpenSSH it is the default since 10.0, and since 10.6 the server logs each client that connects without it.</li>
+    <li><strong>Switch on hybrid key exchange, and keep it hybrid.</strong> It protects recorded sessions if elliptic curves fall, and also if lattice problems fall. This page infers two things from the trail of section 02. It is a reason against ML-KEM without a second scheme. It is no reason to switch the post-quantum half off, because the hybrid is at least as strong as X25519 alone. In OpenSSH it is the default since 10.0, and since 10.6 the server logs each client that connects without it.</li>
     <li><strong>Find the long-lived signing keys.</strong> Certificates expire and can be reissued. The keys for software updates, firmware and remote login are harder to change. Cloudflare gives the same order for the quantum threat: long-lived keys first.</li>
-    <li><strong>Make the algorithm a setting.</strong> Cloudflare recommends to keep software current and to automate the issue of certificates. A system that can change its algorithm with a configuration change can react to a break. A system with a fixed algorithm needs a new release first. Alan Woodward says in the Guardian that banks and governments &ldquo;need to be agile&rdquo;.</li>
+    <li><strong>Make the algorithm a setting.</strong> Cloudflare recommends to keep software current and to automate the issue of certificates. A system that can change its algorithm with a configuration change can react to a break. A system with a fixed algorithm needs a new release first. Alan Woodward says in the Guardian that banks and governments &ldquo;need to be agile&rdquo;. Vinod Vaikuntanathan asks, in a part of his thread that SiliconANGLE quotes, to have a second and a third plan ready before the first one breaks.</li>
   </ul>
-  <p>What you cannot do is switch web certificates to post-quantum signatures now. They are not in production: Cloudflare, for one, aims for early 2027. If a practical attack on RSA and ECDSA signatures appeared before that, the web would have no ready replacement. This is the scenario that the worried comments describe, and it is the one for which no evidence exists.</p>
+  <p>What you cannot do is switch web certificates to post-quantum signatures now. They are not in production: Cloudflare, for one, aims for early 2027. If a practical attack on RSA and ECDSA signatures appeared before that, the web would have no ready replacement. This is the scenario that the worried comments describe, and it is the one for which no evidence exists. The post-quantum signature ML-DSA rests on lattice problems. In the figure of section 05, <a class="term" href="#t-mlkem">SLH-DSA</a> is the one signature standard that none of the four breaks touches, because it rests only on hash functions.</p>
 </section>
 
 <section>
-  <span class="num">08</span>
+  <span class="num">09</span>
+  <h2>Test yourself</h2>
+  <div class="study">
+    <details class="q" id="q-two">
+      <summary>Aaronson makes two statements of different strength. Which are they, and why does the difference matter?</summary>
+      <p>He says that he knows of a theoretical result in cryptanalysis that puts no system in use in danger. Since 29 November he places it closest to an algorithm for lattice problems that is faster only in theory. Apart from this, he passes on rumours of worse breaks and says that he has no specific information on them. A headline that joins the two turns a rumour into the statement of a witness.</p>
+    </details>
+    <details class="q" id="q-title">
+      <summary>What does the change history of the workshop site prove, and what does it leave open?</summary>
+      <p>It proves that a panel of 17 November had the title &ldquo;Understanding the Anthropic results&rdquo; from 16 to 29 November, and that an organiser then renamed it. It names no speaker and no result. So it leaves open whether the panel was about a new result or about the attacks that Anthropic published in July.</p>
+    </details>
+    <details class="q" id="q-class">
+      <summary>Why can an algorithm of a faster class be useless against a real key?</summary>
+      <p>The class describes the growth for large inputs and says nothing about one fixed size. At a fixed size, the exponent and the constant decide. A polynomial algorithm with exponent 12 needs more steps for a 2,048-bit key than the GNFS, and a constant of <math><msup><mn>2</mn><mn>100</mn></msup></math> makes every algorithm impossible to run. Both values are computed on this page.</p>
+    </details>
+    <details class="q" id="q-hybrid">
+      <summary>Assume a practical attack on lattice problems, and on nothing else. Which parts of an encrypted connection fall, and which hold?</summary>
+      <p>ML-KEM and ML-DSA fall where they work alone. The hybrid key exchange holds, because its session key also depends on X25519. RSA and ECDSA certificates hold, because they rest on factoring and on elliptic curves. This is the result of the figure in section 05. No source reports such an attack.</p>
+    </details>
+    <details class="q" id="q-source">
+      <summary>Open the <a href="https://latticefrontier.org/">programme of the Lattice Frontier workshop</a> and find the panel of Monday at 17:00. Which organisation do two of its members work for?</summary>
+      <p>NIST, the US body that sets the standards for encryption. The two are Ray Perlner and Yi-Kai Liu. The panel has the title &ldquo;Public Perception and Responsible (Non)Disclosure&rdquo;.</p>
+    </details>
+    <div class="ask" id="a-false" data-right="3">
+      <p>One of these statements is false. Which one?</p>
+      <ol>
+        <li>Aaronson says that the result he knows of puts no system in use in danger.</li>
+        <li>A hybrid key exchange holds while one of its two problems stays hard.</li>
+        <li>The site of the MIT workshop shows that Anthropic presented a new attack on lattices.</li>
+      </ol>
+      <p class="why">The third statement is false. The site shows the title of a panel and names no speaker and no result. That Anthropic presented a breakthrough there is the claim of one post on X, and nobody has confirmed it (section 02).</p>
+    </div>
+    <div class="debate">
+      <p>A position to argue against: <q>The AI labs have broken the encryption of the internet and keep it secret.</q></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="num">10</span>
   <h2>Terms</h2>
   <dl class="gloss">
+    <div id="t-cirg"><dt>CIRG (Cryptography Incident Review Group)</dt><dd>A group of 21 cryptographers that became public on 29 November 2026. Its site says that it reviews advances in cryptanalysis and advises on how to disclose a break. Its members serve in a personal capacity. <a href="https://cirg.org/">cirg.org</a></dd></div>
+    <div id="t-crypt"><dt>Cryptanalysis</dt><dd>The search for attacks on cryptosystems. A theoretical result of this field lowers the proven or estimated cost of an attack. It need not reach a key size that is in use.</dd></div>
     <div id="t-dlog"><dt>Discrete logarithm</dt><dd>Given <math><mi>g</mi></math> and <math><msup><mi>g</mi><mi>x</mi></msup></math> in a finite group, find <span class="nw"><math><mi>x</mi></math>.</span> Computing the power is fast, and no fast method is known for the way back. Diffie-Hellman key exchange rests on it. <a href="https://en.wikipedia.org/wiki/Discrete_logarithm">Wikipedia: Discrete logarithm</a></dd></div>
     <div id="t-ecc"><dt>Elliptic curve</dt><dd>A set of points with an addition rule, used as the group for a discrete logarithm. The methods in practical use need about <math><msup><mn>2</mn><mrow><mi>b</mi><mo>/</mo><mn>2</mn></mrow></msup></math> steps for a curve of <math><mi>b</mi></math> bits, so 256-bit keys are enough. X25519, ECDSA and Ed25519 use such curves. <a href="https://en.wikipedia.org/wiki/Elliptic-curve_cryptography">Wikipedia: Elliptic-curve cryptography</a></dd></div>
     <div id="t-eth"><dt>ETH (Exponential Time Hypothesis)</dt><dd>The conjecture that the logic puzzle 3-SAT with <math><mi>n</mi></math> variables needs <math><msup><mn>2</mn><mrow><mi>c</mi><mi>n</mi></mrow></msup></math> steps for some fixed <span class="nw"><math><mi>c</mi><mo>&gt;</mo><mn>0</mn></math>.</span> Papers of OpenAI and Anthropic of autumn 2026 claim to refute it. <a href="https://en.wikipedia.org/wiki/Exponential_time_hypothesis">Wikipedia: Exponential time hypothesis</a></dd></div>
@@ -221,7 +317,7 @@
     <div id="t-hndl"><dt>Harvest now, decrypt later</dt><dd>An attacker stores encrypted traffic today and decrypts it when the key exchange can be broken. It works against every recorded session whose key exchange falls later.</dd></div>
     <div id="t-hybrid"><dt>Hybrid key exchange</dt><dd>Two key exchanges run side by side, one classic and one post-quantum, and the session key is derived from both results. An attacker must break both. X25519MLKEM768 in TLS and mlkem768x25519-sha256 in SSH are of this kind.</dd></div>
     <div id="t-lnot"><dt><math><msub><mi>L</mi><mi>N</mi></msub><mo stretchy="false">[</mo><mi>&alpha;</mi><mo>,</mo><mi>c</mi><mo stretchy="false">]</mo></math> (L-notation)</dt><dd>A scale for running times between polynomial <span class="nw">(<math><mi>&alpha;</mi><mo>=</mo><mn>0</mn></math>)</span> and exponential <span class="nw">(<math><mi>&alpha;</mi><mo>=</mo><mn>1</mn></math>)</span> in the number of bits of <span class="nw"><math><mi>N</mi></math>.</span> <math><mi>&alpha;</mi></math> decides the class, and <math><mi>c</mi></math> scales the exponent. <a href="https://en.wikipedia.org/wiki/L-notation">Wikipedia: L-notation</a></dd></div>
-    <div id="t-lattice"><dt>Lattice problem</dt><dd>A lattice is a regular grid of points in a space of several hundred dimensions. Finding a grid point close to a given point is believed to be hard, also for quantum computers. <a href="https://en.wikipedia.org/wiki/Lattice-based_cryptography">Wikipedia: Lattice-based cryptography</a></dd></div>
+    <div id="t-lattice"><dt>Lattice problem</dt><dd>A lattice is a regular grid of points in a space of several hundred dimensions. Finding a grid point close to a given point is believed to be hard, also for quantum computers. The best known attacks need a time that grows exponentially with the number of dimensions. <a href="https://en.wikipedia.org/wiki/Lattice-based_cryptography">Wikipedia: Lattice-based cryptography</a></dd></div>
     <div id="t-lean"><dt>Lean</dt><dd>A program that checks a mathematical proof step by step. The proof must be written in Lean&rsquo;s formal language. If Lean accepts the file, the theorem follows from the axioms, provided that the statement in the file is the intended one. <a href="https://lean-lang.org/">lean-lang.org</a></dd></div>
     <div id="t-mlkem"><dt>ML-KEM, ML-DSA, SLH-DSA</dt><dd>The three post-quantum standards that NIST published in 2024. ML-KEM is a key exchange and ML-DSA a signature, both built on lattice problems. SLH-DSA is a signature built only on hash functions. <a href="https://csrc.nist.gov/projects/post-quantum-cryptography">NIST: Post-quantum cryptography</a></dd></div>
     <div id="t-npc"><dt>NP-complete</dt><dd>The hardest problems in NP. A fast algorithm for one of them gives a fast algorithm for every problem in NP. 3-SAT and the travelling salesman problem are examples.</dd></div>
@@ -233,31 +329,41 @@
 </section>
 
 <section>
-  <span class="num">09</span>
+  <span class="num">11</span>
   <h2>How sure is this?</h2>
   <ul class="checks">
     <li><span class="pill done">Sourced</span>
-        <span><span>What Aaronson wrote and when: his three posts and his comments, read in full. The running times of the Google papers: their readme files and the introduction of the first paper. The factoring records: the announcements of the two people who set them. The NIST dates, the Cloudflare numbers and the OpenSSH versions: the documents themselves.</span><span class="d">Only from reporting: that the rumours could not be confirmed, and that practical algorithms usually followed a proof that a problem is in P (both Nature). What Aaronson, Alan Woodward and Steven Murdoch said on 28 November (the Guardian). The scaling factors of 35 billion and 2.6 come from postquantum.com, and this page computed the same values.</span></span></li>
+        <span><span>What Aaronson wrote and when: his three posts and his comments, read in full. The programme of the workshop and its two changes: the site and the change history of its repository. The review group: its site, read on 30 November. The posts of Weis, of Musk and the first post of Vaikuntanathan&rsquo;s thread: read through the embed interface of X. The running times of the Google papers: their readme files and the introduction of the first paper. The factoring records: the announcements of the two people who set them. The NIST dates, the Cloudflare numbers and the OpenSSH versions: the documents themselves.</span><span class="d">Only from reporting: that the rumours could not be confirmed, and that practical algorithms usually followed a proof that a problem is in P (both Nature). What Aaronson, Alan Woodward and Steven Murdoch said on 28 November (the Guardian). What Curran wrote after the first 280 characters of his post (Cointelegraph). The later parts of Vaikuntanathan&rsquo;s thread, and where the rumour started (SiliconANGLE). The scaling factors of 35 billion and 2.6 come from postquantum.com, and this page computed the same values.</span></span></li>
     <li><span class="pill rep">Inferred</span>
-        <span><span>All values in the chart and the three readings under it. The comparison of the bounds at 2,048 bits and the crossing at 6 &times; <math><msup><mn>10</mn><mn>13</mn></msup></math> bits. The estimate for the 256-bit curve in section 02. That a lab would coordinate before it publishes a break. The two differences from the quantum threat. That no key needs to be replaced today.</span><span class="d">From the model&rsquo;s own knowledge, without a source: which problem each scheme rests on, why factoring is not expected to be NP-complete, and the glossary.</span></span></li>
+        <span><span>All values in the chart and the three readings under it. The comparison of the bounds at 2,048 bits and the crossing at 6 &times; <math><msup><mn>10</mn><mn>13</mn></msup></math> bits. The estimate for the 256-bit curve in section 03. That a lab would coordinate before it publishes a break. The count of 14 of 17 people, the two readings of the panel title, and what a subexponential and galactic algorithm for lattices would change. The two differences from the quantum threat. That no key needs to be replaced today, and that a hybrid key exchange should stay hybrid.</span><span class="d">From the model&rsquo;s own knowledge, without a source: which problem each scheme rests on, that the best known attacks on lattice problems need exponential time, why factoring is not expected to be NP-complete, and the glossary.</span></span></li>
     <li><span class="pill prog">Uncertain</span>
-        <span><span>Whether any lab holds an algorithm that endangers a system in use. Nobody outside the labs can know this on 28 November. The only named source for the rumour says that he cannot confirm it. Whether the proofs of the Google papers and of the Zhejiang preprint are correct: none has been reviewed, and the Lean files of Google are not public.</span><span class="d">Read in part: Nature up to its login wall, the Zhejiang preprint as an abstract. The article of <a href="https://www.derstandard.at/story/3000000351471/geruechte-um-grosse-ki-entdeckung-zu-verschluesselung">Der Standard</a> showed only its first paragraph, and this page takes no fact from it. This page searched the news pages and the two repositories of the labs, and not their posts on social networks.</span></span></li>
+        <span><span>Whether any lab holds an algorithm that endangers a system in use. Nobody outside the labs can know this on 30 November. The first named source for the rumour says that he cannot confirm it. Whether the theoretical result exists as Aaronson describes it: he gives no details, and no lab has confirmed it. What &ldquo;the Anthropic results&rdquo; of the workshop are, and what the statement of the review group will say. Whether the proofs of the Google papers and of the Zhejiang preprint are correct: none has been reviewed, and the Lean files of Google are not public.</span><span class="d">Read in part: Nature up to its login wall, the Zhejiang preprint as an abstract, the posts of Curran and Thorn up to their first 280 characters. The article of <a href="https://www.derstandard.at/story/3000000351471/geruechte-um-grosse-ki-entdeckung-zu-verschluesselung">Der Standard</a> showed only its first paragraph, and this page takes no fact from it. This page searched the news pages and the two repositories of the labs. Of their staff&rsquo;s posts on social networks, it read only those that it names.</span></span></li>
   </ul>
 </section>
 
 <section>
-  <span class="num">10</span>
+  <span class="num">12</span>
   <h2>Sources</h2>
   <ul class="sources">
     <li><a href="https://scottaaronson.blog/?p=10362#comment-2044495">Scott Aaronson: comment 23 under &ldquo;I&rsquo;ve been drinking wine in my kitchen&rdquo;</a> &middot; own writing, 24 November 2026, with a note added by 27 November</li>
     <li><a href="https://scottaaronson.blog/?p=10379">Scott Aaronson: post of 25 November 2026</a> &middot; own writing, with updates of 26 November and his comments 27 and 176</li>
-    <li><a href="https://scottaaronson.blog/?p=10387">Scott Aaronson: Every call</a> &middot; own writing, 27 November 2026, with his comments 9 and 20</li>
+    <li><a href="https://scottaaronson.blog/?p=10387">Scott Aaronson: Every call</a> &middot; own writing, 27 November 2026, with his comments 9, 20, 60 and 95, the last two of 28 and 29 November</li>
+    <li><a href="https://latticefrontier.org/">Lattice Frontier: programme of the workshop of 16 and 17 November 2026</a> &middot; site of the organisers, read on 30 November 2026</li>
+    <li><a href="https://github.com/zkpstandard/latticefrontier/commits/main">zkpstandard/latticefrontier: change history of the workshop site</a> &middot; public repository, changes of 16 and 29 November 2026</li>
+    <li><a href="https://cirg.org/">Cryptography Incident Review Group</a> &middot; site of the group with the list of its members, and its <a href="https://cirg.org/statements/1/">statement page</a>, both read on 30 November 2026</li>
+    <li><a href="https://x.com/Vinod_MIT/status/2127039884200468856">Vinod Vaikuntanathan: post on X</a> &middot; own writing, 29 November 2026, first post of a thread</li>
+    <li><a href="https://x.com/sweis/status/2127076530337747130">Stephen A. Weis: post on X</a> &middot; own writing, 29 November 2026, with his <a href="https://x.com/sweis/status/2126956656768799014">first post</a> of the same day</li>
+    <li><a href="https://x.com/AndrewCurran_/status/2127127873802911864">Andrew Curran: post on X</a> &middot; commentary, 29 November 2026, first 280 characters and picture read</li>
+    <li><a href="https://x.com/elonmusk/status/2127095392907248028">Elon Musk: post on X</a> &middot; own writing, 29 November 2026</li>
+    <li><a href="https://x.com/intangiblecoins/status/2126856274004353453">Alex Thorn: post on X</a> &middot; own writing, 29 November 2026, first 280 characters read</li>
     <li><a href="https://github.com/google-research/google-research/tree/master/cogentic_research_papers">Google Research: Cogentic research papers</a> &middot; list of AI-written preprints, entries of 25 November 2026</li>
     <li><a href="https://github.com/google-research/google-research/tree/master/cogentic_research_papers/integer_factorization">Google Research: Unconditional Integer Factorization in Time L_N[1/3, O(1)]</a> &middot; AI-written preprint, 25 November 2026, readme and introduction read</li>
     <li><a href="https://github.com/google-research/google-research/tree/master/cogentic_research_papers/deterministic_factoring_l34">Google Research: Unconditional Deterministic Subexponential Integer Factoring</a> &middot; AI-written preprint, 25 November 2026, readme only</li>
-    <li><a href="https://eprint.iacr.org/2026/3020">Liu, Zhang, Ren: A Deterministic Subexponential-time Algorithm for the Discrete Logarithm Problem</a> &middot; preprint, received 24 November 2026, approved 27 November, abstract only</li>
-    <li><a href="https://github.com/openai/math/blob/main/CONTENTS.md">OpenAI: math, list of manuscripts and history</a> &middot; company repository, read on 28 November 2026</li>
-    <li><a href="https://github.com/anthropics/formal-math">Anthropic: formal-math</a> &middot; company repository, read on 28 November 2026</li>
+    <li><a href="https://eprint.iacr.org/2026/3020">Liu, Zhang, Ren: A Deterministic Subexponential-time Algorithm for the Discrete Logarithm Problem</a> &middot; preprint, received 24 November 2026, revised 28 November, abstract only</li>
+    <li><a href="https://github.com/openai/math/blob/main/CONTENTS.md">OpenAI: math, list of manuscripts and history</a> &middot; company repository, read on 30 November 2026</li>
+    <li><a href="https://github.com/anthropics/formal-math">Anthropic: formal-math</a> &middot; company repository, read on 30 November 2026</li>
+    <li><a href="https://www.anthropic.com/news">Anthropic: Newsroom</a> and <a href="https://www.anthropic.com/research">Research</a> &middot; company pages, read on 30 November 2026</li>
+    <li><a href="https://openai.com/news/">OpenAI: News</a> &middot; company page, read on 30 November 2026</li>
     <li><a href="https://saweis.net/posts/rsa-896.html">Stephen A. Weis: RSA-896</a> &middot; own announcement, September 2026</li>
     <li><a href="https://cognition.com/blog/factoring-rsa-260">Eric Lu, Cognition: Factoring RSA-260</a> &middot; own report, 9 September 2026</li>
     <li><a href="https://www.anthropic.com/research/discovering-cryptographic-weaknesses">Anthropic: Discovering cryptographic weaknesses with Claude</a> &middot; company report, 28 July 2026</li>
@@ -267,11 +373,13 @@
     <li><a href="https://www.openssh.com/releasenotes.html">OpenSSH: release notes</a> &middot; documentation, versions 10.0 of 9 April 2025 and 10.6 of 6 October 2026</li>
     <li><a href="https://www.nature.com/articles/d41586-026-03875-6">Nature: Has AI just cracked Internet encryption? Rumoured &lsquo;bombshell&rsquo; stuns scientists</a> &middot; reporting, 26 November 2026, read up to the login wall</li>
     <li><a href="https://www.theguardian.com/technology/2026/nov/28/ai-artificial-intelligence-encryption-global-chaos">The Guardian: AI labs sitting on &lsquo;bombshell&rsquo; revelations that could cause global chaos, experts warn</a> &middot; reporting, 28 November 2026</li>
+    <li><a href="https://cointelegraph.com/magazine/anthropic-lattice-breakthrough-report-but-many-rumors-wrong-hodlers-digest">Cointelegraph: Anthropic lattice breakthrough report, K-shaped crypto recovery</a> &middot; reporting, 29 November 2026</li>
+    <li><a href="https://siliconangle.com/2026/11/29/cryptography-researchers-form-new-group-amid-rising-speculation-about-ais-ability-to-break-encryption/">SiliconANGLE: Cryptography researchers form new group amid rising speculation about AI&rsquo;s ability to break encryption</a> &middot; reporting, 29 November 2026</li>
     <li><a href="https://postquantum.com/security-pqc/rsa-896-factored-claude-gpus/">postquantum.com: RSA-896 Factored With Claude, 16 Days After RSA-260</a> &middot; reporting, September 2026</li>
   </ul>
 </section>
 
-<p class="page-note">This page simplifies in three places. The cost formulas leave out lower-order terms and count abstract steps, so they compare growth and give no running times. The figure in section 04 treats the four problems as independent and each break as total. Real attacks are often partial and specific to one parameter set. The page covers the rumour about OpenAI and Anthropic and leaves out the wider debate on what AI means for mathematics. Status of the facts: 28 November 2026.</p>
+<p class="page-note">This page simplifies in three places. The cost formulas leave out lower-order terms and count abstract steps, so they compare growth and give no running times. The figure in section 05 treats the four problems as independent and each break as total. Real attacks are often partial and specific to one parameter set. The page covers the rumour about OpenAI and Anthropic and leaves out the wider debate on what AI means for mathematics. Status of the facts: 30 November 2026, 06:30 UTC.</p>
 
 </main>
 <!-- learn:footer -->
