@@ -891,7 +891,14 @@ setTimeout(function () {
         texts.forEach(function (a, i) {
           texts.slice(i + 1).forEach(function (b) {
             if (a.l < b.r - 1 && b.l < a.r - 1 && a.u < b.b - 1 && b.u < a.b - 1) warn(a.s + '|' + b.s, 'the labels "' + a.s + '" and "' + b.s + '" overlap');
+            /* two labels in one row with less than 3 px between them read as one word */
+            else if (a.u < b.b - 1 && b.u < a.b - 1 && a.l < b.r + 5 && b.l < a.r + 5) warn(a.s + '|' + b.s, 'the labels "' + a.s + '" and "' + b.s + '" touch');
           });
+        });
+        /* a label that runs over the border of the figure lies on the page margin, and a phone cuts it off */
+        var box = fig.getBoundingClientRect();
+        texts.forEach(function (a) {
+          if (a.l < box.left || a.r > box.right) warn(a.s + '|out', 'the label "' + a.s + '" crosses the edge of the figure');
         });
         /* A label with a halo (paint-order: stroke) is made to lie on a line, and a line in the colour of the grid may cross a label. */
         var open = texts.filter(function (a) { return !a.halo; });
@@ -1002,7 +1009,8 @@ def cmd_try(slug):
     or a table that is too wide,
     a question that does not show its answer,
     a number in the page source that differs from what the script writes, a line that breaks next to a formula,
-    and a chart label under a line or under another label, at the start and in each position of a control."""
+    and a chart label under a line or under another label, next to another label without a gap, or over the
+    border of its figure, at the start and in each position of a control."""
     chrome = find_chrome()
     if not chrome:
         print("Chrome or Chromium is necessary for this command, but it was not found. Set the variable CHROME to its path.", file=sys.stderr)
