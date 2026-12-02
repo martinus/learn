@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Six three-by-three grids recede into the distance, each with one lit square. The grid in front and the grid two steps back have the same square lit, and a glowing arc joins the two">
+<defs>
+<radialGradient id="nbg" cx="200" cy="100" r="230" gradientUnits="userSpaceOnUse"><stop offset="0" style="stop-color:var(--c1);stop-opacity:.20"/><stop offset=".5" style="stop-color:var(--c3);stop-opacity:.08"/><stop offset="1" style="stop-color:var(--c1);stop-opacity:0"/></radialGradient>
+<linearGradient id="nbs" x1="130" y1="40" x2="270" y2="90" gradientUnits="userSpaceOnUse"><stop offset="0" style="stop-color:var(--c2)"/><stop offset="1" style="stop-color:var(--c3)"/></linearGradient>
+<filter id="nbb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs><rect x="-60" y="-40" width="440" height="260" style="fill:url(#nbg)"/>
+<g transform="translate(43.0 45.0) scale(0.33) skewX(-16) translate(-36.0 -36.0)" style="opacity:0.24">
+<rect x="-6" y="-6" width="84" height="84" rx="7" style="fill:var(--surface);stroke:var(--c1);stroke-width:1.2;opacity:.9"/>
+<rect x="0" y="0" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+<rect x="25" y="0" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+<rect x="50" y="0" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+<rect x="0" y="25" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+<rect x="25" y="25" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+<rect x="50" y="25" width="22" height="22" rx="4" style="fill:var(--c1)"/>
+<rect x="0" y="50" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+<rect x="25" y="50" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+<rect x="50" y="50" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+</g>
+<g transform="translate(66.0 53.0) scale(0.41) skewX(-16) translate(-36.0 -36.0)" style="opacity:0.36">
+<rect x="-6" y="-6" width="84" height="84" rx="7" style="fill:var(--surface);stroke:var(--c1);stroke-width:1.2;opacity:.9"/>
+<rect x="0" y="0" width="22" height="22" rx="4" style="fill:var(--c1)"/>
+<rect x="25" y="0" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+<rect x="50" y="0" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+<rect x="0" y="25" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+<rect x="25" y="25" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+<rect x="50" y="25" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+<rect x="0" y="50" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+<rect x="25" y="50" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+<rect x="50" y="50" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+</g>
+<g transform="translate(95.0 63.0) scale(0.51) skewX(-16) translate(-36.0 -36.0)" style="opacity:0.50">
+<rect x="-6" y="-6" width="84" height="84" rx="7" style="fill:var(--surface);stroke:var(--c1);stroke-width:1.2;opacity:.9"/>
+<rect x="0" y="0" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+<rect x="25" y="0" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+<rect x="50" y="0" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+<rect x="0" y="25" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+<rect x="25" y="25" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+<rect x="50" y="25" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+<rect x="0" y="50" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+<rect x="25" y="50" width="22" height="22" rx="4" style="fill:var(--c1)"/>
+<rect x="50" y="50" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+</g>
+<g transform="translate(131.0 76.0) scale(0.64) skewX(-16) translate(-36.0 -36.0)" style="opacity:0.66">
+<rect x="-6" y="-6" width="84" height="84" rx="7" style="fill:var(--surface);stroke:var(--c1);stroke-width:1.2;opacity:.9"/>
+<rect x="0" y="0" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+<rect x="25" y="0" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+<rect x="50" y="0" width="22" height="22" rx="4" style="fill:var(--c3)"/>
+<rect x="0" y="25" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+<rect x="25" y="25" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+<rect x="50" y="25" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+<rect x="0" y="50" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+<rect x="25" y="50" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+<rect x="50" y="50" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+</g>
+<g transform="translate(176.0 92.0) scale(0.80) skewX(-16) translate(-36.0 -36.0)" style="opacity:0.80">
+<rect x="-6" y="-6" width="84" height="84" rx="7" style="fill:var(--surface);stroke:var(--c1);stroke-width:1.2;opacity:.9"/>
+<rect x="0" y="0" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+<rect x="25" y="0" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+<rect x="50" y="0" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+<rect x="0" y="25" width="22" height="22" rx="4" style="fill:var(--c1)"/>
+<rect x="25" y="25" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+<rect x="50" y="25" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+<rect x="0" y="50" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+<rect x="25" y="50" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+<rect x="50" y="50" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+</g>
+<g transform="translate(232.0 112.0) scale(1.00) skewX(-16) translate(-36.0 -36.0)" style="opacity:1.00">
+<rect x="-6" y="-6" width="84" height="84" rx="7" style="fill:var(--surface);stroke:var(--c1);stroke-width:1.2;opacity:.9"/>
+<rect x="0" y="0" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+<rect x="25" y="0" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+<rect x="50" y="0" width="22" height="22" rx="4" style="fill:var(--c3)"/>
+<rect x="0" y="25" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+<rect x="25" y="25" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+<rect x="50" y="25" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+<rect x="0" y="50" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+<rect x="25" y="50" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+<rect x="50" y="50" width="22" height="22" rx="4" style="fill:var(--c1);opacity:.14"/>
+</g>
+<path d="M264.2 74.0 Q 213.9 -2.0 151.6 51.0" style="fill:none;stroke:var(--c3);stroke-width:7;opacity:.45;filter:url(#nbb)"/>
+<path d="M264.2 74.0 Q 213.9 -2.0 151.6 51.0" style="fill:none;stroke:url(#nbs);stroke-width:2.6;stroke-linecap:round"/>
+<circle cx="151.6" cy="51.0" r="3.2" style="fill:var(--c3)"/>
+</svg>
