@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Do brain games like dual n-back keep the mind fit?</title>
+<script type="application/json" id="explainer-meta">
+{
+ "title": {"en": "Do brain games like dual n-back keep the mind fit?"},
+ "summary": {"en": "Dual n-back is a memory game that is sold as training for intelligence. Trials since 2008 show a large gain in the game and almost none in other abilities, and they show why small studies without a real control group found more. One speed exercise has a disputed result on dementia after 20 years, and the WHO guideline of 2026 rates physical activity higher than any brain game."},
+ "published": "2026-12-02",
+ "updated": "2026-12-02",
+ "languages": ["en"],
+ "tags": ["science"],
+ "model": "Claude Fable 5.2"
+}
+</script>
+<!-- learn:head -->
+<style>
+/* Styles that only this explainer uses. Shared parts are in assets/theme.css. */
+.cat{fill:var(--ink);font:500 12px var(--font-body)}
+.cat2{fill:var(--muted);font:11px var(--font-body)}
+.val{fill:var(--ink);font:500 11px var(--font-body)}
+.mk{fill:var(--ink);font:600 11px var(--font-body)}
+.halo{paint-order:stroke;stroke:var(--surface);stroke-width:4}
+.bar{fill:var(--c1)}
+.bar.hollow{fill:none;stroke:var(--c1);stroke-width:1.6}
+.whisk{fill:none;stroke:var(--ink);stroke-width:1.4}
+.whisk.hi{stroke:var(--c3);stroke-width:2}
+.d-ink{fill:var(--ink)}
+.cell{fill:none;stroke:var(--rule);stroke-width:1}
+.lit{fill:var(--c1)}
+.hold{fill:var(--band)}
+.tgt{fill:none;stroke:var(--c3);stroke-width:2}
+.f-hi{fill:var(--c3);opacity:.35}
+.l-mark{fill:none;stroke:var(--c3);stroke-width:1.5;stroke-dasharray:4 3}
+.ring{fill:var(--surface);stroke:var(--c3);stroke-width:2}
+.join{fill:none;stroke:var(--muted);stroke-width:1.4}
+.dim{opacity:.4}
+.rs{fill:var(--c1)}
+.rc{fill:var(--surface);stroke:var(--c1);stroke-width:1.6}
+.rs.hi{fill:var(--c3)}
+.rc.hi{stroke:var(--c3)}
+.sw.sol{height:10px;width:14px;border:0;background:var(--c1)}
+.sw.hol{height:10px;width:14px;border:1.6px solid var(--c1);background:none}
+.sw.hi{height:10px;width:14px;border:0;background:var(--c3)}
+.sw.tail{height:10px;width:14px;border:0;background:var(--c3);opacity:.35}
+.sw.mark{border-top:2px dashed var(--c3)}
+.sw.ringsw{height:10px;width:10px;border:2px solid var(--c3);border-radius:50%;background:none}
+.sw.dotsw{height:10px;width:10px;border:0;border-radius:50%;background:var(--c1)}
+.sw.tgtsw{height:10px;width:14px;border:2px solid var(--c3);background:none}
+.stats.s2{grid-template-columns:repeat(2,1fr)}
+.stats.s3{grid-template-columns:repeat(3,1fr)}
+@media (max-width:460px){.stats.s3{grid-template-columns:repeat(2,1fr)}}
+.fig-seg{flex-wrap:wrap;border-radius:14px;align-self:flex-start}
+.fig-seg button{padding:.62rem .8rem;font-size:.86rem}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td small{display:block;color:var(--muted)}
+</style>
+</head>
+<body>
+<!-- learn:header -->
+<main class="explainer">
+
+<header>
+  <span class="eyebrow">Psychology &middot; status of 2 December 2026</span>
+  <h1>Do brain games like dual n-back keep the mind fit?</h1>
+  <!-- learn:byline -->
+  <p class="lead">Dual n-back is a memory game. Positions and letters appear one after the other, and the player says whether the current one equals the one a few steps back. In 2008 a study reported that practice with this game raises fluid intelligence, the ability to solve problems that are new to a person. Many apps now sell this game and other brain training with a similar promise. This page shows what the trials of the 18 years since then found, which training has the best evidence, and what a training needs so that it can work.</p>
+  <div class="guess">
+    <p>Before you read on, write your guess. People practise dual n-back for some weeks and get much better at it. How much of this gain appears in a reasoning test that they did not practise? And which properties of a trial decide most whether it reports such a gain?</p>
+  </div>
+  <div class="status">
+    <b>Limit: almost no trials at the age of 40 to 65</b>
+    <span>Most trials tested students or people over 60. A Cochrane review looked for trials of at least three months with healthy people between 40 and 65 and found one (search up to March 2018). What this page says about middle age therefore comes mostly from other age groups.</span>
+  </div>
+  <div class="short">
+    <div><h3>Practice stays in the game</h3><span>A meta-analysis of 33 randomised trials found a gain of 0.62 standard deviations on n-back tasks that the players had not practised. On reasoning tests the gain was 0.16, and it lost its statistical significance when the analysis took the type of control group into account.</span></div>
+    <div><h3>One result on dementia</h3><span>In a US trial, people aged 65 or older did up to 18 sessions of a speed exercise. Over the next 20 years, 40&nbsp;% of them got a dementia diagnosis, against 49&nbsp;% of the people without training. It is one of six subgroups, and independent experts doubt that it proves an effect.</span></div>
+    <div><h3>What has better support</h3><span>The guideline of the World Health Organization (WHO) of July 2026 gives physical activity a strong recommendation against cognitive decline. Cognitive training gets a conditional one, for older adults, on evidence of low certainty. No trial shows that a game protects the thinking of a healthy person of 45.</span></div>
+  </div>
+</header>
+
+<section>
+  <span class="num">01</span>
+  <h2>What the game asks of the player</h2>
+  <p>In an n-back task, items appear one after the other. For each item the player answers one question: is it equal to the item <math><mi>n</mi></math> steps earlier? The player holds the last <math><mi>n</mi></math> items in mind and replaces the oldest one at every step. Psychologists call the store that does this <a class="term" href="#t-wm">working memory</a>: the ability to keep information for a short time and to work with it.</p>
+  <p>Dual n-back runs two such streams at once. A square lights up at one position of a grid, and at the same time a voice says a letter. The player answers for each stream separately. The training version is adaptive: when the answers are good, <math><mi>n</mi></math> goes up by one, and when they get worse, it goes down.</p>
+  <p>For a programmer, one stream is a ring buffer of size <math><mi>n</mi></math>:</p>
+<pre class="code" data-lang="cpp"><code>// C++20: one stream of n-back
+template &lt;std::size_t N&gt;
+class Stream {
+  std::array&lt;int, N&gt; last_{};
+  std::size_t seen_ = 0;
+public:
+  // true: item equals the one
+  // N steps back
+  bool step(int item) {
+    int&amp; slot = last_[seen_ % N];
+    bool match =
+        seen_ &gt;= N &amp;&amp; slot == item;
+    slot = item;  // drop the oldest
+    ++seen_;
+    return match;
+  }
+};
+// dual n-back runs two of them:
+Stream&lt;2&gt; position, letter;
+</code></pre>
+  <p>The code needs <math><mi>n</mi></math> slots per stream and no effort. A person has to do the same with attention alone, for two streams at once, and the next item arrives before the last one has settled.</p>
+
+  <figure>
+    <div class="fig-title">Ten trials of dual n-back</div>
+    <div class="ctl">
+      <label for="nS"><span>Steps back</span> <output id="nOut"><math><mi>n</mi><mo>=</mo><mn>2</mn></math></output></label>
+      <input type="range" id="nS" min="1" max="4" step="1" value="2">
+    </div>
+    <div class="legend">
+      <span><i class="sw band"></i><span>items in mind when trial 10 appears</span></span>
+      <span><i class="sw tgtsw"></i><span>trial 10 and the trial it is compared with</span></span>
+      <span><span>P: position match &middot; L: letter match</span></span>
+    </div>
+    <svg class="chart" id="cTask" role="img" aria-label="Ten trials of dual n-back in a row. Each trial shows a three by three grid with one lit square and a letter. An arc joins trial 10 to the trial n steps back, and the trials between them are shaded."></svg>
+    <div class="stats s3">
+      <div><small>Items to hold (two streams)</small><b id="rHold">4</b></div>
+      <div><small>Position matches in the ten trials</small><b id="rPos">2</b></div>
+      <div><small>Letter matches in the ten trials</small><b id="rLet">4</b></div>
+    </div>
+    <figcaption>The ten trials are the same for every position of the slider. In the start position, trial 10 repeats the position of trial 8, and its letter differs. With a larger <math><mi>n</mi></math> the player holds more items, and each item stays in mind for more steps. The page script and the compiled C++ example mark the same matches.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <span class="num">02</span>
+  <h2>Large gain in the game, small gain elsewhere</h2>
+  <p>The promise comes from <a href="https://doi.org/10.1073/pnas.0801268105">a study by Susanne Jaeggi and three colleagues</a> of 2008. They trained people on dual n-back and then gave them reasoning tests, the usual measure of <a class="term" href="#t-gf">fluid intelligence</a>. They reported a gain on these tests that grew with the amount of training.</p>
+  <p>Psychologists call such a gain <a class="term" href="#t-transfer">transfer</a>. Near transfer is a gain on tasks that resemble the practised one. Far transfer is a gain in a different ability. Nobody disputes that players get better at the game. The dispute is about far transfer.</p>
+  <p>A team around Thomas Redick repeated the test with a stricter design and published it in 2012. One group did 20 sessions of adaptive dual n-back. A second group did 20 sessions of an adaptive visual search task, so it trained as well. A third group did nothing. Several tests measured each ability. Both training groups improved at their own task. On the tests of intelligence, multitasking and working memory, the n-back group gained no more than the others.</p>
+  <p>By 2017 there were 33 <a class="term" href="#t-rct">randomised trials</a> of n-back training with healthy adults. <a href="https://link.springer.com/article/10.3758/s13423-016-1217-0">Anna Soveri and four colleagues</a> combined them in a <a class="term" href="#t-meta">meta-analysis</a>. They sorted the 203 results by the distance between the test and the game. For each kind of test they computed an <a class="term" href="#t-es">effect size</a>: the gain of the trained group minus the gain of the control group, in units of the standard deviation of the test scores.</p>
+
+  <figure>
+    <div class="fig-title">Gain after n-back training, by kind of test</div>
+    <div class="ask" id="a-step" data-right="3">
+      <p>Before you look at the chart: players gain 0.62 standard deviations on n-back tasks that they did not practise, and 0.16 on reasoning tests. Other working-memory tests, such as repeating a list of digits, lie between the two in similarity. Where does the gain on them lie?</p>
+      <ol>
+        <li>Near 0.6, because these tests use the same memory.</li>
+        <li>Near 0.4, halfway between the two.</li>
+        <li>Near 0.2, close to the reasoning tests.</li>
+      </ol>
+      <p class="why">Near 0.2: the gain on other working-memory tests is 0.24 standard deviations. Only the untrained n-back tasks stand out. All other kinds of test lie together.</p>
+    </div>
+    <div class="ctl">
+      <div class="seg fig-seg" id="gradView" role="group" aria-label="Which trials the chart shows">
+        <button type="button" aria-pressed="true">All 33 trials</button>
+        <button type="button" aria-pressed="false">With an active control group</button>
+      </div>
+    </div>
+    <div class="legend">
+      <span><i class="sw sol"></i><span>effect size, significant</span></span>
+      <span><i class="sw hol"></i><span>not significant</span></span>
+      <span><i class="sw ink"></i><span>95&nbsp;% interval</span></span>
+    </div>
+    <svg class="chart" id="cGrad" role="img" aria-label="Horizontal bars of the effect size after n-back training for four kinds of test: untrained n-back tasks, other working-memory tests, cognitive control and reasoning."></svg>
+    <figcaption>Data: Soveri et al., published in 2017, 203 effect sizes from 33 randomised trials. The axis is the effect size in standard deviations and starts at zero. The second view is the estimate of the same model for trials whose control group also trained. The paper gives no intervals for it, and it reports the effects on cognitive control (0.08) and on reasoning (0.11) as not significant there.</figcaption>
+  </figure>
+
+  <p>The authors had expected a slope: the more a test resembles the game, the larger the gain. They found a step. An effect of 0.2 means that the training explains about 1&nbsp;% of the differences between people in a test score, they write. Dual n-back gave no larger gains than single n-back, and more training sessions gave no larger gains than fewer.</p>
+  <p>Later work fits this picture. In 2022 <a href="https://doi.org/10.1038/s41562-022-01384-w">Jaeggi's own group</a> reported three randomised trials with 460 people. In two of the three, the training had no effect on a matrix reasoning test, a puzzle of patterns with one missing piece. A <a href="https://link.springer.com/article/10.3758/s13423-024-02466-8">meta-analysis of 2024</a> on cognitive training of several kinds found 1.15 standard deviations on tests that resemble the training, 0.18 on other working-memory tests and 0.007 on fluid intelligence. A trial of 2025 with up to 20 sessions of 30 minutes found no transfer at all. It was double-blind: neither the participants nor the testers knew who was in which group. Its plan was <a class="term" href="#t-prereg">preregistered</a>.</p>
+  <p>The largest trial with people in middle age is older. In 2010 <a href="https://doi.org/10.1038/nature09042">a team around Adrian Owen</a> reported an online trial with 11,430 people aged 18 to 60. Their mean age was about 40. They trained for six weeks, 24 sessions on average, and improved at every trained task. On four untrained tests they improved no more than a control group that answered knowledge questions.</p>
+</section>
+
+<section>
+  <span class="num">03</span>
+  <h2>Why the gain stays in the game</h2>
+  <p>Two explanations compete for what the player learns.</p>
+  <div class="worlds">
+    <div class="world a">
+      <span class="tag">Capacity</span>
+      <h3>Working memory grows</h3>
+      <dl>
+        <dt>Idea</dt><dd>Training enlarges the store itself, like more RAM.</dd>
+        <dt>Predicts</dt><dd>Every task that uses working memory improves, similar tasks most.</dd>
+      </dl>
+    </div>
+    <div class="world b">
+      <span class="tag">Strategy</span>
+      <h3>The player learns a method</h3>
+      <dl>
+        <dt>Idea</dt><dd>The player finds a way to group or picture the stream.</dd>
+        <dt>Predicts</dt><dd>Gains where the method applies, and nothing elsewhere.</dd>
+      </dl>
+    </div>
+  </div>
+  <p>The step in the chart of section 02 matches the second prediction. <a href="https://doi.org/10.1038/s41598-018-22396-5">Matti Laine and colleagues</a> tested the idea directly in 2018. They taught one group a way to picture the digits of an n-back task and let it practise for 30 minutes. A control group practised the same task for the same time without this instruction. The instructed group was ahead from the fourth of 20 practice blocks. It also did better on two n-back tasks with other material, letters and colours. The authors of a <a href="https://doi.org/10.1177/1747021820915107">repetition of this study in 2020</a> write that the gain of these 30 minutes equals the gain typically seen after five weeks of n-back training.</p>
+  <p class="aside">A comparison from software: the player has tuned one code path for one benchmark. The score of this benchmark rises, and other programs run no faster. The comparison stops at one point. In a brain, nobody can inspect the method and the store separately, so both hypotheses can be partly true. The authors of the 2020 study say so themselves.</p>
+  <p>The finding is old. <a href="https://doi.org/10.1177/17456916221091830">Fernand Gobet and Giovanni Sala</a> list its history in a review of 2023: experiments since 1901, and later work on education and on expertise, have had difficulty showing far transfer. Theories of expertise, they add, hold that learning is specific to its domain.</p>
+</section>
+
+<section>
+  <span class="num">04</span>
+  <h2>Why early studies found more</h2>
+  <p>If the true effect on reasoning is near zero, the positive early studies need an explanation. Three properties of a trial produce a gain that the training did not cause.</p>
+  <p><strong>A control group that does nothing.</strong> People who train for weeks expect to improve, and they try harder at the second test. In 2016 Cyrus Foroughi and colleagues measured this <a class="term" href="#t-placebo">placebo effect</a>. They recruited one group with a flyer that suggested a benefit of cognitive training and a second group with a neutral flyer. Both did the same single hour of training. The first group then scored higher on intelligence tests by an amount equal to 5 to 10 <a class="term" href="#t-iq">IQ points</a>. The second group showed no change. An <a class="term" href="#t-control">active control group</a>, which also trains and also expects a benefit, removes this effect from the comparison.</p>
+  <p><strong>Small groups.</strong> A trial compares the mean scores of two groups, and both means carry noise. A <a class="term" href="#t-sig">significance test</a> lets a result through only when the difference is large against this noise. With few people per group, only a very large difference passes. Results that pass are published more often than results that do not. Researchers call this <a class="term" href="#t-pubbias">publication bias</a>.</p>
+
+  <figure>
+    <div class="fig-title">What a significance test lets through when the true effect is zero</div>
+    <div class="ask" id="a-small" data-right="2">
+      <p>Before you look at the chart: a training has no effect at all. Trials with 15 people per group test it, and only results that pass the significance test in favour of the training are published. What is the average gain in the published trials?</p>
+      <ol>
+        <li>About 0.5 standard deviations.</li>
+        <li>About 0.9 standard deviations.</li>
+        <li>About 0.2 standard deviations.</li>
+      </ol>
+      <p class="why">About 0.9 standard deviations, computed on this page. With 15 people per group, a gain below 0.75 does not pass the test, so every published result is larger than that.</p>
+    </div>
+    <div class="ctl">
+      <label for="grpS"><span>People per group</span> <output id="grpOut">15</output></label>
+      <input type="range" id="grpS" min="10" max="100" step="5" value="15">
+    </div>
+    <div class="legend">
+      <span><i class="sw"></i><span>measured gains of all trials</span></span>
+      <span><i class="sw tail"></i><span>trials that pass the test in favour of the training</span></span>
+      <span><i class="sw mark"></i><span>their average</span></span>
+    </div>
+    <svg class="chart" id="cSel" role="img" aria-label="Distribution of the measured gain in trials of a training without effect. The right tail beyond the significance limit is shaded, and a dashed line marks the average of this tail."></svg>
+    <div class="stats s3">
+      <div><small>Smallest gain that passes</small><b id="rCrit">0.75</b></div>
+      <div><small>Average gain of the trials that pass</small><b id="rMean">0.91</b></div>
+      <div><small>Share of trials that pass</small><b id="rShare">2.5&nbsp;%</b></div>
+    </div>
+    <figcaption>Computed on this page from the t distribution, for two groups of equal size, a true effect of zero and a two-sided test at 5&nbsp;%. The horizontal axis is the measured gain in standard deviations. In the start position, with 15 people per group, the smallest gain that passes is 0.75 and the average of the gains that pass is 0.91. The share that passes is 2.5&nbsp;% for every group size, because the test fixes it.</figcaption>
+  </figure>
+
+  <p><strong>One test per ability.</strong> A single reasoning test measures reasoning and much else, for example how well a person handles this kind of puzzle. Several different tests of one ability average this out.</p>
+  <p>The trials show all three effects. <a href="https://doi.org/10.1177/1745691616635612">Monica Melby-Lerv&aring;g, Thomas Redick and Charles Hulme</a> combined 87 publications on working-memory training in 2016 and split the gains on nonverbal reasoning tests by two properties:</p>
+  <div class="scroll-x"><table>
+    <thead><tr><th>Control group</th><th class="n">Fewer than 20 per group</th><th class="n">20 or more per group</th></tr></thead>
+    <tbody>
+      <tr><td>Did nothing</td><td class="n">0.33<small>18 comparisons</small></td><td class="n">0.16<small>31 comparisons</small></td></tr>
+      <tr><td>Also trained</td><td class="n">0.26<small>25 comparisons</small></td><td class="n">0.01<small>34 comparisons</small></td></tr>
+    </tbody>
+  </table></div>
+  <p>With a training control group and at least 20 people per group, nothing is left. The five largest effects of n-back training in this analysis all came from groups of fewer than 20 people, and each used one reasoning test.</p>
+  <p>In 2015 a meta-analysis of 20 n-back studies had found an average gain of 0.24 on fluid intelligence. <a href="https://link.springer.com/article/10.3758/s13423-015-0865-9">Michael Dougherty and colleagues</a> split these studies by control group and computed a <a class="term" href="#t-bf">Bayes factor</a> for each half. The studies whose control group did nothing favour an effect by 13,241 to 1. The studies with an active control group favour no effect by 7.7 to 1.</p>
+  <p class="aside">An <a href="https://neurolifts.com/learn/brain-training/does-dual-n-back-work/">article by NeuroLifts</a>, a site that offers a dual n-back game, reviews 80 papers and comes to a kinder reading. It agrees that the gain is clearest in the game and in similar memory tasks, and that a gain in intelligence is not established. It stresses that a trial cannot rule out a benefit that it did not measure, such as focus at work. This is correct. The article supports such benefits with reports of players, and it notes itself that these reports cannot show a cause.</p>
+</section>
+
+<section>
+  <span class="num">05</span>
+  <h2>The one result on dementia</h2>
+  <p>The strongest claim for any brain training comes from a US trial with the name <a class="term" href="#t-active">ACTIVE</a>. From March 1998 to October 1999 it enrolled 2,802 people aged 65 or older and assigned them by chance to four groups: memory training, reasoning training, speed training, or no training. Each training had up to ten sessions of 60 to 75 minutes within five to six weeks. People who came to at least eight sessions were assigned by chance a second time. Some of them got <a class="term" href="#t-booster">booster sessions</a> 11 and 35 months after the start, up to four sessions of 75 minutes each time.</p>
+  <p>The speed training is a computer exercise. The player identifies an object in the centre of the screen and at the same time locates a target at the edge. The display time gets shorter as the player improves. The exercise is sold today under the name Double Decision in the program BrainHQ of the company Posit Science.</p>
+  <p>After ten years, the speed group had a 29&nbsp;% lower <a class="term" href="#t-hr">hazard</a> of <a class="term" href="#t-dementia">dementia</a> than the control group (hazard ratio 0.71, 95&nbsp;% interval 0.50 to 0.998). In February 2026, <a href="https://doi.org/10.1002/trc2.70197">Norma Coe and colleagues</a> extended this to 20 years. They linked the participants to the records of <a class="term" href="#t-medicare">Medicare</a>, the public US health insurance for people aged 65 or older, from 1999 to 2019. The records of 2,021 of the 2,802 people could be used.</p>
+
+  <figure>
+    <div class="fig-title">Dementia diagnoses over 20 years in the ACTIVE trial</div>
+    <div class="ctl">
+      <div class="seg fig-seg" id="actView" role="group" aria-label="How the chart groups the participants">
+        <button type="button" aria-pressed="true">Groups as randomised</button>
+        <button type="button" aria-pressed="false">Split by booster</button>
+      </div>
+    </div>
+    <div class="legend">
+      <span><i class="sw ink"></i><span>hazard ratio with 95&nbsp;% interval</span></span>
+      <span><i class="sw c3"></i><span>interval does not reach 1</span></span>
+    </div>
+    <svg class="chart" id="cAct" role="img" aria-label="Hazard ratios for a dementia diagnosis against the control group, with 95 percent intervals, for the training groups of the ACTIVE trial."></svg>
+    <div class="stats s2">
+      <div><small>Control group: diagnoses in 20 years</small><b id="rCtl">239 of 491 (48.7&nbsp;%)</b></div>
+      <div><small id="rSelL">Speed training, whole group</small><b id="rSel">223 of 512 (43.6&nbsp;%)</b></div>
+    </div>
+    <figcaption>Data: Coe et al., February 2026, Table 2, adjusted hazard ratios against the control group, Medicare records from 1999 to 2019. A value below 1 means fewer diagnoses than in the control group. An interval that reaches 1 is compatible with no difference. The second view covers only people who came to at least eight of the first ten sessions.</figcaption>
+  </figure>
+
+  <p>As randomised, no training differs significantly from the control group. The split shows the result of the headlines: speed training with boosters, hazard ratio 0.75. Of these 264 people, 105 got a diagnosis (39.8&nbsp;%). Speed training without boosters shows no difference (1.01).</p>
+  <p>The <a href="https://www.sciencemediacentre.org/expert-reaction-to-study-looking-at-cognitive-training-and-dementia/">Science Media Centre</a> in London collected reactions on the day of publication. Baptiste Leurent, a medical statistician at University College London, gave three objections. The comparisons that the randomisation protects show no significant difference. The booster result is one of six subgroup comparisons, without a correction for multiple tests. And the analysis was not planned in advance. Rachel Richardson of Cochrane added that the interval of the headline result reaches from a reduction of 41&nbsp;% to one of 5&nbsp;%. Susan Kohlhaas of Alzheimer's Research UK called the study encouraging and said that it does not show that brain training prevents dementia.</p>
+  <p>This page adds a calculation. Six independent tests at the 5&nbsp;% level give at least one false alarm with a probability of <math><mn>1</mn><mo>&minus;</mo><msup><mn>0.95</mn><mn>6</mn></msup><mo>=</mo><mn>0.26</mn></math>. The six tests here share one control group, so they are not independent, and the true value differs somewhat. The authors themselves name the risk of a false positive as a limit of their study.</p>
+  <p>The authors offer a reason why speed training could differ. The memory and reasoning trainings taught explicit strategies. The speed training gave none: it only became harder as the player improved, with very short display times. This is a hypothesis, and the trial did not test it. One author is a consultant and shareholder of Posit Science.</p>
+  <p>Two further facts belong here. A trial of 2025 with 92 people aged 65 or older, <a class="term" href="#t-inhance">INHANCE</a>, found that 35 hours of the speed exercises raised a brain-scan marker of the messenger substance acetylcholine in one region by 2.3&nbsp;%, and three of its authors work for Posit Science. And the guideline of the <a class="term" href="#t-who">WHO</a> of 2026 sums up the trials of cognitive training in general: a small gain in test scores (0.25 standard deviations), and little to no effect on new cases of dementia after five years (hazard ratio 1.00). A trial with 7,600 people aged 65 or older that tests the speed exercise against dementia, <a class="term" href="#t-pact">PACT</a>, is to end in January 2028 according to its registry entry.</p>
+</section>
+
+<section>
+  <span class="num">06</span>
+  <h2>Video games, new skills, exercise</h2>
+  <p>Other activities have the same dispute as n-back. For each of them, one group of researchers reports a clear average gain, and a second group finds almost nothing after stricter corrections.</p>
+
+  <figure>
+    <div class="fig-title">Two estimates for three kinds of training</div>
+    <div class="ctl">
+      <div class="seg fig-seg" id="altSel" role="group" aria-label="Which training the numbers below describe">
+        <button type="button" aria-pressed="true">Memory training</button>
+        <button type="button" aria-pressed="false">Action video games</button>
+        <button type="button" aria-pressed="false">Physical exercise</button>
+      </div>
+    </div>
+    <div class="legend">
+      <span><i class="sw dotsw"></i><span>higher estimate</span></span>
+      <span><i class="sw ringsw"></i><span>lower estimate</span></span>
+    </div>
+    <svg class="chart" id="cAlt" role="img" aria-label="For memory training, action video games and physical exercise: a higher and a lower published estimate of the effect on untrained cognitive tests, in standard deviations."></svg>
+    <div class="stats s2">
+      <div><small id="rHiL">Au et al. 2015: 20 n-back studies, effect on fluid intelligence</small><b id="rHi">0.24</b></div>
+      <div><small id="rLoL">Sala et al. 2019: adults, active controls only, corrected for publication bias</small><b id="rLo">0.00</b></div>
+    </div>
+    <figcaption>Effect sizes in standard deviations, from five meta-analyses published between 2015 and 2025. The two estimates of a row do not count the same thing: they differ in the people, in the tests and in the corrections. The chart shows how far the readings of one field lie apart. It does not rank the three kinds of training.</figcaption>
+  </figure>
+
+  <p><strong>Action video games.</strong> A meta-analysis of 2018 by Bediou and colleagues found that people who were assigned to action games gained 0.34 standard deviations more on cognitive tests than people who played other games. The authors add that published effects are about 30&nbsp;% larger than the effects of all studies. Giovanni Sala and colleagues computed &minus;0.01 for adults after their corrections. One small trial stands out: in 2013, 16 people aged 60 to 85 played a driving game with two tasks at once for 12 hours. Their cost of multitasking, the loss of accuracy in one task while a second one runs, fell from 64&nbsp;% to 16&nbsp;%, and they improved on untrained tests of attention and working memory. A group that played the two tasks one at a time did not.</p>
+  <p><strong>A demanding new skill.</strong> In the <a href="https://doi.org/10.1177/0956797613499592">Synapse Project</a>, 221 people aged 60 to 90 spent about 16 hours a week for 14 weeks in one of several groups. Those who learned quilting or digital photography improved their <a class="term" href="#t-episodic">episodic memory</a> more than those who met socially or did easy tasks at home. Processing speed and two other abilities did not change.</p>
+  <p><strong>Physical exercise.</strong> A review of 2025 pooled 133 systematic reviews, of healthy people and of patients, and found a gain of 0.42 standard deviations in general cognition. A review of 2023 looked only at randomised trials with healthy people. It found 0.22, then 0.13 after it accounted for the kind of control group and for differences at the start, and 0.05 after a correction for publication bias. Long observation supports exercise in another way. In 58 studies with 257,983 people, physically active people had a 20&nbsp;% lower risk of dementia. The <a href="https://doi.org/10.1016/S0140-6736(24)01296-0">Lancet Commission on dementia</a> notes that the link probably runs in both directions, because an illness that starts also reduces activity.</p>
+  <p><strong>Several things at once.</strong> The US trial <a class="term" href="#t-pointer">POINTER</a> gave 2,111 people aged 60 to 79 with a raised risk a programme of exercise, diet, cognitive and social activity for two years. One half got a structured version with fixed goals, the other half guided itself. Both groups improved on a combined test score. The structured group improved by 0.029 standard deviations per year more. The trial had no group without a programme. This page infers from this design that the trial cannot say how much either version adds over doing nothing.</p>
+</section>
+
+<section>
+  <span class="num">07</span>
+  <h2>What a training needs to work</h2>
+  <p>No source gives a tested list. The <a href="https://www.who.int/publications/i/item/9789240123557">WHO guideline of 2026</a> states that the evidence does not show which type, frequency, intensity and duration of cognitive training is best. The properties below are those that the trials of this page point to. The label says how strong the support is. The selection is the work of this page.</p>
+  <ul class="checks">
+    <li><span class="pill done">Supported</span>
+        <span><span>It practises the thing itself.</span><span class="d">In the two meta-analyses that compare similar and distant tests, the gain follows the similarity between practice and test: 0.62 against 0.16 in 2017, and 1.15 against 0.18 in 2024. The sure gain of a training is the trained skill.</span></span></li>
+    <li><span class="pill done">Supported</span>
+        <span><span>A trick does not solve it.</span><span class="d">Where a method raises the score, the score measures the method. One instruction of 30 minutes replaced five weeks of n-back practice (section 03).</span></span></li>
+    <li><span class="pill rep">Hypothesis</span>
+        <span><span>It is fast, adaptive and splits attention.</span><span class="d">The speed exercise of ACTIVE and the driving game of section 06 share these properties, and the driving game worked only in its version with two tasks at once. The authors of both studies name these properties as the likely reason. No trial has isolated them.</span></span></li>
+    <li><span class="pill rep">Hypothesis</span>
+        <span><span>It comes back after months.</span><span class="d">In ACTIVE only the speed group with booster sessions shows a lower rate of dementia diagnoses. Section 05 gives the doubts.</span></span></li>
+    <li><span class="pill prog">One trial</span>
+        <span><span>It is new, complex and takes many hours.</span><span class="d">The Synapse Project used about 16 hours a week for 14 weeks, with people over 60, and improved one of four abilities.</span></span></li>
+    <li><span class="pill no">Not shown</span>
+        <span><span>More sessions of the same game.</span><span class="d">In the meta-analyses of 2017 and 2024, the amount of training did not change the transfer. In the trial with 11,430 people, the number of sessions had almost no relation to the gain on untrained tests. In a survey of over 1,000 users of brain-training programs, the duration of their training, up to five years, had no relation to any test score.</span></span></li>
+  </ul>
+  <p>The second half of the answer concerns the evidence. This page derives six tests for a claim from the sections above. A claim for a game deserves trust when its trial has these properties: people are assigned by chance, the control group also trains and expects a benefit, each group has far more than 20 people, several tests measure each ability and none resembles the game, the plan was registered before the start, and a test months later shows whether the gain lasts. <a href="https://doi.org/10.1177/1529100616661983">Daniel Simons and six colleagues</a> checked in 2016 all studies that brain-training companies cited for their products. None met all the practices that the authors call essential. In January 2016 the maker of the Lumosity games agreed to pay 2 million US dollars to settle charges of the US Federal Trade Commission that its advertising had deceived consumers.</p>
+</section>
+
+<section>
+  <span class="num">08</span>
+  <h2>What this means in practice</h2>
+  <p>For a healthy person in the middle of the 40s, no game is shown to protect thinking. The <a href="https://www.cochrane.org/evidence/CD012278_computerised-cognitive-training-maintaining-cognitive-function-cognitively-healthy-people-midlife">Cochrane review for the ages 40 to 65</a> found one trial, with 6,742 people over 50 and six months of training, and rated its evidence as low. The reviewers could not tell whether such training keeps cognitive function. The online trial of section 02, with a mean age of about 40, found no transfer after six weeks.</p>
+  <p>The WHO guideline of July 2026 lists what it recommends against <a class="term" href="#t-decline">cognitive decline</a> and dementia. It rates each recommendation twice: how strong it is, and how certain the evidence is.</p>
+
+  <figure>
+    <div class="fig-title">WHO recommendations against cognitive decline and dementia, 2026</div>
+    <div class="legend">
+      <span><i class="sw sol"></i><span>strong recommendation</span></span>
+      <span><i class="sw hol"></i><span>conditional recommendation</span></span>
+      <span><i class="sw hi"></i><span>cognitive training</span></span>
+    </div>
+    <svg class="chart" id="cWho" role="img" aria-label="Thirteen WHO recommendations against cognitive decline, each placed by the certainty of its evidence from very low to high and marked as strong or conditional. Physical activity and stopping tobacco are strong. Cognitive training is conditional with low certainty."></svg>
+    <figcaption>Data: WHO, Risk reduction of cognitive decline and dementia, second edition, 15 July 2026, Table A of the executive summary. The chart shows 13 of the 17 recommendations in favour of an intervention. It leaves out those for people with mild cognitive impairment, a measurable loss of thinking ability that does not yet limit daily life, for dietary restriction with overweight and for cleaner air. For blood lipids, blood pressure and diabetes, the recommendation is to treat them. A mark that spans two columns is a range in the source. The guideline also recommends strongly against vitamin B, vitamin E, omega-3 and multivitamin supplements for this purpose, on evidence of moderate certainty.</figcaption>
+  </figure>
+
+  <p>The guideline defines its ratings. A <a class="term" href="#t-grade">conditional recommendation</a> means that the benefit probably outweighs the harm and that the choice depends on the person. The recommendation for cognitive training names older adults. The strong recommendation for physical activity applies to all adults with normal cognition.</p>
+  <p>From this, the page draws five practical points. They are inferences of this page and no medical advice.</p>
+  <ul class="plain">
+    <li><strong>Dual n-back is a game.</strong> A person who enjoys it can play it. The expected result is a better score in n-back. The price is time: the 20 sessions of 30 minutes of the 2025 trial are ten hours.</li>
+    <li><strong>The body comes first.</strong> Physical activity has the only strong recommendation that applies to every healthy adult, and it has other benefits that no game has.</li>
+    <li><strong>Some risks are checked at a doctor.</strong> The Lancet Commission of 2024 counts 14 risk factors that together account for nearly half of all dementia cases, in theory. For midlife it names the treatment of high <a class="term" href="#t-ldl">LDL cholesterol</a> and of hearing loss, among others.</li>
+    <li><strong>Demanding work counts.</strong> In a study of 107,896 people that the Commission cites, those with high cognitive stimulation at work had a lower risk of dementia ten years later (hazard ratio 0.79, interval 0.66 to 0.95). This is an observation and proves no cause. The Commission notes that work lasts far longer than any training programme.</li>
+    <li><strong>A hard new skill is a safe choice.</strong> An instrument, a language or a craft gives the skill itself, whatever else it does. The Synapse Project supports a wider gain for people over 60 only.</li>
+  </ul>
+  <p>A person who wants to try the speed exercise should know that all its evidence comes from people aged 65 or older, and that the next large result is due in 2028.</p>
+</section>
+
+<section>
+  <span class="num">09</span>
+  <h2>Test yourself</h2>
+  <div class="study">
+    <details class="q" id="q-step">
+      <summary>Why does the pattern of gains in the 33 n-back trials speak against a larger working memory?</summary>
+      <p>A larger working memory should help every task that uses it, with a slope from similar to distant tasks. The meta-analysis found a step: 0.62 standard deviations on untrained n-back tasks, and about 0.2 on all other kinds of test, including other working-memory tests. This fits a method that the player learns for the n-back task.</p>
+    </details>
+    <details class="q" id="q-small">
+      <summary>How can trials of a training without any effect report an average gain of 0.9 standard deviations?</summary>
+      <p>With 15 people per group, the significance test lets through only gains above 0.75 standard deviations. If only results that pass are published, their average is 0.91, as computed on this page. Small groups and selection together produce the gain.</p>
+    </details>
+    <details class="q" id="q-control">
+      <summary>What does an active control group remove from a comparison, and how large can it be?</summary>
+      <p>It removes the effect of expectation, because both groups train and both expect a benefit. In the experiment with two flyers, people who expected a benefit scored higher by an amount equal to 5 to 10 IQ points after one hour of training, and people without this expectation showed no change.</p>
+    </details>
+    <details class="q" id="q-active">
+      <summary>Why do experts doubt the 25&nbsp;% lower dementia rate in the ACTIVE trial?</summary>
+      <p>The three comparisons that the randomisation protects show no significant difference. The result comes from one of six subgroups, without a correction for multiple tests, in an analysis that was not planned in advance. Its interval reaches from a reduction of 41&nbsp;% to one of 5&nbsp;%.</p>
+    </details>
+    <details class="q" id="q-source">
+      <summary>Check one number at its source: open the <a href="https://link.springer.com/article/10.3758/s13423-016-1217-0">meta-analysis by Soveri and colleagues</a> and find in the abstract how many effect sizes and trials it combines.</summary>
+      <p>203 effect sizes from 33 published, randomised, controlled trials.</p>
+    </details>
+    <div class="ask" id="a-false" data-right="1">
+      <p>One of these statements is false. Which one?</p>
+      <ol>
+        <li>In the ACTIVE trial, each of the three trainings lowered the rate of dementia diagnoses significantly against the control group.</li>
+        <li>In the meta-analysis of 33 trials, dual n-back gave no larger gains than single n-back.</li>
+        <li>The WHO guideline of 2026 gives physical activity a strong recommendation and cognitive training a conditional one.</li>
+      </ol>
+      <p class="why">The statement about the ACTIVE trial is false. As randomised, none of the three trainings differed significantly from the control group. Only the subgroup with speed training and booster sessions did.</p>
+    </div>
+    <div class="debate">
+      <p>A position to argue against: <q>Dual n-back makes people smarter, and the trials that found nothing simply trained too little.</q></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="num">10</span>
+  <h2>Terms</h2>
+  <dl class="gloss">
+    <div id="t-wm"><dt>Working memory</dt><dd>The ability to keep information for a short time and to work with it, for example to hold a phone number while dialling. Tests measure how many items a person can hold and update. <a href="https://en.wikipedia.org/wiki/Working_memory">Wikipedia: Working memory</a></dd></div>
+    <div id="t-gf"><dt>Fluid intelligence</dt><dd>The ability to reason and to solve problems that are new to a person, without the help of learned knowledge. Tests use puzzles such as matrices of patterns with one missing piece. Papers write Gf. <a href="https://en.wikipedia.org/wiki/Fluid_and_crystallized_intelligence">Wikipedia: Fluid and crystallized intelligence</a></dd></div>
+    <div id="t-transfer"><dt>Transfer (near and far)</dt><dd>A gain on a task that was not practised. Near transfer goes to tasks that resemble the practised one. Far transfer goes to a different ability, such as from a memory game to reasoning.</dd></div>
+    <div id="t-meta"><dt>Meta-analysis</dt><dd>A study that combines the results of many trials on one question into one weighted average. It also tests whether the results differ by properties of the trials, such as the kind of control group.</dd></div>
+    <div id="t-es"><dt>Effect size</dt><dd>The difference between two group means in units of the standard deviation of the scores. Papers write d, g or SMD for variants of it. By a common convention, 0.2 is small, 0.5 medium and 0.8 large. On an IQ scale, 0.2 standard deviations are 3 points. <a href="https://en.wikipedia.org/wiki/Effect_size">Wikipedia: Effect size</a></dd></div>
+    <div id="t-rct"><dt>Randomised trial</dt><dd>A trial that assigns each participant to a group by chance. The groups then differ only by chance in age, ability and motivation, so a later difference between them can be attributed to the treatment. Papers write RCT, for randomised controlled trial.</dd></div>
+    <div id="t-control"><dt>Active and passive control group</dt><dd>The group that a trial compares the trained group with. A passive control group only takes the tests. An active control group also does a task for the same time, so that both groups expect a benefit.</dd></div>
+    <div id="t-placebo"><dt>Placebo effect</dt><dd>An improvement that comes from the expectation of a benefit, and not from the treatment. In a test of thinking it can come from more effort at the second test.</dd></div>
+    <div id="t-sig"><dt>Significance test</dt><dd>A test of whether a measured difference is larger than chance alone would often produce. The usual limit is 5&nbsp;%: a result passes when a difference of at least this size would occur in fewer than 5&nbsp;% of trials without a true effect. Papers write this as p&nbsp;&lt;&nbsp;0.05.</dd></div>
+    <div id="t-pubbias"><dt>Publication bias</dt><dd>The published trials are a selection: results that pass a significance test are written up and accepted more often than results that do not. The average of the published results is then too high.</dd></div>
+    <div id="t-iq"><dt>IQ points</dt><dd>The scale of intelligence tests. It is set so that the mean of the population is 100 and the standard deviation is 15. A gain of 5 to 10 points is a third to two thirds of a standard deviation.</dd></div>
+    <div id="t-bf"><dt>Bayes factor</dt><dd>A number that says how much better one hypothesis predicts the data than a second one. A factor of 7.7 to 1 for &ldquo;no effect&rdquo; means that the data are 7.7 times as probable without an effect as with one. <a href="https://en.wikipedia.org/wiki/Bayes_factor">Wikipedia: Bayes factor</a></dd></div>
+    <div id="t-prereg"><dt>Preregistered</dt><dd>The researchers recorded their hypotheses, tests and analysis in a public register before they collected data. They can then not choose the analysis that gives the best result afterwards.</dd></div>
+    <div id="t-active"><dt>ACTIVE</dt><dd>Advanced Cognitive Training for Independent and Vital Elderly: a US trial that randomised 2,802 people aged 65 or older to memory, reasoning or speed training or to no training, from 1998 on.</dd></div>
+    <div id="t-booster"><dt>Booster session</dt><dd>A repeat of a training some time after the first course. In ACTIVE: up to four sessions 11 months and again 35 months after the start.</dd></div>
+    <div id="t-dementia"><dt>Dementia</dt><dd>A loss of memory and thinking that is severe enough to limit daily life. Alzheimer's disease is its most frequent cause. The 20-year study counted diagnoses of Alzheimer's disease and related dementias in insurance records.</dd></div>
+    <div id="t-hr"><dt>Hazard and hazard ratio</dt><dd>The hazard is the rate at which an event, here a diagnosis, occurs among the people who have not had it yet. The hazard ratio divides the hazard of one group by that of a second group. A ratio of 0.75 means a rate that is 25&nbsp;% lower over the whole period. <a href="https://en.wikipedia.org/wiki/Hazard_ratio">Wikipedia: Hazard ratio</a></dd></div>
+    <div id="t-medicare"><dt>Medicare</dt><dd>The public health insurance of the United States for people aged 65 or older. Its billing records show which diagnoses doctors entered for a person.</dd></div>
+    <div id="t-inhance"><dt>INHANCE</dt><dd>Improving Neurological Health in Aging via Neuroplasticity-based Computerized Exercise: a randomised trial at McGill University in Montreal with 92 healthy people aged 65 or older, published in 2025. It measured a marker of acetylcholine with a PET brain scan before and after 35 hours of training.</dd></div>
+    <div id="t-pact"><dt>PACT</dt><dd>Preventing Alzheimer's with Cognitive Training: a US trial with 7,600 people aged 65 or older that tests whether the speed exercise lowers the rate of dementia and of its early stage. <a href="https://clinicaltrials.gov/study/NCT03848312">ClinicalTrials.gov: NCT03848312</a></dd></div>
+    <div id="t-pointer"><dt>POINTER</dt><dd>The short name of a randomised trial at five sites in the US, published in 2025. It compared two versions of a lifestyle programme over two years.</dd></div>
+    <div id="t-who"><dt>WHO</dt><dd>World Health Organization: the health agency of the United Nations. Its guidelines rate the evidence for an intervention and give recommendations to health services of all countries.</dd></div>
+    <div id="t-episodic"><dt>Episodic memory</dt><dd>The memory for events and for things that a person has learned at a certain time, for example a list of words heard ten minutes ago.</dd></div>
+    <div id="t-decline"><dt>Cognitive decline</dt><dd>The loss of memory and thinking ability over the years. A part of it is normal ageing. Dementia is the severe form that limits daily life.</dd></div>
+    <div id="t-grade"><dt>Strong and conditional recommendation, certainty of evidence</dt><dd>Ratings of the GRADE system that the WHO uses. A strong recommendation means that the benefit clearly outweighs the harm. A conditional one means that it probably does, and that the choice depends on the person and the setting. The certainty, from very low to high, says how much the true effect may differ from the estimate. <a href="https://en.wikipedia.org/wiki/GRADE_approach">Wikipedia: GRADE approach</a></dd></div>
+    <div id="t-ldl"><dt>LDL cholesterol</dt><dd>Low-density lipoprotein cholesterol: the part of the blood cholesterol that builds deposits in the walls of arteries. A blood test measures it.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <span class="num">11</span>
+  <h2>How sure is this?</h2>
+  <ul class="checks">
+    <li><span class="pill done">Sourced</span>
+        <span><span>The effect sizes of n-back training, the table by control group and group size, the Bayes factors, the numbers of the ACTIVE trial and of its critics, and the WHO recommendations come from the papers and documents themselves, read in full.</span><span class="d">The settlement of Lumosity rests on a report of the Stanford Center on Longevity, because the page of the US Federal Trade Commission refused automatic access.</span></span></li>
+    <li><span class="pill rep">Inferred</span>
+        <span><span>The chart of section 04 is computed on this page from the t distribution, and a simulation with random numbers gave the same values. The 26&nbsp;% chance of a false alarm in six tests, the statement about the POINTER trial without an untreated group, the list of properties in section 07 and the five practical points in section 08 are inferences of this page.</span><span class="d">The description of the task in section 01, the ring buffer and the benchmark comparison come from the model's own knowledge.</span></span></li>
+    <li><span class="pill prog">Uncertain</span>
+        <span><span>Researchers dispute how large the transfer of action video games and of exercise is. Section 06 shows both estimates and settles nothing. Whether speed training lowers the risk of dementia is open until a planned trial confirms it. Nothing here was tested with healthy people between 40 and 65 over years.</span><span class="d">Read only as an abstract: Jaeggi 2008, Redick 2013, Au 2015, Foroughi 2016, Simons 2016, Bediou 2018, Stojanoski 2021, Pahor 2022, Ciria 2023, Zhong 2025, Baker 2025. The Cochrane review was read as its summary and abstract. The page therefore gives no group sizes for the study of 2008. The numbers of Sala and colleagues (2019) come from the tables that Gobet and Sala reprint in 2023.</span></span></li>
+  </ul>
+</section>
+
+<section>
+  <span class="num">12</span>
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://link.springer.com/article/10.3758/s13423-016-1217-0">Soveri, Antfolk, Karlsson, Salo, Laine: Working memory training revisited: a multi-level meta-analysis of n-back training studies</a> &middot; reviewed paper, Psychonomic Bulletin &amp; Review, August 2017</li>
+    <li><a href="https://doi.org/10.1177/1745691616635612">Melby-Lerv&aring;g, Redick, Hulme: Working memory training does not improve performance on measures of intelligence or other measures of &ldquo;far transfer&rdquo;</a> &middot; reviewed paper, Perspectives on Psychological Science, July 2016, read as the author manuscript at PubMed Central</li>
+    <li><a href="https://link.springer.com/article/10.3758/s13423-015-0865-9">Dougherty, Hamovitz, Tidwell: Reevaluating the effectiveness of n-back training on transfer through the Bayesian lens</a> &middot; reviewed paper, Psychonomic Bulletin &amp; Review, February 2016</li>
+    <li><a href="https://link.springer.com/article/10.3758/s13423-024-02466-8">Rodas, Asimakopoulou, Greene: Can we enhance working memory? Bias and effectiveness in cognitive training studies</a> &middot; reviewed paper, Psychonomic Bulletin &amp; Review, February 2024</li>
+    <li><a href="https://doi.org/10.1038/nature09042">Owen and others: Putting brain training to the test</a> &middot; reviewed paper, Nature, June 2010, read as the author manuscript at Europe PMC</li>
+    <li><a href="https://doi.org/10.1038/s41598-018-22396-5">Laine, Fellman, Waris, Nyman: The early effects of external and internal strategies on working memory updating training</a> &middot; reviewed paper, Scientific Reports, March 2018</li>
+    <li><a href="https://doi.org/10.1177/1747021820915107">Forsberg, Fellman, Laine, Johnson, Logie: Strategy mediation in working memory training in younger and older adults</a> &middot; reviewed paper, Quarterly Journal of Experimental Psychology, 2020</li>
+    <li><a href="https://doi.org/10.1177/17456916221091830">Gobet, Sala: Cognitive training: a field in search of a phenomenon</a> &middot; reviewed paper, Perspectives on Psychological Science, online August 2022, issue of January 2023</li>
+    <li><a href="https://doi.org/10.1002/trc2.70197">Coe and others: Impact of cognitive training on claims-based diagnosed dementia over 20 years: evidence from the ACTIVE study</a> &middot; reviewed paper, Alzheimer's &amp; Dementia: Translational Research &amp; Clinical Interventions, 9 February 2026, data from 1999 to 2019</li>
+    <li><a href="https://doi.org/10.1016/j.trci.2017.09.002">Edwards and others: Speed of processing training results in lower risk of dementia</a> &middot; reviewed paper, November 2017, ten years of follow-up</li>
+    <li><a href="https://games.jmir.org/2025/1/e75161">Attarha and others: Results from the INHANCE randomized clinical trial</a> &middot; reviewed paper, JMIR Serious Games, October 2025, read at Europe PMC</li>
+    <li><a href="https://clinicaltrials.gov/study/NCT03848312">ClinicalTrials.gov: Preventing Alzheimer's with Cognitive Training (PACT), NCT03848312</a> &middot; trial registry, entry updated on 24 August 2026</li>
+    <li><a href="https://www.who.int/publications/i/item/9789240123557">World Health Organization: Risk reduction of cognitive decline and dementia: WHO guidelines, second edition</a> &middot; guideline, 15 July 2026</li>
+    <li><a href="https://www.who.int/publications/i/item/B09867">World Health Organization: executive summary of the same guideline</a> &middot; guideline, 2 September 2026</li>
+    <li><a href="https://doi.org/10.1016/S0140-6736(24)01296-0">Livingston and others: Dementia prevention, intervention, and care: 2024 report of the Lancet standing Commission</a> &middot; reviewed report, The Lancet, 31 July 2024, read as the <a href="https://discovery.ucl.ac.uk/id/eprint/10196488/1/Livingston_Lancet%20Commission%20accepted%20version.pdf">accepted manuscript at University College London</a></li>
+    <li><a href="https://www.cochrane.org/evidence/CD012278_computerised-cognitive-training-maintaining-cognitive-function-cognitively-healthy-people-midlife">Gates and others: Computerised cognitive training for maintaining cognitive function in cognitively healthy people in midlife</a> &middot; Cochrane review, March 2019, search up to March 2018, read as the summary and abstract</li>
+    <li><a href="https://doi.org/10.1038/nature12486">Anguera and others: Video game training enhances cognitive control in older adults</a> &middot; reviewed paper, Nature, September 2013, read as the author manuscript at Europe PMC</li>
+    <li><a href="https://doi.org/10.1177/0956797613499592">Park and others: The impact of sustained engagement on cognitive function in older adults: the Synapse Project</a> &middot; reviewed paper, Psychological Science, online November 2013, read as the author manuscript at PubMed Central</li>
+    <li><a href="https://doi.org/10.1136/bjsports-2024-108589">Singh and others: Effectiveness of exercise for improving cognition, memory and executive function</a> &middot; reviewed paper, British Journal of Sports Medicine, 2025</li>
+    <li><a href="https://doi.org/10.1038/s41562-023-01554-4">Ciria and others: An umbrella review of randomized control trials on the effects of physical exercise on cognition</a> &middot; reviewed paper, Nature Human Behaviour, March 2023, abstract only, with the <a href="https://doi.org/10.1038/s41562-026-02532-2">author correction of 2 September 2026</a></li>
+    <li><a href="https://doi.org/10.1073/pnas.0801268105">Jaeggi, Buschkuehl, Jonides, Perrig: Improving fluid intelligence with training on working memory</a> &middot; reviewed paper, PNAS, April 2008, abstract only</li>
+    <li><a href="https://doi.org/10.1037/a0029082">Redick and others: No evidence of intelligence improvement after working memory training: a randomized, placebo-controlled study</a> &middot; reviewed paper, Journal of Experimental Psychology: General, online June 2012, abstract only</li>
+    <li><a href="https://doi.org/10.3758/s13423-014-0699-x">Au and others: Improving fluid intelligence with training on working memory: a meta-analysis</a> &middot; reviewed paper, 2015, abstract only</li>
+    <li><a href="https://doi.org/10.1073/pnas.1601243113">Foroughi and others: Placebo effects in cognitive training</a> &middot; reviewed paper, PNAS, June 2016, abstract only</li>
+    <li><a href="https://doi.org/10.1038/s41562-022-01384-w">Pahor, Seitz, Jaeggi: Near transfer to an unrelated N-back task mediates the effect of N-back working memory training on matrix reasoning</a> &middot; reviewed paper, Nature Human Behaviour, June 2022, abstract only</li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/40914122/">Zhong, Chen, Hsieh, Ho: Near and far transfer effects of working memory training: a preregistered, double-blind, randomized-controlled study</a> &middot; reviewed paper, Acta Psychologica, September 2025, abstract only</li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/29172564/">Bediou, Adams, Mayer, Tipton, Green, Bavelier: Meta-analysis of action video game impact on perceptual, attentional, and cognitive skills</a> &middot; reviewed paper, Psychological Bulletin, January 2018, studies from 2000 to 2015, abstract only</li>
+    <li><a href="https://doi.org/10.1001/jama.2025.12923">Baker and others: Structured vs self-guided multidomain lifestyle interventions for global cognitive function (U.S. POINTER)</a> &middot; reviewed paper, JAMA, July 2025, abstract only</li>
+    <li><a href="https://doi.org/10.1177/1529100616661983">Simons and others: Do &ldquo;brain-training&rdquo; programs work?</a> &middot; reviewed paper, Psychological Science in the Public Interest, October 2016, abstract only</li>
+    <li><a href="https://doi.org/10.1037/xge0000773">Stojanoski and others: Brain training habits are not associated with generalized benefits to cognition</a> &middot; reviewed paper, online September 2020, abstract only</li>
+    <li><a href="https://www.sciencemediacentre.org/expert-reaction-to-study-looking-at-cognitive-training-and-dementia/">Science Media Centre: expert reaction to study looking at cognitive training and dementia</a> &middot; statements of three experts, 9 February 2026</li>
+    <li><a href="https://longevity.stanford.edu/152016-lumosity-to-pay-2m-to-settle-ftc-charges-over-brain-training-ads/">Stanford Center on Longevity: Lumosity to pay $2M to settle FTC charges over &ldquo;brain training&rdquo; ads</a> &middot; reporting, 5 January 2016</li>
+    <li><a href="https://neurolifts.com/learn/brain-training/does-dual-n-back-work/">NeuroLifts: Does dual n-back work? Evidence from 80 papers</a> &middot; article of a site that offers a dual n-back game, 26 August 2026, updated on 1 December 2026</li>
+  </ul>
+</section>
+
+<p class="page-note">This page simplifies in three places. It treats the effect sizes of different meta-analyses as comparable, although they use different tests and corrections. It describes the dual n-back task in its common form, and trials vary the details. It leaves out training for children and for people with an illness, where the evidence differs. The page gives no medical advice. Status of the facts: 2 December 2026.</p>
+
+</main>
+<!-- learn:footer -->
+<script>
+(function(){
+'use strict';
+var L=window.Learn;
+function $(id){return document.getElementById(id);}
+function f2(x){return L.sgn(x,2).replace(/^\+/,'');}
+
+/* ---------- figure 1: ten trials ---------- */
+var POS=[2,5,2,8,5,5,0,8,5,8];
+var LET=['K','T','K','T','R','T','K','T','T','K'];
+var nS=$('nS');
+function matches(seq,n){var m=[];for(var i=0;i<seq.length;i++)m.push(i>=n&&seq[i]===seq[i-n]);return m;}
+function count(a){var c=0;a.forEach(function(v){if(v)c++;});return c;}
+function drawTask(){
+  var n=+nS.value,svg=$('cTask');
+  var w0=Math.max(260,svg.getBoundingClientRect().width||640);
+  var pitch=w0/10,g=Math.min(48,Math.floor(pitch)-6),c=g/3,top=30;
+  var w=L.frame(svg,top+g+60);
+  var mp=matches(POS,n),ml=matches(LET,n);
+  function cx(i){return pitch*(i+0.5);}
+  L.mk('rect',{x:cx(9-n)-pitch/2+1,y:top-5,width:pitch*n-2,height:g+10,rx:4,'class':'hold'},svg);
+  for(var i=0;i<10;i++){
+    var x0=cx(i)-g/2;
+    for(var k=0;k<9;k++){
+      L.mk('rect',{x:x0+(k%3)*c,y:top+Math.floor(k/3)*c,width:c,height:c,'class':k===POS[i]?'lit':'cell'},svg);
+    }
+    if(i===9||i===9-n)L.mk('rect',{x:x0-2,y:top-2,width:g+4,height:g+4,rx:2,'class':'tgt'},svg);
+    L.label(svg,cx(i),top+g+17,LET[i],'cat','middle');
+    var s=(mp[i]?'P':'')+(ml[i]?'L':'');
+    if(s)L.label(svg,cx(i),top+g+34,s.split('').join(' '),'mk','middle');
+    L.label(svg,cx(i),top+g+52,String(i+1),'lbl','middle');
+  }
+  var xa=cx(9-n),xb=cx(9);
+  L.mk('path',{d:'M'+xb.toFixed(1)+' '+(top-5)+' Q '+((xa+xb)/2).toFixed(1)+' '+(top-34)+' '+xa.toFixed(1)+' '+(top-5),'class':'l-c3'},svg);
+  $('nOut').innerHTML='<math><mi>n</mi><mo>=</mo><mn>'+n+'</mn></math>';
+  $('rHold').textContent=L.fmt(2*n);
+  $('rPos').textContent=L.fmt(count(mp));
+  $('rLet').textContent=L.fmt(count(ml));
+}
+nS.addEventListener('input',drawTask);
+
+/* ---------- figure 2: gain by kind of test (Soveri et al. 2017) ---------- */
+var GRAD=[
+  {name:'N-back tasks that were not practised',all:[0.62,0.44,0.81],act:0.59,sig:true},
+  {name:'Other working-memory tests',all:[0.24,0.16,0.32],act:0.18,sig:true},
+  {name:'Cognitive control (attention, inhibition)',all:[0.16,0.05,0.27],act:0.08,sig:false},
+  {name:'Reasoning (fluid intelligence)',all:[0.16,0.08,0.24],act:0.11,sig:false}
+];
+var gradView=$('gradView'),gradMode=0;
+function drawGrad(){
+  var svg=$('cGrad'),rowH=44,top=6,bot=26;
+  var w=L.frame(svg,top+GRAD.length*rowH+bot);
+  var x0=4,x1=w-64;
+  function sx(v){return x0+v/0.9*(x1-x0);}
+  var ax=L.mk('g',{'class':'ax'},svg);
+  [0,0.2,0.4,0.6,0.8].forEach(function(v){
+    L.mk('line',{x1:sx(v),x2:sx(v),y1:top+14,y2:top+GRAD.length*rowH},ax);
+    L.mk('text',{x:sx(v),y:top+GRAD.length*rowH+16,'text-anchor':v===0?'start':'middle'},ax).textContent=v===0?'0':L.sgn(v,1).replace(/^\+/,'');
+  });
+  GRAD.forEach(function(r,i){
+    var y=top+i*rowH;
+    var v=gradMode===0?r.all[0]:r.act;
+    var hollow=gradMode===1&&!r.sig;
+    L.mk('rect',{x:sx(0),y:y+20,width:Math.max(1,sx(v)-sx(0)),height:14,'class':hollow?'bar hollow':'bar'},svg);
+    var end=sx(v);
+    if(gradMode===0){
+      L.mk('path',{d:'M'+sx(r.all[1])+' '+(y+27)+'H'+sx(r.all[2])+'M'+sx(r.all[1])+' '+(y+23)+'v8M'+sx(r.all[2])+' '+(y+23)+'v8','class':'whisk'},svg);
+      end=sx(r.all[2]);
+    }
+    L.label(svg,end+6,y+31,f2(v),'val');
+    L.label(svg,x0,y+14,r.name,'cat halo');
+  });
+}
+Array.prototype.forEach.call(gradView.querySelectorAll('button'),function(b,i){
+  b.addEventListener('click',function(){gradMode=i;L.press(gradView,b);drawGrad();});
+});
+
+/* ---------- figure 3: selection by a significance test ---------- */
+function lgamma(z){
+  var c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.1208650973866179e-2,-0.5395239384953e-5];
+  var x=z,y=z,t=x+5.5;t-=(x+0.5)*Math.log(t);
+  var s=1.000000000190015;for(var j=0;j<6;j++){y+=1;s+=c[j]/y;}
+  return -t+Math.log(2.5066282746310005*s/x);
+}
+function tpdf(t,df){return Math.exp(lgamma((df+1)/2)-lgamma(df/2))/Math.sqrt(df*Math.PI)*Math.pow(1+t*t/df,-(df+1)/2);}
+function upper(t,df){ /* P(T > t), Simpson's rule on [0, t] */
+  var st=400,h=t/st,s=tpdf(0,df)+tpdf(t,df);
+  for(var i=1;i<st;i++)s+=(i%2?4:2)*tpdf(i*h,df);
+  return 0.5-s*h/3;
+}
+function tcrit(df){var lo=0,hi=20;for(var i=0;i<60;i++){var mid=(lo+hi)/2;if(upper(mid,df)>0.025)lo=mid;else hi=mid;}return (lo+hi)/2;}
+var grpS=$('grpS');
+function drawSel(){
+  var n=+grpS.value,df=2*n-2,k=Math.sqrt(2/n),tc=tcrit(df);
+  var dcrit=tc*k,mean=k*tpdf(tc,df)*(df+tc*tc)/((df-1)*0.025);
+  var svg=$('cSel');
+  var p=L.plot(svg,{h:220,x0:-1.5,x1:1.5,y0:0,y1:3});
+  function dens(d){return tpdf(d/k,df)/k;}
+  var d='',a='M'+p.sx(dcrit).toFixed(1)+' '+p.sy(0).toFixed(1);
+  for(var i=0;i<=300;i++){var x=-1.5+i/100;d+=(i?'L':'M')+p.sx(x).toFixed(1)+' '+p.sy(dens(x)).toFixed(1);}
+  for(var j=0;j<=100;j++){var xx=dcrit+(1.5-dcrit)*j/100;a+='L'+p.sx(xx).toFixed(1)+' '+p.sy(dens(xx)).toFixed(1);}
+  a+='L'+p.sx(1.5).toFixed(1)+' '+p.sy(0).toFixed(1)+'Z';
+  L.mk('path',{d:a,'class':'f-hi'},svg);
+  L.mk('path',{d:d,'class':'l-c1'},svg);
+  L.mk('line',{x1:p.sx(mean),x2:p.sx(mean),y1:p.sy(0),y2:p.sy(1.1),'class':'l-mark'},svg);
+  L.label(svg,p.w-p.m.r,p.m.t+10,'measured gain, in standard deviations','lbl halo','end');
+  $('grpOut').textContent=L.fmt(n);
+  $('rCrit').textContent=f2(dcrit);
+  $('rMean').textContent=f2(mean);
+}
+grpS.addEventListener('input',drawSel);
+
+/* ---------- figure 4: ACTIVE after 20 years (Coe et al. 2026, Table 2) ---------- */
+var ACT=[
+  [{name:'Memory training',hr:[0.85,0.70,1.02]},
+   {name:'Speed training',hr:[0.87,0.72,1.05]},
+   {name:'Reasoning training',hr:[0.88,0.73,1.07]}],
+  [{name:'Memory, with booster',hr:[0.86,0.68,1.07]},
+   {name:'Memory, without booster',hr:[0.84,0.66,1.06]},
+   {name:'Speed, with booster',hr:[0.75,0.59,0.95]},
+   {name:'Speed, without booster',hr:[1.01,0.81,1.27]},
+   {name:'Reasoning, with booster',hr:[0.83,0.66,1.04]},
+   {name:'Reasoning, without booster',hr:[0.96,0.76,1.21]}]
+];
+var ACTSEL=[
+  {l:'Speed training, whole group',v:'223 of 512 (43.6 %)'},
+  {l:'Speed training with booster',v:'105 of 264 (39.8 %)'}
+];
+var actView=$('actView'),actMode=0;
+function drawAct(){
+  var rows=ACT[actMode],svg=$('cAct'),rowH=40,top=18,bot=26;
+  var w=L.frame(svg,top+rows.length*rowH+bot);
+  var x0=8,x1=w-8;
+  function sx(v){return x0+(v-0.5)/0.9*(x1-x0);}
+  var ax=L.mk('g',{'class':'ax'},svg);
+  [0.6,0.8,1,1.2,1.4].forEach(function(v){
+    L.mk('text',{x:sx(v),y:top+rows.length*rowH+16,'text-anchor':'middle'},ax).textContent=L.sgn(v,1).replace(/^\+/,'');
+  });
+  L.label(svg,sx(1)-5,10,'1 = same rate as the control group','lbl','end');
+  L.mk('line',{x1:sx(1),x2:sx(1),y1:2,y2:12,'class':'l-base'},svg);
+  rows.forEach(function(r,i){
+    var y=top+i*rowH,hi=r.hr[2]<1,yy=y+28;
+    L.mk('line',{x1:sx(1),x2:sx(1),y1:yy-9,y2:yy+9,'class':'l-base'},svg);
+    L.mk('path',{d:'M'+sx(r.hr[1])+' '+yy+'H'+sx(r.hr[2])+'M'+sx(r.hr[1])+' '+(yy-4)+'v8M'+sx(r.hr[2])+' '+(yy-4)+'v8','class':hi?'whisk hi':'whisk'},svg);
+    L.mk('circle',{cx:sx(r.hr[0]),cy:yy,r:4.5,'class':hi?'d-c3':'d-ink'},svg);
+    L.label(svg,x0-4,y+14,r.name,'cat');
+    L.label(svg,w-4,y+14,f2(r.hr[0])+' ('+f2(r.hr[1])+' to '+f2(r.hr[2])+')','val','end');
+  });
+  $('rSelL').textContent=ACTSEL[actMode].l;
+  $('rSel').textContent=ACTSEL[actMode].v;
+}
+Array.prototype.forEach.call(actView.querySelectorAll('button'),function(b,i){
+  b.addEventListener('click',function(){actMode=i;L.press(actView,b);drawAct();});
+});
+
+/* ---------- figure 5: two estimates for three kinds of training ---------- */
+var ALT=[
+  {name:'Memory training',hi:0.24,lo:0.00,
+   hiL:'Au et al. 2015: 20 n-back studies, effect on fluid intelligence',
+   loL:'Sala et al. 2019: adults, active controls only, corrected for publication bias'},
+  {name:'Action video games',hi:0.34,lo:-0.01,
+   hiL:'Bediou et al. 2018: action games against other games, trials up to 2015',
+   loL:'Sala et al. 2019: adults, active controls only, corrected for publication bias'},
+  {name:'Physical exercise',hi:0.42,lo:0.05,
+   hiL:'Singh et al. 2025: general cognition, healthy people and patients',
+   loL:'Ciria et al. 2023: healthy people, corrected for publication bias'}
+];
+var altSel=$('altSel'),altI=0;
+function drawAlt(){
+  var svg=$('cAlt'),rowH=42,top=4,bot=26;
+  var w=L.frame(svg,top+ALT.length*rowH+bot);
+  var x0=30,x1=w-44;
+  function sx(v){return x0+(v+0.1)/0.6*(x1-x0);}
+  var ax=L.mk('g',{'class':'ax'},svg);
+  [0,0.1,0.2,0.3,0.4,0.5].forEach(function(v){
+    L.mk('text',{x:sx(v),y:top+ALT.length*rowH+16,'text-anchor':'middle'},ax).textContent=L.sgn(v,1).replace(/^\+/,'');
+  });
+  ALT.forEach(function(r,i){
+    var y=top+i*rowH,yy=y+28;
+    var gr=L.mk('g',i===altI?{}:{'class':'dim'},svg);
+    L.mk('line',{x1:sx(0),x2:sx(0),y1:yy-9,y2:yy+9,'class':'l-base'},gr);
+    L.mk('line',{x1:sx(r.lo)+6,x2:sx(r.hi),y1:yy,y2:yy,'class':'join'},gr);
+    L.mk('circle',{cx:sx(r.lo),cy:yy,r:5,'class':'ring'},gr);
+    L.mk('circle',{cx:sx(r.hi),cy:yy,r:5.5,'class':'d-c1'},gr);
+    L.label(gr,sx(r.hi)+10,yy+4,f2(r.hi),'val');
+    L.label(gr,Math.min(sx(r.lo),sx(0))-10,yy+4,L.sgn(r.lo,2).replace(/^\+/,''),'val','end');
+    L.label(gr,x0-26,y+13,r.name,'cat');
+  });
+  var s=ALT[altI];
+  $('rHiL').textContent=s.hiL;$('rHi').textContent=f2(s.hi);
+  $('rLoL').textContent=s.loL;$('rLo').textContent=L.sgn(s.lo,2).replace(/^\+/,'');
+}
+Array.prototype.forEach.call(altSel.querySelectorAll('button'),function(b,i){
+  b.addEventListener('click',function(){altI=i;L.press(altSel,b);drawAlt();});
+});
+
+/* ---------- figure 6: WHO recommendations 2026 ---------- */
+/* certainty columns: 0 very low, 1 low, 2 moderate, 3 high */
+var WHO=[
+  {name:'Physical activity',a:2,b:2,strong:true},
+  {name:'Stopping tobacco',a:1,b:1,strong:true},
+  {name:'Several risks at once',a:2,b:3},
+  {name:'Healthy, balanced diet',a:2,b:2},
+  {name:'Less harmful drinking',a:2,b:2},
+  {name:'Less overweight in midlife',a:1,b:2},
+  {name:'Blood lipids, from midlife',a:1,b:1},
+  {name:'Hearing aids',a:1,b:1},
+  {name:'Cognitive training (older adults)',a:1,b:1,hi:true},
+  {name:'High blood pressure',a:0,b:0},
+  {name:'Diabetes',a:0,b:0},
+  {name:'Cognitive stimulation',a:0,b:0},
+  {name:'Social activity',a:0,b:0}
+];
+var COLS=['very low','low','moderate','high'];
+function drawWho(){
+  var svg=$('cWho'),rowH=24,top=42;
+  var w=L.frame(svg,top+WHO.length*rowH+6);
+  var lw=Math.min(230,Math.max(150,w*0.42)),cw=(w-lw)/4;
+  function cx(c){return lw+cw*(c+0.5);}
+  var ax=L.mk('g',{'class':'ax'},svg);
+  COLS.forEach(function(s,c){
+    L.mk('text',{x:cx(c),y:c%2?35:23,'text-anchor':'middle'},ax).textContent=s;
+    L.mk('line',{x1:lw+cw*c,x2:lw+cw*c,y1:top,y2:top+WHO.length*rowH},ax);
+  });
+  L.mk('text',{x:lw+cw*2,y:9,'text-anchor':'middle'},ax).textContent='certainty of the evidence';
+  WHO.forEach(function(r,i){
+    var y=top+i*rowH+rowH/2;
+    L.mk('line',{x1:0,x2:w,y1:top+i*rowH,y2:top+i*rowH},ax);
+    var cls=(r.strong?'rs':'rc')+(r.hi?' hi':'');
+    var xa=cx(r.a)-7,xb=cx(r.b)+7;
+    L.mk('rect',{x:xa,y:y-7,width:xb-xa,height:14,rx:7,'class':cls},svg);
+    L.label(svg,2,y+4,r.name,r.hi?'t-c3':'cat');
+  });
+}
+
+function draw(){drawTask();drawGrad();drawSel();drawAct();drawAlt();drawWho();}
+/* Learn.onChange calls draw at the start, and again when the page width changes. */
+L.onChange(draw);
+})();
+</script>
+</body>
+</html>
