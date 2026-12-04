@@ -8,7 +8,7 @@
  "title": {"en": "Is dark energy fading? The final DES result"},
  "summary": {"en": "In May 2026 the Dark Energy Survey combined all of its measurements. Together with data from other experiments, they fit a dark energy that changes over time better than a constant one, at 3.0σ. How this is measured, how small the effect is, and why 3σ is a hint and no discovery."},
  "published": "2026-11-24",
- "updated": "2026-11-29",
+ "updated": "2026-12-04",
  "languages": ["en"],
  "tags": ["science"],
  "model": "Claude Fable 5.2"
@@ -49,9 +49,6 @@
   <h1>Is dark energy fading? The final DES result</h1>
   <!-- learn:byline -->
   <p class="lead">Since 1998 astronomers know that the expansion of the universe speeds up, although gravity should slow it down. The unknown cause has the name <a class="term" href="#t-dark-energy">dark energy</a>. The <a class="term" href="#t-lcdm">standard model of cosmology</a> treats it as an energy of empty space that never changes. In May 2026 the <a href="https://www.darkenergysurvey.org/">Dark Energy Survey</a> (<a class="term" href="#t-des">DES</a>) published the analysis of all its measurements. Together with data from other experiments, a dark energy that changes over time fits better than a constant one. The strength of this evidence is 3.0<a class="term" href="#t-sigma">σ</a> (sigma, a measure from statistics), and physics asks for 5σ before it speaks of a discovery. This page explains what was measured, how small the effect is, and how much 3σ is worth.</p>
-  <div class="guess">
-    <p>Before you read on, write your guess. How large is the difference between a constant and a changing dark energy in what astronomers can measure? And how often does chance alone give a result of 3.0σ?</p>
-  </div>
   <div class="status">
     <b>Status: a hint, no discovery</b>
     <span>The <a href="https://arxiv.org/abs/2605.27221">DES paper</a> is a preprint of 26 May 2026, revised on 2 June 2026 and submitted to the journal Physical Review Letters. On 24 November 2026, arXiv listed no journal publication for it. The next larger dataset, the full five-year survey of <a class="term" href="#t-desi">DESI</a>, a second galaxy survey, is expected in 2027.</span>
@@ -59,7 +56,8 @@
   <details class="changes">
     <summary><span>What changed on this page</span></summary>
     <ol>
-      <li><time>29 Nov 2026</time><span>New parts for learning: a question for your guess on the first screen, a question before the charts of sections 01 and 04, and the new section 08 &ldquo;Test yourself&rdquo;. No fact of the page changed.</span></li>
+      <li><time>4 Dec 2026 </time><span>The page no longer asks questions during the text. The box for a guess on the first screen is gone, and each chart shows at once. All questions are now in the last section, &ldquo;Test yourself&rdquo;, which is closed until you open it. No fact of the page changed.</span></li>
+      <li><time>29 Nov 2026</time><span>New parts for learning: a question for your guess on the first screen, a question before the charts of sections 01 and 04, and the new section &ldquo;Test yourself&rdquo;. No fact of the page changed.</span></li>
       <li><time>25 Nov 2026</time><span>Terms show an explanation on hover or tap. The text links to the projects, telescopes and papers.</span></li>
       <li><time>24 Nov 2026, evening</time><span>After comments from the reader: the first screen says what dark energy is and what the three cards mean. Section 01 shows where the density rule comes from and explains its symbols and names.</span></li>
       <li><time>24 Nov 2026, later</time><span>Formulas are now set as formulas. Section 02 shows the two equations for the distance and no longer a C++ example.</span></li>
@@ -98,15 +96,6 @@
 
   <figure>
     <div class="fig-title">Density of dark energy, relative to today</div>
-    <div class="ask" id="a-density" data-right="1">
-      <p>Before you look at the chart: take a dark energy with the constant value <math><mi>w</mi><mo>=</mo><mo form="prefix">&minus;</mo><mn>0.82</mn></math>. How dense was it at redshift <math><mi>z</mi><mo>=</mo><mn>1</mn></math>, when all distances were half as large as today?</p>
-      <ol>
-        <li>About 1.45 times as dense as today</li>
-        <li>As dense as today</li>
-        <li>About 0.69 times as dense as today</li>
-      </ol>
-      <p class="why">The density rule gives <math><msup><mi>a</mi><mrow><mo form="prefix">&minus;</mo><mn>3</mn><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>w</mi><mo stretchy="false">)</mo></mrow></msup><mo>=</mo><msup><mn>0.5</mn><mrow><mo form="prefix">&minus;</mo><mn>0.54</mn></mrow></msup><mo>&asymp;</mo><mn>1.45</mn></math>. A value of <math><mi>w</mi></math> above &minus;1 means that the density falls while space grows, so it was higher in the past.</p>
-    </div>
     <div class="ctl">
       <label for="wS"><span>A dark energy with constant <math><mi>w</mi></math></span> <output id="wOut"><math><mi>w</mi><mo>=</mo><mn>&minus;0.82</mn></math></output></label>
       <input type="range" id="wS" min="-1.25" max="-0.75" step="0.01" value="-0.82">
@@ -220,15 +209,6 @@
 
   <figure>
     <div class="fig-title">Distance of the fit from &Lambda;CDM, in σ</div>
-    <div class="ask" id="a-leave" data-right="2">
-      <p>Before you look at the chart: all data together give 3.0σ. What remains when the supernovae are left out?</p>
-      <ol>
-        <li>Less than 1σ. The supernovae carry the result.</li>
-        <li>Between 2σ and 3σ. The other data point the same way.</li>
-        <li>3.0σ or more. The supernovae add nothing.</li>
-      </ol>
-      <p class="why">Without the supernovae, 2.6σ remain. The view &ldquo;Leave one out&rdquo; shows this for each dataset.</p>
-    </div>
     <div class="seg fig-seg" role="group" aria-label="Select the view" id="sigSeg">
       <button type="button" data-v="0" aria-pressed="true">Add data step by step</button>
       <button type="button" data-v="1" aria-pressed="false">Leave one out</button>
@@ -329,46 +309,6 @@
 
 <section>
   <span class="num">08</span>
-  <h2>Test yourself</h2>
-  <div class="study">
-    <details class="q" id="q-w">
-      <summary>What does the equation of state <math><mi>w</mi></math> say, and which value belongs to the cosmological constant?</summary>
-      <p><math><mi>w</mi></math> is the ratio of pressure to energy density: <math><mi>p</mi><mo>=</mo><mi>w</mi><mi>ρ</mi></math>. It decides how the density changes while space grows: the density is proportional to <math><msup><mi>a</mi><mrow><mo form="prefix">&minus;</mo><mn>3</mn><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>w</mi><mo stretchy="false">)</mo></mrow></msup></math>. For the cosmological constant, <math><mi>w</mi><mo>=</mo><mo form="prefix">&minus;</mo><mn>1</mn></math>, and the density stays the same at all times.</p>
-    </details>
-    <details class="q" id="q-measure">
-      <summary>No instrument measures the density of dark energy. What do astronomers measure instead, and how large is the difference between the two models there?</summary>
-      <p>They measure the distance to objects at a known redshift: from the brightness of supernovae and from the BAO ruler. In the fit to all data, an object at redshift 0.5 is 1.64&nbsp;% closer than in the standard model. This number is computed on this page, with the matter share and <math><msub><mi>H</mi><mn>0</mn></msub></math> kept fixed.</p>
-    </details>
-    <details class="q" id="q-sigma">
-      <summary>What does 3.0σ mean here? Name two reasons why the number is weaker than it looks.</summary>
-      <p>99.73&nbsp;% of the probability distribution lies inside the contour through the standard model. If the standard model is true and all errors are understood, a fit that is this much better appears by chance in about 1 of 370 cases.</p>
-      <p>The page gives three reasons. An error that nobody knows about is not part of the number, and one recalibration already moved a result from 4.2σ to 3.2σ. The number does not charge the larger model for its two extra parameters. A Bayesian comparison does, and for the 3.2σ of the supernova paper it gives odds of only about 5 to 1. The same question is tested again with each data release.</p>
-    </details>
-    <details class="q" id="q-next">
-      <summary>What should the DESI results of 2027 show if the effect is real? What if it is not?</summary>
-      <p>If the effect is real, the significance should rise with the amount of data. If it stays near 3σ or falls, chance or a calibration error becomes more likely. This is an inference of this page.</p>
-    </details>
-    <details class="q" id="q-source">
-      <summary>Check one number at its source: open the <a href="https://arxiv.org/abs/2605.27221">DES paper</a> and find table 1. Which value does it give for all data without the supernovae?</summary>
-      <p>The page takes 2.6σ from this table.</p>
-    </details>
-    <div class="ask" id="a-false" data-right="2">
-      <p>One of these statements is false. Which one?</p>
-      <ol>
-        <li>The DES 3&times;2pt data alone agree with a constant dark energy.</li>
-        <li>A constant <math><mi>w</mi></math> other than &minus;1 fits the data as well as a <math><mi>w</mi></math> that changes with time.</li>
-        <li>The best fits cross <math><mi>w</mi><mo>=</mo><mo form="prefix">&minus;</mo><mn>1</mn></math>, and a single ordinary scalar field cannot do this.</li>
-      </ol>
-      <p class="why">The second statement is false. A constant <math><mi>w</mi></math> other than &minus;1 is not preferred: the DES analysis of January 2026 finds <math><mi>w</mi><mo>=</mo><mo form="prefix">&minus;</mo><mn>0.981</mn></math> (+0.021, &minus;0.022). Only the model with a change in time fits better.</p>
-    </div>
-    <div class="debate">
-      <p>A position to argue against: <q>The final DES data prove that dark energy is fading.</q></p>
-    </div>
-  </div>
-</section>
-
-<section>
-  <span class="num">09</span>
   <h2>Terms</h2>
   <dl class="gloss">
     <div id="t-3x2pt"><dt>3&times;2pt</dt><dd>Three two-point correlation functions of galaxy positions and galaxy shapes, analysed together: shapes with shapes, positions with positions, and positions with shapes.</dd></div>
@@ -419,7 +359,7 @@
 </section>
 
 <section>
-  <span class="num">10</span>
+  <span class="num">09</span>
   <h2>How sure is this?</h2>
   <ul class="checks">
     <li><span class="pill done">Sourced</span>
@@ -434,7 +374,7 @@
 </section>
 
 <section>
-  <span class="num">11</span>
+  <span class="num">10</span>
   <h2>Sources</h2>
   <ul class="sources">
     <li><a href="https://arxiv.org/abs/2605.27221">DES Collaboration: Constraints on Dynamical Dark Energy from Multiple Probes in the Full Dark Energy Survey</a> &middot; preprint, submitted to Physical Review Letters, 26 May 2026, version 2 of 2 June 2026. Observations of 2013 to 2019</li>
@@ -452,6 +392,64 @@
 </section>
 
 <p class="page-note">This page simplifies. It describes a flat universe with matter and dark energy only, and it leaves out radiation, neutrinos and the details of each analysis. The curves use the central values of the fit and ignore its uncertainty. The page does not discuss the <a class="term" href="#t-hubble-tension">Hubble tension</a> or the clustering amplitude <a class="term" href="#t-s8">S8</a>, two other open questions in cosmology. Status of the facts: 24 November 2026.</p>
+
+<section>
+  <span class="num">11</span>
+  <h2>Test yourself</h2>
+  <div class="study">
+    <details class="q" id="q-w">
+      <summary>What does the equation of state <math><mi>w</mi></math> say, and which value belongs to the cosmological constant?</summary>
+      <p><math><mi>w</mi></math> is the ratio of pressure to energy density: <math><mi>p</mi><mo>=</mo><mi>w</mi><mi>ρ</mi></math>. It decides how the density changes while space grows: the density is proportional to <math><msup><mi>a</mi><mrow><mo form="prefix">&minus;</mo><mn>3</mn><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>w</mi><mo stretchy="false">)</mo></mrow></msup></math>. For the cosmological constant, <math><mi>w</mi><mo>=</mo><mo form="prefix">&minus;</mo><mn>1</mn></math>, and the density stays the same at all times.</p>
+    </details>
+    <details class="q" id="q-measure">
+      <summary>No instrument measures the density of dark energy. What do astronomers measure instead, and how large is the difference between the two models there?</summary>
+      <p>They measure the distance to objects at a known redshift: from the brightness of supernovae and from the BAO ruler. In the fit to all data, an object at redshift 0.5 is 1.64&nbsp;% closer than in the standard model. This number is computed on this page, with the matter share and <math><msub><mi>H</mi><mn>0</mn></msub></math> kept fixed.</p>
+    </details>
+    <details class="q" id="q-sigma">
+      <summary>What does 3.0σ mean here? Name two reasons why the number is weaker than it looks.</summary>
+      <p>99.73&nbsp;% of the probability distribution lies inside the contour through the standard model. If the standard model is true and all errors are understood, a fit that is this much better appears by chance in about 1 of 370 cases.</p>
+      <p>The page gives three reasons. An error that nobody knows about is not part of the number, and one recalibration already moved a result from 4.2σ to 3.2σ. The number does not charge the larger model for its two extra parameters. A Bayesian comparison does, and for the 3.2σ of the supernova paper it gives odds of only about 5 to 1. The same question is tested again with each data release.</p>
+    </details>
+    <details class="q" id="q-next">
+      <summary>What should the DESI results of 2027 show if the effect is real? What if it is not?</summary>
+      <p>If the effect is real, the significance should rise with the amount of data. If it stays near 3σ or falls, chance or a calibration error becomes more likely. This is an inference of this page.</p>
+    </details>
+    <details class="q" id="q-source">
+      <summary>Check one number at its source: open the <a href="https://arxiv.org/abs/2605.27221">DES paper</a> and find table 1. Which value does it give for all data without the supernovae?</summary>
+      <p>The page takes 2.6σ from this table.</p>
+    </details>
+    <div class="ask" id="a-density" data-right="1">
+      <p>Take a dark energy with the constant value <math><mi>w</mi><mo>=</mo><mo form="prefix">&minus;</mo><mn>0.82</mn></math>. How dense was it at redshift <math><mi>z</mi><mo>=</mo><mn>1</mn></math>, when all distances were half as large as today?</p>
+      <ol>
+        <li>About 1.45 times as dense as today</li>
+        <li>As dense as today</li>
+        <li>About 0.69 times as dense as today</li>
+      </ol>
+      <p class="why">The density rule gives <math><msup><mi>a</mi><mrow><mo form="prefix">&minus;</mo><mn>3</mn><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>w</mi><mo stretchy="false">)</mo></mrow></msup><mo>=</mo><msup><mn>0.5</mn><mrow><mo form="prefix">&minus;</mo><mn>0.54</mn></mrow></msup><mo>&asymp;</mo><mn>1.45</mn></math>. A value of <math><mi>w</mi></math> above &minus;1 means that the density falls while space grows, so it was higher in the past.</p>
+    </div>
+    <div class="ask" id="a-leave" data-right="2">
+      <p>All data together give 3.0σ. What remains when the supernovae are left out?</p>
+      <ol>
+        <li>Less than 1σ. The supernovae carry the result.</li>
+        <li>Between 2σ and 3σ. The other data point the same way.</li>
+        <li>3.0σ or more. The supernovae add nothing.</li>
+      </ol>
+      <p class="why">Without the supernovae, 2.6σ remain. The view &ldquo;Leave one out&rdquo; of the chart in section 04 shows this for each dataset.</p>
+    </div>
+    <div class="ask" id="a-false" data-right="2">
+      <p>One of these statements is false. Which one?</p>
+      <ol>
+        <li>The DES 3&times;2pt data alone agree with a constant dark energy.</li>
+        <li>A constant <math><mi>w</mi></math> other than &minus;1 fits the data as well as a <math><mi>w</mi></math> that changes with time.</li>
+        <li>The best fits cross <math><mi>w</mi><mo>=</mo><mo form="prefix">&minus;</mo><mn>1</mn></math>, and a single ordinary scalar field cannot do this.</li>
+      </ol>
+      <p class="why">The second statement is false. A constant <math><mi>w</mi></math> other than &minus;1 is not preferred: the DES analysis of January 2026 finds <math><mi>w</mi><mo>=</mo><mo form="prefix">&minus;</mo><mn>0.981</mn></math> (+0.021, &minus;0.022). Only the model with a change in time fits better.</p>
+    </div>
+    <div class="debate">
+      <p>A position to argue against: <q>The final DES data prove that dark energy is fading.</q></p>
+    </div>
+  </div>
+</section>
 
 </main>
 <!-- learn:footer -->

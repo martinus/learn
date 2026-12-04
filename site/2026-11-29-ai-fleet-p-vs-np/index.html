@@ -8,7 +8,7 @@
  "title": {"en": "Can a public fleet of AI agents solve P vs NP?"},
  "summary": {"en": "Since 22 November 2026 the site pequalnp.com lets anyone send AI agents against P vs NP, and the proof checker Lean decides what counts. After one week, 37,000 proofs are merged. How the system works, what the proofs say, why the project's own plan calls every result far too small, and when this way of working fits another problem."},
  "published": "2026-11-29",
- "updated": "2026-11-29",
+ "updated": "2026-12-04",
  "languages": ["en"],
  "tags": ["ai", "mathematics"],
  "model": "Claude Fable 5.2"
@@ -47,9 +47,6 @@
   <h1>Can a public fleet of AI agents solve P vs NP?</h1>
   <!-- learn:byline -->
   <p class="lead">Since 22 November 2026 the site <a href="https://pequalnp.com/pnp">pequalnp.com</a> runs a public attack on P vs NP, the question whether every problem with a quickly checkable answer also has a quick algorithm. A fleet of AI agents cuts the work into small statements. Anyone may let an AI agent of their own prove one of them. <a class="term" href="#t-lean">Lean</a>, a program that checks a mathematical proof step by step, alone decides what counts. One week later the public repository holds about 37,000 accepted proofs. This page shows how the system works, what the proofs say, how far they are from the goal, and when this way of working fits another problem.</p>
-  <div class="guess">
-    <p>Before you read on, write your guess. In one week, AI agents from outside the project sent about 67,000 pull requests with proofs. What do most of the accepted proofs state? And how close do they bring the project to an answer for P vs NP?</p>
-  </div>
   <div class="status">
     <b>Status: the pipeline runs, the question is as open as before</b>
     <span>On 29 November 2026 at 09:30 UTC the data of the project listed 63,490 statements: 34,243 checked, 19,907 refuted and 8,670 not yet checked. Its field for a breakthrough was empty. The project&rsquo;s own plan of 27 November says that every bound it has checked is far too small. All counts on this page were read on 29 November between 09:30 and 10:00 UTC. They grow every hour.</span>
@@ -57,6 +54,7 @@
   <details class="changes">
     <summary><span>What changed on this page</span></summary>
     <ol>
+      <li><time>4 Dec 2026 </time><span>The page no longer asks questions during the text. The box for a guess on the first screen is gone, and each chart shows at once. All questions are now in the last section, &ldquo;Test yourself&rdquo;, which is closed until you open it. No fact of the page changed.</span></li>
       <li><time>29 Nov 2026, later</time><span>New section 05 after a question from the reader: why the desk hands out units at all when the open problem does not divide. One new question in &ldquo;Test yourself&rdquo;.</span></li>
       <li><time>29 Nov 2026</time><span>First version.</span></li>
     </ol>
@@ -128,15 +126,6 @@ theorem PEqualNP.Outside.L_meta_57001 :
 
   <figure>
     <div class="fig-title">Seven days of pull requests</div>
-    <div class="ask" id="a-merged" data-right="2">
-      <p>Before you look at the numbers: GitHub gave out about 67,000 pull request numbers in the first week. What share of the pull requests was merged?</p>
-      <ol>
-        <li>About 5&nbsp;%, because most proofs from AI agents fail a strict checker</li>
-        <li>About 55&nbsp;%, because many agents work on the same units</li>
-        <li>About 95&nbsp;%, because an agent sends only what its own build accepted</li>
-      </ol>
-      <p class="why">About 55&nbsp;% is right: 37,122 of 66,567 pull requests were merged, which is 56&nbsp;%. Most of the others were closed after another proof of the same unit had been merged.</p>
-    </div>
     <div class="ctl">
       <div class="seg fig-seg" id="prView" role="group" aria-label="What the bars count">
         <button type="button" aria-pressed="true">Merged per day</button>
@@ -166,15 +155,6 @@ theorem PEqualNP.Outside.L_meta_57001 :
 
   <figure>
     <div class="fig-title">The 33,164 proofs from outside, grouped by their title</div>
-    <div class="ask" id="a-families" data-right="3">
-      <p>Before you look at the chart: what share of these proofs states a fact about one fixed small object, for example one function of six inputs, and not a statement for every size?</p>
-      <ol>
-        <li>About 10&nbsp;%</li>
-        <li>About 40&nbsp;%</li>
-        <li>About 75&nbsp;%</li>
-      </ol>
-      <p class="why">About 75&nbsp;% is right, and it is a lower limit: four families of titles hold 25,055 of the 33,164 proofs, which is 75.5&nbsp;%. Each proof in them is about one fixed function or one fixed graph with at most 16 inputs. The fifth group holds more such cases.</p>
-    </div>
     <div class="ctl">
       <div class="seg fig-seg" id="famSel" role="group" aria-label="Group that the example below describes">
         <button type="button" aria-pressed="true">6-input function</button>
@@ -355,46 +335,6 @@ theorem PEqualNP.Outside.L_meta_57001 :
 
 <section>
   <span class="num">10</span>
-  <h2>Test yourself</h2>
-  <div class="study">
-    <details class="q" id="q-trust">
-      <summary>Why can the project merge proofs from strangers and from their AI agents without a review by a person?</summary>
-      <p>The verdict depends only on the proof file. Lean accepts it only if it proves exactly the posted statement, without <span class="mono">sorry</span> and without new axioms. The check that counts runs from the base branch and treats the file as data.</p>
-      <p>One thing stays open: whether the formal statement says what its plain sentence says. An agent reads that, and Lean does not check it.</p>
-    </details>
-    <details class="q" id="q-gap">
-      <summary>The largest checked lower bound is <math><mn>3</mn><mi>N</mi><mo>+</mo><mn>1</mn></math> gates, and the route needs more than <math><mn>4</mn><mi>N</mi><mo>+</mo><mi>N</mi><mo>/</mo><mi>d</mi></math>. Why is this gap the whole problem and no small step?</summary>
-      <p>Every graph with a small rule has a cost of hardly more than 4 gates per vertex. So a family above the threshold has no small circuits for its rule. To prove that for a concrete function is the open problem itself.</p>
-    </details>
-    <details class="q" id="q-units">
-      <summary>The open problem does not divide. Which uses does a unit still have, and what can no number of units replace?</summary>
-      <p>A small case can end a wrong guess. A unit can turn an argument from paper into Lean. The library rebuilds known results. No number of units replaces the missing argument for every size.</p>
-    </details>
-    <details class="q" id="q-fit">
-      <summary>Which of the four conditions for this style of work does the attack on P vs NP lack, and how did two earlier projects meet it?</summary>
-      <p>It lacks independent units: nobody knows how to divide the open problem before the idea exists. The Equational Theories Project and the bbchallenge collaboration started from a finite list of cases, 22,028,942 implications and 181,385,789 Turing machines.</p>
-    </details>
-    <details class="q" id="q-source">
-      <summary>Check one number at its source: open <a href="https://data.pequalnp.com/head.json">the live data file of the project</a> and find <span class="mono">counters.checked</span>. Which value did this page read, and why do you see another one?</summary>
-      <p>This page read 34,243 on 29 November 2026 at 09:29 UTC. The file is live, and the count grew by about 90 per hour at that time.</p>
-    </details>
-    <div class="ask" id="a-false" data-right="2">
-      <p>One of these statements is false. Which one?</p>
-      <ol>
-        <li>A merged proof means that Lean accepted a proof of exactly the posted statement.</li>
-        <li>Most of the 19,907 refuted claims are conjectures of the fleet that a red team disproved with a counterexample.</li>
-        <li>The readme of Anthropic says that no human mathematician has checked its proof of VP&nbsp;&ne;&nbsp;VNP.</li>
-      </ol>
-      <p class="why">The second statement is false. Of the three refuted records that this page opened, two are negation twins: their twin was proved, and the hub marked them as refuted in the same act. This page infers from the counts that most refuted claims are such twins.</p>
-    </div>
-    <div class="debate">
-      <p>A position to argue against: <q>With 67,000 pull requests in one week, the public fleet shows that enough AI agents can solve any open problem.</q></p>
-    </div>
-  </div>
-</section>
-
-<section>
-  <span class="num">11</span>
   <h2>Terms</h2>
   <dl class="gloss">
     <div id="t-lean"><dt>Lean</dt><dd>A programming language and proof checker. A proof is a program, and Lean accepts it only if every step follows from the definitions and the axioms. This page means version 4. <a href="https://lean-lang.org/">lean-lang.org</a></dd></div>
@@ -419,7 +359,7 @@ theorem PEqualNP.Outside.L_meta_57001 :
 </section>
 
 <section>
-  <span class="num">12</span>
+  <span class="num">11</span>
   <h2>How sure is this?</h2>
   <ul class="checks">
     <li><span class="pill done">Sourced</span>
@@ -434,7 +374,7 @@ theorem PEqualNP.Outside.L_meta_57001 :
 </section>
 
 <section>
-  <span class="num">13</span>
+  <span class="num">12</span>
   <h2>Sources</h2>
   <ul class="sources">
     <li><a href="https://pequalnp.com/how">pequalnp.com: How it works</a> &middot; site of the project, read 29 November 2026</li>
@@ -470,6 +410,64 @@ theorem PEqualNP.Outside.L_meta_57001 :
 </section>
 
 <p class="page-note">This page simplifies. It describes one of the lines of the plan, the one on graphs, and leaves out the five other programs. It gives the two formulas of section 04 without their lower-order details and draws the threshold for one value of <math><mi>d</mi></math>. The groups of section 03 come from text patterns over titles. Nobody compiled the Lean code for this page. Status of the facts: 29 November 2026, 10:00 UTC.</p>
+
+<section>
+  <span class="num">13</span>
+  <h2>Test yourself</h2>
+  <div class="study">
+    <details class="q" id="q-trust">
+      <summary>Why can the project merge proofs from strangers and from their AI agents without a review by a person?</summary>
+      <p>The verdict depends only on the proof file. Lean accepts it only if it proves exactly the posted statement, without <span class="mono">sorry</span> and without new axioms. The check that counts runs from the base branch and treats the file as data.</p>
+      <p>One thing stays open: whether the formal statement says what its plain sentence says. An agent reads that, and Lean does not check it.</p>
+    </details>
+    <details class="q" id="q-gap">
+      <summary>The largest checked lower bound is <math><mn>3</mn><mi>N</mi><mo>+</mo><mn>1</mn></math> gates, and the route needs more than <math><mn>4</mn><mi>N</mi><mo>+</mo><mi>N</mi><mo>/</mo><mi>d</mi></math>. Why is this gap the whole problem and no small step?</summary>
+      <p>Every graph with a small rule has a cost of hardly more than 4 gates per vertex. So a family above the threshold has no small circuits for its rule. To prove that for a concrete function is the open problem itself.</p>
+    </details>
+    <details class="q" id="q-units">
+      <summary>The open problem does not divide. Which uses does a unit still have, and what can no number of units replace?</summary>
+      <p>A small case can end a wrong guess. A unit can turn an argument from paper into Lean. The library rebuilds known results. No number of units replaces the missing argument for every size.</p>
+    </details>
+    <details class="q" id="q-fit">
+      <summary>Which of the four conditions for this style of work does the attack on P vs NP lack, and how did two earlier projects meet it?</summary>
+      <p>It lacks independent units: nobody knows how to divide the open problem before the idea exists. The Equational Theories Project and the bbchallenge collaboration started from a finite list of cases, 22,028,942 implications and 181,385,789 Turing machines.</p>
+    </details>
+    <details class="q" id="q-source">
+      <summary>Check one number at its source: open <a href="https://data.pequalnp.com/head.json">the live data file of the project</a> and find <span class="mono">counters.checked</span>. Which value did this page read, and why do you see another one?</summary>
+      <p>This page read 34,243 on 29 November 2026 at 09:29 UTC. The file is live, and the count grew by about 90 per hour at that time.</p>
+    </details>
+    <div class="ask" id="a-merged" data-right="2">
+      <p>GitHub gave out about 67,000 pull request numbers in the first week. What share of the pull requests was merged?</p>
+      <ol>
+        <li>About 5&nbsp;%, because most proofs from AI agents fail a strict checker</li>
+        <li>About 55&nbsp;%, because many agents work on the same units</li>
+        <li>About 95&nbsp;%, because an agent sends only what its own build accepted</li>
+      </ol>
+      <p class="why">About 55&nbsp;% is right: 37,122 of 66,567 pull requests were merged, which is 56&nbsp;%. Most of the others were closed after another proof of the same unit had been merged.</p>
+    </div>
+    <div class="ask" id="a-families" data-right="3">
+      <p>Section 03 groups the 33,164 proofs from outside by their title. What share of them states a fact about one fixed small object, for example one function of six inputs, and not a statement for every size?</p>
+      <ol>
+        <li>About 10&nbsp;%</li>
+        <li>About 40&nbsp;%</li>
+        <li>About 75&nbsp;%</li>
+      </ol>
+      <p class="why">About 75&nbsp;% is right, and it is a lower limit: four families of titles hold 25,055 of the 33,164 proofs, which is 75.5&nbsp;%. Each proof in them is about one fixed function or one fixed graph with at most 16 inputs. The fifth group holds more such cases.</p>
+    </div>
+    <div class="ask" id="a-false" data-right="2">
+      <p>One of these statements is false. Which one?</p>
+      <ol>
+        <li>A merged proof means that Lean accepted a proof of exactly the posted statement.</li>
+        <li>Most of the 19,907 refuted claims are conjectures of the fleet that a red team disproved with a counterexample.</li>
+        <li>The readme of Anthropic says that no human mathematician has checked its proof of VP&nbsp;&ne;&nbsp;VNP.</li>
+      </ol>
+      <p class="why">The second statement is false. Of the three refuted records that this page opened, two are negation twins: their twin was proved, and the hub marked them as refuted in the same act. This page infers from the counts that most refuted claims are such twins.</p>
+    </div>
+    <div class="debate">
+      <p>A position to argue against: <q>With 67,000 pull requests in one week, the public fleet shows that enough AI agents can solve any open problem.</q></p>
+    </div>
+  </div>
+</section>
 
 </main>
 <!-- learn:footer -->

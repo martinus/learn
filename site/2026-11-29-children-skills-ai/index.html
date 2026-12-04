@@ -11,7 +11,7 @@
   "de": "Ein Kind im Kindergarten- oder Volksschulalter beginnt in den 2030er- oder 2040er-Jahren zu arbeiten, und keine Prognose zur KI reicht so weit. Ein ökonomisches Modell von Google DeepMind, Lohndaten von 2026 und Experimente zum Lernen zeigen, welche Fähigkeiten in mehreren Szenarien ihren Wert behalten, wie ein KI-Werkzeug dem Lernen schaden kann und was Eltern tun können."
  },
  "published": "2026-11-29",
- "updated": "2026-11-29",
+ "updated": "2026-12-04",
  "languages": ["en", "de"],
  "tags": ["ai"],
  "model": "Claude Fable 5.2"
@@ -53,9 +53,6 @@
   <h1 data-i18n="h1">What should children learn for a life with AI?</h1>
   <!-- learn:byline -->
   <p class="lead" data-i18n="lead">A child who is in kindergarten or primary school in 2026 starts work between the middle of the 2030s and the middle of the 2040s. Nobody knows which jobs exist then, and the forecasts of AI differ by decades. This page asks a narrower question that has evidence behind it: which abilities keep their value in several scenarios, and what can a parent do for them? It uses an economic model that researchers of Google DeepMind published in October 2026, payroll data up to June 2026, and experiments on learning with AI. It also says how strong each piece of evidence is.</p>
-  <div class="guess">
-    <p data-i18n="guess">Before you read on, write your guess. Tested alone, an AI scores higher than each worker of a team. How can the team still do better work than copies of this AI? And pupils practise mathematics with a chatbot that gives them the answers: how does their next exam go without it?</p>
-  </div>
   <div class="short">
     <div><h3 data-i18n="c1h">The horizon</h3><span data-i18n="c1t">In a survey of spring 2026, AI experts put the median year for an AI that beats good professionals in every office job at 2050. They see one chance in four that it comes by 2039. Children of kindergarten and primary school age finish their education shortly before or inside this window.</span></div>
     <div><h3 data-i18n="c2h">What stays scarce</h3><span data-i18n="c2t">In an economic model from Google DeepMind, people keep value through strengths that differ from those of the AI and of their colleagues, and through the skill to make a group work. In the model, wages fall before jobs disappear, and no single skill is safe in every scenario.</span></div>
@@ -108,15 +105,6 @@
 
   <figure>
     <div class="fig-title" data-i18n="s2ft">Competence of a team of coders and writers, and of an AI</div>
-    <div class="ask" id="a-mosaic" data-right="3">
-      <p data-i18n="s2aq">Before you look at the chart: who has the highest competence <math><mi>L</mi></math>?</p>
-      <ol>
-        <li data-i18n="s2a1">The single coder, because 9 is the highest skill value of all.</li>
-        <li data-i18n="s2a2">The AI, because it has the skill 4 in both tasks.</li>
-        <li data-i18n="s2a3">A team with as many coders as writers.</li>
-      </ol>
-      <p class="why" data-i18n="s2aw">The team is highest. Its mean skills are 5 and 5, so its competence is 5. The AI has 4, and one coder alone has 1.8.</p>
-    </div>
     <div class="ctl">
       <label for="aiS"><span data-i18n="s2fl">Skill of the AI in both tasks</span> <output id="aiOut">4.0</output></label>
       <input type="range" id="aiS" min="2" max="10" step="0.1" value="4">
@@ -228,15 +216,6 @@
 
   <figure>
     <div class="fig-title" data-i18n="s6ft">Mean score of the three groups, as a share of all points</div>
-    <div class="ask" id="a-exam" data-right="2">
-      <p data-i18n="s6aq">Before you look at the chart: how did the pupils who had practised with GPT Base score in the exam without it, compared with the pupils who had only books?</p>
-      <ol>
-        <li data-i18n="s6a1">Clearly better. Most of the gain from the practice stayed.</li>
-        <li data-i18n="s6a2">Worse. They scored 17&nbsp;% lower than the group with books.</li>
-        <li data-i18n="s6a3">About the same. The gain from the practice was gone.</li>
-      </ol>
-      <p class="why" data-i18n="s6aw">They scored 17&nbsp;% lower than the pupils with books. The group with GPT Tutor scored about the same as the group with books.</p>
-    </div>
     <div class="ctl">
       <div class="seg fig-seg" role="group" aria-label="Select the part of the session" data-i18n-aria="s6ga" id="exSeg">
         <button type="button" data-v="0" aria-pressed="false" data-i18n="s6b1">Practice, with the tool</button>
@@ -305,41 +284,6 @@
 
 <section>
   <span class="num">08</span>
-  <h2 data-i18n="s8h">Test yourself</h2>
-  <div class="study">
-    <details class="q" id="q-mosaic">
-      <summary data-i18n="q1s">An AI scores higher than every single worker. Why can a team of these workers still have the higher competence in the model?</summary>
-      <p data-i18n="q1a">The competence of a firm is the harmonic mean of its mean skills, so the weakest task limits it. A team of coders and writers has the mean skills 5 and 5 and the competence 5, although each member alone has 1.8. Copies of one AI all have the same profile, here 4, so more copies add no breadth.</p>
-    </details>
-    <details class="q" id="q-coordinator">
-      <summary data-i18n="q2s">Why is the coordinator the best paid person in one regime of the model and the first without a job in the next?</summary>
-      <p data-i18n="q2a">With a supercompetent AI, the copies do the tasks better than any person, but they coordinate no better than people. A human coordinator raises the output of a team of copies and earns 0.48, more than a specialist with 0.39. When the AI crosses the line at coordination 1, it coordinates itself, and this contribution has no price.</p>
-    </details>
-    <details class="q" id="q-crutch">
-      <summary data-i18n="q3s">Why did the pupils with the answer-giving chatbot do worse in the exam, although their practice scores were higher?</summary>
-      <p data-i18n="q3a">They mostly asked the chatbot for the answer and skipped their own work on the exercises. The authors call this use a crutch. The errors of the chatbot did not explain the result, and a version that gave only hints caused no loss.</p>
-    </details>
-    <details class="q" id="q-source">
-      <summary data-i18n="q4s">Check one number at its source: open the <a href="https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf">paper of Brynjolfsson, Chandar and Chen</a> and find in the abstract how far the employment of workers aged 22 to 25 in AI-exposed occupations lies below that of their less exposed peers.</summary>
-      <p data-i18n="q4a">19&nbsp;%, in payroll data for the USA up to June 2026. The abstract also says that experienced workers show no comparable gap.</p>
-    </details>
-    <div class="ask" id="a-false" data-right="2">
-      <p data-i18n="taq">One of these statements is false. Which one?</p>
-      <ol>
-        <li data-i18n="ta1">In the first AI regime of the model, all 14 people keep their jobs and their wages fall.</li>
-        <li data-i18n="ta2">In the US payroll data, young workers in exposed jobs kept their jobs and lost base pay.</li>
-        <li data-i18n="ta3">The chatbot that gave only hints raised the practice scores more than the one that gave answers.</li>
-      </ol>
-      <p class="why" data-i18n="taw">The second statement is false. The data show the reverse: base pay hardly differs, and employment of the young workers fell because firms hired fewer of them. The other two are true: wages fall by 30&nbsp;% and 46&nbsp;% at full employment in the model, and the practice gains were 127&nbsp;% against 48&nbsp;%.</p>
-    </div>
-    <div class="debate">
-      <p><span data-i18n="debl">A position to argue against:</span> <q data-i18n="debq">The safest plan is to train a child early in the use of AI tools, because these are the skills of the future.</q></p>
-    </div>
-  </div>
-</section>
-
-<section>
-  <span class="num">09</span>
   <h2 data-i18n="s9h">Terms</h2>
   <dl class="gloss">
     <div id="t-adp"><dt data-i18n="g_adp_t">ADP</dt><dd data-i18n="g_adp_d">A company in the USA that runs the payroll for other firms. Its records show who is employed where and at which base pay.</dd></div>
@@ -367,7 +311,7 @@
 </section>
 
 <section>
-  <span class="num">10</span>
+  <span class="num">09</span>
   <h2 data-i18n="s10h">How sure is this?</h2>
   <ul class="checks">
     <li><span class="pill done" data-i18n="s10k1p">Sourced</span>
@@ -380,7 +324,7 @@
 </section>
 
 <section>
-  <span class="num">11</span>
+  <span class="num">10</span>
   <h2 data-i18n="s11h">Sources</h2>
   <ul class="sources">
     <li data-i18n="src1"><a href="https://arxiv.org/abs/2611.05417">Imas, Koh, Legg (Google DeepMind): Organizing Intelligence</a> &middot; preprint, economic theory, 31 October 2026</li>
@@ -402,6 +346,59 @@
 
 <p class="page-note" data-i18n="foot">This page simplifies the DeepMind model to its worked example with two tasks and three types of workers. The general model, its proofs and its second example on task automation are left out. The page covers work and learning, and a good life has more parts than these. It gives no advice on money, health or the choice of a school. Status of the facts: 29 November 2026.</p>
 
+<section>
+  <span class="num">11</span>
+  <h2 data-i18n="s8h">Test yourself</h2>
+  <div class="study">
+    <details class="q" id="q-mosaic">
+      <summary data-i18n="q1s">An AI scores higher than every single worker. Why can a team of these workers still have the higher competence in the model?</summary>
+      <p data-i18n="q1a">The competence of a firm is the harmonic mean of its mean skills, so the weakest task limits it. A team of coders and writers has the mean skills 5 and 5 and the competence 5, although each member alone has 1.8. Copies of one AI all have the same profile, here 4, so more copies add no breadth.</p>
+    </details>
+    <details class="q" id="q-coordinator">
+      <summary data-i18n="q2s">Why is the coordinator the best paid person in one regime of the model and the first without a job in the next?</summary>
+      <p data-i18n="q2a">With a supercompetent AI, the copies do the tasks better than any person, but they coordinate no better than people. A human coordinator raises the output of a team of copies and earns 0.48, more than a specialist with 0.39. When the AI crosses the line at coordination 1, it coordinates itself, and this contribution has no price.</p>
+    </details>
+    <details class="q" id="q-crutch">
+      <summary data-i18n="q3s">Why did the pupils with the answer-giving chatbot do worse in the exam, although their practice scores were higher?</summary>
+      <p data-i18n="q3a">They mostly asked the chatbot for the answer and skipped their own work on the exercises. The authors call this use a crutch. The errors of the chatbot did not explain the result, and a version that gave only hints caused no loss.</p>
+    </details>
+    <details class="q" id="q-source">
+      <summary data-i18n="q4s">Check one number at its source: open the <a href="https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf">paper of Brynjolfsson, Chandar and Chen</a> and find in the abstract how far the employment of workers aged 22 to 25 in AI-exposed occupations lies below that of their less exposed peers.</summary>
+      <p data-i18n="q4a">19&nbsp;%, in payroll data for the USA up to June 2026. The abstract also says that experienced workers show no comparable gap.</p>
+    </details>
+    <div class="ask" id="a-mosaic" data-right="3">
+      <p data-i18n="s2aq">In the example of section 02, a coder has the skills 9 and 1, a writer has 1 and 9, and an AI has 4 and 4. Who has the highest competence <math><mi>L</mi></math>?</p>
+      <ol>
+        <li data-i18n="s2a1">The single coder, because 9 is the highest skill value of all.</li>
+        <li data-i18n="s2a2">The AI, because it has the skill 4 in both tasks.</li>
+        <li data-i18n="s2a3">A team with as many coders as writers.</li>
+      </ol>
+      <p class="why" data-i18n="s2aw">The team is highest. Its mean skills are 5 and 5, so its competence is 5. The AI has 4, and one coder alone has 1.8.</p>
+    </div>
+    <div class="ask" id="a-exam" data-right="2">
+      <p data-i18n="s6aq">In the experiment of section 06, how did the pupils who had practised with GPT Base score in the exam without it, compared with the pupils who had only books?</p>
+      <ol>
+        <li data-i18n="s6a1">Clearly better. Most of the gain from the practice stayed.</li>
+        <li data-i18n="s6a2">Worse. They scored 17&nbsp;% lower than the group with books.</li>
+        <li data-i18n="s6a3">About the same. The gain from the practice was gone.</li>
+      </ol>
+      <p class="why" data-i18n="s6aw">They scored 17&nbsp;% lower than the pupils with books. The group with GPT Tutor scored about the same as the group with books.</p>
+    </div>
+    <div class="ask" id="a-false" data-right="2">
+      <p data-i18n="taq">One of these statements is false. Which one?</p>
+      <ol>
+        <li data-i18n="ta1">In the first AI regime of the model, all 14 people keep their jobs and their wages fall.</li>
+        <li data-i18n="ta2">In the US payroll data, young workers in exposed jobs kept their jobs and lost base pay.</li>
+        <li data-i18n="ta3">The chatbot that gave only hints raised the practice scores more than the one that gave answers.</li>
+      </ol>
+      <p class="why" data-i18n="taw">The second statement is false. The data show the reverse: base pay hardly differs, and employment of the young workers fell because firms hired fewer of them. The other two are true: wages fall by 30&nbsp;% and 46&nbsp;% at full employment in the model, and the practice gains were 127&nbsp;% against 48&nbsp;%.</p>
+    </div>
+    <div class="debate">
+      <p><span data-i18n="debl">A position to argue against:</span> <q data-i18n="debq">The safest plan is to train a child early in the use of AI tools, because these are the skills of the future.</q></p>
+    </div>
+  </div>
+</section>
+
 </main>
 <!-- learn:footer -->
 <script type="application/json" id="i18n-de">
@@ -409,7 +406,6 @@
 "ey": "KI und Arbeit &middot; Stand: 29. November 2026",
 "h1": "Was sollen Kinder für ein Leben mit KI lernen?",
 "lead": "Ein Kind, das 2026 im Kindergarten oder in der Volksschule ist, beginnt zwischen der Mitte der 2030er- und der Mitte der 2040er-Jahre zu arbeiten. Niemand weiß, welche Berufe es dann gibt, und die Prognosen zur KI liegen Jahrzehnte auseinander. Diese Seite stellt eine engere Frage, zu der es Belege gibt: Welche Fähigkeiten behalten in mehreren Szenarien ihren Wert, und was können Eltern dafür tun? Sie nutzt ein ökonomisches Modell, das Forscher von Google DeepMind im Oktober 2026 veröffentlicht haben, Lohndaten bis Juni 2026 und Experimente zum Lernen mit KI. Sie sagt auch, wie stark jeder Beleg ist.",
-"guess": "Schreiben Sie Ihren Tipp auf, bevor Sie weiterlesen. Einzeln getestet erreicht eine KI mehr Punkte als jedes Mitglied eines Teams. Wie kann das Team trotzdem bessere Arbeit leisten als Kopien dieser KI? Und Jugendliche üben Mathematik mit einem Chatbot, der ihnen die Lösungen gibt: Wie geht ihre nächste Prüfung ohne ihn aus?",
 "c1h": "Der Horizont",
 "c1t": "In einer Umfrage vom Frühjahr 2026 nennen KI-Fachleute im Median das Jahr 2050 für eine KI, die in jedem Büroberuf gute Fachkräfte übertrifft. Sie sehen 25&nbsp;% Wahrscheinlichkeit, dass sie bis 2039 kommt. Kinder im Kindergarten- und Volksschulalter beenden ihre Ausbildung kurz vor diesem Zeitfenster oder darin.",
 "c2h": "Was knapp bleibt",
@@ -438,7 +434,7 @@
 "s2p2": "Sein erster Punkt ist die Einheit des Vergleichs. Tests vergleichen eine KI mit einem Menschen. Auf einem Markt konkurrieren Firmen, und eine Firma kombiniert Menschen. Das Papier gibt jeder Arbeitskraft für jede Aufgabe einen Wert für ihr Können. Das Beispiel hat zwei Aufgaben, Programmieren und Schreiben. Ein Programmierer hat die Werte 9 und 1, ein Texter 1 und 9. Die <a class=\"term\" href=\"#t-competence\">Kompetenz</a> <math><mi data-term=\"t-competence\" tabindex=\"0\">L</mi></math> einer Firma ist das harmonische Mittel ihrer mittleren Werte <math><msub><mi data-term=\"t-s\" tabindex=\"0\">s</mi><mn>1</mn></msub></math> und <math><msub><mi data-term=\"t-s\" tabindex=\"0\">s</mi><mn>2</mn></msub></math> in den beiden Aufgaben:",
 "s2p3": "Das harmonische Mittel bestraft die schwache Aufgabe. Das passt zu einem Produkt, für das beide Aufgaben erledigt sein müssen. Das Papier übernimmt diese Form aus älteren Produktionsmodellen, in denen der schwächste Schritt das Ergebnis begrenzt. Ein Programmierer, der allein arbeitet, hat <math><mi>L</mi><mo>=</mo><mn>2</mn><mo>/</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mo>/</mo><mn>9</mn><mo>+</mo><mn>1</mn><mo>/</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>1,8</mn></math>. Nun kommt eine KI dazu, die in beiden Aufgaben den Wert 4 hat. Ihre Kopien kosten einen festen Preis und sind in beliebiger Zahl verfügbar.",
 "s2ft": "Kompetenz eines Teams aus Programmierern und Textern und einer KI",
-"s2aq": "Bevor Sie das Diagramm ansehen: Wer hat die höchste Kompetenz <math><mi>L</mi></math>?",
+"s2aq": "Im Beispiel von Abschnitt 02 hat ein Programmierer die Werte 9 und 1, ein Texter 1 und 9 und eine KI 4 und 4. Wer hat die höchste Kompetenz <math><mi>L</mi></math>?",
 "s2a1": "Der einzelne Programmierer, denn 9 ist der höchste Wert von allen.",
 "s2a2": "Die KI, denn sie hat in beiden Aufgaben den Wert 4.",
 "s2a3": "Ein Team mit gleich vielen Programmierern und Textern.",
@@ -506,7 +502,7 @@
 "s6p1": "Das stärkste Experiment zum Lernen mit einem Chatbot stammt von Hamsa Bastani und Kollegen, veröffentlicht im Juni 2025 in der Zeitschrift <a href=\"https://doi.org/10.1073/pnas.2422633122\">PNAS</a>, den Proceedings of the National Academy of Sciences of the USA. Es ist eine <a class=\"term\" href=\"#t-rct\">randomisierte kontrollierte Studie</a> an einer großen höheren Schule in der Türkei im Herbst 2023, mit fast 1.000 Schülerinnen und Schülern der 9. bis 11. Schulstufe. In vier Einheiten von 90 Minuten wiederholte eine Lehrkraft zuerst ein Thema der Mathematik. Dann übten die Jugendlichen, und am Ende schrieben sie eine Prüfung ohne Hilfsmittel.",
 "s6p2": "Die Klassen unterschieden sich nur im Übungsteil. Eine Gruppe von Klassen hatte Bücher und Notizen. Eine zweite Gruppe hatte &bdquo;GPT Base&ldquo;, ein einfaches Chatfenster mit GPT-4. Eine dritte Gruppe hatte &bdquo;GPT Tutor&ldquo;: dasselbe Modell, aber seine Anweisungen enthielten die Lösung jeder Aufgabe und den Auftrag, Hinweise zu geben und nie die ganze Lösung. Mit GPT Base waren die Ergebnisse beim Üben um 48&nbsp;% höher als mit Büchern.",
 "s6ft": "Mittleres Ergebnis der drei Gruppen, als Anteil aller Punkte",
-"s6aq": "Bevor Sie das Diagramm ansehen: Wie schnitten die Jugendlichen, die mit GPT Base geübt hatten, in der Prüfung ohne das Werkzeug ab, verglichen mit jenen, die nur Bücher hatten?",
+"s6aq": "Im Experiment von Abschnitt 06: Wie schnitten die Jugendlichen, die mit GPT Base geübt hatten, in der Prüfung ohne das Werkzeug ab, verglichen mit jenen, die nur Bücher hatten?",
 "s6a1": "Deutlich besser. Der Großteil des Gewinns aus dem Üben blieb.",
 "s6a2": "Schlechter. Sie erreichten 17&nbsp;% weniger als die Gruppe mit Büchern.",
 "s6a3": "Etwa gleich. Der Gewinn aus dem Üben war weg.",

@@ -1,17 +1,18 @@
-/* learn.ankerl.com: the learning parts of an explainer, and the review page.
+/* learn.ankerl.com: the questions of an explainer, and the review page.
    Load this file in <head> after theme.js. theme.js calls LearnStudy.init() when the page is ready.
 
+   A page asks the reader nothing during the text. All questions are in the block .study of the last section,
+   "Test yourself", and the block is closed until the reader presses "Show the questions".
+
    What an author writes in a page (references/components.md, "Learning parts"):
-     <div class="guess"><p>question</p></div>      in <header>, after the lead. The reader writes a guess before reading.
+     <div class="study">                           the block of the section "Test yourself". It holds:
      <div class="ask" id="a-x" data-right="2">     a question with one right answer: <p>, <ol> of answers, <p class="why">.
-                                                   In a <figure> it hides the figure until the reader answers.
      <details class="q" id="q-x">                  a question to answer from memory: <summary> is the question, the rest the answer.
-     <div class="study">                           the block of the section "Test yourself": holds <details class="q">,
-                                                   <div class="ask"> and <div class="debate"><p>... <q>claim</q></p></div>.
+     <div class="debate"><p>... <q>claim</q></p></div>   a position to argue against.
    Without this script the page shows every question together with its answer.
 
    What this file adds:
-     the form for the guess, and the guess again in the section "Test yourself"
+     in .study: the line that opens the block
      buttons for the answers of an .ask, the question "How sure are you?", and the result
      "Did you know it?" under the answer of a .q
      in .study: a box to explain the page from memory, prompts for an AI model to copy, and the record of the reader
@@ -22,13 +23,14 @@
      "Yes" (or the right answer of an .ask): due after STEPS[step] days, and the question moves one step on.
      "Partly": due after the days of the step before (2 days on the first step), and the question keeps its step.
      "No" (or a wrong answer of an .ask): due on the next day, and the question starts again at the first step.
-   A question in a figure is asked one time and is not repeated.
 
    Storage: localStorage, one key "learn-study". Nothing goes to a server.
-     {v:1, guess:{slug:{t:text}|{skip:1}}, recap:{slug:text},
-      items:{"slug#id":{s:step, due:day, last:day, n:count, p:picked answer, fig:1 for a question in a figure}},
+     {v:1, recap:{slug:text},
+      items:{"slug#id":{s:step, due:day, last:day, n:count, p:picked answer}},
       conf:{guess|fair|sure:[asked, right]}}
-   Pictures for review (?review, ?only) and the command "try" (?study=open) hide nothing and store nothing. */
+   The first version also stored a guess before reading ("guess") and the answer to a question in a figure
+   (an item with fig:1). load() removes both.
+   Pictures for review (?review, ?only) and the command "try" (?study=open) show the block open and store nothing. */
 (function(){
 'use strict';
 var L=window.Learn;
@@ -40,17 +42,12 @@ var FREE=/[?&](review|only)=|[?&]study=open/.test(location.search||'');
 var LEVELS=['guess','fair','sure'];
 
 var TXT={
-  save:{en:'Save my guess',de:'Tipp speichern'},
-  skip:{en:'Skip',de:'Überspringen'},
-  guessPh:{en:'Two or three sentences are enough. A wrong guess helps too.',de:'Zwei oder drei Sätze reichen. Auch ein falscher Tipp hilft.'},
-  guessMine:{en:'Your guess:',de:'Ihr Tipp:'},
-  guessBack:{en:'Your guess before you read',de:'Ihr Tipp vor dem Lesen'},
-  guessCmp:{en:'Compare it with the page. What was right, and what did you not expect?',de:'Vergleichen Sie ihn mit der Seite. Was war richtig, und was haben Sie nicht erwartet?'},
+  gate:{en:'This page has {n} questions about its content. Open them if you want to test what you remember.',de:'Diese Seite hat {n} Fragen zu ihrem Inhalt. Öffnen Sie sie, wenn Sie prüfen wollen, was Sie behalten haben.'},
+  open:{en:'Show the questions',de:'Fragen zeigen'},
   sure:{en:'How sure are you?',de:'Wie sicher sind Sie?'},
   l_guess:{en:'A guess',de:'Geraten'},
   l_fair:{en:'Fairly sure',de:'Ziemlich sicher'},
   l_sure:{en:'Sure',de:'Sicher'},
-  noGuess:{en:'Show it without an answer',de:'Ohne Antwort zeigen'},
   right:{en:'Right.',de:'Richtig.'},
   wrong:{en:'Not right. The right answer is marked.',de:'Nicht richtig. Die richtige Antwort ist markiert.'},
   shown:{en:'The right answer is marked.',de:'Die richtige Antwort ist markiert.'},
@@ -83,19 +80,21 @@ var TXT={
   revDone:{en:'All questions for today are answered.',de:'Alle Fragen für heute sind beantwortet.'},
   from:{en:'From:',de:'Aus:'},
   wipe:{en:'Delete my learning data',de:'Meine Lerndaten löschen'},
-  wipeAsk:{en:'Delete all guesses, answers and dates of this site from this browser?',de:'Alle Tipps, Antworten und Termine dieser Website aus diesem Browser löschen?'},
+  wipeAsk:{en:'Delete all answers, explanations and dates of this site from this browser?',de:'Alle Antworten, Erklärungen und Termine dieser Website aus diesem Browser löschen?'},
   wiped:{en:'Deleted.',de:'Gelöscht.'}
 };
 function t(k,v){var s=L.t(TXT[k]);if(v)for(var n in v)s=s.replace('{'+n+'}',v[n]);return s;}
 
 /* ---------- storage ---------- */
 var data;
-function blank(){return {v:1,guess:{},recap:{},items:{},conf:{}};}
+function blank(){return {v:1,recap:{},items:{},conf:{}};}
 function load(){
   var d=null;
   if(!FREE){try{d=JSON.parse(L.store.get(KEY)||'null');}catch(e){d=null;}}
   if(!d||d.v!==1||typeof d!=='object')d=data&&FREE?data:blank();
-  ['guess','recap','items','conf'].forEach(function(k){if(!d[k]||typeof d[k]!=='object')d[k]={};});
+  ['recap','items','conf'].forEach(function(k){if(!d[k]||typeof d[k]!=='object')d[k]={};});
+  delete d.guess;
+  for(var k in d.items)if(!d.items[k]||d.items[k].fig)delete d.items[k];
   data=d;
 }
 /* Another tab can have written since this page loaded. So read again before each change. */
@@ -103,7 +102,7 @@ function change(fn){if(!FREE)load();fn();if(!FREE)L.store.set(KEY,JSON.stringify
 function today(){var d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5);}
 function dayText(day){return new Date(day*864e5).toLocaleDateString(L.lang()==='de'?'de-AT':'en-GB',{day:'numeric',month:'long',timeZone:'UTC'});}
 function againText(it){var n=it.due-today();return n>1?t('again',{n:n,d:dayText(it.due)}):t('again1',{d:dayText(it.due)});}
-function isDue(it){return it&&!it.fig&&it.due<=today();}
+function isDue(it){return it&&it.due<=today();}
 function dueCount(){var n=0;for(var k in data.items)if(isDue(data.items[k]))n++;return n;}
 /* g: 2 known, 1 partly, 0 not known. An answer before the due date moves no date, except a wrong one. */
 function grade(key,g,pick){
@@ -168,7 +167,6 @@ function recordLine(parent){
 function initAsk(box,key){
   var ol=box.querySelector('ol'),why=box.querySelector('.why'),right=(+box.getAttribute('data-right'))-1;
   if(!ol||!why||box.querySelector('.ask-opts'))return;
-  var fig=box.closest('figure');
   var opts=el('div','ask-opts');opts.setAttribute('role','group');
   var pick=-1,done=false;
   var btns=[].map.call(ol.children,function(li,i){
@@ -187,29 +185,24 @@ function initAsk(box,key){
   box.insertBefore(sure,why);
   var res=el('p','ask-res');res.setAttribute('role','status');res.hidden=true;
   box.insertBefore(res,why);
-  var none=fig?btn('ask-none',null,t('noGuess'),function(){pick=-1;finish(null,false);}):null;
-  if(none)box.insertBefore(none,why);
   why.hidden=true;
-  if(fig&&!FREE)fig.classList.add('ask-wait');
 
   function finish(level,stored){
     done=true;
     var ok=pick===right;
     btns.forEach(function(b,k){b.disabled=true;b.setAttribute('aria-pressed',k===pick?'true':'false');b.classList.toggle('is-right',k===right);b.classList.toggle('is-wrong',k===pick&&!ok);});
-    sure.hidden=true;if(none)none.hidden=true;
+    sure.hidden=true;
     res.hidden=false;res.textContent=pick<0?t('shown'):ok?t('right'):t('wrong');
     res.className='ask-res'+(pick<0?'':ok?' ok':' no');
     why.hidden=false;
-    if(fig)fig.classList.remove('ask-wait');
     if(stored)return;
-    if(level)change(function(){var c=data.conf[level]||[0,0];data.conf[level]=[c[0]+1,c[1]+(ok?1:0)];});
-    if(fig){change(function(){data.items[key]={fig:1,p:pick};});refresh();}
-    else if(pick>=0)note(grade(key,ok?2:0,pick));
+    change(function(){var c=data.conf[level]||[0,0];data.conf[level]=[c[0]+1,c[1]+(ok?1:0)];});
+    note(grade(key,ok?2:0,pick));
   }
   function note(it){if(it&&it.due)el('p','st-next small',box,againText(it));}
   /* A question that is answered and not yet due shows its answer. A due question starts fresh. */
   var it=data.items[key];
-  if(it&&(it.fig||it.due>today())){pick=it.p==null?-1:it.p;finish(null,true);if(!it.fig)note(it);}
+  if(it&&it.due>today()){pick=it.p==null?-1:it.p;finish(null,true);note(it);}
 }
 
 /* ---------- .q: a question to answer from memory ---------- */
@@ -224,26 +217,6 @@ function initQ(d,key){
   [2,1,0].forEach(function(g){btn('ask-level',b,t('k'+g),function(){next(grade(key,g));});});
 }
 
-/* ---------- .guess: a guess before reading ---------- */
-function initGuess(box,slug){
-  var head=box.parentNode,q=box.querySelector('p');
-  var form=el('div','guess-form',box);
-  var ta=el('textarea','st-text',form);ta.rows=3;ta.placeholder=t('guessPh');
-  if(q)ta.setAttribute('aria-label',q.textContent.replace(/\s+/g,' ').trim());
-  var row=el('span','ask-row',form);
-  function show(g){
-    head.classList.remove('guess-wait');
-    form.hidden=true;
-    if(!g.t){box.hidden=!FREE;return;}
-    var p=el('p','guess-mine',box);el('b',null,p,t('guessMine')+' ');p.appendChild(document.createTextNode(g.t));
-    refresh();
-  }
-  btn('act',row,t('save'),function(){var v=ta.value.trim();if(!v){ta.focus();return;}var g={t:v};change(function(){data.guess[slug]=g;});show(g);});
-  btn('ask-none',row,t('skip'),function(){var g={skip:1};change(function(){data.guess[slug]=g;});show(g);});
-  var g=data.guess[slug];
-  if(g)show(g);else if(!FREE)head.classList.add('guess-wait');
-}
-
 /* ---------- .study: the block of the section "Test yourself" ---------- */
 function pageTitle(){var h=document.querySelector('main.explainer h1');return h?h.textContent.replace(/\s+/g,' ').trim():document.title;}
 function pageUrl(){var c=document.querySelector('link[rel="canonical"]');return c?c.href:location.href.split(/[?#]/)[0];}
@@ -255,14 +228,17 @@ function mainPoints(){
 }
 function initStudy(study,slug){
   var intro=el('p','small',null,t('intro'));study.insertBefore(intro,study.firstChild);
-  /* the guess of the reader, to compare it with the page */
-  var back=el('div','st-box st-back');study.insertBefore(back,intro);
-  watchers.push(function(){
-    var g=data.guess[slug];
-    back.hidden=!(g&&g.t);
-    if(back.hidden||back.firstChild)return;
-    el('b',null,back,t('guessBack'));el('p','guess-mine',back,g.t);el('p','small',back,t('guessCmp'));
-  });
+  /* The block is closed until the reader asks for it, so that a page asks nothing by itself. */
+  if(!FREE){
+    var gate=el('p','study-gate');study.insertBefore(gate,intro);
+    el('span',null,gate,t('gate',{n:study.querySelectorAll('.ask[id],details.q[id]').length}));
+    btn('act',gate,t('open'),function(){
+      study.classList.remove('study-shut');study.removeChild(gate);
+      /* The button is gone, so the keyboard continues at the first question. */
+      var first=study.querySelector('details.q > summary, .ask-opt');if(first)first.focus();
+    });
+    study.classList.add('study-shut');
+  }
 
   /* explain it back */
   var recap=el('div','st-box');
@@ -310,7 +286,7 @@ function initReview(holder){
   try{all=JSON.parse(document.getElementById('study-data').textContent);}catch(e){all=[];}
   var keys={};all.forEach(function(q){keys[q.slug+'#'+q.id]=1;});
   /* A question that a page no longer has would stay due for ever. */
-  var stale=Object.keys(data.items).filter(function(k){return !data.items[k].fig&&!keys[k];});
+  var stale=Object.keys(data.items).filter(function(k){return !keys[k];});
   if(stale.length)change(function(){stale.forEach(function(k){delete data.items[k];});});
   var due=all.filter(function(q){return isDue(data.items[q.slug+'#'+q.id]);});
   due.sort(function(a,b){return data.items[a.slug+'#'+a.id].due-data.items[b.slug+'#'+b.id].due;});
@@ -318,7 +294,7 @@ function initReview(holder){
   var first=due.length;
   watchers.push(function(){
     var n=dueCount(),total=0,next=0,k;
-    for(k in data.items){var it=data.items[k];if(it.fig)continue;total++;if(it.due>today()&&(!next||it.due<next))next=it.due;}
+    for(k in data.items){var it=data.items[k];total++;if(it.due>today()&&(!next||it.due<next))next=it.due;}
     state.textContent=!total?t('revEmpty'):n?t('revDue',{n:n}):(first?t('revDone')+' ':t('revNone')+' ')+(next?t('revNext',{d:dayText(next),n:total}):'');
   });
   due.forEach(function(q){
@@ -347,7 +323,6 @@ function init(){
   var main=document.querySelector('main.explainer');
   var slug=((root.getAttribute('data-src')||'').match(/^site\/([^/]+)\//)||[])[1];
   if(main&&slug){
-    [].forEach.call(main.querySelectorAll('header > .guess'),function(g){initGuess(g,slug);});
     [].forEach.call(main.querySelectorAll('.ask[id]'),function(a){initAsk(a,slug+'#'+a.id);});
     [].forEach.call(main.querySelectorAll('details.q[id]'),function(d){initQ(d,slug+'#'+d.id);});
     [].forEach.call(main.querySelectorAll('.study'),function(s){initStudy(s,slug);});

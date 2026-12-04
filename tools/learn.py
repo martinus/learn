@@ -67,7 +67,7 @@ MONTHS = {
            "August", "September", "Oktober", "November", "Dezember"],
 }
 WORDS_PER_MINUTE = 200
-# A page published on this day or later must have the learning parts (components.md, "Learning parts").
+# A page published on this day or later must have the section "Test yourself" (components.md, "Learning parts").
 # An older page gets them when it is updated.
 STUDY_SINCE = "2026-11-29"
 QUESTION_RE = re.compile(r'<div class="ask"([^>]*)>(.*?)</div>|<details class="q"([^>]*)>(.*?)</details>', re.S)
@@ -329,18 +329,18 @@ class Explainer:
                     self.err('the question %s needs data-right with the number of the right answer, from 1 to %d' % (name, n))
             elif not re.match(r"\s*<summary\b[^>]*>.*?</summary>\s*<", inner, re.S):
                 self.err("the question %s must start with <summary> and then give the answer" % name)
-        # A question is in a figure (asked one time) or in the block of the section "Test yourself" (repeated).
-        study = re.search(r'<div class="study">(.*?)</div>\s*</section>', main, re.S)
+        # Every question is in the block of the last section, "Test yourself". The page shows the block closed,
+        # so that nothing asks the reader during the text (docs/decisions.md, "Learning").
+        study = re.search(r'<div class="study">(.*?)</div>\s*</section>\s*$', main, re.S)
         if 'class="study"' in main and not study:
-            self.err('<div class="study"> must be the last element of its section, and a page has one such block')
+            self.err('<div class="study"> must be the last element of the last section, after <p class="page-note">, '
+                     'and a page has one such block')
         block = study.group(1) if study else ""
-        rest = re.sub(r"<figure\b.*?</figure>", " ", main.replace(block, " "), flags=re.S)
-        if QUESTION_RE.search(rest):
-            self.err('a question is outside a <figure> and outside <div class="study">. Only these two places work')
+        if QUESTION_RE.search(main.replace(block, " ") if block else main) or 'class="guess"' in main:
+            self.err('a question is outside <div class="study">. A page asks the reader nothing before its last '
+                     'section "Test yourself": no guess box, and no question in a figure or in the text')
         if QUESTION_RE.search(" ".join(re.findall(r"<figure\b.*?</figure>", block, re.S))):
             self.err('a question in <div class="study"> is inside a <figure>. Put it directly into the block')
-        if re.search(r'<details class="q"', main.replace(block, " ")):
-            self.err('<details class="q"> is only for <div class="study">. In a figure, use <div class="ask">')
         self.questions = [(re.search(r'\bid="([^"]*)"', m.group(1) or m.group(3) or "").group(1), m.group(0))
                           for m in QUESTION_RE.finditer(block) if re.search(r'\bid="', m.group(1) or m.group(3) or "")]
         if block and not re.search(r'<div class="debate">\s*<p\b[^>]*>.*?<q\b[^>]*>.+?</q>', block, re.S) and 'class="debate"' in block:
@@ -351,17 +351,13 @@ class Explainer:
             self.err('more than three summary cards (<div class="short">): a fourth card stands alone in a second row at 1440 px')
         if str(self.meta.get("published", "")) < STUDY_SINCE:
             return
-        if not re.search(r'<p class="lead"[^>]*>.*?<div class="guess">\s*<p\b[^>]*>', head, re.S):
-            self.err('the question for a guess is missing: <div class="guess"><p>...</p></div> in <header>, directly after the lead')
         if '<div class="short">' not in head:
             self.err('the summary cards (<div class="short">) are missing in <header>. "Explain it back" compares with them')
         if not re.search(r"<h2\b[^>]*>Test yourself</h2>\s*<div class=\"study\">", main):
-            self.err('the section "Test yourself" is missing: <h2>Test yourself</h2> and then <div class="study">, before the section "Terms"')
+            self.err('the section "Test yourself" is missing: <h2>Test yourself</h2> and then <div class="study">, as the last section of the page')
         kinds = [q.startswith("<details") for _, q in self.questions]
         if kinds.count(True) < 3 or kinds.count(False) < 1 or 'class="debate"' not in block:
             self.err('<div class="study"> needs 3 or more <details class="q">, 1 or more <div class="ask"> and one <div class="debate">')
-        if not any('class="ask"' in f for f in re.findall(r"<figure\b.*?</figure>", main, re.S)):
-            self.err('no figure asks for a prediction: put one <div class="ask"> into the figure with the least expected result')
 
     # ----- output -----
     def langs(self):
@@ -984,7 +980,7 @@ setTimeout(function () {
         if (dates[a] === dates[b]) log.push('ERROR the answers "' + a + '" and "' + b + '" give the same result: ' + dates[a]);
       });
     });
-    [].forEach.call(d.querySelectorAll('main .guess button, main .study > .st-box button, main .debate button'), function (e) { e.click(); });
+    [].forEach.call(d.querySelectorAll('main .study > .st-box button, main .debate button'), function (e) { e.click(); });
     [].forEach.call(d.querySelectorAll('main figure button, main input[type=checkbox], main details > summary'), function (e) {
       if (e.closest('.ask, details.q')) return;
       e.click();
@@ -1047,7 +1043,7 @@ def cmd_try(slug):
     for lang in items[0].langs():
         with tempfile.TemporaryDirectory() as profile, tempfile.TemporaryDirectory() as work:
             wrap = Path(work) / "try.html"
-            # study=open: no figure waits for an answer, so the checks of the charts see every chart.
+            # study=open: the section "Test yourself" is open, and the page stores no answer.
             wrap.write_text(TRY % html.escape(built.as_uri() + "?study=open&lang=" + lang), encoding="utf-8")
             # --enable-logging sends the browser console to stderr. A script error of the page appears only there.
             run = subprocess.run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--virtual-time-budget=8000",
@@ -1093,7 +1089,7 @@ def cmd_texts(slug):
 
 
 def print_length(src):
-    """Print the number of English words from the title to the section "Test yourself" or "Terms", for the pull request.
+    """Print the number of English words from the title to the section "Terms", for the pull request.
     Captions and tables count. Code and the labels of charts for screen readers do not."""
     out = io.StringIO()
     with contextlib.redirect_stdout(out):
@@ -1104,7 +1100,7 @@ def print_length(src):
             break
         if not line.startswith("(label for screen readers)"):
             words += len(line.split())
-    print('\n%s words from the title to the section "Test yourself" or "Terms", without code. A rough guide is 1,500 to 3,000. It is no limit (writing.md, "Page structure").' % f"{words:,}")
+    print('\n%s words from the title to the section "Terms", without code. A rough guide is 1,500 to 3,000. It is no limit (writing.md, "Page structure").' % f"{words:,}")
     return 0
 
 
