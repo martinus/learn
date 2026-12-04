@@ -46,7 +46,7 @@ This file lists decisions about the site and the reason for each. Read it before
 - **The page calls no AI service.** For feedback on an explanation and for a debate, it copies a prompt that the reader pastes into an AI tool of their choice. Reason: a page loads nothing from other servers, and a key for an AI service cannot be in a public page.
 - **Without script, a page shows each question with its answer.** Reason: the page stays complete in print and for a screen reader.
 - **Each answer states only what the page states,** and the fact check of the model covers it. Reason: nobody reviews the content, and a wrong answer key teaches a false fact with authority.
-- **`check` requires the section "Test yourself" on a page published from 29 November 2026 on.** An older page gets them with a larger update or on request. The review page shows the questions in English only. Reason: writing questions for a page needs a full read of that page, and a translation doubles the work.
+- **`check` requires the section "Test yourself" on a page published from 29 November 2026 on.** An older page gets it with a larger update or on request. The review page shows the questions in English only. Reason: writing questions for a page needs a full read of that page, and a translation doubles the work.
 
 ## Comments from the reader
 
