@@ -18,7 +18,7 @@ An explainer is one self-contained page that answers one question: `site/YYYY-MM
 They hold for every task. Each has its reason, so you can judge cases that the text does not cover.
 
 - **You are the only fact check.** Nobody reviews the content, and you merge the pull request yourself, which publishes the page. Verify every fact against its source yourself, twice (step 8).
-- **Every fact that can change or be disputed has a source** in the list at the end of the page. Only stable textbook knowledge may come from your own knowledge, and the page says where it does. Rules: `references/research.md`.
+- **Every fact that can change or be disputed has a source** in the list at the end of the page. Only stable textbook knowledge may come from your own knowledge, and the page says where it does, once, in "How sure is this?". Rules: `references/research.md`.
 - **Nothing invented:** no quotes, numbers or people that a source does not give. Quote at most one phrase under 15 words per source and say the rest in your own words, because the page must respect the copyright of its sources.
 - **A page loads nothing from other servers:** no fonts, scripts, images or trackers. Austrian and EU privacy law is the reason, and `check` rejects it.
 - **No pictures of real people, no logos.**
@@ -153,6 +153,7 @@ Only on request. The tool supports `en` and `de`. Any other language first needs
 ## Update a page
 
 - **Small correction:** fix the text and set `updated` to today.
+- **Write a page again,** because the reader could not follow it: plan it as a new page (step 3) with the chain of ideas, and keep the folder, `published`, the cover and each figure that still serves an idea. Add "Test yourself". The page note says that this is a new version and what it leaves out. "How sure is this?" and the pull request list the facts that come from the old version and that you did not open again.
 - **New state of a story:** research first (step 2). Then revise every place that repeats the state: status box, summary cards, lists, body text, `summary` in the metadata, "How sure is this?" and the page note. They must agree, so re-read the whole page instead of appending a paragraph. Keep the news apart from the explanation: the first sections hold the state of each claim with its kind of evidence and one timeline, and the later sections explain. Put new facts into these two parts and add no section for a round of news, because a page that grew this way through two updates had 13 sections and the user asked for a new structure. Update every "status of ..." date, add an entry at the top of the change list (`details.changes`; add the list if the page has none), and set `updated` to today.
 - **A page that has German text keeps it.** Change the German value of a key in the same commit as the English text. `check` finds a missing key but not a stale translation. Remove German only on request.
 - **A page from before 29 November 2026 has no section "Test yourself".** Add it with an update that brings a new state of a story, or on request. A small correction leaves it out. Once a page has it, an update keeps the id of each question and corrects each answer that the new state changes.

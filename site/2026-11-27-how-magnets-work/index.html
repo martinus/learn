@@ -6,9 +6,9 @@
 <script type="application/json" id="explainer-meta">
 {
  "title": {"en": "How do magnets work?"},
- "summary": {"en": "Every electron is a tiny magnet. In most materials the electrons cancel. In iron and a few others, the electric repulsion between electrons and a rule of quantum mechanics align them. This page follows the chain from one electron to a neodymium magnet, with six interactive graphics: the field, the atoms, the aligning force, the Curie point, the memory of a magnet and its limit."},
+ "summary": {"en": "Every electron is a tiny magnet. In most materials the electrons cancel. In iron and a few others they line up, through the electric repulsion between electrons and a rule of quantum mechanics. This page builds the answer in small steps: why a current is a magnet, what spin is, what the glue is, and why a nail is no magnet."},
  "published": "2026-11-27",
- "updated": "2026-11-27",
+ "updated": "2026-12-04",
  "languages": ["en"],
  "tags": ["science"],
  "model": "Claude Fable 5.2"
@@ -39,10 +39,15 @@
 .el{fill:var(--ink);font:500 12px var(--font-ui)}
 .el.on{font-weight:700}
 .fm{fill:var(--ink)}
-/* figure 3: two electrons */
-.hm{fill:var(--c1)}
-.pf{fill:none;stroke:var(--muted);stroke-width:1}
-.dg{stroke:var(--c3);stroke-width:1.4;stroke-dasharray:4 3}
+/* the wire of section 02 and the beam of section 03 */
+.wb{fill:var(--tint);stroke:var(--rule);stroke-width:1}
+.qp{fill:var(--surface);stroke:var(--c3);stroke-width:1.8}
+.qn{fill:var(--c1)}
+.qs{fill:var(--ink);font:700 12px var(--font-ui)}
+.qs.w{fill:var(--surface)}
+.bm{fill:var(--c1);opacity:.22}
+.pole{fill:var(--tint);stroke:var(--ink);stroke-width:1.2}
+.scr{stroke:var(--ink);stroke-width:2}
 /* figure 4: spins on a grid */
 .duo{display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-start}
 .duo .lat{flex:0 0 auto;width:min(100%,calc(20*var(--u)));height:auto;aspect-ratio:1;display:block;shape-rendering:crispEdges}
@@ -70,6 +75,7 @@
 .k.ku{background:var(--c1)}
 .k.kd{background:var(--tint);border:1px solid var(--muted)}
 .k.kf{background:var(--ink);width:8px;height:8px}
+.k.kp{background:var(--surface);border:2px solid var(--c3);border-radius:50%}
 </style>
 </head>
 <body>
@@ -77,205 +83,214 @@
 <main class="explainer">
 
 <header>
-  <span class="eyebrow">Physics &middot; status of 27 November 2026</span>
+  <span class="eyebrow">Physics &middot; status of 4 December 2026</span>
   <h1>How do magnets work?</h1>
   <!-- learn:byline -->
-  <p class="lead">A magnet pulls on iron without touching it and without a power supply. The source is the electron. Each electron is a tiny magnet of fixed strength, through a property called <a class="term" href="#t-spin">spin</a>. In most materials the electrons cancel each other. In iron and a few other materials, a quantum effect of the electric force aligns them, and their sum is a <a class="term" href="#t-field">magnetic field</a> that a hand can feel. This page follows the chain from one electron to the neodymium magnet in a motor, and it says how each step is known.</p>
+  <p class="lead">A magnet pulls on iron without touching it and without a power supply. The answer to how it does this has three parts. Every electron is a tiny magnet. In most materials these tiny magnets cancel each other. In iron and a few other materials they line up, and the thing that lines them up is no magnetic force. It is an effect of quantum mechanics, the physics of very small things. This page builds the answer in small steps, and it starts with a compass and a wire.</p>
   <div class="short">
-    <div><h3>The source</h3><span>Every electron is a magnet of the same fixed strength. A permanent magnet is a material that keeps a large share of its electrons pointing the same way.</span></div>
-    <div><h3>The glue</h3><span>Magnetic forces between atoms are about 2,600 times too weak to keep iron ordered up to its limit of 770&nbsp;&deg;C, as computed on this page. The order comes from the electric repulsion between electrons and a rule of quantum mechanics.</span></div>
-    <div><h3>The limit</h3><span>The unit of field strength is the tesla. Iron with all its electron magnets aligned gives 2.2 tesla, as computed on this page. The strongest common magnets contain the metal neodymium and reach 1.45 tesla, about 29,000 times the field of the Earth in Vienna.</span></div>
+    <div><h3>The source</h3><span>Every electron is a tiny magnet. This is a fixed property of the electron, like its electric charge. A magnet is a piece of material in which very many electrons point the same way.</span></div>
+    <div><h3>The glue</h3><span>The effect that lines the electrons up is electric. Electrons that point the same way keep apart from each other, so they repel each other less, and this saves energy. The rule that keeps them apart is from quantum mechanics.</span></div>
+    <div><h3>The memory</h3><span>Heat works against the order, and above a certain temperature a magnet stops being one. A permanent magnet also needs a material that holds its direction. Iron does not hold it, so a nail is no magnet.</span></div>
   </div>
 </header>
 
 <section>
   <span class="num">01</span>
-  <h2>A magnet is a current around its rim</h2>
-  <p>Every <a class="term" href="#t-field">magnetic field</a> has one of two sources: an electric current, or the built-in <a class="term" href="#t-moment">magnetic moment</a> of a particle such as the electron. Section 02 covers the second source. The first is older knowledge. In 1820, Hans Christian &Oslash;rsted saw a compass needle turn next to a wire that carried a current. Andr&eacute;-Marie Amp&egrave;re concluded that a magnet contains many small circular currents.</p>
-  <p>Amp&egrave;re&rsquo;s picture gives the right field. Think of a magnet as a stack of small current loops that all turn the same way. Inside, the currents of neighbouring loops run in opposite directions and cancel. At the surface nothing cancels them, so one current remains, and it runs around the rim of the magnet. Outside, a cylinder magnet has the field of a coil of the same shape. The strength of the rim current follows from the <a class="term" href="#t-magnetisation">magnetisation</a> <math><mi>M</mi></math>, the magnetic moment per volume:</p>
-  <div class="formula"><math display="block"><mi data-term="t-magnetisation" tabindex="0">M</mi><mo>=</mo><mfrac><msub><mi data-term="t-br" tabindex="0">B</mi><mi>r</mi></msub><msub><mi data-term="t-mu0" tabindex="0">&mu;</mi><mn>0</mn></msub></mfrac></math></div>
-  <p><math><msub><mi>B</mi><mi>r</mi></msub></math> is the <a class="term" href="#t-br">remanence</a>, the field that the material keeps without any outside field. <math><msub><mi>&mu;</mi><mn>0</mn></msub></math> is the <a class="term" href="#t-mu0">magnetic constant</a>. The unit of <math><mi>M</mi></math> is ampere per metre: it is the rim current for each metre of magnet length. <a class="term" href="#t-ndfeb">N52</a>, a strong grade of neodymium magnet, has <math><msub><mi>B</mi><mi>r</mi></msub><mo>=</mo><mn>1.45</mn></math> <a class="term" href="#t-field">tesla</a> (T), the unit of field strength, in the <a href="https://www.arnoldmagnetics.com/wp-content/uploads/2017/11/N52-151021.pdf">data sheet of Arnold Magnetic Technologies</a>. This page computes 1.15 million ampere per metre from it. A disc of this material that is 10&nbsp;mm high acts like one turn of wire with 11,500&nbsp;A. This current is no flow of electrons through the metal. It is the sum of the electron states of section 02, so it needs no power and makes no heat.</p>
-  <p>On the axis of a cylinder with the length <math><mi>L</mi></math> and the radius <math><mi>R</mi></math>, the field <math><mi>B</mi></math> at the centre of the pole face is:</p>
-  <div class="formula"><math display="block"><mi data-term="t-field" tabindex="0">B</mi><mo>=</mo><mfrac><msub><mi data-term="t-br" tabindex="0">B</mi><mi>r</mi></msub><mn>2</mn></mfrac><mo>&middot;</mo><mfrac><mi>L</mi><msqrt><msup><mi>L</mi><mn>2</mn></msup><mo>+</mo><msup><mi>R</mi><mn>2</mn></msup></msqrt></mfrac></math></div>
-  <p>The formula is the textbook result for the field of the rim current. It has a practical consequence. A thin disc has a weak field at its face, however strong its material is. A long rod approaches <math><msub><mi>B</mi><mi>r</mi></msub><mo>/</mo><mn>2</mn></math> at this point and never passes it. Far away, the field of every magnet falls with the cube of the distance.</p>
+  <h2>A current is a magnet too</h2>
+  <p>Hold a compass next to a wire. Nothing happens. Switch on a current in the wire, and the needle turns. Hans Christian &Oslash;rsted saw this in 1820. It was the first sign that electricity and magnetism belong together.</p>
+  <p>A compass needle is a small magnet that can turn freely. To describe what a magnet or a current does to the space around it, physicists use the <a class="term" href="#t-field">magnetic field</a>. At each point, the field says in which direction a compass needle would point there, and how strongly it is pushed into this direction. A drawing shows the field as lines that follow the needle. Where the lines are close together, the field is strong.</p>
+  <p>Wind the wire into a coil, and the field of the current gets the shape of the field of a bar magnet. From outside, nobody can tell the two apart. So a magnet behaves as if a current ran around its rim, round and round, without a battery.</p>
 
   <figure>
-    <div class="fig-title">Field of a neodymium cylinder, 10 mm in diameter</div>
+    <div class="fig-title">A small magnet, and the current that makes the same field</div>
     <div class="ctl">
       <label for="lenS"><span>Length of the magnet</span> <output id="lenOut">10 mm</output></label>
       <input type="range" id="lenS" min="1" max="30" step="1" value="10">
     </div>
     <div class="legend">
       <span><i class="sw"></i><span>field line</span></span>
-      <span><i class="sw c3"></i><span>the rim current that gives the same field</span></span>
+      <span><i class="sw c3"></i><span>the current around the rim that makes the same field</span></span>
     </div>
     <svg class="chart" id="cMag" role="img" aria-label="Cross-section of a cylinder magnet with its field lines. The lines leave the north pole at the top, run around the magnet and enter the south pole at the bottom. A short magnet has few lines, a long magnet has many."></svg>
     <div class="stats">
-      <div><small>At the centre of the pole face</small><b id="rFace">0.65 T</b></div>
-      <div><small>10 mm above the pole face</small><b id="r10">55 mT</b></div>
-      <div><small>50 mm above the pole face</small><b id="r50">1.1 mT</b></div>
-      <div><small>Rim current with the same field</small><b id="rCur">11,500 A</b></div>
+      <div><small>Field at the pole face, compared with the field of the Earth</small><b id="rFace">13,000 times</b></div>
+      <div><small>Current around the rim with the same field</small><b id="rCur">11,500 A</b></div>
     </div>
-    <figcaption>A disc of 1&nbsp;mm has about a fifth of the face field of the 10&nbsp;mm cylinder, with the same material. The number of lines is proportional to the magnetic flux through the middle of the magnet. The picture is a cut through the axis, and the dot is the point 10&nbsp;mm above the pole face. Computed on this page for a uniform magnetisation with <math><msub><mi>B</mi><mi>r</mi></msub><mo>=</mo><mn>1.45</mn></math>&nbsp;T, the nominal value of the grade N52 (Arnold Magnetic Technologies, data sheet revision of August 2021).</figcaption>
+    <figcaption>The picture is a cut through a cylinder magnet, 10&nbsp;mm in diameter, with the north pole at the top. A longer magnet has more field lines. Computed on this page for a <a class="term" href="#t-ndfeb">neodymium magnet</a> of the grade N52 that is magnetised evenly. The strength of the material is from the data sheet of Arnold Magnetic Technologies (revision of August 2021). The field of the Earth is the value of the World Magnetic Model for Vienna on 4 December 2026.</figcaption>
   </figure>
 
-  <p>With the slider at 10&nbsp;mm, the field is 0.65&nbsp;T at the pole face, 55&nbsp;mT at a distance of 10&nbsp;mm and 1.1&nbsp;mT at 50&nbsp;mm. This is still 22 times the field of the Earth in Vienna. The <a href="https://geomag.bgs.ac.uk/data_service/models_compass/wmm_calc.html">World Magnetic Model</a> gives 49&nbsp;&micro;T there for 27 November 2026.</p>
-  <p class="aside">Why a moving charge makes a magnetic field at all is a result of special relativity. A force that one observer calls magnetic is an electric force for an observer who moves along with the charge. Magnetism and electricity are one force, seen from different frames of reference. This paragraph is textbook physics from the knowledge of the model that wrote this page.</p>
+  <p>The figure gives the size of this current. For the magnet in the start position, a single loop of wire around the rim would need about 11,500 ampere. A common circuit breaker in a house switches off at 16 ampere. No wire of this size can carry such a current. The magnet has it without power and without heat.</p>
+  <p>Two things are open now. Section 02 says why a current makes a magnetic field at all. Sections 03 to 05 say what takes the place of the current inside a magnet.</p>
 </section>
 
 <section>
   <span class="num">02</span>
-  <h2>The current is the spin of electrons</h2>
-  <p>An electron has a charge, a mass and a third fixed property, the <a class="term" href="#t-spin">spin</a>. Spin behaves like a rotation of fixed size, and it makes the electron a magnet. The <a class="term" href="#t-moment">magnetic moment</a> of the electron is almost exactly one <a class="term" href="#t-mub">Bohr magneton</a>:</p>
-  <div class="formula"><math display="block"><msub><mi data-term="t-mub" tabindex="0">&mu;</mi><mi>B</mi></msub><mo>=</mo><mfrac><mrow><mi data-term="t-mub" tabindex="0">e</mi><mi data-term="t-mub" tabindex="0">&hbar;</mi></mrow><mrow><mn>2</mn><msub><mi data-term="t-mub" tabindex="0">m</mi><mi>e</mi></msub></mrow></mfrac><mo>=</mo><mn>9.274</mn><mo>&times;</mo><msup><mn>10</mn><mrow><mo form="prefix">&minus;</mo><mn>24</mn></mrow></msup><mspace width="0.3em"></mspace><mtext>J/T</mtext></math></div>
-  <p><math><mi>e</mi></math> is the charge of the electron, <math><mi>&hbar;</mi></math> is the reduced Planck constant and <math><msub><mi>m</mi><mi>e</mi></msub></math> is the mass of the electron. The value is the <a href="https://physics.nist.gov/cgi-bin/cuu/Value?mub">recommended value of 2022</a> from <a class="term" href="#t-codata">CODATA</a>, the international committee for the constants of physics. The unit joule per tesla gives the energy that it costs to turn the moment against a field. In a field of 1&nbsp;T, turning one electron over costs 0.12&nbsp;<a class="term" href="#t-ev">meV</a>, thousandths of an electronvolt. The thermal energy at room temperature is 25&nbsp;meV, about 200 times more. A field of 1&nbsp;T is therefore far too weak to hold single electrons in line against heat. Both numbers are computed on this page.</p>
-  <p>The moment of the electron is among the best-measured numbers in physics. A group at Northwestern University and Harvard held one single electron in a magnetic trap. In 2023 it <a href="https://arxiv.org/abs/2209.13084">reported</a> a moment of 1.001&nbsp;159&nbsp;652&nbsp;180&nbsp;59 Bohr magnetons, with an uncertainty of 0.13 parts in a trillion. The first direct sign was older. In 1922, Otto Stern and Walther Gerlach sent a beam of atoms through a magnetic field. The experiment showed that the magnetic moment of an atom takes only certain fixed values.</p>
-  <p>Classical physics cannot build a magnet from moving charges in a material. Niels Bohr showed this in his thesis of 1911, and J.&nbsp;H. van Leeuwen proved it independently in 1919. If the charges follow classical mechanics and are in thermal equilibrium, their magnetic effects cancel exactly. In his <a href="https://www.nobelprize.org/prizes/physics/1977/vleck/lecture/">Nobel lecture of 1977</a>, John Van Vleck summed up the result: there should be &ldquo;no magnetism at all&rdquo;. A magnet on a refrigerator is therefore a quantum effect at room temperature, at a size that a hand can hold.</p>
-  <p>Most materials are still not magnetic, because their electrons cancel in pairs. The <a class="term" href="#t-pauli">Pauli principle</a> allows two electrons in one <a class="term" href="#t-orbital">orbital</a> only if their spins are opposite, and such a pair has no net moment. The page on <a href="../2026-11-25-inside-the-atom/">what an atom is made of</a> explains orbitals and shells. A filled shell contributes nothing. Only a partly filled shell can leave electrons without a partner. <a class="term" href="#t-hund">Hund&rsquo;s rule</a> of 1925 says how such a shell fills. The electrons first take separate orbitals with parallel spins, and they pair up only when no empty orbital is left. Section 03 gives the reason.</p>
-  <p>The ten elements from scandium to zinc fill the 3d shell, which has five orbitals. The figure shows their free atoms.</p>
+  <h2>One force, seen by two observers</h2>
+  <p>Start with the electric charge from school. There are two kinds, positive and negative. Two charges of the same kind push each other away, and two charges of different kinds pull each other. This is the electric force.</p>
+  <p>A copper wire holds both kinds in equal numbers. The positive charges are the cores of the copper atoms, and they stay in place. The negative charges are electrons, and some of them can drift along the wire. A current is this drift. The wire has as many positive as negative charges, so it is neutral as a whole. An electron that rests next to the wire feels no force, with or without a current.</p>
+  <p>Now let this electron fly along the wire, in the direction in which the electrons inside drift. It is pulled towards the wire. The pull exists only while the electron moves. This is the magnetic force, and the magnetic field of section 01 is a record of it: the field says how a current will push a moving charge at each point.</p>
+  <p>A force that depends on whether something moves is strange, because motion depends on who looks. The <a href="https://www.fourmilab.ch/etexts/einstein/specrel/www/">paper of 1905</a> in which Albert Einstein founded the theory of relativity starts with this puzzle, for a magnet and a wire. This page needs one result of that theory, and it takes the result as given. An object that moves past an observer is shorter along the direction of its motion than the same object at rest. Physicists call this <a class="term" href="#t-contraction">length contraction</a>. It is no illusion. At the speed of a car or a plane it is far too small to notice.</p>
+  <p>Take the seat of the flying electron. From there, the electrons in the wire do not move, because they drift along at the same speed. The positive cores move backwards. A moving object is shorter, so the row of cores is squeezed together. The electrons in the wire were squeezed before, while they moved. Now they rest and stand further apart. In this view, a piece of the wire holds more positive than negative charges. The wire is charged, and it pulls the flying electron with the normal electric force.</p>
 
   <figure>
-    <div class="fig-title">Unpaired electrons from scandium to zinc</div>
+    <div class="fig-title">The same wire, seen by two observers</div>
+    <div class="seg fig-seg" role="group" aria-label="Select the observer" id="wireSeg">
+      <button type="button" aria-pressed="true">Seen from the laboratory</button>
+      <button type="button" aria-pressed="false">Seen by the flying electron</button>
+    </div>
+    <div class="legend">
+      <span><i class="k kp"></i><span>core of a copper atom, positive</span></span>
+      <span><i class="k ci"></i><span>electron, negative</span></span>
+    </div>
+    <svg class="chart" id="cWire" role="img" aria-label="A piece of wire with a row of positive cores and a row of electrons, and one electron outside the wire. Seen from the laboratory, the two rows have the same spacing and the wire is neutral. Seen by the flying electron, the cores stand closer together and the electrons stand further apart, so the wire is positively charged."></svg>
+    <div class="stats s3">
+      <div><small>Positive charges in the picture</small><b id="rWp">10</b></div>
+      <div><small>Negative charges in the picture</small><b id="rWn">10</b></div>
+      <div><small>The wire is</small><b id="rWs">neutral</b></div>
+    </div>
+    <figcaption>For the flying electron, the cores move and stand closer together, and the electrons rest and stand further apart. Both observers see the electron move towards the wire. Drawn on this page for 60&nbsp;% of the speed of light, so that the effect shows. In a real wire, the speed is far lower and the effect is far too small to draw.</figcaption>
+  </figure>
+
+  <p>The two observers see the same event: the electron moves towards the wire. They give the force different names. The observer in the laboratory sees a neutral wire and calls the force magnetic. The flying electron sees a charged wire and calls the force electric. A magnetic force is the electric force between charges, as it looks to an observer for whom the charges move. Electricity and magnetism are one thing.</p>
+  <p>The figure exaggerates the speed. The electrons in a household wire drift at &ldquo;a snail&rsquo;s pace&rdquo;, as the physicist Daniel Schroeder says in a <a href="https://physics.weber.edu/schroeder/mrr/MRRtalk.html">talk</a> that follows a textbook of Edward Purcell. The squeeze is then smaller than any ruler can show. The force is still easy to measure. A wire holds a very large number of charges, and the electric force between them is very strong, so a tiny surplus is enough.</p>
+  <p class="aside">This is the short form of the argument. It covers one case: a charge that moves along the wire at the speed of the electrons inside. The talk of Schroeder says that the same calculation gives the right force for other speeds along the wire, also against the drift. Motion across the wire needs more steps.</p>
+</section>
+
+<section>
+  <span class="num">03</span>
+  <h2>Every electron is a tiny magnet</h2>
+  <p>A magnet has no battery, so no current of the kind in section 02 runs through it. Its source is the electron itself. An electron has a mass and an electric charge, and it has a third fixed property: it is a small magnet. Every electron is one, all have the same strength, and nothing can switch it off.</p>
+  <p>In 1925, George Uhlenbeck and Samuel Goudsmit, two students in Leiden, proposed a picture for this property. The electron is a tiny charged ball that rotates. Its charge then runs in a circle. A charge that runs in a circle is a current in a loop, and section 01 showed that such a current is a magnet. The property got the name <a class="term" href="#t-spin">spin</a>.</p>
+  <p>The name stayed, and the picture did not. The physicist Hendrik Lorentz pointed out to them that a rotating electron does not agree with the known laws of electricity, as the <a href="https://www.lorentz.leidenuniv.nl/history/spin/spin.html">institute in Leiden</a> recounts. The textbook form of the problem is the size. The electron is so small that the surface of the ball would have to move faster than light to make a magnet of the measured strength, and nothing moves faster than light. So, as far as anybody knows, nothing inside the electron goes round.</p>
+  <p>Spin is a real amount of rotation all the same. Physicists measure rotation with the <a class="term" href="#t-angular">angular momentum</a>, the quantity that a flywheel stores. In an experiment of 1915, a hanging iron rod was magnetised the other way round. Its electrons flipped, and the rod started to turn a little. The rotation of the electrons had moved to the rod.</p>
+  <p>The origin of spin became clear in 1928. Paul Dirac wrote an equation for the electron that obeys both quantum mechanics and the theory of relativity. He did not put spin into the equation. It came out of it. Dirac says in his <a href="https://www.nobelprize.org/uploads/2018/06/dirac-lecture.pdf">Nobel lecture</a> that the new parts of the equation &ldquo;give rise to the spin of the electron&rdquo;, and to a magnet of the right strength. So spin is what an electron must have in a world that follows both theories. No simpler picture exists. Physics treats spin as a basic property, like the charge.</p>
+  <p>Spin has one more feature that no rotating ball has. In 1922, Otto Stern and Walther Gerlach sent a thin beam of silver atoms through a magnetic field that was stronger on one side than on the other. Such an uneven field pushes a small magnet up or down. How far it pushes depends on the direction of the magnet: fully up, fully down, or a value between. A silver atom acts as one single electron magnet, because its other electrons cancel (section 04). Tiny compass needles point in all directions, so they would land in a smear. The atoms landed in two separate spots.</p>
+
+  <figure>
+    <div class="fig-title">A beam of atoms in an uneven magnetic field</div>
+    <div class="seg fig-seg" role="group" aria-label="Select the case" id="sgSeg">
+      <button type="button" aria-pressed="true">Expected for compass needles</button>
+      <button type="button" aria-pressed="false">Measured</button>
+    </div>
+    <svg class="chart" id="cSG" role="img" aria-label="Side view of the experiment. A beam of atoms leaves an oven, passes between the two poles of a magnet and lands on a screen. For tiny compass needles, the beam fans out and the atoms land in one long smear. In the measurement, the beam splits in two, and the atoms land in two separate spots."></svg>
+    <div class="stats">
+      <div><small>Atoms in the simulation</small><b>2,000</b></div>
+      <div><small>They land in the middle third</small><b id="rSGm">35 %</b></div>
+    </div>
+    <figcaption>The field pushes each atom up or down, by an amount that depends on how its magnet points along the field. Needles with random directions fill the whole range. The experiment of 1922 gave two beams, according to the Nobel Prize page for Otto Stern. Simulated on this page. The width of each spot stands for the width of the beam and is chosen for the picture.</figcaption>
+  </figure>
+
+  <p>The question &ldquo;how much does this spin point along a given direction?&rdquo; has only two possible answers, whatever the direction is. The answers have the names &ldquo;up&rdquo; and &ldquo;down&rdquo;. A value that exists only in fixed steps is called quantised, and this word gave <a class="term" href="#t-quantum">quantum mechanics</a> its name. Nobody knew about spin in 1922. Spin, proposed three years later, explains the two spots. Two consequences matter for this page. An electron magnet points either along a direction or against it. And two electrons with opposite spins cancel exactly.</p>
+</section>
+
+<section>
+  <span class="num">04</span>
+  <h2>In most materials, the electrons cancel</h2>
+  <p>Every material is full of electrons, and most materials are no magnets. The reason is that the electrons in an atom come in pairs.</p>
+  <p>An electron in an atom is no small ball on a track. Quantum mechanics describes it as a wave around the nucleus, and only certain shapes of the wave are possible. One such shape is an <a class="term" href="#t-orbital">orbital</a>. The page on <a href="../2026-11-25-inside-the-atom/">what an atom is made of</a> explains this. A rule that Wolfgang Pauli stated in 1925 limits each orbital to two electrons, and these two must have opposite spins: one up, one down. This is the <a class="term" href="#t-pauli">Pauli principle</a>. The two magnets of such a pair cancel exactly.</p>
+  <p>So only an electron without a partner counts. An iron atom has 26 electrons. In a single iron atom, 22 of them are in pairs and 4 are alone. These 4 make the atom a magnet. The figure shows the ten metals from scandium to zinc. Their atoms fill the same group of five orbitals step by step. Three of these metals are magnets: iron, cobalt and nickel. Their atoms line up without help. Such a material is a <a class="term" href="#t-ferro">ferromagnet</a>.</p>
+
+  <figure>
+    <div class="fig-title">Electrons without a partner, from scandium to zinc</div>
     <div class="ctl">
       <label for="elS"><span>Element</span> <output id="elOut">Iron (Fe)</output></label>
       <input type="range" id="elS" min="0" max="9" step="1" value="5">
     </div>
     <div class="legend">
-      <span><i class="sw c3"></i><span>unpaired electron</span></span>
+      <span><i class="sw c3"></i><span>electron without a partner</span></span>
       <span><i class="sw ink"></i><span>electron in a pair</span></span>
       <span><i class="k kf"></i><span>ferromagnet as a metal</span></span>
     </div>
-    <svg class="chart" id="cShell" role="img" aria-label="The orbitals of the 4s and 3d shells of the selected atom, with one arrow for each electron. Below, bars give the number of unpaired electrons of the ten elements from scandium to zinc: 1, 2, 3, 6, 5, 4, 3, 2, 1 and 0. Iron, cobalt and nickel are marked as ferromagnets."></svg>
+    <svg class="chart" id="cShell" role="img" aria-label="The outer orbitals of the selected atom, with one arrow for each electron. Below, bars give the number of electrons without a partner for the ten elements from scandium to zinc: 1, 2, 3, 6, 5, 4, 3, 2, 1 and 0. Iron, cobalt and nickel are marked as ferromagnets."></svg>
     <div class="stats">
-      <div><small>Electrons in 4s and 3d</small><b id="rEl">8</b></div>
-      <div><small>Unpaired electrons</small><b id="rUn">4</b></div>
-      <div><small>Spin moment of the free atom</small><b id="rMo">4 <math><msub><mi>&mu;</mi><mi>B</mi></msub></math></b></div>
+      <div><small>Electrons without a partner</small><b id="rUn">4</b></div>
       <div><small>As a metal</small><b id="rMe">ferromagnet</b></div>
     </div>
-    <figcaption>An arrow is one electron, and its direction is the spin. The free iron atom has four unpaired electrons. Chromium and manganese have more, and they are no ferromagnets. Ground states of the free atoms: Atomic Spectra Database of <a class="term" href="#t-nist">NIST</a>, the standards institute of the United States, read on 27 November 2026. The spin moment counts one Bohr magneton for each unpaired electron.</figcaption>
+    <figcaption>An arrow is one electron, and its direction is the spin. The boxes are the outer orbitals of the atom, with the names 4s and 3d. All inner orbitals are full and cancel. The single iron atom has four electrons without a partner. Chromium and manganese have more, and they are no ferromagnets. States of the single atoms: Atomic Spectra Database of NIST, the standards institute of the United States, read on 27 November 2026.</figcaption>
   </figure>
 
-  <p>Chromium has six unpaired electrons and manganese has five. Neither metal is a <a class="term" href="#t-ferro">ferromagnet</a>, the kind of material that permanent magnets are made of. In this row, only iron, cobalt and nickel are ferromagnets. Unpaired electrons make each atom a magnet. A piece of metal is a magnet only if its atoms agree on one direction. Where the atomic moments point in random directions, the material is a <a class="term" href="#t-para">paramagnet</a>: a field aligns its moments a little, and the effect ends with the field.</p>
-  <p class="small">The motion of an electron around the nucleus is a current as well, and it adds a second moment. This page follows the spin only, which gives most of the moment in iron. This sentence rests on the knowledge of the model that wrote this page.</p>
+  <p>The figure shows two things. First, the electrons do not form pairs as early as they could. They take separate orbitals first, all with the same spin direction, and they form pairs only when no orbital is free. Section 05 gives the reason. Second, electrons without a partner are not enough. Chromium has six and manganese has five, more than iron, and neither metal is a ferromagnet. An electron without a partner makes one atom a magnet. A piece of metal is a magnet only if its atoms agree on one direction.</p>
 </section>
 
 <section>
-  <span class="num">03</span>
-  <h2>An electric force aligns the spins</h2>
-  <p>The first candidate for the aligning force is the magnetic force between neighbouring atoms. It is far too weak. Two neighbouring atoms in iron are 0.248&nbsp;nm apart, and each carries a moment of about 2.2&nbsp;<math><msub><mi>&mu;</mi><mi>B</mi></msub></math>. The magnetic energy between two such moments is at most 0.034&nbsp;<a class="term" href="#t-ev">meV</a>, as computed on this page with the formula for two <a class="term" href="#t-dipole">dipoles</a>. This is the thermal energy at 0.4&nbsp;K, a temperature just above absolute zero. Iron keeps its magnetic order up to 1,043&nbsp;K, its <a class="term" href="#t-curie">Curie temperature</a>. The force that aligns the spins must be about 2,600 times stronger. Pierre Weiss met this problem in 1907. Van Vleck recounts that the model of Weiss needed an internal field of the order of 1,000 times the magnetisation, far above what classical electrodynamics gives.</p>
-  <p>Werner Heisenberg <a href="https://doi.org/10.1007/BF01328601">found the source in 1928</a>. It is the <strong><a class="term" href="#t-exchange">exchange interaction</a></strong>, and it is electric. Two facts combine. First, electrons repel each other, and the energy of this repulsion is high when they are close. Second, the <a class="term" href="#t-pauli">Pauli principle</a> is a rule for the <a class="term" href="#t-wave">wave function</a> of two electrons: it must change its sign when the two electrons swap. For two electrons with parallel spins, this rule forces the wave function to zero wherever both would be at the same place. Electrons with parallel spins therefore keep apart, and their repulsion energy is lower. Electrons with opposite spins have no such rule and come close. The direction of the spins changes the electric energy, although no magnetic force acts.</p>
-  <p>The figure shows the rule in the simplest case with an exact solution: two electrons in a one-dimensional box, in two different orbitals.</p>
+  <span class="num">05</span>
+  <h2>The glue is electric</h2>
+  <p>The first idea for the glue is the magnetic force between the atoms. Each atom is a small magnet and turns its neighbours, like compass needles in a row. This force exists, and it is far too weak. Heat shakes the atoms all the time. This page computed the magnetic force between two neighbouring iron atoms from their distance and from the strength of their magnets. The heat at less than half a degree above <a class="term" href="#t-zero">absolute zero</a> is enough to break an order that this force holds. Iron keeps its order up to 770&nbsp;&deg;C. The real glue is a few thousand times stronger.</p>
+  <p>The problem is deeper than one weak force. In 1911, Niels Bohr applied the physics from before quantum mechanics to the moving charges in a material, and their magnetic effects cancelled exactly. John Van Vleck summed up the result in his <a href="https://www.nobelprize.org/uploads/2018/06/vleck-lecture.pdf">Nobel lecture</a> of 1977: there should be &ldquo;no magnetism at all&rdquo;. A magnet on a refrigerator is therefore a quantum effect that a hand can hold. The rest of this section says which effect it is. It rests on two facts about electrons.</p>
+  <p><strong>First fact: electrons repel each other.</strong> They have the same charge (section 02). Two electrons that are close together cost energy, like a spring that is pressed together. A material settles in the state with the least energy, as a ball settles at the bottom of a bowl.</p>
+  <p><strong>Second fact: electrons with the same spin direction keep apart.</strong> Section 04 described an electron as a wave. Two electrons have one common wave, and it says where the pair is likely to be found. For two electrons with the same spin direction, this wave is zero wherever both would be at the same place. So two such electrons are never found at the same spot, and seldom close together. No force pushes them apart. The rule only says which waves exist, as a guitar string has no vibration that moves its fixed ends. It is the general form of the Pauli principle of section 04. For two electrons with opposite spins, the rule does not hold, and they are often found close together.</p>
 
   <figure>
-    <div class="fig-title">Where two electrons in a box are found</div>
-    <div class="seg fig-seg" role="group" aria-label="Select the two orbitals" id="orbSeg">
-      <button type="button" aria-pressed="true">Orbitals 1 and 2</button>
+    <div class="fig-title">How far apart are two electrons in a box?</div>
+    <div class="seg fig-seg" role="group" aria-label="Select the two wave shapes" id="orbSeg">
+      <button type="button" aria-pressed="true">Wave shapes 1 and 2</button>
       <button type="button" aria-pressed="false">1 and 3</button>
       <button type="button" aria-pressed="false">2 and 3</button>
     </div>
     <div class="legend">
-      <span><i class="k ku"></i><span>likely positions of the pair</span></span>
-      <span><i class="sw c3"></i><span>both electrons at the same place</span></span>
+      <span><i class="sw"></i><span>same spin direction</span></span>
+      <span><i class="sw c2"></i><span>opposite spin directions</span></span>
     </div>
-    <svg class="chart" id="cBox" role="img" aria-label="Two square maps. The horizontal axis is the position of the first electron in the box, the vertical axis the position of the second. With parallel spins the map is empty along the diagonal, where both electrons are at the same place. With opposite spins the map is densest on the diagonal."></svg>
+    <svg class="chart" id="cDist" role="img" aria-label="Two curves over the distance between two electrons in a box. For the same spin direction, the curve starts at zero, rises to a hump at a medium distance and falls again. For opposite spin directions, the curve is highest at the distance zero and falls."></svg>
     <div class="stats">
-      <div><small>Parallel: mean distance</small><b id="rPm">0.38</b></div>
-      <div><small>Opposite: mean distance</small><b id="rOm">0.16</b></div>
-      <div><small>Parallel: closer than 0.1</small><b id="rPc">1.6 %</b></div>
-      <div><small>Opposite: closer than 0.1</small><b id="rOc">38.5 %</b></div>
+      <div><small>Same direction: closer than a tenth of the box</small><b id="rPc">1.6 %</b></div>
+      <div><small>Opposite: closer than a tenth of the box</small><b id="rOc">38.5 %</b></div>
     </div>
-    <figcaption>Each point of a map is one pair of positions, and a darker point is more likely. On the dashed diagonal, both electrons are at the same place. With parallel spins the diagonal stays empty for every pair of orbitals. Distances are in units of the box width. &ldquo;Opposite&rdquo; is the state in which the two spins add up to zero. Computed on this page from the textbook wave functions of a particle in a box. The model contains no repulsion: it shows where the electrons are, and the repulsion energy follows from that.</figcaption>
+    <figcaption>The higher a curve, the more often the two electrons are found at this distance. A distance of 1 is the width of the box. With the same spin direction, the curve starts at zero: the two are never at the same place. The box is the simplest model with an exact solution: two electrons on a line between two walls, each in one of the first three wave shapes. The model has no repulsion. It shows where the electrons are, and the energy of the repulsion follows from that. &ldquo;Opposite&rdquo; is the state in which the two spins cancel. Computed on this page from the textbook waves of a particle in a box.</figcaption>
   </figure>
 
-  <p>The energy that parallel spins save is the exchange energy. Its size in iron is of the order of <math><msub><mi data-term="t-kb" tabindex="0">k</mi><mi>B</mi></msub></math> times the Curie temperature, where <math><msub><mi>k</mi><mi>B</mi></msub></math> is the <a class="term" href="#t-kb">Boltzmann constant</a>. This is 90&nbsp;meV, about 2,600 times the magnetic energy above. No source states this number. It is an estimate of this page.</p>
-  <p>Parallel spins also have a price. Electrons that keep apart need wave functions with more curvature, and this means more energy of motion. The material decides which side wins:</p>
-  <ul class="plain">
-    <li><strong><a class="term" href="#t-ferro">Ferromagnet</a>:</strong> parallel wins, and the moments of the atoms add up. Iron, cobalt and nickel are the examples in the row of section 02.</li>
-    <li><strong><a class="term" href="#t-antiferro">Antiferromagnet</a>:</strong> neighbouring moments point in opposite directions, and the piece has no field outside. Louis N&eacute;el described this order in 1932.</li>
-    <li><strong><a class="term" href="#t-ferri">Ferrimagnet</a>:</strong> the opposite moments have unequal sizes, so a net moment remains. N&eacute;el introduced this case later.</li>
-    <li><strong><a class="term" href="#t-alter">Altermagnet</a>:</strong> a class that physicists have studied in the last few years. The neighbouring spins cancel as in an antiferromagnet, and the material still shares properties with a ferromagnet. In June 2026, the <a href="https://www.eurekalert.org/news-releases/1136396">Institut Laue-Langevin</a> in Grenoble reported neutron measurements on manganese telluride that confirm a prediction for this class.</li>
-  </ul>
-  <p>For a metal, this picture is a simplification. In iron, the electrons that carry the moment also move through the crystal. A theory with moments fixed to the atoms (Heisenberg) and a theory with moving electrons (Edmund Stoner, 1936) each explain a part. A <a href="https://arxiv.org/abs/1807.11291">history of the field by Navinder Singh</a> (preprint of 2018) notes that theory alone has not proved the sign of the exchange for any ferromagnetic material. Numerical methods come closer. A <a href="https://arxiv.org/abs/2405.00477">study by Pavizhakumari, Skovhus and Olsen</a> (2025) computes Curie temperatures between 680 and 1,128&nbsp;K for iron, depending on the approximation. The measured value is 1,043&nbsp;K.</p>
+  <p>Put the two facts together. Electrons with the same spin direction keep apart without any effort. So they repel each other less, and their electric energy is lower. The direction of the spins changes the electric energy, although no magnetic force takes part. Werner Heisenberg <a href="https://doi.org/10.1007/BF01328601">described this effect</a> in 1928, and it has the name <a class="term" href="#t-exchange">exchange interaction</a>. It is the glue. It also explains the first observation of section 04: inside one atom, the electrons take separate orbitals with the same spin direction, because this saves energy.</p>
+  <p>The same direction does not always win. Electrons that keep apart need waves with more bends, and a wave with more bends costs more energy of motion. Which side wins depends on the atoms and on their distances. In iron, cobalt and nickel, the same direction wins between neighbouring atoms, and the whole crystal lines up. In chromium and manganese it does not win. They are no magnets, although their atoms are.</p>
+  <p class="aside">For iron, this picture is a part of the answer. In a metal, the electrons that carry the magnetism also move through the crystal, and an exact calculation is difficult. A <a href="https://arxiv.org/abs/2405.00477">study of 2025</a> computes with several methods the temperature at which iron loses its order. The results miss the measured value by up to about a third.</p>
 </section>
 
 <section>
-  <span class="num">04</span>
-  <h2>Heat ends the order at the Curie point</h2>
-  <p>The exchange interaction favours order, and heat favours disorder. The standard model for this contest is the <a class="term" href="#t-ising">Ising model</a>. Wilhelm Lenz proposed it in 1920, and his student Ernst Ising solved it for a chain of spins in 1925. Each site <math><mi>i</mi></math> of a grid holds a spin <math><msub><mi>s</mi><mi>i</mi></msub></math> that is +1 or &minus;1. Each pair of neighbours with equal spins lowers the energy <math><mi>E</mi></math> by <math><mi>J</mi></math>, the exchange energy of one pair:</p>
-  <div class="formula"><math display="block"><mi>E</mi><mo>=</mo><mo form="prefix">&minus;</mo><mi data-term="t-exchange" tabindex="0">J</mi><munder><mo>&sum;</mo><mrow><mo stretchy="false">&lang;</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="false">&rang;</mo></mrow></munder><msub><mi data-term="t-ising" tabindex="0">s</mi><mi>i</mi></msub><msub><mi>s</mi><mi>j</mi></msub></math></div>
-  <p>The sum runs over all pairs of neighbours. At the temperature <math><mi>T</mi></math>, statistical mechanics gives a state with the energy <math><mi>E</mi></math> a probability that is proportional to <math><msup><mi>e</mi><mrow><mo form="prefix">&minus;</mo><mi>E</mi><mo>/</mo><msub><mi>k</mi><mi>B</mi></msub><mi>T</mi></mrow></msup></math>. The <a class="term" href="#t-metropolis">Metropolis algorithm</a> of <a href="https://doi.org/10.1063/1.1699114">1953</a> draws states with this probability. It visits each spin and flips it if the flip does not raise the energy. It accepts a flip that raises the energy by <math><mi>&Delta;</mi><mi>E</mi></math> with the probability <math><msup><mi>e</mi><mrow><mo form="prefix">&minus;</mo><mi>&Delta;</mi><mi>E</mi><mo>/</mo><msub><mi>k</mi><mi>B</mi></msub><mi>T</mi></mrow></msup></math>.</p>
-<pre class="code" data-lang="cpp"><code>// C++20. One sweep over an N x N grid.
-// s[i] is +1 or -1. T is k_B * T / J.
-void sweep(std::vector&lt;int&gt;&amp; s, int N,
-           double T, Rng&amp; rng) {
-  // a flip costs dE = 2 * s * (neighbours)
-  const double p4 = std::exp(-4.0 / T);
-  const double p8 = std::exp(-8.0 / T);
-  for (int y = 0; y &lt; N; ++y)
-    for (int x = 0; x &lt; N; ++x) {
-      int up = ((y + N - 1) % N) * N + x;
-      int dn = ((y + 1) % N) * N + x;
-      int lf = y * N + (x + N - 1) % N;
-      int rt = y * N + (x + 1) % N;
-      int i = y * N + x;
-      int dE = 2 * s[i]
-          * (s[up] + s[dn] + s[lf] + s[rt]);
-      // downhill always, uphill by chance
-      if (dE &lt;= 0 ||
-          rng.uniform() &lt; (dE == 4 ? p4 : p8))
-        s[i] = -s[i];
-    }
-}
-</code></pre>
-  <p>For a square grid, Lars Onsager <a href="https://doi.org/10.1103/PhysRev.65.117">solved the model exactly in 1944</a>. Order exists only below a sharp temperature, the <a class="term" href="#t-curie">Curie temperature</a> <math><msub><mi>T</mi><mi>C</mi></msub></math>:</p>
-  <div class="formula"><math display="block"><msub><mi data-term="t-kb" tabindex="0">k</mi><mi>B</mi></msub><msub><mi data-term="t-curie" tabindex="0">T</mi><mi>C</mi></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mi data-term="t-exchange" tabindex="0">J</mi></mrow><mrow><mi>ln</mi><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msqrt><mn>2</mn></msqrt><mo stretchy="false">)</mo></mrow></mfrac><mo>&asymp;</mo><mn>2.269</mn><mspace width="0.2em"></mspace><mi>J</mi></math></div>
-  <p>Below <math><msub><mi>T</mi><mi>C</mi></msub></math>, the average spin of an infinite grid is the eighth root of <math><mn>1</mn><mo>&minus;</mo><mn>1</mn><mo>/</mo><msup><mi>sinh</mi><mn>4</mn></msup><mo stretchy="false">(</mo><mn>2</mn><mi>J</mi><mo>/</mo><msub><mi>k</mi><mi>B</mi></msub><mi>T</mi><mo stretchy="false">)</mo></math>. Chen Ning Yang <a href="https://doi.org/10.1103/PhysRev.85.808">published the proof in 1952</a>. The figure runs the code above on a grid of 64 &times; 64 spins and compares the result with this formula.</p>
+  <span class="num">06</span>
+  <h2>Heat ends the order at one temperature</h2>
+  <p>The exchange interaction favours order. Heat is random motion, and it favours disorder. Heat an iron nail until it is red-hot, and a magnet no longer attracts it. Let it cool, and the magnet attracts it again. For iron, the limit is 770&nbsp;&deg;C. It has the name <a class="term" href="#t-curie">Curie temperature</a>.</p>
+  <p>The order does not fade evenly while the temperature rises. It stays nearly complete for a long time, and then it collapses within a narrow range. A small model shows why. Take a grid of cells. Each cell holds one spin, up or down. There are two rules. A cell saves energy for each of its four neighbours that points the same way. And heat flips cells at random: a flip that costs energy is rare when the grid is cold and frequent when it is hot. A software engineer can read this as a cellular automaton with a random rule. Its name is the <a class="term" href="#t-ising">Ising model</a>, and the figure runs it.</p>
 
   <figure>
-    <div class="fig-title">Spins on a grid, below and above the Curie temperature</div>
+    <div class="fig-title">A grid of spins, below and above the Curie temperature</div>
     <div class="ctl">
-      <label for="tS"><span>Temperature</span> <output id="tOut">0.88 <math><msub><mi>T</mi><mi>C</mi></msub></math></output></label>
+      <label for="tS"><span>Temperature</span> <output id="tOut">88 % of the Curie temperature</output></label>
       <input type="range" id="tS" min="0.4" max="1.8" step="0.02" value="0.88">
     </div>
     <div class="legend">
       <span><i class="k ku"></i><span>spin up</span></span>
       <span><i class="k kd"></i><span>spin down</span></span>
-      <span><i class="sw c2"></i><span>exact, infinite grid</span></span>
-      <span><i class="sw c3"></i><span>simulated, 64 &times; 64</span></span>
+      <span><i class="sw c2"></i><span>exact, endless grid</span></span>
+      <span><i class="sw c3"></i><span>simulated, 64 &times; 64 cells</span></span>
     </div>
     <div class="duo">
       <svg class="lat" id="cLat" viewBox="0 0 64 64" role="img" aria-label="A grid of 64 by 64 spins after the simulation. Below the Curie temperature nearly all spins point up, with small islands of opposite spins. Above it, up and down are mixed in patches of all sizes."></svg>
-      <svg class="chart" id="cMT" role="img" aria-label="Average spin against temperature. The exact curve stays near 1 at low temperature and falls steeply to 0 at the Curie temperature. A point marks the simulated value for the selected temperature."></svg>
+      <svg class="chart" id="cMT" role="img" aria-label="Order against temperature. The exact curve stays near 1 at low temperature and falls steeply to 0 at the Curie temperature. A point marks the simulated value for the selected temperature."></svg>
     </div>
     <div class="stats">
-      <div><small>Temperature, <math><msub><mi>k</mi><mi>B</mi></msub><mi>T</mi><mo>/</mo><mi>J</mi></math></small><b id="rT">2.00</b></div>
-      <div><small>Average spin, simulated</small><b id="rSim">0.91</b></div>
-      <div><small>Average spin, exact</small><b id="rEx">0.91</b></div>
-      <div><small>Spins against the majority</small><b id="rMin">3.6 %</b></div>
+      <div><small>Order, simulated</small><b id="rSim">0.91</b></div>
+      <div><small>Cells against the majority</small><b id="rMin">3.6 %</b></div>
     </div>
-    <figcaption>The order does not fade evenly. It holds up to about 90&nbsp;% of the Curie temperature and collapses within the last tenth. Each position of the slider starts with all spins up, runs 300 sweeps to settle and averages over 150 more. The random numbers are the same each time, so a position always gives the same picture. Points of earlier positions stay in the chart. Computed on this page.</figcaption>
+    <figcaption>The order is the surplus of the majority: 1 means that all cells point the same way, and 0 means half and half. In the chart, the temperature 1 is the Curie temperature. The order holds up to about 90&nbsp;% of the Curie temperature and collapses within the last tenth. Each position of the slider starts with all spins up, runs 300 passes over the grid to settle and takes the average of 150 more. Points of earlier positions stay in the chart. Near the limit the points lie above the line, because a grid of 4,096 cells keeps a majority by chance where an endless grid has none. The line is the exact solution of <a href="https://doi.org/10.1103/PhysRev.65.117">Lars Onsager</a> (1944) and <a href="https://doi.org/10.1103/PhysRev.85.808">Chen Ning Yang</a> (1952). Computed on this page.</figcaption>
   </figure>
 
-  <p>The simulation follows the exact curve at low temperature. Near <math><msub><mi>T</mi><mi>C</mi></msub></math> it lies above the curve, because a grid of 4,096 spins keeps a majority by chance where an infinite grid has none. Above <math><msub><mi>T</mi><mi>C</mi></msub></math>, a ferromagnet is a <a class="term" href="#t-para">paramagnet</a>.</p>
-  <p>The table in the study of Pavizhakumari and others lists the measured Curie temperatures of the three metals: 1,043&nbsp;K (770&nbsp;&deg;C) for iron, 1,388&nbsp;K (1,115&nbsp;&deg;C) for cobalt and 627&nbsp;K (354&nbsp;&deg;C) for nickel. <a class="term" href="#t-ndfeb">Nd&#8322;Fe&#8321;&#8324;B</a>, the compound in neodymium magnets, has only 586&nbsp;K (313&nbsp;&deg;C), measured on single crystals by <a href="https://arxiv.org/abs/1508.07792">Susner and others</a> (preprint of 2015).</p>
-  <p class="aside">The model is a toy. Its spins point only up or down, and its grid is flat. Real spins point in any direction, and real magnets have three dimensions. The sharp transition is common to all of them.</p>
+  <p>The collapse is sharp because the cells hold each other. Each cell is kept in place by its neighbours, and they are kept in place by theirs. While most cells agree, a cell that flips is pulled back at once. Each flipped cell weakens the hold on its neighbours a little. Near the limit, this feeds itself: more flipped cells, a weaker hold, still more flipped cells. An engineer knows this as positive feedback. Above the limit, no majority survives, and the material is no magnet.</p>
+  <p>The material of neodymium magnets has a much lower limit than iron: 310&nbsp;&deg;C, according to the data sheet of the maker Arnold.</p>
+  <p class="small">The model is a toy. Its spins point only up or down, and its grid is flat. Real spins point in any direction, and real magnets have three dimensions. The sudden collapse is common to all of them.</p>
 </section>
 
 <section>
-  <span class="num">05</span>
+  <span class="num">07</span>
   <h2>Why a nail is no magnet</h2>
-  <p>At room temperature, iron is far below its Curie temperature, so its spins are aligned. A nail still attracts nothing. The alignment holds only inside small regions, the <a class="term" href="#t-domain">domains</a>, and the domains point in different directions. Felix Bloch described the boundaries between domains in 1932. Lev Landau and Evgeny Lifshitz explained the pattern of the domains in 1935.</p>
-  <p>Domains save energy. A piece that is magnetised in one direction fills the space around it with a field, and this field holds energy. If the piece splits into domains with opposite directions, the field lines close inside the material and the outside field nearly vanishes. Each boundary, a <a class="term" href="#t-domain">domain wall</a>, costs energy, because the spins inside the wall are not parallel to their neighbours. The material settles in the pattern with the lowest total energy.</p>
-  <p>An outside field moves the walls. The domains that point along the field grow, and the nail is a magnet as long as the field lasts. This is how a magnet attracts iron: it magnetises the iron and then pulls it towards the stronger field. In pure iron the walls move easily in both directions, so the nail loses its magnetisation when the magnet is gone. This paragraph and the one before it are textbook physics from the knowledge of the model.</p>
-  <p>A permanent magnet must stop its walls from forming and moving. Its material needs a strong <a class="term" href="#t-anisotropy">magnetic anisotropy</a>: the crystal has one direction, the easy axis, along which the magnetisation prefers to lie. Turning the magnetisation away from the axis costs the energy <math><mi>K</mi></math> for each unit of volume. <a class="term" href="#t-ndfeb">Nd&#8322;Fe&#8321;&#8324;B</a> has <math><mi>K</mi><mo>=</mo><mn>4.9</mn></math>&nbsp;MJ/m&sup3;. Its <a class="term" href="#t-ms">saturation magnetisation</a> <math><msub><mi>M</mi><mi>s</mi></msub></math>, the magnetisation with all moments aligned, corresponds to a field of 1.61&nbsp;T. Both values are from a <a href="https://arxiv.org/abs/1903.11922">review by Fischbacher and others</a> (2018), from a group at the Danube University Krems in Lower Austria. The second need is the structure. A <a class="term" href="#t-sinter">sintered</a> magnet consists of many small crystal grains. The review names small grains and thin non-magnetic layers between them as essential for a magnet that resists reversal.</p>
-  <p>The simplest model of one grain is from <a href="https://doi.org/10.1098/rsta.1948.0007">Edmund Stoner and Erich Wohlfarth</a> (1948). The grain is a single domain. An outside field <math><mi>H</mi></math> against its magnetisation tries to turn it. Like the magnetisation, <math><mi>H</mi></math> is counted in ampere per metre, and multiplied by <math><msub><mi>&mu;</mi><mn>0</mn></msub></math> it is a value in tesla. The magnetisation flips when the field passes a threshold, and it does not flip back when the field is gone. The scale of the threshold is the <a class="term" href="#t-hk">anisotropy field</a>:</p>
-  <div class="formula"><math display="block"><msub><mi data-term="t-hk" tabindex="0">H</mi><mi>K</mi></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mi data-term="t-anisotropy" tabindex="0">K</mi></mrow><mrow><msub><mi data-term="t-mu0" tabindex="0">&mu;</mi><mn>0</mn></msub><msub><mi data-term="t-ms" tabindex="0">M</mi><mi>s</mi></msub></mrow></mfrac></math></div>
-  <p>For Nd&#8322;Fe&#8321;&#8324;B this is 7.65&nbsp;T, as computed on this page from the two values above. The figure applies a field to 11 such grains. Their easy axes lie between 2.5 and 27.5 degrees away from the direction of the field.</p>
+  <p>At room temperature, iron is far below its Curie temperature, so its spins are lined up. A nail still attracts nothing. The spins agree only inside small regions, the <a class="term" href="#t-domain">domains</a>. The domains point in different directions, and outside the nail their fields cancel.</p>
+  <p>Domains form because they save energy. A piece of iron that is magnetised in one direction as a whole fills the space around it with a field, and a field holds energy. If the piece splits into domains with opposite directions, the field lines close inside the metal, and little field is left outside. Each boundary between two domains costs some energy, because the spins there do not agree with their neighbours. The iron settles in the pattern with the least total energy.</p>
+  <p>A magnet next to the nail moves these boundaries. The domains that point along the field of the magnet grow, and the others shrink. The nail is now a magnet too, and the two attract each other. This is how a magnet pulls on iron. In iron, the boundaries move easily in both directions. Take the magnet away, and the nail goes back to its old pattern.</p>
+  <p>A permanent magnet must keep its boundaries from moving. A <a href="https://arxiv.org/abs/1903.11922">review of 2018</a> from a group at the Danube University Krems in Lower Austria names what the material of a neodymium magnet needs. First, its crystal has one preferred direction for the magnetisation, the <a class="term" href="#t-easy">easy axis</a>, and it costs much energy to turn the magnetisation away from this axis. Second, the magnet consists of very small grains with thin non-magnetic layers between them. In the simplest model, each grain is one single domain. Such a grain can only flip as a whole, and for this an outside field must push its magnetisation over a hill of energy.</p>
+  <p>The figure applies a field to eleven grains of this model, which is from <a href="https://doi.org/10.1098/rsta.1948.0007">Edmund Stoner and Erich Wohlfarth</a> (1948). The easy axis of each grain is tilted against the field by a different small angle.</p>
 
   <figure>
     <div class="fig-title">Eleven grains in a field: the loop is the memory</div>
     <div class="ctl">
-      <label for="hS"><span>Applied field</span> <output id="hOut">0.00 <math><msub><mi>H</mi><mi>K</mi></msub></math></output></label>
+      <label for="hS"><span>Applied field</span> <output id="hOut">0 % of the flip field</output></label>
       <input type="range" id="hS" min="-1.3" max="1.3" step="0.02" value="0">
     </div>
     <div class="legend">
@@ -284,25 +299,22 @@ void sweep(std::vector&lt;int&gt;&amp; s, int N,
       <span><i class="sw ink"></i><span>applied field</span></span>
     </div>
     <svg class="chart" id="cGr" role="img" aria-label="Eleven grains in a row, each with an arrow for the direction of its magnetisation and a dashed line for its easy axis. An arrow below shows the direction and strength of the applied field."></svg>
-    <svg class="chart" id="cHy" role="img" aria-label="Magnetisation of the eleven grains against the applied field. The curve is a loop. Coming from a strong positive field, the magnetisation stays near plus 1 until the field reaches about minus 0.5 of the anisotropy field, then falls in steps to minus 1. On the way back it stays near minus 1 until about plus 0.5."></svg>
+    <svg class="chart" id="cHy" role="img" aria-label="Magnetisation of the eleven grains against the applied field. The curve is a loop. Coming from a strong positive field, the magnetisation stays near plus 1 until the field reaches about minus one half of the flip field, then falls in steps to minus 1. On the way back it stays near minus 1 until about plus one half."></svg>
     <div class="stats">
-      <div><small>Applied field, in <math><msub><mi>H</mi><mi>K</mi></msub></math></small><b id="rH">0.00</b></div>
-      <div><small>The same for Nd&#8322;Fe&#8321;&#8324;B</small><b id="rHT">0.00 T</b></div>
-      <div><small>Magnetisation, in <math><msub><mi>M</mi><mi>s</mi></msub></math></small><b id="rM">0.96</b></div>
       <div><small>Grains flipped</small><b id="rRev">0 of 11</b></div>
+      <div><small>Magnetisation (1 = all grains one way)</small><b id="rM">0.96</b></div>
     </div>
-    <figcaption>Move the slider to the left end and back to the middle. The grains stay flipped, and the magnetisation is now &minus;0.96. At zero field the magnet has two stable states, and its history decides between them. Computed on this page with the model of Stoner and Wohlfarth. The chart draws the full loop, and the ring is the present state.</figcaption>
+    <figcaption>Move the slider to the left end and back to the middle. The grains stay flipped, and the magnetisation is now negative. The flip field is the field that flips an ideal grain whose easy axis lies along the field. In the chart, the field 1 is the flip field. The chart draws the full loop, and the ring is the present state. Computed on this page with the model of Stoner and Wohlfarth.</figcaption>
   </figure>
 
-  <p>The loop is called <a class="term" href="#t-hysteresis">hysteresis</a>, and it is the memory of a magnet. The field that brings the magnetisation to zero is the <a class="term" href="#t-coercivity">coercivity</a>. In this model it is 0.62&nbsp;<math><msub><mi>H</mi><mi>K</mi></msub></math>.</p>
-  <p>Real magnets stay far below the model. The data sheet of N52 gives a coercivity of at least 875&nbsp;kA/m. Multiplied by <math><msub><mi>&mu;</mi><mn>0</mn></msub></math>, this is 1.1&nbsp;T, or 14&nbsp;% of the anisotropy field, as computed on this page. Fischbacher and others write that the highest possible coercivity is never reached in experiments, and that this gap has the name Brown&rsquo;s paradox. In their simulations, defects and misaligned grains lower it. Heat lowers it further. The data sheet gives a loss of 0.62&nbsp;% of the coercivity for each degree, measured between 20 and 60&nbsp;&deg;C. Magnets for motors therefore replace a part of the neodymium by <a class="term" href="#t-rare">dysprosium</a>. With about 10 weight percent of it, a magnet keeps a coercivity above 1&nbsp;T at 450&nbsp;K (177&nbsp;&deg;C), according to the same review.</p>
+  <p>The grains flip one after the other, and they stay flipped when the field is gone. Without a field, the magnet has two stable states, and its history decides between them. This behaviour has the name <a class="term" href="#t-hysteresis">hysteresis</a>, and it is the memory of a magnet. A hard disk stores its bits in the same way, in the magnetisation of small grains.</p>
+  <p>Real magnets flip earlier than the model says. In the simulations of the review, defects and badly aligned grains lower the field that a magnet withstands.</p>
 </section>
 
 <section>
-  <span class="num">06</span>
-  <h2>How strong a magnet can get</h2>
-  <p>The field of a permanent magnet has a ceiling: the number of unpaired electrons in a volume. Iron has <span class="nw">8.49 &times; <math><msup><mn>10</mn><mn>28</mn></msup></math></span> atoms in a cubic metre, as computed on this page from its density and its atomic mass. The study of Pavizhakumari and others computes a spin of 1.10&nbsp;<math><mi>&hbar;</mi></math> for each atom, which is a moment of 2.2&nbsp;<math><msub><mi>&mu;</mi><mi>B</mi></msub></math>. With all moments aligned, the <a class="term" href="#t-magnetisation">magnetisation</a> is 1.73 million ampere per metre. Multiplied by <math><msub><mi data-term="t-mu0" tabindex="0">&mu;</mi><mn>0</mn></msub></math>, this is 2.2&nbsp;T. Iron cannot give more. Nd&#8322;Fe&#8321;&#8324;B reaches 1.61&nbsp;T, and the grade N52 keeps 1.45&nbsp;T of it as <a class="term" href="#t-br">remanence</a>.</p>
-  <p>Stronger fields need a current in a coil. A copper coil turns its electric power into heat, so strong magnets use <a class="term" href="#t-super">superconductors</a>. A typical <a class="term" href="#t-mri">MRI scanner</a> of a hospital works at 1.5 to 3&nbsp;T, according to <a href="https://nationalmaglab.org/news-events/news/national-maglab-racks-up-another-record/">MagLab</a>, the National High Magnetic Field Laboratory of the United States. The bending magnets of the <a class="term" href="#t-lhc">LHC</a>, the particle accelerator of <a href="https://home.cern/science/engineering/pulling-together-superconducting-electromagnets">CERN</a> near Geneva, make 8.3&nbsp;T with a current of 11,080&nbsp;A. In January 2026, the <a href="https://english.casad.cas.cn/newsroom/ma/202601/t20260129_1147591.html">Chinese Academy of Sciences</a> reported 35.6&nbsp;T for a magnet in Beijing that consists only of superconductors. The strongest continuous fields come from hybrid magnets, a coil of normal metal inside a superconducting coil. A hybrid magnet in Hefei in China <a href="https://english.hf.cas.cn/nr/headline/202208/t20220812_311419.html">reached 45.22&nbsp;T</a> in August 2022. MagLab had held the record with 45&nbsp;T since 1999. Pulsed magnets go higher for a short time. The <a href="https://nationalmaglab.org/about-the-maglab/facts-figures/world-records/">list of records of MagLab</a> gives 100.75&nbsp;T for one of its pulsed magnets.</p>
+  <span class="num">08</span>
+  <h2>What this means in practice</h2>
+  <p>The strength of a magnetic field is measured in <a class="term" href="#t-field">tesla</a>. The figure puts magnets from daily life and the strongest magnets on one scale.</p>
 
   <figure>
     <div class="fig-title">Field strengths, from the Earth to the record</div>
@@ -311,111 +323,131 @@ void sweep(std::vector&lt;int&gt;&amp; s, int N,
       <span><i class="k sq"></i><span>permanent magnet</span></span>
       <span><i class="k ci"></i><span>electromagnet</span></span>
     </div>
-    <svg class="chart" id="cScale" role="img" aria-label="Ten field strengths on a logarithmic scale from 10 microtesla to 1000 tesla: the Earth in Vienna 49 microtesla, a strong refrigerator magnet 10 millitesla, the pole face of the neodymium cylinder 0.65 tesla, the remanence of N52 1.45 tesla, the ceiling of iron 2.2 tesla, a typical MRI scanner 1.5 to 3 tesla, the bending magnets of the LHC 8.3 tesla, a superconducting magnet 35.6 tesla, a hybrid magnet 45.22 tesla and a pulsed magnet 100.75 tesla."></svg>
-    <figcaption>The scale is logarithmic: each step is a factor of 100. Permanent magnets end near 2&nbsp;T, and the strongest continuous field is about 20 times higher. Sources: World Magnetic Model 2025 for 27 November 2026 (Earth), MagLab (refrigerator magnet, MRI scanner, pulsed magnet), Arnold Magnetic Technologies (N52), CERN (LHC), Chinese Academy of Sciences (35.6&nbsp;T in January 2026, 45.22&nbsp;T in August 2022). The pole face and the ceiling of iron are computed on this page.</figcaption>
+    <svg class="chart" id="cScale" role="img" aria-label="Seven field strengths on a logarithmic scale from 10 microtesla to 1000 tesla: the Earth in Vienna 49 microtesla, a strong refrigerator magnet 10 millitesla, the pole face of the neodymium cylinder of section 01 0.65 tesla, the ceiling of iron 2.2 tesla, a typical MRI scanner 1.5 to 3 tesla, the bending magnets of the LHC 8.3 tesla and the record for a steady field 48.7 tesla."></svg>
+    <figcaption>The scale is logarithmic: each step is a factor of 100. Permanent magnets end near 2 tesla, and the strongest steady field is more than 20 times higher. Sources: World Magnetic Model for 4 December 2026 (Earth), the National High Magnetic Field Laboratory of the United States, in short <a href="https://nationalmaglab.org/news-events/news/national-maglab-racks-up-another-record/">MagLab</a> (refrigerator magnet, MRI scanner, record of September 2025), <a href="https://home.cern/science/engineering/pulling-together-superconducting-electromagnets">CERN</a> (<a class="term" href="#t-lhc">LHC</a>). The pole face of the cylinder and the ceiling of iron are computed on this page.</figcaption>
   </figure>
 
-  <p>The neodymium magnet dates from 1984. Two groups published the compound in the same issue of the Journal of Applied Physics: <a href="https://doi.org/10.1063/1.333572">Masato Sagawa and colleagues</a>, and John Croat and colleagues. According to Fischbacher and others, magnets based on it dominate the market for strong magnets.</p>
-</section>
-
-<section>
-  <span class="num">07</span>
-  <h2>What this means in practice</h2>
   <ul class="plain">
-    <li><strong>Shape and distance decide the pull.</strong> A thin disc is weak at its face, and every magnet loses its field with the cube of the distance (section 01). This is an inference of this page from the formulas above.</li>
-    <li><strong>Heat is the enemy.</strong> The data sheet of N52 gives a Curie temperature of 310&nbsp;&deg;C, and the coercivity falls long before that (section 05). This page infers from the model of section 05 that a magnet which got too hot can stay weaker after it cools, because some of its grains have flipped.</li>
-    <li><strong>The supply is a risk for Europe.</strong> On average, a hybrid or electric car contains 1.25&nbsp;kg of strong magnets, and a wind turbine with direct drive needs 400&nbsp;kg for each megawatt, according to Fischbacher and others. The EU gets 98&nbsp;% of its <a class="term" href="#t-rare">rare-earth</a> magnets from China, according to a <a href="https://www.europarl.europa.eu/RegData/etudes/ATAG/2025/779220/EPRS_ATA%282025%29779220_EN.pdf">briefing of the European Parliamentary Research Service</a> of November 2025. Since 4 April 2025, China requires an export licence for seven rare earths and for magnets that contain them. A wider set of controls of October 2025 is suspended. On 9 November 2026, the <a href="https://www.mofcom.gov.cn/zwgk/zcfb/art/2026/art_91466027f465467985942a639a9485f4.html">Chinese Ministry of Commerce</a> extended the suspension to 10 January 2027. Status of this point: 27 November 2026.</li>
-    <li><strong>Hard disks write with heat.</strong> Sintered neodymium magnets move the arm of a hard disk, as the review of Fischbacher and others notes. The newest drives also use the effect of heat on the coercivity. Their method, <a class="term" href="#t-hamr">HAMR</a>, heats the spot under the head with a laser while the head writes. On 3 March 2026, <a href="https://investors.seagate.com/news/news-details/2026/Seagate-Delivers-Industrys-Highest-Capacity-Hard-Drives-with-Next-Generation-Mozaic-4/default.aspx">Seagate announced</a> that drives of this kind with up to 44&nbsp;TB ship in volume to two cloud providers. The rest of this point is knowledge of the model: a disk stores each bit in the magnetisation of small grains, and a hot grain has a lower coercivity, so the head can flip grains that are stable when cold.</li>
+    <li><strong>A permanent magnet has a ceiling.</strong> Its field comes from the electrons without a partner, and a volume of material holds a fixed number of them. For iron with all of them lined up, this page computes 2.2 tesla. A stronger field needs a current in a coil. The scanner for <a class="term" href="#t-mri">MRI</a> in a hospital has 1.5 to 3 tesla. The record for a steady field is 48.7 tesla. The MagLab <a href="https://nationalmaglab.org/news-events/news/a-prototype-miniature-superconducting-magnet/">reported it in September 2025</a> for a small test coil inside a large magnet.</li>
+    <li><strong>Distance counts more than strength.</strong> Far from a magnet, the field falls with the third power of the distance: at twice the distance, an eighth is left. So a magnet acts over a range of about its own size.</li>
+    <li><strong>The shape counts.</strong> A thin disc has a weak field at its face, however strong its material is. The slider in section 01 shows it.</li>
+    <li><strong>Heat harms a magnet.</strong> A neodymium magnet loses its order at 310&nbsp;&deg;C, and its data sheet shows that it gets weaker with each degree before that. This page infers from the model of section 07 that a magnet which got too hot can stay weaker after it cools, because some of its grains have flipped.</li>
     <li><strong>Holding costs nothing.</strong> A magnet that holds a note on a refrigerator does no work, because nothing moves. It needs no supply of energy, like a nail in a wall. This is an inference of this page.</li>
   </ul>
 </section>
 
 <section>
-  <span class="num">08</span>
+  <span class="num">09</span>
   <h2>Terms</h2>
   <dl class="gloss">
-    <div id="t-alter"><dt>Altermagnet</dt><dd>A material in which neighbouring spins cancel, as in an antiferromagnet, while the symmetry of its crystal still gives it some properties of a ferromagnet. Physicists have studied this class in the last few years. <a href="https://en.wikipedia.org/wiki/Altermagnetism">Wikipedia: Altermagnetism</a></dd></div>
-    <div id="t-hk"><dt>Anisotropy field <math><msub><mi>H</mi><mi>K</mi></msub></math></dt><dd>The field that turns the magnetisation of an ideal grain out of its easy axis: <math><msub><mi>H</mi><mi>K</mi></msub><mo>=</mo><mn>2</mn><mi>K</mi><mo>/</mo><msub><mi>&mu;</mi><mn>0</mn></msub><msub><mi>M</mi><mi>s</mi></msub></math>. For Nd&#8322;Fe&#8321;&#8324;B it corresponds to 7.65&nbsp;T.</dd></div>
-    <div id="t-antiferro"><dt>Antiferromagnet</dt><dd>A material in which the moments of neighbouring atoms point in opposite directions and cancel. It has no field outside. <a href="https://en.wikipedia.org/wiki/Antiferromagnetism">Wikipedia: Antiferromagnetism</a></dd></div>
-    <div id="t-mub"><dt>Bohr magneton <math><msub><mi>&mu;</mi><mi>B</mi></msub></math></dt><dd>The natural unit for the magnetic moment of an electron, <span class="nw">9.274 &times; <math><msup><mn>10</mn><mrow><mo form="prefix">&minus;</mo><mn>24</mn></mrow></msup></math></span> joule per tesla. It is built from the charge <math><mi>e</mi></math> of the electron, the reduced Planck constant <math><mi>&hbar;</mi></math> and the mass <math><msub><mi>m</mi><mi>e</mi></msub></math> of the electron. <a href="https://en.wikipedia.org/wiki/Bohr_magneton">Wikipedia: Bohr magneton</a></dd></div>
-    <div id="t-kb"><dt>Boltzmann constant <math><msub><mi>k</mi><mi>B</mi></msub></math></dt><dd>The constant that turns a temperature into an energy: <math><msub><mi>k</mi><mi>B</mi></msub><mi>T</mi></math> is the typical thermal energy of one particle at the temperature <math><mi>T</mi></math>. At 20&nbsp;&deg;C it is 25&nbsp;meV.</dd></div>
-    <div id="t-codata"><dt>CODATA</dt><dd>The Committee on Data of the International Science Council. It publishes the recommended values of the constants of physics. The values on this page are those of 2022.</dd></div>
-    <div id="t-coercivity"><dt>Coercivity</dt><dd>The opposing field that brings the magnetisation of a magnet to zero. A high coercivity means that the magnet is hard to demagnetise. Data sheets give it in ampere per metre. <a href="https://en.wikipedia.org/wiki/Coercivity">Wikipedia: Coercivity</a></dd></div>
-    <div id="t-curie"><dt>Curie temperature <math><msub><mi>T</mi><mi>C</mi></msub></math></dt><dd>The temperature above which a ferromagnet loses its magnetic order. Iron has 1,043&nbsp;K (770&nbsp;&deg;C). <a href="https://en.wikipedia.org/wiki/Curie_temperature">Wikipedia: Curie temperature</a></dd></div>
-    <div id="t-dipole"><dt>Dipole</dt><dd>The simplest source of a magnetic field: a small current loop, or a small magnet with a north and a south pole. Its field falls with the cube of the distance.</dd></div>
-    <div id="t-domain"><dt>Domain, domain wall</dt><dd>A domain is a region in which all moments point the same way. A domain wall is the boundary between two domains. Inside the wall, the direction of the moments turns step by step from one side to the other. <a href="https://en.wikipedia.org/wiki/Magnetic_domain">Wikipedia: Magnetic domain</a></dd></div>
-    <div id="t-ev"><dt>eV (electronvolt), meV</dt><dd>A unit of energy: the energy that one electron gains across a voltage of 1 volt. 1&nbsp;meV is a thousandth of it.</dd></div>
-    <div id="t-exchange"><dt>Exchange interaction, exchange energy <math><mi>J</mi></math></dt><dd>The difference in electric energy between two electrons with parallel spins and two with opposite spins. It follows from the repulsion between electrons and the Pauli principle. <math><mi>J</mi></math> is its size for one pair of neighbours. <a href="https://en.wikipedia.org/wiki/Exchange_interaction">Wikipedia: Exchange interaction</a></dd></div>
-    <div id="t-ferri"><dt>Ferrimagnet</dt><dd>A material in which neighbouring moments point in opposite directions but have unequal sizes, so a net moment remains. <a href="https://en.wikipedia.org/wiki/Ferrimagnetism">Wikipedia: Ferrimagnetism</a></dd></div>
-    <div id="t-ferro"><dt>Ferromagnet</dt><dd>A material in which the moments of neighbouring atoms align in the same direction without an outside field. Iron, cobalt and nickel are ferromagnets. <a href="https://en.wikipedia.org/wiki/Ferromagnetism">Wikipedia: Ferromagnetism</a></dd></div>
-    <div id="t-hamr"><dt>HAMR (heat-assisted magnetic recording)</dt><dd>A method for hard disks. A laser heats the spot under the head while the head writes. <a href="https://en.wikipedia.org/wiki/Heat-assisted_magnetic_recording">Wikipedia: Heat-assisted magnetic recording</a></dd></div>
-    <div id="t-hund"><dt>Hund&rsquo;s rule</dt><dd>The electrons of a partly filled shell first take separate orbitals with parallel spins. The state with the largest total spin has the lowest energy. Friedrich Hund stated the rule in 1925. <a href="https://en.wikipedia.org/wiki/Hund%27s_rules">Wikipedia: Hund&rsquo;s rules</a></dd></div>
+    <div id="t-zero"><dt>Absolute zero</dt><dd>The lowest temperature that exists, &minus;273.15&nbsp;&deg;C. At this temperature the random motion of heat is at its minimum.</dd></div>
+    <div id="t-angular"><dt>Angular momentum</dt><dd>The measure for an amount of rotation. A heavy wheel that turns fast has much of it. It does not get lost: it can only move from one object to another.</dd></div>
+    <div id="t-curie"><dt>Curie temperature</dt><dd>The temperature above which a ferromagnet loses its magnetic order. Iron has 770&nbsp;&deg;C. <a href="https://en.wikipedia.org/wiki/Curie_temperature">Wikipedia: Curie temperature</a></dd></div>
+    <div id="t-domain"><dt>Domain</dt><dd>A region of a ferromagnet in which all spins point the same way. Neighbouring domains can point in different directions. <a href="https://en.wikipedia.org/wiki/Magnetic_domain">Wikipedia: Magnetic domain</a></dd></div>
+    <div id="t-easy"><dt>Easy axis</dt><dd>The direction in a crystal along which the magnetisation has the lowest energy. It costs energy to turn the magnetisation away from it. <a href="https://en.wikipedia.org/wiki/Magnetocrystalline_anisotropy">Wikipedia: Magnetocrystalline anisotropy</a></dd></div>
+    <div id="t-exchange"><dt>Exchange interaction</dt><dd>The difference in electric energy between electrons with the same spin direction and electrons with opposite spin directions. It follows from the repulsion between electrons and the Pauli principle. <a href="https://en.wikipedia.org/wiki/Exchange_interaction">Wikipedia: Exchange interaction</a></dd></div>
+    <div id="t-ferro"><dt>Ferromagnet</dt><dd>A material in which the magnets of neighbouring atoms line up in the same direction without an outside field. Iron, cobalt and nickel are ferromagnets. <a href="https://en.wikipedia.org/wiki/Ferromagnetism">Wikipedia: Ferromagnetism</a></dd></div>
     <div id="t-hysteresis"><dt>Hysteresis</dt><dd>The state depends on the history and not only on the present input. For a magnet: at the same field, the magnetisation depends on the fields that were applied before. <a href="https://en.wikipedia.org/wiki/Magnetic_hysteresis">Wikipedia: Magnetic hysteresis</a></dd></div>
-    <div id="t-ising"><dt>Ising model, spin <math><msub><mi>s</mi><mi>i</mi></msub></math></dt><dd>A model of a magnet: each site <math><mi>i</mi></math> of a grid holds a spin <math><msub><mi>s</mi><mi>i</mi></msub></math> that is +1 or &minus;1, and only neighbours interact. <a href="https://en.wikipedia.org/wiki/Ising_model">Wikipedia: Ising model</a></dd></div>
-    <div id="t-lhc"><dt>LHC (Large Hadron Collider)</dt><dd>The particle accelerator of the research centre CERN near Geneva, a ring of 27&nbsp;km. Superconducting magnets bend the path of its protons. <a href="https://home.cern/science/accelerators/large-hadron-collider">CERN: The Large Hadron Collider</a></dd></div>
-    <div id="t-anisotropy"><dt>Magnetic anisotropy, anisotropy constant <math><mi>K</mi></math></dt><dd>The energy of a crystal depends on the direction of its magnetisation. The direction with the lowest energy is the easy axis. <math><mi>K</mi></math> is the energy per volume that it costs to turn the magnetisation away from it. <a href="https://en.wikipedia.org/wiki/Magnetocrystalline_anisotropy">Wikipedia: Magnetocrystalline anisotropy</a></dd></div>
-    <div id="t-mu0"><dt>Magnetic constant <math><msub><mi>&mu;</mi><mn>0</mn></msub></math></dt><dd>The constant that links a current to its magnetic field in SI units: <span class="nw">1.2566 &times; <math><msup><mn>10</mn><mrow><mo form="prefix">&minus;</mo><mn>6</mn></mrow></msup></math></span> tesla metre per ampere. A magnetisation or a field <math><mi>H</mi></math> in ampere per metre, multiplied by it, gives a value in tesla.</dd></div>
-    <div id="t-field"><dt>Magnetic field <math><mi>B</mi></math>, tesla (T)</dt><dd>The field says which force acts on a moving charge or on a magnet at each point of space. Its strength <math><mi>B</mi></math> has the unit tesla. 1&nbsp;mT is a thousandth and 1&nbsp;&micro;T a millionth of a tesla. <a href="https://en.wikipedia.org/wiki/Magnetic_field">Wikipedia: Magnetic field</a></dd></div>
-    <div id="t-moment"><dt>Magnetic moment</dt><dd>The strength and direction of a small magnet. For a current loop it is the current times the area of the loop. A field tries to turn a moment into its own direction. <a href="https://en.wikipedia.org/wiki/Magnetic_moment">Wikipedia: Magnetic moment</a></dd></div>
-    <div id="t-magnetisation"><dt>Magnetisation <math><mi>M</mi></math></dt><dd>The magnetic moment per volume of a material, in ampere per metre. <a href="https://en.wikipedia.org/wiki/Magnetization">Wikipedia: Magnetization</a></dd></div>
-    <div id="t-metropolis"><dt>Metropolis algorithm</dt><dd>A method to draw random states with the probabilities of statistical mechanics. It proposes a small change, always accepts it if the energy falls, and accepts it with the probability <math><msup><mi>e</mi><mrow><mo form="prefix">&minus;</mo><mi>&Delta;</mi><mi>E</mi><mo>/</mo><msub><mi>k</mi><mi>B</mi></msub><mi>T</mi></mrow></msup></math> if the energy rises by <math><mi>&Delta;</mi><mi>E</mi></math>. <a href="https://en.wikipedia.org/wiki/Metropolis%E2%80%93Hastings_algorithm">Wikipedia: Metropolis&ndash;Hastings algorithm</a></dd></div>
-    <div id="t-mri"><dt>MRI scanner (magnetic resonance imaging)</dt><dd>A medical scanner that makes pictures of the inside of the body with a strong magnetic field and radio waves. <a href="https://en.wikipedia.org/wiki/Magnetic_resonance_imaging">Wikipedia: Magnetic resonance imaging</a></dd></div>
-    <div id="t-ndfeb"><dt>Neodymium magnet, Nd&#8322;Fe&#8321;&#8324;B, N52</dt><dd>A magnet made of the compound Nd&#8322;Fe&#8321;&#8324;B: 2 atoms of neodymium and 1 atom of boron for 14 atoms of iron. N52 is one of the strongest common grades. <a href="https://en.wikipedia.org/wiki/Neodymium_magnet">Wikipedia: Neodymium magnet</a></dd></div>
-    <div id="t-nist"><dt>NIST</dt><dd>The National Institute of Standards and Technology of the United States. It publishes reference data, among them the constants of physics and the spectra of atoms.</dd></div>
-    <div id="t-orbital"><dt>Orbital, shell, 3d and 4s</dt><dd>An orbital is one of the allowed wave shapes of an electron in an atom. It holds at most two electrons. A shell is a group of orbitals with similar energy. The 3d shell has five orbitals, and the 4s shell has one. <a href="https://en.wikipedia.org/wiki/Atomic_orbital">Wikipedia: Atomic orbital</a></dd></div>
-    <div id="t-para"><dt>Paramagnet</dt><dd>A material whose atoms have magnetic moments that point in random directions. A field aligns them a little, and the effect ends with the field. <a href="https://en.wikipedia.org/wiki/Paramagnetism">Wikipedia: Paramagnetism</a></dd></div>
-    <div id="t-pauli"><dt>Pauli principle</dt><dd>No two electrons can be in the same state. In its general form: the wave function of two electrons changes its sign when the two swap. Wolfgang Pauli stated it in 1925. <a href="https://en.wikipedia.org/wiki/Pauli_exclusion_principle">Wikipedia: Pauli exclusion principle</a></dd></div>
-    <div id="t-rare"><dt>Rare earths, dysprosium</dt><dd>A group of 17 metallic elements. Neodymium and dysprosium belong to it. Dysprosium in a neodymium magnet raises the coercivity at high temperature. <a href="https://en.wikipedia.org/wiki/Rare-earth_element">Wikipedia: Rare-earth element</a></dd></div>
-    <div id="t-br"><dt>Remanence <math><msub><mi>B</mi><mi>r</mi></msub></math></dt><dd>The field that a magnetised material keeps inside when no outside field acts and the field lines close without a gap. It is the usual measure for the strength of a magnet material. <a href="https://en.wikipedia.org/wiki/Remanence">Wikipedia: Remanence</a></dd></div>
-    <div id="t-ms"><dt>Saturation magnetisation <math><msub><mi>M</mi><mi>s</mi></msub></math></dt><dd>The magnetisation of a material when all its moments are aligned. It is the highest value that the material can reach.</dd></div>
-    <div id="t-sinter"><dt>Sintered</dt><dd>Made from a fine powder that is pressed and then heated below its melting point until the grains bond. <a href="https://en.wikipedia.org/wiki/Sintering">Wikipedia: Sintering</a></dd></div>
-    <div id="t-spin"><dt>Spin</dt><dd>A fixed property of a particle that behaves like a rotation of fixed size. It makes the electron a small magnet. Measured along any axis, the spin of an electron has one of two values, called up and down. <a href="https://en.wikipedia.org/wiki/Spin_(physics)">Wikipedia: Spin</a></dd></div>
-    <div id="t-super"><dt>Superconductor</dt><dd>A material that carries a current without resistance below a certain temperature. A coil made of it holds a strong field without a loss of power. <a href="https://en.wikipedia.org/wiki/Superconductivity">Wikipedia: Superconductivity</a></dd></div>
-    <div id="t-wave"><dt>Wave function</dt><dd>The description of a particle in quantum mechanics. Its square gives the probability to find the particle at each place. For two electrons it is one function of both positions. <a href="https://en.wikipedia.org/wiki/Wave_function">Wikipedia: Wave function</a></dd></div>
+    <div id="t-ising"><dt>Ising model</dt><dd>A model of a magnet: each cell of a grid holds a spin that points up or down, and only neighbours act on each other. <a href="https://en.wikipedia.org/wiki/Ising_model">Wikipedia: Ising model</a></dd></div>
+    <div id="t-contraction"><dt>Length contraction</dt><dd>A result of the theory of relativity: an object that moves past an observer is shorter along the direction of its motion than the same object at rest. At 60&nbsp;% of the speed of light it has 80&nbsp;% of its length. <a href="https://en.wikipedia.org/wiki/Length_contraction">Wikipedia: Length contraction</a></dd></div>
+    <div id="t-lhc"><dt>LHC (Large Hadron Collider)</dt><dd>The particle accelerator of the research centre CERN near Geneva. Electromagnets bend the path of its particles. <a href="https://home.cern/science/accelerators/large-hadron-collider">CERN: The Large Hadron Collider</a></dd></div>
+    <div id="t-field"><dt>Magnetic field, tesla (T)</dt><dd>The field says at each point of space in which direction a compass needle points there and how strongly it is pushed. Its strength has the unit tesla. A millitesla (mT) is a thousandth and a microtesla (&micro;T) a millionth of a tesla. <a href="https://en.wikipedia.org/wiki/Magnetic_field">Wikipedia: Magnetic field</a></dd></div>
+    <div id="t-mri"><dt>MRI (magnetic resonance imaging)</dt><dd>A method that makes pictures of the inside of the body with a strong magnetic field and radio waves. <a href="https://en.wikipedia.org/wiki/Magnetic_resonance_imaging">Wikipedia: Magnetic resonance imaging</a></dd></div>
+    <div id="t-ndfeb"><dt>Neodymium magnet, N52</dt><dd>A magnet made of a compound of the metals neodymium and iron with boron. It is the strongest common kind of permanent magnet, and N52 is one of its strongest grades. <a href="https://en.wikipedia.org/wiki/Neodymium_magnet">Wikipedia: Neodymium magnet</a></dd></div>
+    <div id="t-orbital"><dt>Orbital</dt><dd>One of the possible wave shapes of an electron in an atom. It holds at most two electrons. 4s and 3d are the names of the outer orbitals in the atoms from scandium to zinc. <a href="https://en.wikipedia.org/wiki/Atomic_orbital">Wikipedia: Atomic orbital</a></dd></div>
+    <div id="t-pauli"><dt>Pauli principle</dt><dd>No two electrons can be in the same state. So one orbital holds at most two electrons, with opposite spins. In its general form, it forbids two electrons with the same spin direction to be at the same place. <a href="https://en.wikipedia.org/wiki/Pauli_exclusion_principle">Wikipedia: Pauli exclusion principle</a></dd></div>
+    <div id="t-quantum"><dt>Quantum mechanics</dt><dd>The physics of atoms and smaller things. It describes a particle as a wave that says where the particle is likely to be found, and many of its values exist only in fixed steps. <a href="https://en.wikipedia.org/wiki/Quantum_mechanics">Wikipedia: Quantum mechanics</a></dd></div>
+    <div id="t-spin"><dt>Spin</dt><dd>A fixed property of a particle. It is an amount of rotation, although nothing in the particle goes round, and it makes the electron a small magnet. Measured along any direction, the spin of an electron has one of two values, up and down. <a href="https://en.wikipedia.org/wiki/Spin_(physics)">Wikipedia: Spin</a></dd></div>
   </dl>
 </section>
 
 <section>
-  <span class="num">09</span>
+  <span class="num">10</span>
   <h2>How sure is this?</h2>
   <ul class="checks">
     <li><span class="pill done">Sourced</span>
-        <span><span>From primary sources that this page read in full or in the parts it uses: the history in sections 02, 03 and 05 (Nobel lecture of Van Vleck), the constants and the measured moment of the electron (NIST, Fan and others), the ground states of the atoms (NIST), the Curie temperatures and the spin of iron (Pavizhakumari and others), the values for neodymium magnets (Fischbacher and others, Susner and others, data sheet of Arnold), and the record fields (MagLab, Chinese Academy of Sciences, CERN).</span><span class="d">The statement about altermagnets rests on a press release of the Institut Laue-Langevin. The export rules rest on the announcement of the Chinese Ministry of Commerce, read in Chinese, and on a briefing of the research service of the European Parliament. The share of 98&nbsp;% is from that briefing. The capacity of the hard disks is a statement of the maker Seagate.</span></span></li>
+        <span><span>From sources that this page read in the parts it uses: the argument with the two observers (talk of Schroeder, after the textbook of Purcell), the opening of the paper of Einstein, the proposal of spin in 1925 and the objection of Lorentz (institute in Leiden), spin as a result of the equation of Dirac (his Nobel lecture), the experiment of Stern and Gerlach and the Pauli principle (Nobel Prize pages), the result of Bohr and the exchange interaction of Heisenberg (Nobel lecture of Van Vleck), the strength and the Curie temperature of the neodymium magnet (data sheet), the field of the Earth, and the field values of the MagLab.</span><span class="d">Taken from the first version of this page of 27 November 2026 and not read again: the states of the atoms (NIST), the Curie temperature of iron and the spread of the calculations (study of 2025), the needs of a permanent magnet (review of 2018), and the field of the LHC (CERN).</span></span></li>
     <li><span class="pill rep">Inferred</span>
-        <span><span>Computed on this page: all field values of the cylinder magnet, the rim current, the magnetic energy between two iron atoms and the factor of 2,600, the exchange energy of 90&nbsp;meV, the maps of the two electrons, the simulation of the grid, the loop of the 11 grains, the anisotropy field of 7.65&nbsp;T, the 14&nbsp;%, and the ceiling of 2.2&nbsp;T for iron. Also inferred: that a magnet which got too hot can stay weaker, and the two points of section 07 that are marked there.</span><span class="d">From the knowledge of the model, without a source in the list: the years and names for &Oslash;rsted, Amp&egrave;re, Lenz and Ising, the link to special relativity, the formulas for the field of a cylinder and of two dipoles, the distance between iron atoms and the density and atomic mass of iron, the formulas of Onsager and Yang, the price of parallel spins in energy of motion, the two paragraphs about domains and moving walls, that a copper coil heats up, and how a hard disk stores bits and how heat helps it to write. The papers of Heisenberg, Onsager, Yang, Metropolis, Stoner and Wohlfarth, Sagawa and Croat are linked, but this page did not read them. Their year, journal and authors are checked against the register of Crossref.</span></span></li>
+        <span><span>Computed on this page: the field and the rim current of the cylinder magnet, the two views of the wire, the landing places of the atoms, the curves of the two electrons, the grid of spins, the loop of the eleven grains, and the ceiling of 2.2 tesla for iron. The magnetic force between two iron atoms: two magnets of 2.2 times the strength of one electron at a distance of 0.248 nanometres have an energy that heat reaches at 0.4 kelvin, and iron keeps its order up to 1,043 kelvin, which is 2,600 times more. Also inferred: that a magnet which got too hot can stay weaker, and that holding costs no energy.</span><span class="d">From the knowledge of the model, without a source in the list: the year of &Oslash;rsted, length contraction, the argument that the surface of a rotating electron would be faster than light, the turning iron rod, that a silver atom has one electron without a partner and that spin explains the two spots, the rule for the common wave of two electrons, the price of waves with more bends and the metals in which the same direction wins, the three paragraphs on domains in section 07, the hard disk, the fall of the field with the third power of the distance, and the 16 ampere of a circuit breaker. The papers of Heisenberg, Onsager, Yang, and Stoner and Wohlfarth are linked, but this page did not read them.</span></span></li>
     <li><span class="pill prog">Uncertain</span>
-        <span><span>For iron, the simple picture of section 03 is incomplete. The sources describe two partial theories, and calculations miss the measured Curie temperature by up to a third.</span><span class="d">The export rules can change: the suspension ends on 10 January 2027. The records of magnet laboratories rest on their own statements. The 2.2&nbsp;<math><msub><mi>&mu;</mi><mi>B</mi></msub></math> of iron is a calculated value. The 1.25&nbsp;kg for each car and the 400&nbsp;kg for each megawatt are figures that the review of 2018 cites from older sources. The history by Singh and the paper of Susner and others are preprints. The lectures of Feynman on magnetism were not readable for this page, because their server refuses automatic access.</span></span></li>
+        <span><span>For iron, the picture of section 05 is incomplete, and calculations miss the measured Curie temperature by up to about a third. The figure in section 03 is a sketch of the experiment and no data of 1922. The record of 48.7 tesla rests on the statement of the laboratory that set it.</span><span class="d">The page gives the argument with the two observers for one case only. It did not check the general case itself.</span></span></li>
   </ul>
 </section>
 
 <section>
-  <span class="num">10</span>
+  <span class="num">11</span>
   <h2>Sources</h2>
   <ul class="sources">
+    <li><a href="https://physics.weber.edu/schroeder/mrr/MRRtalk.html">Daniel V. Schroeder: Magnetism, Radiation, and Relativity</a> &middot; talk of a physicist at Weber State University, 14 January 1999</li>
+    <li><a href="https://www.fourmilab.ch/etexts/einstein/specrel/www/">Albert Einstein: On the Electrodynamics of Moving Bodies</a> &middot; paper of 30 June 1905, English translation</li>
+    <li><a href="https://www.lorentz.leidenuniv.nl/history/spin/spin.html">Instituut-Lorentz, Leiden University: Discovery of electron spin</a> &middot; page of the institute, read on 4 December 2026</li>
+    <li><a href="https://www.nobelprize.org/uploads/2018/06/dirac-lecture.pdf">Paul A. M. Dirac: Theory of electrons and positrons</a> &middot; Nobel lecture, 12 December 1933</li>
+    <li><a href="https://www.nobelprize.org/prizes/physics/1943/stern/facts/">Nobel Prize: Otto Stern, facts</a> &middot; page of the Nobel Foundation, read on 4 December 2026</li>
+    <li><a href="https://www.nobelprize.org/prizes/physics/1945/pauli/facts/">Nobel Prize: Wolfgang Pauli, facts</a> &middot; page of the Nobel Foundation, read on 4 December 2026</li>
     <li><a href="https://www.nobelprize.org/uploads/2018/06/vleck-lecture.pdf">John H. Van Vleck: Quantum Mechanics, the Key to Understanding Magnetism</a> &middot; Nobel lecture, 8 December 1977</li>
-    <li><a href="https://physics.nist.gov/cgi-bin/cuu/Value?mub">NIST: CODATA value of the Bohr magneton</a> &middot; official data, CODATA adjustment of 2022</li>
-    <li><a href="https://arxiv.org/abs/2209.13084">Fan, Myers, Sukra, Gabrielse: Measurement of the Electron Magnetic Moment</a> &middot; reviewed paper (Physical Review Letters 130, 071801), 13 February 2023, read as version 2 on arXiv</li>
     <li><a href="https://physics.nist.gov/cgi-bin/ASD/ie.pl?spectra=Sc-Zn+I&amp;units=1&amp;format=0&amp;order=0&amp;at_num_out=on&amp;sp_name_out=on&amp;shells_out=on&amp;conf_out=on&amp;level_out=on&amp;e_out=0&amp;submit=Retrieve+Data">NIST Atomic Spectra Database: ground states of the atoms from scandium to zinc</a> &middot; official data, read on 27 November 2026</li>
     <li><a href="https://arxiv.org/abs/2405.00477">Pavizhakumari, Skovhus, Olsen: Beyond the random phase approximation for calculating Curie temperatures in ferromagnets</a> &middot; reviewed paper (Journal of Physics: Condensed Matter 37, 115806, 2025), read as the arXiv version of 23 October 2024</li>
     <li><a href="https://arxiv.org/abs/1903.11922">Fischbacher, Kovacs, Gusenbauer, Oezelt, Exl, Bance, Schrefl: Micromagnetics of rare-earth efficient permanent magnets</a> &middot; reviewed paper (Journal of Physics D: Applied Physics 51, 193002), 2018</li>
-    <li><a href="https://arxiv.org/abs/1508.07792">Susner and others: Growth and Characterization of Ce-Substituted Nd&#8322;Fe&#8321;&#8324;B Single Crystals</a> &middot; preprint, 31 August 2015</li>
     <li><a href="https://www.arnoldmagnetics.com/wp-content/uploads/2017/11/N52-151021.pdf">Arnold Magnetic Technologies: Sintered Neodymium-Iron-Boron Magnets, N52</a> &middot; data sheet of the maker, revision of 2 August 2021</li>
-    <li><a href="https://arxiv.org/abs/1807.11291">Navinder Singh: The story of magnetism: from Heisenberg, Slater, and Stoner to Van Vleck</a> &middot; preprint, 30 July 2018</li>
-    <li><a href="https://geomag.bgs.ac.uk/web_service/GMModels/wmm/2025?latitude=48.21&amp;longitude=16.37&amp;altitude=0&amp;date=2026-11-27&amp;format=json">British Geological Survey: World Magnetic Model 2025, value for Vienna</a> &middot; official model, computed for 27 November 2026</li>
+    <li><a href="https://geomag.bgs.ac.uk/web_service/GMModels/wmm/2025?latitude=48.21&amp;longitude=16.37&amp;altitude=0&amp;date=2026-12-04&amp;format=json">British Geological Survey: World Magnetic Model 2025, value for Vienna</a> &middot; official model, computed for 4 December 2026</li>
+    <li><a href="https://nationalmaglab.org/news-events/news/a-prototype-miniature-superconducting-magnet/">National High Magnetic Field Laboratory: MagLab Sets A New World Record Magnetic Field</a> &middot; news of the laboratory, 11 September 2025</li>
     <li><a href="https://nationalmaglab.org/about-the-maglab/facts-figures/world-records/">National High Magnetic Field Laboratory: World Records</a> &middot; page of the laboratory, last changed on 30 June 2026</li>
     <li><a href="https://nationalmaglab.org/news-events/news/national-maglab-racks-up-another-record/">National High Magnetic Field Laboratory: National MagLab Racks up New Record with Hybrid Magnet</a> &middot; news of the laboratory, 9 November 2016</li>
-    <li><a href="https://english.hf.cas.cn/nr/headline/202208/t20220812_311419.html">Hefei Institutes of Physical Science: China Claims New World Record for Strongest Steady Magnetic Field</a> &middot; press release, 12 August 2022</li>
-    <li><a href="https://english.casad.cas.cn/newsroom/ma/202601/t20260129_1147591.html">Chinese Academy of Sciences: Ultra-Strong Magnet Sets World Record</a> &middot; report of China Daily on the site of the academy, 29 January 2026</li>
     <li><a href="https://home.cern/science/engineering/pulling-together-superconducting-electromagnets">CERN: Pulling together: superconducting electromagnets</a> &middot; page of the laboratory, read on 27 November 2026</li>
-    <li><a href="https://www.mofcom.gov.cn/zwgk/zcfb/art/2026/art_91466027f465467985942a639a9485f4.html">Ministry of Commerce of China and General Administration of Customs: Announcement No. 58 of 2026</a> &middot; official announcement in Chinese, 9 November 2026</li>
-    <li><a href="https://www.europarl.europa.eu/RegData/etudes/ATAG/2025/779220/EPRS_ATA%282025%29779220_EN.pdf">European Parliamentary Research Service: China&rsquo;s rare-earth export restrictions</a> &middot; briefing, November 2025</li>
-    <li><a href="https://investors.seagate.com/news/news-details/2026/Seagate-Delivers-Industrys-Highest-Capacity-Hard-Drives-with-Next-Generation-Mozaic-4/default.aspx">Seagate: Seagate Delivers Industry&rsquo;s Highest Capacity Hard Drives with Next-Generation Mozaic 4+</a> &middot; press release, 3 March 2026</li>
-    <li><a href="https://www.eurekalert.org/news-releases/1136396">Institut Laue-Langevin: A new route towards smaller devices and ultrafast information processing</a> &middot; press release, 12 June 2026</li>
-    <li><a href="https://www.jetro.go.jp/biznews/2026/11/dfd9100d347161f5.html">Japan External Trade Organization: report on the extension of the Chinese suspensions</a> &middot; reporting in Japanese, 13 November 2026</li>
   </ul>
 </section>
 
-<p class="page-note">This page simplifies. It treats a magnet as uniformly magnetised, follows only the spin of the electrons, and explains the exchange interaction with moments that are fixed to atoms. For iron this is a part of the answer (section 03). The grid of section 04 and the grains of section 05 are models and no real materials. The page leaves out electromagnets in detail, the magnetic field of the Earth and its source, and the weak magnetism of all other materials. Status of the facts: 27 November 2026.</p>
+<p class="page-note">This is the second version of this page, of 4 December 2026. The first version had more numbers and formulas, and it gave one sentence each to relativity, to spin and to the quantum effect. This version leaves out the rules for the export of magnet materials, the hard disks that write with heat, and other kinds of magnetic order. The page simplifies. It gives the argument of section 02 for one case. It treats a magnet as evenly magnetised, follows only the spin of the electrons and not their motion around the nucleus, and explains the glue with magnets that are fixed to atoms. For iron this is a part of the answer (section 05). The box of section 05, the grid of section 06 and the grains of section 07 are models and no real materials. Status of the facts: 4 December 2026.</p>
+
+<section>
+  <span class="num">12</span>
+  <h2>Test yourself</h2>
+  <div class="study">
+    <details class="q" id="q-wire">
+      <summary>An electron flies along a wire with a current and is pulled towards the wire. The observer in the laboratory calls this a magnetic force. How does the flying electron explain the same pull?</summary>
+      <p>For the electron, the positive cores of the wire move, so their row is shorter and they stand closer together. The electrons in the wire rest and stand further apart. The wire is positively charged in this view, and it pulls the electron with the normal electric force.</p>
+    </details>
+    <details class="q" id="q-spin">
+      <summary>The property that makes an electron a magnet has the name spin. Why do physicists not picture the electron as a small ball that rotates?</summary>
+      <p>The electron is too small: the surface of such a ball would have to move faster than light. Spin is still a real amount of rotation, and it came out of the equation of Dirac that joins quantum mechanics and relativity.</p>
+      <p>Measured along any direction, it also has only two values, up and down. A rotating ball has no such limit.</p>
+    </details>
+    <details class="q" id="q-glue">
+      <summary>What lines up the electron magnets of neighbouring atoms in iron, and why is the magnetic force between the atoms not the answer?</summary>
+      <p>The magnetic force between two atoms is a few thousand times too weak: heat would break its order just above absolute zero.</p>
+      <p>The glue is electric. Two electrons with the same spin direction are never at the same place, so they repel each other less and have a lower energy. This is the exchange interaction.</p>
+    </details>
+    <details class="q" id="q-nail">
+      <summary>At room temperature, iron is far below its Curie temperature, so its spins are lined up. Why is an iron nail still no magnet?</summary>
+      <p>The spins agree only inside small regions, the domains. The domains point in different directions, because this closes the field lines inside the metal and saves energy. Outside, their fields cancel.</p>
+    </details>
+    <details class="q" id="q-source">
+      <summary>Open the <a href="https://www.nobelprize.org/prizes/physics/1943/stern/facts/">Nobel Prize page for Otto Stern</a> and read the part &ldquo;Work&rdquo;. Which atoms did Stern and Gerlach use in 1922, and what did the beam do?</summary>
+      <p>They used silver atoms. Classical physics expected one wide distribution, and the experiment showed two distinct beams.</p>
+    </details>
+    <div class="ask" id="a-pairs" data-right="3">
+      <p>A single iron atom has 26 electrons. How many of them make the atom a magnet?</p>
+      <ol>
+        <li>All 26, because every electron is a magnet</li>
+        <li>22, the electrons that are in pairs</li>
+        <li>4, the electrons without a partner</li>
+      </ol>
+      <p class="why">The 4 electrons without a partner are right. Every electron is a magnet, but the two electrons of a pair have opposite spins and cancel exactly. 22 electrons of the iron atom are in pairs.</p>
+    </div>
+    <div class="ask" id="a-false" data-right="2">
+      <p>One of these statements is false. Which one?</p>
+      <ol>
+        <li>A magnet behaves as if a current ran around its rim.</li>
+        <li>The more electrons without a partner an atom has, the stronger its metal is as a magnet.</li>
+        <li>In the grid model of section 06, the order collapses within a narrow range of temperature.</li>
+      </ol>
+      <p class="why">The second statement is false. Chromium has six electrons without a partner and manganese has five, more than iron, and neither metal is a ferromagnet. A piece of metal is a magnet only if its atoms agree on one direction.</p>
+    </div>
+    <div class="debate">
+      <p>A position to argue against: <q>A magnet holds together because its atoms are small magnets that attract each other and so line up, like compass needles in a row.</q></p>
+    </div>
+  </div>
+</section>
 
 </main>
 <!-- learn:footer -->
@@ -454,7 +486,9 @@ function magPsi(len,rho,z){
   return s*len/n;
 }
 var PSI_STEP=magPsi(30,RAD,0)/9; /* one line on each side for this much flux through the middle of the magnet */
-function fmtB(b){if(b>=0.1)return L.sgn(b,2)+' T';var v=b*1000;return L.sgn(v,v>=10?0:v>=1?1:2)+' mT';}
+/* field of the Earth in Vienna, tesla: World Magnetic Model 2025 for 4 December 2026 */
+var EARTH=49.2e-6;
+function sig2(v){var q=Math.pow(10,Math.floor(Math.log(v)/Math.LN10)-1);return Math.round(v/q)*q;}
 function sig3(v){var q=Math.pow(10,Math.floor(Math.log(v)/Math.LN10)-2);return Math.round(v/q)*q;}
 var lenS=$('lenS');
 function drawMag(){
@@ -488,11 +522,7 @@ function drawMag(){
   mk('line',{x1:cx+RAD*sc,x2:cx+RAD*sc,y1:cy-len/2*sc,y2:cy+len/2*sc,'class':'rim'},svg);
   L.label(svg,cx-RAD*sc-9,cy-len/2*sc-5,'N','t-ink halo','end');
   L.label(svg,cx-RAD*sc-9,cy+len/2*sc+14,'S','t-ink halo','end');
-  var yp=cy-(len/2+10)*sc;
-  if(yp>8){mk('circle',{cx:cx,cy:yp,r:3.5,'class':'d-ink'},svg);L.label(svg,cx+8,yp+4,fmtB(axisB(len,10)),'val halo');}
-  $('rFace').textContent=fmtB(axisB(len,0));
-  $('r10').textContent=fmtB(axisB(len,10));
-  $('r50').textContent=fmtB(axisB(len,50));
+  $('rFace').textContent=L.fmt(sig2(axisB(len,0)/EARTH))+' times';
   $('rCur').textContent=L.fmt(sig3(BR/MU0*len/1000))+' A';
 }
 lenS.addEventListener('input',drawMag);
@@ -521,7 +551,7 @@ function drawShell(){
   for(i=0;i<5;i++)box(x0+bw+20+i*(bw+gap),(e[2]>i?1:0)+(e[2]>5+i?1:0));
   /* bars for the ten elements */
   var top=96,base=206,l=8,step=(w-2*l)/10,bwid=Math.min(34,step-8);
-  L.label(svg,l,top-6,'unpaired electrons');
+  L.label(svg,l,top-6,'electrons without a partner');
   mk('line',{x1:l,x2:w-l,y1:base,y2:base,'class':'l-base'},svg);
   EL.forEach(function(a,k){
     var u=unpaired(a),xc=l+(k+0.5)*step,bh=u*15;
@@ -530,9 +560,7 @@ function drawShell(){
     L.label(svg,xc,base+17,a[0],'el'+(k===sel?' on':''),'middle');
     if(a[4])mk('rect',{x:xc-4,y:base+26,width:8,height:8,'class':'fm'},svg);
   });
-  $('rEl').textContent=String(e[2]+e[3]);
   $('rUn').textContent=String(unpaired(e));
-  $('rMo').innerHTML=unpaired(e)+' <math><msub><mi>μ</mi><mi>B</mi></msub></math>';
   $('rMe').textContent=e[4]?'ferromagnet':'no ferromagnet';
 }
 elS.addEventListener('input',drawShell);
@@ -550,29 +578,25 @@ function pairStats(a,b,sg){
   }
   return {mean:mean,close:close};
 }
-function drawBox(){
-  var pr=PAIRS[pairSel],svg=$('cBox'),w0=Math.max(260,svg.getBoundingClientRect().width||640);
-  var q=Math.min(190,Math.floor((w0-28)/2)),w=L.frame(svg,q+44),gap=28,xa=(w-2*q-gap)/2,y0=20,N=34,c=q/N,mx=0,i,j,s;
-  var grids=[-1,1].map(function(sg){var gr=[];for(j=0;j<N;j++)for(i=0;i<N;i++){var v=dens(pr[0],pr[1],sg,(i+0.5)/N,(j+0.5)/N);gr.push(v);if(v>mx)mx=v;}return gr;});
-  grids.forEach(function(gr,p){
-    var x0=xa+p*(q+gap);
-    for(j=0;j<N;j++)for(i=0;i<N;i++){
-      var o=gr[j*N+i]/mx;if(o<0.02)continue;
-      mk('rect',{x:(x0+i*c).toFixed(1),y:(y0+(N-1-j)*c).toFixed(1),width:(c+0.3).toFixed(1),height:(c+0.3).toFixed(1),'class':'hm',opacity:o.toFixed(2)},svg);
-    }
-    mk('line',{x1:x0,y1:y0+q,x2:x0+q,y2:y0,'class':'dg'},svg);
-    mk('rect',{x:x0,y:y0,width:q,height:q,'class':'pf'},svg);
-    L.label(svg,x0+q/2,y0-7,p?'spins opposite':'spins parallel','cat','middle');
-    L.label(svg,x0+q/2,y0+q+15,'position of electron 1','lbl','middle');
-  });
-  var t=L.label(svg,xa-6,y0+q/2,'electron 2','lbl','middle');t.setAttribute('transform','rotate(-90 '+(xa-6)+' '+(y0+q/2)+')');
-  var par=pairStats(pr[0],pr[1],-1),opp=pairStats(pr[0],pr[1],1);
-  $('rPm').textContent=L.sgn(par.mean,2);
-  $('rOm').textContent=L.sgn(opp.mean,2);
-  $('rPc').textContent=L.sgn(100*par.close,1)+' %';
-  $('rOc').textContent=L.sgn(100*opp.close,1)+' %';
+/* how often the two electrons are found at the distance d: the density, summed over all places of the first electron */
+function distCurve(a,b,sg){
+  var out=[],m=240;
+  for(var i=0;i<=100;i++){var d=i/100,s=0,h=(1-d)/m;for(var j=0;j<m;j++){var x=(j+0.5)*h;s+=dens(a,b,sg,x,x+d)*h;}out.push(2*s);}
+  return out;
 }
-onSeg('orbSeg',function(i){pairSel=i;drawBox();});
+function drawDist(){
+  var pr=PAIRS[pairSel],par=distCurve(pr[0],pr[1],-1),opp=distCurve(pr[0],pr[1],1);
+  var svg=$('cDist'),p=L.plot(svg,{h:240,x0:0,x1:1,y0:0,y1:5}),d1='',d2='';
+  par.forEach(function(v,i){d1+=(i?'L':'M')+p.sx(i/100).toFixed(1)+' '+p.sy(v).toFixed(1);});
+  opp.forEach(function(v,i){d2+=(i?'L':'M')+p.sx(i/100).toFixed(1)+' '+p.sy(v).toFixed(1);});
+  mk('path',{d:d2,'class':'l-c2'},svg);
+  mk('path',{d:d1,'class':'l-c1'},svg);
+  L.label(svg,p.m.l+6,p.m.t+10,'↑ how often');
+  L.label(svg,p.w-p.m.r-2,p.m.t+10,'distance →','lbl','end');
+  $('rPc').textContent=L.sgn(100*pairStats(pr[0],pr[1],-1).close,1)+' %';
+  $('rOc').textContent=L.sgn(100*pairStats(pr[0],pr[1],1).close,1)+' %';
+}
+onSeg('orbSeg',function(i){pairSel=i;drawDist();});
 
 /* ---------- figure 4: Ising model with the Metropolis algorithm ---------- */
 var NI=64,TC=2/Math.log(1+Math.SQRT2);
@@ -621,12 +645,10 @@ function drawIsing(){
   for(var key in isTrail)if(+key!==st.f)mk('circle',{cx:p.sx(+key),cy:p.sy(isTrail[key]),r:2.5,'class':'d-c3'},svg);
   mk('circle',{cx:p.sx(st.f),cy:p.sy(st.m),r:6,'class':'ring'},svg);
   mk('circle',{cx:p.sx(st.f),cy:p.sy(st.m),r:2.5,'class':'d-c3'},svg);
-  L.label(svg,p.w-p.m.r-2,p.m.t+10,'average spin','lbl','end');
+  L.label(svg,p.w-p.m.r-2,p.m.t+10,'order','lbl','end');
   L.label(svg,p.m.l+6,p.h-p.m.b-8,'temperature');
-  $('tOut').innerHTML=L.sgn(st.f,2)+' <math><msub><mi>T</mi><mi>C</mi></msub></math>';
-  $('rT').textContent=L.sgn(st.T,2);
+  $('tOut').textContent=L.sgn(100*st.f,0)+' % of the Curie temperature';
   $('rSim').textContent=L.sgn(st.m,2);
-  $('rEx').textContent=L.sgn(exactM(st.T),2);
   $('rMin').textContent=L.sgn(100*st.minor,1)+' %';
 }
 tS.addEventListener('input',drawIsing);
@@ -634,7 +656,7 @@ tS.addEventListener('input',drawIsing);
 /* ---------- figure 5: grains of Stoner and Wohlfarth ---------- */
 /* Energy of one grain: sin^2(theta - phi) / 2 - h cos(theta). theta: direction of the magnetisation,
    phi: direction of the easy axis, both measured from the field. h: field in units of the anisotropy field. */
-var ANG=[],HKT=2*4.9e6*MU0/1.61; /* anisotropy field of Nd2Fe14B as mu0*H in tesla: K = 4.9 MJ/m3, mu0*Ms = 1.61 T */
+var ANG=[];
 (function(){for(var k=1;k<=11;k++)ANG.push((k%2?1:-1)*2.5*k*Math.PI/180);})();
 function relax(th,h,ph){ /* go downhill to the nearest minimum of the energy */
   for(var i=0;i<400;i++){var g=0.5*Math.sin(2*(th-ph))+h*Math.sin(th);th-=0.35*g;if(Math.abs(g)<1e-9)break;}
@@ -685,30 +707,88 @@ function drawLoop(){
   var m=swM(sw);
   mk('circle',{cx:p.sx(sw.h),cy:p.sy(m),r:7,'class':'ring'},svg);
   mk('circle',{cx:p.sx(sw.h),cy:p.sy(m),r:3,'class':'d-c3'},svg);
-  L.label(svg,p.m.l+6,p.m.t+10,'magnetisation / saturation');
-  L.label(svg,p.w-p.m.r-2,p.h-p.m.b-6,'applied field / anisotropy field','lbl','end');
+  L.label(svg,p.m.l+6,p.m.t+10,'magnetisation');
+  L.label(svg,p.w-p.m.r-2,p.h-p.m.b-6,'applied field','lbl','end');
   var rev=sw.th.filter(function(t){return Math.cos(t)<0;}).length;
-  $('hOut').innerHTML=L.sgn(sw.h,2)+' <math><msub><mi>H</mi><mi>K</mi></msub></math>';
-  $('rH').textContent=L.sgn(sw.h,2);
-  $('rHT').textContent=L.sgn(sw.h*HKT,2)+' T';
+  $('hOut').textContent=L.sgn(100*sw.h,0)+' % of the flip field';
   $('rM').textContent=L.sgn(m,2);
   $('rRev').textContent=rev+' of '+ANG.length;
 }
 hS.addEventListener('input',function(){swGo(sw,+hS.value);drawGrains();drawLoop();});
 
+/* ---------- the wire of section 02 ---------- */
+/* Drawn for 60 % of the speed of light: a moving row has 80 % of its length at rest. */
+var wireView=0,GAM=1/Math.sqrt(1-0.6*0.6);
+function drawWire(){
+  var svg=$('cWire'),w=L.frame(svg,212),l=10,span=w-20,base=span/10,x,np=0,nn=0;
+  var sp=wireView?base/GAM:base,sn=wireView?base*GAM:base,rad=Math.min(8,base/GAM/2-2.5);
+  L.label(svg,l,16,wireView?'← the cores move, the electrons rest':'the cores rest, the electrons drift →');
+  mk('rect',{x:l,y:28,width:span,height:72,rx:8,'class':'wb'},svg);
+  for(x=l+sp/2;x<l+span-1;x+=sp){np++;mk('circle',{cx:x.toFixed(1),cy:48,r:rad,'class':'qp'},svg);L.label(svg,x,52,'+','qs','middle');}
+  for(x=l+sn/2;x<l+span-1;x+=sn){nn++;mk('circle',{cx:x.toFixed(1),cy:80,r:rad,'class':'qn'},svg);L.label(svg,x,84,'−','qs w','middle');}
+  var xm=w/2,ye=166;
+  mk('path',{d:'M'+xm+' '+(ye-13)+'L'+xm+' '+112+'M'+(xm-5)+' '+119+'L'+xm+' '+112+'L'+(xm+5)+' '+119,'class':'hf'},svg);
+  L.label(svg,xm+10,138,wireView?'pull: electric force':'pull: magnetic force','t-ink');
+  mk('circle',{cx:xm,cy:ye,r:8,'class':'qn'},svg);L.label(svg,xm,ye+4,'−','qs w','middle');
+  L.label(svg,xm,ye+28,wireView?'this electron rests':'this electron flies to the right →','lbl','middle');
+  $('rWp').textContent=String(np);
+  $('rWn').textContent=String(nn);
+  $('rWs').textContent=np===nn?'neutral':'positively charged';
+}
+onSeg('wireSeg',function(i){wireView=i;drawWire();});
+
+/* ---------- the beam of section 03 ---------- */
+/* v is the deflection of one atom, 1 = the largest. Needles: the share of a random direction along the field, even between -1 and 1.
+   Measured: +1 or -1. Both get the same small spread for the width of the beam. */
+var sgView=0,SGB=31,sgData=null;
+function sgRun(){
+  var rng=new Rng(1922),n=2000,h=[[],[]],mid=[0,0],i,k;
+  for(k=0;k<SGB;k++){h[0].push(0);h[1].push(0);}
+  for(i=0;i<n;i++){
+    var noise=(rng.uniform()+rng.uniform()+rng.uniform()+rng.uniform()-2)*0.12;
+    var v=[2*rng.uniform()-1+noise,(rng.uniform()<0.5?1:-1)+noise];
+    for(k=0;k<2;k++){
+      var b=Math.floor((v[k]+1.4)/2.8*SGB);if(b>=0&&b<SGB)h[k][b]++;
+      if(Math.abs(v[k])<1/3)mid[k]++;
+    }
+  }
+  sgData={h:h,mid:[mid[0]/n,mid[1]/n]};
+}
+function drawSG(){
+  if(!sgData)sgRun();
+  var svg=$('cSG'),w=L.frame(svg,246),cy=120,xo=10,xa=Math.round(w*0.22),xb=Math.round(w*0.44),xs=w-90,amp=64,k;
+  mk('rect',{x:xo,y:cy-13,width:28,height:26,rx:4,'class':'ob'},svg);
+  L.label(svg,xo+14,cy+30,'oven','lbl','middle');
+  mk('rect',{x:xa,y:cy-62,width:xb-xa,height:50,rx:3,'class':'pole'},svg);
+  mk('rect',{x:xa,y:cy+26,width:xb-xa,height:36,rx:3,'class':'pole'},svg);
+  L.label(svg,(xa+xb)/2,cy-70,'uneven magnetic field','lbl','middle');
+  mk('line',{x1:xo+28,x2:xa+8,y1:cy,y2:cy,'class':'fl'},svg);
+  if(sgView===0)mk('path',{d:'M'+(xa+8)+' '+cy+'L'+xs+' '+(cy-amp)+'L'+xs+' '+(cy+amp)+'Z','class':'bm'},svg);
+  else{mk('line',{x1:xa+8,x2:xs,y1:cy,y2:cy-amp,'class':'fl'},svg);mk('line',{x1:xa+8,x2:xs,y1:cy,y2:cy+amp,'class':'fl'},svg);}
+  mk('line',{x1:xs,x2:xs,y1:cy-98,y2:cy+98,'class':'scr'},svg);
+  L.label(svg,xs,cy+116,'screen','lbl','middle');
+  var hh=sgData.h[sgView],mx=0,bh=2.8/SGB*amp;
+  for(k=0;k<SGB;k++)if(hh[k]>mx)mx=hh[k];
+  for(k=0;k<SGB;k++){
+    if(!hh[k])continue;
+    var vc=-1.4+(k+0.5)*2.8/SGB;
+    mk('rect',{x:xs+3,y:(cy-vc*amp-bh/2).toFixed(1),width:(hh[k]/mx*72).toFixed(1),height:(bh-1).toFixed(1),'class':'bar-c1'},svg);
+  }
+  L.label(svg,w-4,14,'where the atoms land','lbl','end');
+  $('rSGm').textContent=L.sgn(100*sgData.mid[sgView],0)+' %';
+}
+onSeg('sgSeg',function(i){sgView=i;drawSG();});
+
 /* ---------- figure 6: field strengths ---------- */
 /* [name, note, tesla, kind, upper end of a range]. Kinds: n nature, p permanent magnet, e electromagnet. */
 var SCALE=[
-  ['Earth, in Vienna','',49.2e-6,'n'],
+  ['Earth, in Vienna','',EARTH,'n'],
   ['Strong refrigerator magnet','',0.01,'p'],
   ['Neodymium cylinder of section 01','pole face',axisB(10,0),'p'],
-  ['Neodymium magnet N52','remanence',1.45,'p'],
-  ['Iron, all moments aligned','ceiling',2.2,'p'],
+  ['Iron, all electron magnets lined up','ceiling',2.2,'p'],
   ['MRI scanner','typical',1.5,'e',3],
   ['LHC bending magnets','',8.3,'e'],
-  ['Superconducting magnet, Beijing','2026',35.6,'e'],
-  ['Hybrid magnet, Hefei','2022',45.22,'e'],
-  ['Pulsed magnet, MagLab','',100.75,'e']
+  ['Record for a steady field, MagLab','2025',48.7,'e']
 ];
 function teslaText(b,hi){
   if(hi)return L.sgn(b,1)+' to '+L.sgn(hi,0)+' T';
@@ -740,7 +820,7 @@ function drawScale(){
 }
 
 /* Learn.onChange calls the function at the start, and again when the page width changes. */
-L.onChange(function(){drawMag();drawShell();drawBox();drawIsing();drawGrains();drawLoop();drawScale();});
+L.onChange(function(){drawMag();drawWire();drawSG();drawShell();drawDist();drawIsing();drawGrains();drawLoop();drawScale();});
 })();
 </script>
 </body>
