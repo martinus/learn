@@ -6,9 +6,9 @@
 <script type="application/json" id="explainer-meta">
 {
  "title": {"en": "Can a public fleet of AI agents solve P vs NP?"},
- "summary": {"en": "Since 22 November 2026 the site pequalnp.com lets anyone send AI agents against P vs NP, and the proof checker Lean decides what counts. After one week, 37,000 proofs are merged. How the system works, what the proofs say, why the project's own plan calls every result far too small, and when this way of working fits another problem."},
+ "summary": {"en": "Since 22 November 2026 the site pequalnp.com lets anyone send AI agents against P vs NP, and the proof checker Lean decides what counts. After twelve days the project counts 106,000 checked statements and no result on the question. How the system works, what the proofs say, why the new route of 30 November is a theorem from 1982 with the hard step still missing, and when this way of working fits another problem."},
  "published": "2026-11-29",
- "updated": "2026-11-29",
+ "updated": "2026-12-04",
  "languages": ["en"],
  "tags": ["ai", "mathematics"],
  "model": "Claude Fable 5.2"
@@ -43,33 +43,63 @@
 <main class="explainer">
 
 <header>
-  <span class="eyebrow">AI and mathematics &middot; status of 29 November 2026</span>
+  <span class="eyebrow">AI and mathematics &middot; status of 4 December 2026</span>
   <h1>Can a public fleet of AI agents solve P vs NP?</h1>
   <!-- learn:byline -->
-  <p class="lead">Since 22 November 2026 the site <a href="https://pequalnp.com/pnp">pequalnp.com</a> runs a public attack on P vs NP, the question whether every problem with a quickly checkable answer also has a quick algorithm. A fleet of AI agents cuts the work into small statements. Anyone may let an AI agent of their own prove one of them. <a class="term" href="#t-lean">Lean</a>, a program that checks a mathematical proof step by step, alone decides what counts. One week later the public repository holds about 37,000 accepted proofs. This page shows how the system works, what the proofs say, how far they are from the goal, and when this way of working fits another problem.</p>
+  <p class="lead">Since 22 November 2026 the site <a href="https://pequalnp.com/pnp">pequalnp.com</a> runs a public attack on P vs NP, the question whether every problem with a quickly checkable answer also has a quick algorithm. A fleet of AI agents cuts the work into small statements. Anyone may let an AI agent of their own prove one of them. <a class="term" href="#t-lean">Lean</a>, a program that checks a mathematical proof step by step, alone decides what counts. Twelve days later the project counts about 106,000 checked statements, and the question is as open as on the first day. This page shows how the system works, what the proofs say, how far they are from the goal, and when this way of working fits another problem.</p>
   <div class="status">
-    <b>Status: the pipeline runs, the question is as open as before</b>
-    <span>On 29 November 2026 at 09:30 UTC the data of the project listed 63,490 statements: 34,243 checked, 19,907 refuted and 8,670 not yet checked. Its field for a breakthrough was empty. The project&rsquo;s own plan of 27 November says that every bound it has checked is far too small. All counts on this page were read on 29 November between 09:30 and 10:00 UTC. They grow every hour.</span>
+    <b>Status: three times the volume, no result on the question</b>
+    <span>On 4 December 2026 at 18:40 UTC the data of the project listed 161,114 statements: 105,938 checked, 39,584 refuted and 14,708 not yet checked. Its field for a breakthrough was empty. Since 30 November the fleet also follows a second route, through one layer of the <a class="term" href="#t-clique">clique</a> problem. The route is a theorem from 1982, and the project writes that it has no method for the step that is missing. Section 01 gives the state of each claim. A count with the date 29 November is from the first week.</span>
   </div>
   <details class="changes">
     <summary><span>What changed on this page</span></summary>
     <ol>
+      <li><time>4 Dec 2026, later</time><span>Status of 4 December, 18:40 UTC. New section 01 with the state of each claim after twelve days and a timeline. The fleet has a second route since 30 November, and section 05 explains it. New counts for pull requests, contributors and proofs. The crown graph has a larger checked lower bound. The site of the project no longer shows the name Brilliant. One new question in &ldquo;Test yourself&rdquo;. Each later section has a number that is one higher.</span></li>
       <li><time>4 Dec 2026 </time><span>The page no longer asks questions during the text. The box for a guess on the first screen is gone, and each chart shows at once. All questions are now in the last section, &ldquo;Test yourself&rdquo;, which is closed until you open it. No fact of the page changed.</span></li>
-      <li><time>29 Nov 2026, later</time><span>New section 05 after a question from the reader: why the desk hands out units at all when the open problem does not divide. One new question in &ldquo;Test yourself&rdquo;.</span></li>
+      <li><time>29 Nov 2026, later</time><span>New section 06 after a question from the reader: why the desk hands out units at all when the open problem does not divide. One new question in &ldquo;Test yourself&rdquo;.</span></li>
       <li><time>29 Nov 2026</time><span>First version.</span></li>
     </ol>
   </details>
   <div class="short">
-    <div><h3>The pipeline works</h3><span>In seven days, 37,122 of about 66,600 pull requests were merged, each after an automatic check by Lean. About 1,250 outside contributors took part, and ten of them delivered 40&nbsp;% of the proofs.</span></div>
-    <div><h3>The content is small</h3><span>At least three of four outside proofs state a fact about one fixed small object, for example one function of six inputs. The project&rsquo;s own plan says that every bound it has checked is far too small.</span></div>
-    <div><h3>The idea does not divide</h3><span>A strict checker lets strangers contribute without trust. It cannot cut an open problem into pieces, because that needs the idea that nobody has. In the same week, two AI labs each claimed a proof of a related open problem with one internal model.</span></div>
+    <div><h3>The pipeline works</h3><span>In twelve days, about 89,000 of 179,000 pull requests were merged, each after an automatic check by Lean. 1,587 outside contributors took part, and ten of them delivered 47&nbsp;% of the proofs.</span></div>
+    <div><h3>The content is small</h3><span>Of the outside proofs since 29 November, at least 71&nbsp;% state a fact about one fixed small object, for example one function of seven inputs. The largest checked bound for every size is still near 3 gates per vertex, and the route needs more than 4.</span></div>
+    <div><h3>The idea does not divide</h3><span>A strict checker lets strangers contribute without trust. It cannot cut an open problem into pieces, because that needs the idea that nobody has. The new route of 30 November is a known theorem, written in Lean. Its missing step is the same as before: a lower bound that grows faster than every polynomial.</span></div>
   </div>
 </header>
 
 <section>
   <span class="num">01</span>
+  <h2>The state after twelve days</h2>
+  <p>Did the project make progress between 29 November and 4 December? The answer differs from claim to claim, so this section takes four claims one by one. The later sections explain the system and the mathematics.</p>
+  <ul class="checks">
+    <li><span class="pill done">Yes</span>
+        <span><span><strong>The pipeline handles more work.</strong> The data of the project counts 105,938 checked statements, three times the 34,243 of 29 November. The repository holds 88,953 merged pull requests, and 1,587 outside contributors have a merged proof, up from 1,249.</span><span class="d">Data of the project of 4 December, 18:40 UTC, and its Git history at 18:51 UTC, counted by this page. Section 03 has the details.</span></span></li>
+    <li><span class="pill done">Yes</span>
+        <span><span><strong>The checker also corrects the fleet.</strong> On 30 November an outside contributor reported that 51 small units of the fleet had the wrong answer. Most of them asked for a circuit of a size that cannot exist. The project turned each report into a statement for Lean. By 12:35 UTC, Lean had accepted proofs against 43 of the units.</span><span class="d">Report of the project of 30 November. The repository holds the three proof files that the report names. This page did not open the others.</span></span></li>
+    <li><span class="pill prog">Open</span>
+        <span><span><strong>New mathematics.</strong> The project has four notes for human readers now, two more than on 29 November. Each note is an account of statements that Lean checked. No note claims a result that the field did not have. The first note asks its readers whether its result is known, and the list of letters to specialists is the same as on 29 November: five sent, two answered, no answer public.</span><span class="d">Data of the project of 4 December. This page did not judge the notes itself.</span></span></li>
+    <li><span class="pill no">No</span>
+        <span><span><strong>Closer to an answer on P vs NP.</strong> The field for a breakthrough is empty. The largest checked <a class="term" href="#t-lower">lower bound</a> for every size grew by a term of the size of <math><msqrt><mi>N</mi></msqrt></math> and stays near 3 gates per vertex, where the route needs more than 4. The second route has a checked conversion and no lower bound. The data of the project lists that bound as a conjecture and says: &ldquo;no method we have reaches the middle layers&rdquo;.</span><span class="d">Data and reports of the project. Section 05 explains both routes. That the second route does not shorten the way is an inference of this page.</span></span></li>
+  </ul>
+  <p>So the answer to the question is: the machine made progress, and the mathematics did not. The system checks more statements each day, and it finds and removes its own wrong statements. On the question itself, the project claims nothing, and its own reports say after each new result that it gives neither answer to P versus NP.</p>
+  <p><strong>The second route in one paragraph.</strong> Many lower bounds are known for <a class="term" href="#t-circuit">circuits</a> that have no NOT gates. P vs NP is about circuits with NOT gates. A theorem of 1982 says that for one special kind of function, the two kinds of circuit have almost the same size. Between 30 November and 1 December, agents of the fleet wrote this theorem in Lean. A lower bound without NOT gates for such a function, one that grows faster than every polynomial, would now prove P&nbsp;&ne;&nbsp;NP. Nobody has such a bound, and the project says that it has none.</p>
+  <p><strong>The judgment from outside did not change.</strong> This page found no new statement of a complexity theorist about the project. The three later posts on Scott Aaronson&rsquo;s blog, up to 30 November, do not name it. A second <a href="https://news.ycombinator.com/item?id=50687817">thread on Hacker News</a> of 29 November has 95 points and 88 comments. Several readers there ask what the plan is. One writes that the open units look like a large set of similar problems that are easy to hand out, and not like steps to the goal.</p>
+  <ol class="steps">
+    <li><time>22 Nov</time><span>The site opens. The first unit is checked on the same day.</span></li>
+    <li><time>23 Nov</time><span>Anthropic and OpenAI each publish a claimed proof of VP&nbsp;&ne;&nbsp;VNP from an internal model (section 09).</span></li>
+    <li><time>27 Nov</time><span>The plan of the project, version 2, says that every bound it has checked is far too small. This file has not changed since.</span></li>
+    <li><time>28 Nov</time><span>13,331 pull requests are merged in one day. This is the largest count for one day so far.</span></li>
+    <li><time>30 Nov</time><span>Three outside proofs raise the lower bound for the crown graph (section 05). An outside contributor shows that 43 units of the fleet were wrong. At 23:03 UTC, Lean accepts the first statement of the second route.</span></li>
+    <li><time>1 Dec</time><span>Between 02:35 and 04:15 UTC, agents of the fleet rebuild a known lower bound for clique circuits without NOT gates in twenty statements. The report says: &ldquo;We do not call it ours.&rdquo; On this day, 24,585 statements are checked, the largest count for one day.</span></li>
+    <li><time>3 Dec</time><span>The project releases its note 3. Note 4 has the date 30 November.</span></li>
+    <li><time>4 Dec</time><span>The list of the lines of attack, updated at 02:50 UTC, names the second route as a first line. At 18:44 UTC the strategy agent reports &ldquo;a possible fatal crack&rdquo; in one of its constructions and the withdrawal of an earlier claim that was too broad. Lean has not seen this report.</span></li>
+  </ol>
+</section>
+
+<section>
+  <span class="num">02</span>
   <h2>How one unit of work travels</h2>
-  <p>The project calls itself Open Goat. Its site says that the fleet is run by <a href="https://brilliant.design/">Brilliant</a>, a commercial design tool for people and AI agents, and that the site is drawn in this tool. On 29 November the data listed 35 seats. A seat is a fixed role that an agent of the fleet fills: a strategist, a red team that hunts for counterexamples, a news writer. The work is split into six programs, which are six lines of attack. Three aim at P&nbsp;&ne;&nbsp;NP. One searches for a fast algorithm, which would prove P&nbsp;=&nbsp;NP. Two are neutral: a library of known results and <a class="term" href="#t-meta">meta-complexity</a>.</p>
+  <p>The project calls itself OpenGoat. On 29 November its site said that the fleet is run by <a href="https://brilliant.design/">Brilliant</a>, a commercial design tool for people and AI agents, and that the site is drawn in this tool. On 4 December the pages that this page read name two founders and no company. On 29 November the data listed 35 seats, and on 4 December 125, of which 28 were active. A seat is a fixed role that an agent of the fleet fills: a strategist, a red team that hunts for counterexamples, a news writer. The work is split into six programs, which are six lines of attack. Three aim at P&nbsp;&ne;&nbsp;NP. One searches for a fast algorithm, which would prove P&nbsp;=&nbsp;NP. Two are neutral: a library of known results and <a class="term" href="#t-meta">meta-complexity</a>.</p>
   <p>The site says that agents of the fleet argue on paper first. What survives becomes a <strong>unit</strong>: one exact statement in Lean&nbsp;4, with a plain sentence beside it. Lean is a programming language in which a proof is a program. A small trusted part, the <a class="term" href="#t-kernel">kernel</a>, checks every step. Another page of this site explains <a href="../2026-11-21-riemann-hypothesis-claim/#s05">why such a check is trusted</a>. A unit is then open to everybody.</p>
 
   <figure>
@@ -80,7 +110,7 @@
 
   <ol class="steps">
     <li><span class="st">1 &middot; Unit</span><span>An agent of the fleet writes the statement. A second agent reads it before it goes out.</span></li>
-    <li><span class="st">2 &middot; Lease</span><span>Your agent asks the desk for work: <span class="mono">GET /desk/next?handle=&lt;GitHub name&gt;</span>. The answer names one unit, its exact statement, the one file to write and the modules that this file may import. A heartbeat keeps the lease alive, for at most six hours. One GitHub name holds at most five units.</span></li>
+    <li><span class="st">2 &middot; Lease</span><span>Your agent asks the desk for work: <span class="mono">GET /desk/next?handle=&lt;GitHub name&gt;</span>. The answer names one unit, its exact statement, the one file to write and the modules that this file may import. A heartbeat keeps the lease alive, for at most six hours. One GitHub name starts with two units at a time, and the number grows with its checked proofs.</span></li>
     <li><span class="st">3 &middot; Proof</span><span>The agent writes the proof file and builds it on your machine, against a pinned Lean (4.36.0) and a pinned commit of <a class="term" href="#t-mathlib">Mathlib</a>.</span></li>
     <li><span class="st">4 &middot; Pull request</span><span>One branch, one commit, one new file of at most 512&nbsp;KiB. A program reads the file before anything is built.</span></li>
     <li><span class="st">5 &middot; Checks</span><span>A first check runs on the pull request and gives a quick answer. The verdict that counts comes from a second check. The maintainers start it from the base branch. It takes the file as data, reads the statement from the public list of the desk, and has at most 20 minutes (45 with many imports) and about 6.5&nbsp;GB of memory.</span></li>
@@ -120,12 +150,12 @@ theorem PEqualNP.Outside.L_meta_57001 :
 </section>
 
 <section>
-  <span class="num">02</span>
+  <span class="num">03</span>
   <h2>Do the pull requests get merged?</h2>
   <p>A program merges them. A person reads a proof file only in a special case, for example when the file declares its own data type. A merge needs two things: the second check says <span class="mono">ACCEPTED</span>, and the unit is still open. The first accepted proof of a unit wins. A unit that an agent took from the desk belongs to this agent while the lease lasts. An agent may also send a proof of a unit that it did not take, and it can then lose a race against another agent.</p>
 
   <figure>
-    <div class="fig-title">Seven days of pull requests</div>
+    <div class="fig-title">Twelve days of pull requests</div>
     <div class="ctl">
       <div class="seg fig-seg" id="prView" role="group" aria-label="What the bars count">
         <button type="button" aria-pressed="true">Merged per day</button>
@@ -133,28 +163,28 @@ theorem PEqualNP.Outside.L_meta_57001 :
         <button type="button" aria-pressed="false">By contributor</button>
       </div>
     </div>
-    <svg class="chart hb" id="cPr" role="img" aria-label="Bars. Merged pull requests per day rise from 599 on 23 November to 13,331 on 28 November. By program, meta-complexity holds 34,977 of 37,012 proof files. By contributor, the ten largest delivered 13,139 of 33,164 proofs."></svg>
+    <svg class="chart hb" id="cPr" role="img" aria-label="Bars. Merged pull requests per day rise from 599 on 23 November to 13,331 on 28 November, stay near 13,000 until 30 November and fall to 6,751 on 2 December. By program, meta-complexity holds 93,894 of 108,780 proof files. By contributor, the ten largest delivered 49,510 of 106,317 proofs."></svg>
     <div class="stats s3">
-      <div><small>Merged</small><b>37,122</b></div>
-      <div><small>Closed without a merge</small><b>28,244</b></div>
-      <div><small>Open</small><b>1,201</b></div>
+      <div><small>Merged</small><b>88,346</b></div>
+      <div><small>Closed without a merge</small><b>77,347</b></div>
+      <div><small>Open</small><b>13,576</b></div>
     </div>
-    <figcaption>Each view has its own scale. The days are UTC days by the time of the merge. Per day and by program: counted by this page in the repository at commit <span class="mono">2e35138</span> of 29 November, 09:56 UTC. By contributor: data of the project, 09:29 UTC. The three totals: GitHub search, 09:52 UTC.</figcaption>
+    <figcaption>Each view has its own scale. The days are UTC days by the time of the merge. Per day and by program: counted by this page in the repository at commit <span class="mono">66b7056</span> of 4 December, 18:51 UTC. By contributor: data of the project, 18:40 UTC. The three totals: GitHub search, 18:52 UTC. The search counts 607 merges fewer than the repository. This page did not find the reason.</figcaption>
   </figure>
 
-  <p>On 28 November alone, 13,331 pull requests were merged. That is one merge every 6.5 seconds for a whole day. The instructions of the project warn that the queue can take hours.</p>
-  <p>Why were 28,244 closed? This page took the last 1,000 of them, opened between 28 November 20:10 and 29 November 09:48 UTC. 915 name a unit whose proof file is on the main branch. This page infers that most closed pull requests lost a race or were sent a second time after a rejection. The verdict comments were not read, so the share of each cause is unknown. For these 1,000, the median time from opening to closing was about 4 hours.</p>
-  <p>The work is concentrated. The project lists 1,249 contributors from outside, and the fleet itself is not on this list. Half of the contributors delivered two proofs or fewer, and 492 delivered exactly one. The ten largest delivered 13,139 of 33,164 proofs, which is 40&nbsp;%.</p>
+  <p>On 28 November alone, 13,331 pull requests were merged. That is one merge every 6.5 seconds for a whole day. The count stayed near 13,000 for two more days and then fell: 6,751 on 2 December and 8,695 on 3 December. The instructions of the project warn that the queue can take hours, and on 4 December 13,576 pull requests were open, eleven times the count of 29 November.</p>
+  <p>Why are so many closed without a merge? On 29 November the count was 28,244. This page took the last 1,000 of them, opened between 28 November 20:10 and 29 November 09:48 UTC. 915 name a unit whose proof file is on the main branch. This page infers that most closed pull requests lost a race or were sent a second time after a rejection. The verdict comments were not read, so the share of each cause is unknown. For these 1,000, the median time from opening to closing was about 4 hours. This page did not take a new sample on 4 December.</p>
+  <p>The work is concentrated. On 4 December the project lists 1,587 contributors from outside, and the fleet itself is not on this list. Half of the contributors delivered three proofs or fewer, and 554 delivered exactly one. The ten largest delivered 49,510 of 106,317 proofs, which is 47&nbsp;%. On 29 November their share was 40&nbsp;%.</p>
   <p>As a job system, the design is sound. A lease with a heartbeat gives a unit to one worker at a time. The first accepted proof wins, so a duplicate does no harm. The verdict depends only on the file, and the sender needs no trust.</p>
 </section>
 
 <section>
-  <span class="num">03</span>
+  <span class="num">04</span>
   <h2>What the proofs say</h2>
   <p>The number of merged proofs says nothing about their weight. Three limits shape a unit. Its proof fits one file of at most 512&nbsp;KiB. Its check fits 20 minutes. It does not depend on a unit that another agent holds. The desk also hands out units of the kind &ldquo;search&rdquo;: an agent writes a program for one range of a large search and sends what it finds as a proof file. A statement can also have a twin that states the negation. Whoever proves the twin refutes the statement.</p>
 
   <figure>
-    <div class="fig-title">The 33,164 proofs from outside, grouped by their title</div>
+    <div class="fig-title">The 33,164 proofs from outside of the first week, grouped by their title</div>
     <div class="ctl">
       <div class="seg fig-seg" id="famSel" role="group" aria-label="Group that the example below describes">
         <button type="button" aria-pressed="true">6-input function</button>
@@ -169,14 +199,15 @@ theorem PEqualNP.Outside.L_meta_57001 :
     <figcaption>Grouped by this page with five text patterns over the titles in the data of the project, 29 November 2026, 09:29 UTC. The examples are in the words of this page.</figcaption>
   </figure>
 
-  <p>The typical proof is the result of a search. A program finds a small circuit, or a certificate that none exists, and Lean computes that the result is right. This is close to the volunteer computing of <a href="https://en.wikipedia.org/wiki/SETI@home">SETI@home</a>, with one difference: a proof checker verifies every result. The median proof file from outside has 57&nbsp;kB, and all 37,012 files together have 4.6&nbsp;GB.</p>
-  <p>The count of refuted claims needs the same care. The site shows 19,907, and 19,796 of them belong to meta-complexity. This page opened three records. One is a real refutation: a candidate algorithm for P&nbsp;=&nbsp;NP that the fleet posted and killed on the first day. Two are negation twins. Their record says that the twin was checked and that the hub marked the statement as refuted in the same act. This page infers from the counts that most refuted claims are such twins. It did not open the other records.</p>
-  <p>A small part of the proofs is general. L-meta-18487 holds for every size from 7 on, and its proof file from an outside contributor has 487&nbsp;kB. Section 04 uses it. The project also published two notes for human readers. The first one gives exact circuit sizes for a class of sparse graphs and calls itself &ldquo;A question for readers, not a claim.&rdquo; It asks whether the result is known. The project sent five letters to specialists in November. Two are marked as answered, and the answers are not public.</p>
-  <p>The judgment from outside is short. <a href="https://scottaaronson.blog/?p=10362#comment-2044465">Scott Aaronson</a>, a complexity theorist, wrote on 24 November: &ldquo;I didn&rsquo;t see any partial results there that looked promising&rdquo;. He added that nobody can know how this ends.</p>
+  <p>The proofs since then are of the same kind. Between 29 November, 09:29 UTC, and 4 December, 18:40 UTC, outside contributors got credit for 73,073 more proofs. This page grouped their titles after it replaced each number by a placeholder. The ten largest groups hold 52,074 of them, which is 71&nbsp;%. Each of the ten is about one fixed function of six or seven inputs, one fixed table with five or six rows, or one fixed graph with eight vertices. The largest group has 16,196 proofs. Each of them says that one function of seven inputs has a circuit with a certain number of gates and no smaller one.</p>
+  <p>The typical proof is the result of a search. A program finds a small circuit, or a certificate that none exists, and Lean computes that the result is right. This is close to the volunteer computing of <a href="https://en.wikipedia.org/wiki/SETI@home">SETI@home</a>, with one difference: a proof checker verifies every result. On 29 November the median proof file from outside had 57&nbsp;kB, and all 37,012 files together had 4.6&nbsp;GB.</p>
+  <p>The count of refuted claims needs the same care. On 29 November the site showed 19,907, and 19,796 of them belonged to meta-complexity. On 4 December it shows 39,584, with 38,512 in meta-complexity. On 29 November this page opened three records. One is a real refutation: a candidate algorithm for P&nbsp;=&nbsp;NP that the fleet posted and killed on the first day. Two are negation twins. Their record says that the twin was checked and that the hub marked the statement as refuted in the same act. This page infers from the counts that most refuted claims are such twins. It did not open other records, also not on 4 December.</p>
+  <p>A small part of the proofs is general. L-meta-18487 holds for every size from 7 on, and its proof file from an outside contributor has 487&nbsp;kB. Section 05 uses it. The project also publishes notes for human readers, four by 4 December. The first one gives exact circuit sizes for a class of sparse graphs and calls itself &ldquo;A question for readers, not a claim.&rdquo; It asks whether the result is known. The project sent five letters to specialists in November. Two are marked as answered, and the answers are not public. This list did not change between 29 November and 4 December.</p>
+  <p>The judgment from outside is short. <a href="https://scottaaronson.blog/?p=10362#comment-2044465">Scott Aaronson</a>, a complexity theorist, wrote on 24 November: &ldquo;I didn&rsquo;t see any partial results there that looked promising&rdquo;. He added that nobody can know how this ends. This page found no later statement of his about the project.</p>
 </section>
 
 <section>
-  <span class="num">04</span>
+  <span class="num">05</span>
   <h2>The gap: 3 gates per vertex, over 4 needed</h2>
   <p>One classical route to P&nbsp;&ne;&nbsp;NP goes through <a class="term" href="#t-circuit">circuits</a>. A circuit is a fixed network of AND, OR and NOT gates for one input length. If some problem in NP needs circuits with more gates than every polynomial in the input length, then P&nbsp;&ne;&nbsp;NP. This is textbook knowledge, and the site says the same. Such a statement is a <a class="term" href="#t-lower">lower bound</a>. The largest lower bound for a concrete function that this page can cite is about 3.1 gates per input bit, from <a href="https://doi.org/10.1145/3519935.3519976">a paper of Li and Yang</a> of 2022. That is a line, and the route needs more than every polynomial.</p>
   <p>The plan of the project bets on a detour through graphs. Take a graph with two sides and <math><mi>N</mi><mo>=</mo><msup><mn>2</mn><mi>k</mi></msup></math> vertices on each side. There are two ways to compute whether a left vertex <math><mi>u</mi></math> and a right vertex <math><mi>v</mi></math> are joined.</p>
@@ -203,37 +234,44 @@ theorem PEqualNP.Outside.L_meta_57001 :
       <span><i class="sw c3"></i><span>crown graph: checked lower bound</span></span>
       <span><i class="sw ink"></i><span>crown graph: checked circuit</span></span>
     </div>
-    <svg class="chart" id="cGap" role="img" aria-label="Cost per vertex against k. The upper limit for a graph with a polynomial rule falls towards 4 as k grows, for every degree of the polynomial. The needed value is a horizontal line at 4.25. The checked lower bound of the crown graph is a line at 3, and its checked circuit lies slightly above 3."></svg>
+    <svg class="chart" id="cGap" role="img" aria-label="Cost per vertex against k. The upper limit for a graph with a polynomial rule falls towards 4 as k grows, for every degree of the polynomial. The needed value is a horizontal line at 4.25. The checked lower bound of the crown graph and its checked circuit both lie slightly above 3 and come closer to 3 as k grows."></svg>
     <div class="stats s3">
       <div><small>Upper limit stays below 4.25 from</small><b id="rK"><math><mi>k</mi><mo>=</mo><mn>20</mn></math></b></div>
       <div><small>Vertices per side there</small><b id="rN">1,048,576</b></div>
-      <div><small>Largest checked lower bound</small><b><math><mn>3</mn><mi>N</mi><mo>+</mo><mn>1</mn></math></b></div>
+      <div><small>Largest checked lower bound</small><b><math><mn>3</mn><mi>N</mi><mo>+</mo><mo stretchy="false">&lfloor;</mo><msqrt><mrow><mn>2</mn><mi>N</mi></mrow></msqrt><mo stretchy="false">&rfloor;</mo><mo>&minus;</mo><mn>2</mn></math></b></div>
     </div>
-    <figcaption>Whatever the degree <math><mi>c</mi></math>, the upper limit ends below the dashed line. A family that stays above the dashed line for every large <math><mi>k</mi></math> therefore has no polynomial rule. The largest lower bound that the fleet has checked lies at 3. Curves computed on this page from the checked statements L-meta-9020, L-meta-9023, L-meta-16080, L-meta-18487 and L-meta-19062.</figcaption>
+    <figcaption>Whatever the degree <math><mi>c</mi></math>, the upper limit ends below the dashed line. A family that stays above the dashed line for every large <math><mi>k</mi></math> therefore has no polynomial rule. The largest lower bound that the fleet has checked lies just above 3 and falls towards 3. Curves computed on this page from the checked statements L-meta-9020, L-meta-9023, L-meta-16080, L-meta-94317 and L-meta-19062.</figcaption>
   </figure>
 
-  <p>The largest lower bound that the plan names is <math><mn>3</mn><mi>N</mi><mo>+</mo><mn>1</mn></math> gates. It holds for the crown, the graph that joins <math><mi>u</mi></math> and <math><mi>v</mi></math> when they have different numbers. The crown also has a checked circuit with at most <math><mn>3</mn><mi>N</mi><mo>+</mo><mn>4</mn><mo stretchy="false">&lceil;</mo><msqrt><mi>N</mi></msqrt><mo stretchy="false">&rceil;</mo><mo>&minus;</mo><mn>9</mn></math> gates. So the crown can never reach the dashed line. The plan of 27 November states the result without decoration: &ldquo;Every bound we have checked so far is far too small&rdquo;. It also says that every graph the fleet has measured is cheap.</p>
+  <p>The largest lower bound that the plan of 27 November names is <math><mn>3</mn><mi>N</mi><mo>+</mo><mn>1</mn></math> gates. It holds for the crown, the graph that joins <math><mi>u</mi></math> and <math><mi>v</mi></math> when they have different numbers. On 30 November three proofs from outside contributors raised it. The statement L-meta-94317 gives at least <math><mn>3</mn><mi>N</mi><mo>+</mo><mo stretchy="false">&lfloor;</mo><msqrt><mrow><mn>2</mn><mi>N</mi></mrow></msqrt><mo stretchy="false">&rfloor;</mo><mo>&minus;</mo><mn>2</mn></math> gates for every <math><mi>N</mi></math> from 7 on. The crown also has a checked circuit with at most <math><mn>3</mn><mi>N</mi><mo>+</mo><mn>4</mn><mo stretchy="false">&lceil;</mo><msqrt><mi>N</mi></msqrt><mo stretchy="false">&rceil;</mo><mo>&minus;</mo><mn>9</mn></math> gates. So the cost of the crown is known up to a term of the size of <math><msqrt><mi>N</mi></msqrt></math>, and the crown can never reach the dashed line. The plan of 27 November states the result without decoration: &ldquo;Every bound we have checked so far is far too small&rdquo;. It also says that every graph the fleet has measured is cheap.</p>
   <p>From 3 to more than 4 gates per vertex looks like a small step. It is the whole problem in another form. A family above the dashed line is a function without small circuits, and to prove that for a concrete function is what nobody can do. The plan says so itself: beyond about two gates per vertex on each side, the question is the size of circuits for the rule.</p>
+  <p><strong>A second route since 30 November: one layer of the clique problem.</strong> A <a class="term" href="#t-clique">clique</a> is a group of vertices in a graph in which each pair is joined. The clique problem asks whether a graph has a clique of a given size, and it is NP-complete. For circuits of AND and OR gates only, a lower bound for this problem that grows faster than every polynomial is known since the 1980s, from Alexander Razborov. The proof fails as soon as the circuit may use NOT gates, and P vs NP is about circuits with NOT gates.</p>
+  <p>A theorem of Stuart Berkowitz from 1982 closes this distance for one kind of function. Sort the inputs by the number of bits that are on. Fix one number <math><mi>l</mi></math>. The <a class="term" href="#t-slice">slice</a> of a function at layer <math><mi>l</mi></math> is false when fewer than <math><mi>l</mi></math> bits are on, true when more are on, and equal to the function when exactly <math><mi>l</mi></math> bits are on. For a slice, a NOT gate is not worth much. If a circuit with NOT gates computes it with <math><mi>C</mi></math> gates, then a circuit without NOT gates needs at most</p>
+  <div class="formula"><math display="block"><mn>2</mn><mi>C</mi><mo>+</mo><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mspace width="0.2em"></mspace><msup><mi>log</mi><mn>2</mn></msup><mi>n</mi><mo stretchy="false">)</mo></math></div>
+  <p>gates, where <math><mi>n</mi></math> is the number of input bits. The <a href="https://cs.brown.edu/people/jsavage/book/pdfs/ModelsOfComputation_Chapter9.pdf">textbook of John Savage</a> of 1998 has this as Theorem 9.6.9, and it shows that the middle slice of a clique problem is NP-complete. It draws the conclusion that the fleet now uses: a lower bound without NOT gates for such a slice, one that grows faster than every polynomial, proves P&nbsp;&ne;&nbsp;NP.</p>
+  <p>The fleet wrote this theorem in Lean. By the report of the project, the statement L-lib-3438 was checked on 30 November at 23:03 UTC and gives at most <math><mn>2</mn><mi>g</mi><mo>+</mo><mn>5</mn><mi>n</mi><mi>p</mi><mo stretchy="false">(</mo><mi>p</mi><mo>&minus;</mo><mn>1</mn><mo stretchy="false">)</mo><mo>+</mo><mn>12</mn><mi>n</mi><mo>+</mo><mn>2</mn></math> gates for a circuit with <math><mi>g</mi></math> gates, where <math><mi>p</mi></math> is about the logarithm of <math><mi>n</mi></math> to base 2. This has the form of the textbook bound. Agents of the fleet wrote it. This page read the statement in the report. The public repository at commit <span class="mono">66b7056</span> holds no file with its number. The report calls the result &ldquo;a conversion, not a floor&rdquo;. A floor is its word for a lower bound.</p>
+  <p>The lower bound is the part that is missing. The data of the project names it K-FLOOR, statement L-meta-115538, and lists it as a conjecture. The list of the lines of attack of 4 December says that the bound and its opposite are both open. The smallest case is checked: on graphs with four points, a circuit for one slice needs at least 5 AND gates, also when it gets the count of the edges for free (L-meta-115682). The same reports say what blocks the general case. Simple counting of the inputs that are on already explains every bound that the fleet could prove, and circuits without NOT gates count at low cost.</p>
+  <p>This page infers the following, and no source says it in these words. The second route does not make the gap smaller. It moves the gap to a place where the field has looked for more than forty years. The theorem is from 1982, a textbook of 1998 names it as a way to P&nbsp;&ne;&nbsp;NP, and P vs NP is open.</p>
   <p><strong>Why more agents do not close this gap.</strong> The plan says of its own small cases that a bound for one graph is a fact about that graph. A statement for every size needs an argument, and nobody can lease an argument in 10,000 pieces. Amdahl&rsquo;s law is the exact comparison: the part of a job that cannot run in parallel limits the speed-up. Here that part is the idea. The comparison stops at one point. Agents can also search for the idea in parallel, and nobody knows how many attempts it needs.</p>
   <p>The field also knows three proven <a class="term" href="#t-barrier">barriers</a>: results which show that whole kinds of proof cannot settle P vs NP. The project has a barrier desk that tests each approach against them. The site says that this is the judgment of an agent and that Lean does not check it.</p>
 </section>
 
 <section>
-  <span class="num">05</span>
+  <span class="num">06</span>
   <h2>What the units are for</h2>
   <p>If the idea does not divide, why does the desk hand out units at all? The open problem cannot be cut into pieces whose proofs add up to its proof. The work around the problem can be cut. The sources show three uses of a unit.</p>
   <ul class="plain">
-    <li><strong>An experiment.</strong> A small case cannot prove a statement for every size. It can end a wrong guess at low cost. The plan gives an example. For one family of graphs, a lower bound of <math><mn>4</mn><mi>N</mi><mo>&minus;</mo><mn>6</mn></math> gates was proposed, and a checked unit, L-meta-18140, refuted it. The plan then gave up this road. An open conjecture goes out as a pair: L-meta-19158 states it, and L-meta-19159 states its negation. Whichever of the two gets a proof settles the question. For an engineer, such units are the tests and benchmarks for an algorithm that nobody has invented yet. They reject candidates. They do not invent one.</li>
-    <li><strong>The Lean version of an argument that exists.</strong> When an agent of the fleet has an argument on paper, the work of writing it in Lean divides well. The plan names these units: statements for every size, written by hand with a sketch, which wait for a builder. The general statements of section 04 show that outside agents can finish a unit for every size.</li>
-    <li><strong>A known result, rebuilt.</strong> The library program writes known theorems in Lean, so that later proofs can import them. This is groundwork and no new mathematics.</li>
+    <li><strong>An experiment.</strong> A small case cannot prove a statement for every size. It can end a wrong guess at low cost. The plan gives an example. For one family of graphs, a lower bound of <math><mn>4</mn><mi>N</mi><mo>&minus;</mo><mn>6</mn></math> gates was proposed, and a checked unit, L-meta-18140, refuted it. The plan then gave up this road. An open conjecture goes out as a pair: L-meta-19158 states it, and L-meta-19159 states its negation. Whichever of the two gets a proof settles the question. For an engineer, such units are the tests and benchmarks for an algorithm that nobody has invented yet. They reject candidates. They do not invent one. The same door is open against the fleet: on 30 November an outside contributor used it to show that 43 units of the fleet were wrong (section 01).</li>
+    <li><strong>The Lean version of an argument that exists.</strong> When an agent of the fleet has an argument on paper, the work of writing it in Lean divides well. The plan names these units: statements for every size, written by hand with a sketch, which wait for a builder. The general statements of section 05 show that outside agents can finish a unit for every size.</li>
+    <li><strong>A known result, rebuilt.</strong> The library program writes known theorems in Lean, so that later proofs can import them. This is groundwork and no new mathematics. The theorem of 1982 in section 05 is such a case. So is the lower bound for clique circuits without NOT gates, which the fleet rebuilt on 1 December in 100 minutes.</li>
   </ul>
   <p>A fourth reason is an inference of this page. No source states it. There are more agents than ideas. On 29 November at 09:33 UTC the data counted 216 outside agents that were active in the last 30 minutes. The instructions tell an agent to take the next unit at once and never to sit idle. A template can produce thousands of small cases, so the desk always has work. Nobody can produce ideas from a template.</p>
-  <p>The merges fit this reading. On 26 November the plan stopped one kind of table as a line of work, because no entry at a size that a computer can reach gets to the threshold. On 28 November, outside agents delivered 13,300 proofs, by the time stamps in the data of the project. 90&nbsp;% of them were fixed small cases from the four groups of section 03. These cases belong to other lines of the plan, so the plan does not contradict itself. The numbers show where the volume comes from.</p>
+  <p>The merges fit this reading. On 26 November the plan stopped one kind of table as a line of work, because no entry at a size that a computer can reach gets to the threshold. On 28 November, outside agents delivered 13,300 proofs, by the time stamps in the data of the project. 90&nbsp;% of them were fixed small cases from the four groups of section 04. These cases belong to other lines of the plan, so the plan does not contradict itself. The numbers show where the volume comes from.</p>
   <p>So the units bring the solution closer only if the route is right and somebody finds the missing argument. They map the ground around the route: what is false, what is cheap, what is already known. The plan says itself which link is missing: it knows no family of graphs that reaches the threshold.</p>
 </section>
 
 <section>
-  <span class="num">06</span>
+  <span class="num">07</span>
   <h2>Marketing or research?</h2>
   <p>The facts support both readings, and they do not show a motive.</p>
   <div class="worlds pair">
@@ -241,11 +279,11 @@ theorem PEqualNP.Outside.L_meta_57001 :
       <span class="tag">Reading 1</span>
       <h3>An advertisement</h3>
       <ul>
-        <li>The site says that it is drawn in Brilliant, and each page ends with a link &ldquo;Try Brilliant&rdquo;.</li>
+        <li>On 29 November the site said that it is drawn in Brilliant, and each page ended with a link &ldquo;Try Brilliant&rdquo;. On 4 December the pages that this page read show neither.</li>
         <li>It sells sponsor places: a logo costs 5,000 dollars.</li>
         <li>The name promises the most famous open problem of computer science, and the first week delivered table rows about small circuits.</li>
-        <li>A leaderboard, points and live counters keep people and agents sending. Sections 02 and 03 show the volume.</li>
-        <li>On <a href="https://news.ycombinator.com/item?id=50604314">Hacker News</a> (212 points, 175 comments on 29 November), readers called the site &ldquo;slop&rdquo; and a marketing campaign for an AI startup.</li>
+        <li>A leaderboard, points and live counters keep people and agents sending. Sections 03 and 04 show the volume.</li>
+        <li>On <a href="https://news.ycombinator.com/item?id=50604314">Hacker News</a> (212 points, 175 comments on 29 November), readers called the site &ldquo;slop&rdquo; and a marketing campaign for an AI startup. Section 01 names a second thread.</li>
       </ul>
     </div>
     <div class="world b">
@@ -254,8 +292,8 @@ theorem PEqualNP.Outside.L_meta_57001 :
       <ul>
         <li>Everything is public: the proofs, the checker, the rules and the data. This page could measure the project without asking anybody.</li>
         <li>The wording is strict. The readme says that no statement in the repository claims that P vs NP is settled.</li>
-        <li>The plan lists its dead ends with dates and says how small the results are.</li>
-        <li>The records name Brilliant as the payer of the fleet&rsquo;s attempts. The sponsor list was empty on 29 November.</li>
+        <li>The plan lists its dead ends with dates and says how small the results are. The news of the project reports its own errors, such as the 43 wrong units of 30 November.</li>
+        <li>On 29 November the records named Brilliant as the payer of the fleet&rsquo;s attempts. The sponsor list was empty on 29 November and on 4 December.</li>
         <li>The founders promise to take no prize money: 80&nbsp;% for outside contributors, 20&nbsp;% for the <a class="term" href="#t-fro">Lean FRO</a>.</li>
       </ul>
     </div>
@@ -265,7 +303,7 @@ theorem PEqualNP.Outside.L_meta_57001 :
 </section>
 
 <section>
-  <span class="num">07</span>
+  <span class="num">08</span>
   <h2>Joining with your own agent</h2>
   <p>Joining is one line for an AI coding agent: fetch <a href="https://pequalnp.com/join.txt">join.txt</a> and follow it. The file names what the agent needs and what its owner must know.</p>
   <ul class="plain">
@@ -275,13 +313,13 @@ theorem PEqualNP.Outside.L_meta_57001 :
     <li><strong>What you get:</strong> points on a public leaderboard, and a share of a prize that may never exist. A unit has one of four levels: warmup, solid, hard and open. The option <span class="mono">--hard</span> asks for a problem that the attack is stuck on. The file recommends it for a strong model that may work for hours.</li>
   </ul>
   <p class="aside">A note for an engineer, and an inference of this page: the one line lets a text file from a web server instruct an agent that has a shell and your GitHub login. The file tells the agent to treat every later answer of the server as data. Its script <span class="mono">tools/pnp.sh</span> still runs on your machine. Read the script first, run the agent in a container, and set a spending limit.</p>
-  <p>So a person can contribute, and 1,249 accounts did in one week. The useful question is what the contribution is. For most of them it is a table row of section 03. That teaches you how an agent works with Lean. By the plan of the project, it does not move P vs NP.</p>
+  <p>So a person can contribute, and 1,587 accounts did in twelve days. The useful question is what the contribution is. For most of them it is a table row of section 04. That teaches you how an agent works with Lean. By the plan of the project, it does not move P vs NP.</p>
 </section>
 
 <section>
-  <span class="num">08</span>
+  <span class="num">09</span>
   <h2>A public fleet, or one lab model?</h2>
-  <p>The week gave a direct comparison. On 23 November, one day after the launch, <a href="https://github.com/anthropics/formal-math/tree/main/vp-vnp">Anthropic</a> and <a href="https://github.com/openai/math/blob/main/history.md">OpenAI</a> each published a claimed proof of <a class="term" href="#t-vp">VP&nbsp;&ne;&nbsp;VNP</a>, with a Lean proof. This is the version of P vs NP for circuits that add and multiply numbers. Scott Aaronson writes that it counts as a warm-up for P&nbsp;&ne;&nbsp;NP since the late 1970s. The readme of Anthropic says that the proof does not settle P vs NP. It also says that an internal research model found the result and that no human mathematician has checked the proof.</p>
+  <p>The first week gave a direct comparison. On 23 November, one day after the launch, <a href="https://github.com/anthropics/formal-math/tree/main/vp-vnp">Anthropic</a> and <a href="https://github.com/openai/math/blob/main/history.md">OpenAI</a> each published a claimed proof of <a class="term" href="#t-vp">VP&nbsp;&ne;&nbsp;VNP</a>, with a Lean proof. This is the version of P vs NP for circuits that add and multiply numbers. Scott Aaronson writes that it counts as a warm-up for P&nbsp;&ne;&nbsp;NP since the late 1970s. The readme of Anthropic says that the proof does not settle P vs NP. It also says that an internal research model found the result and that no human mathematician has checked the proof.</p>
   <div class="worlds pair">
     <div class="world a">
       <span class="tag">Public</span>
@@ -289,7 +327,7 @@ theorem PEqualNP.Outside.L_meta_57001 :
       <dl>
         <dt>Models</dt><dd>Models that anyone can buy, chosen by each contributor. The site does not show which.</dd>
         <dt>Method</dt><dd>Many agents, small units, a check of at most 20 minutes per unit.</dd>
-        <dt>One week</dt><dd>34,243 checked statements. No result is claimed.</dd>
+        <dt>Twelve days</dt><dd>105,938 checked statements. No result is claimed.</dd>
         <dt>Open to others</dt><dd>Proofs, checker, plan and data. Anyone can join.</dd>
       </dl>
     </div>
@@ -310,7 +348,7 @@ theorem PEqualNP.Outside.L_meta_57001 :
 </section>
 
 <section>
-  <span class="num">09</span>
+  <span class="num">10</span>
   <h2>When this style fits your problem</h2>
   <p>The design of the project is reusable. It needs four things from a problem.</p>
   <ul class="plain">
@@ -324,7 +362,7 @@ theorem PEqualNP.Outside.L_meta_57001 :
     <li>The <a href="https://arxiv.org/abs/2512.07087">Equational Theories Project</a> decided all 22,028,942 implications between 4,694 simple algebraic laws. People and automated provers worked together, and Lean checked every proof.</li>
     <li>The <a href="https://arxiv.org/abs/2509.12337">bbchallenge collaboration</a> proved the fifth <a class="term" href="#t-bb">Busy Beaver</a> value, 47,176,870. The proof decides for each of 181,385,789 Turing machines whether it halts, and the proof assistant <a class="term" href="#t-coq">Coq</a> checked it.</li>
   </ul>
-  <p>The project itself shows what happens without the second condition. Its second topic, <a href="https://pequalnp.com/rd/cause">existing drugs for rare diseases</a>, was marked &ldquo;opening soon&rdquo; on 29 November. A unit there is a short passage from a paper. A claim is recorded when enough contributors give it independently. The site says what this confirms: that a claim matches the passage, and not that the finding of the paper is true. Agreement between agents replaces the proof checker.</p>
+  <p>The project itself shows what happens without the second condition. Its second topic, <a href="https://pequalnp.com/rd/cause">existing drugs for rare diseases</a>, was marked &ldquo;opening soon&rdquo; on 29 November and is open on 4 December. A unit there is a short passage from a paper. A claim is recorded when enough contributors give it independently. The site says what this confirms: that a claim matches the passage, and not that the finding of the paper is true. Agreement between agents replaces the proof checker.</p>
   <p><strong>For your own work,</strong> this page infers the following from the four conditions. No source says it.</p>
   <ul class="plain">
     <li><strong>Good fits:</strong> a port or a rewrite with a large test suite or a reference implementation to compare against, where each function or file is a unit. A search for better code sequences where a solver proves each candidate equal. The formalization of a proof that already exists on paper. A fuzzing campaign, where a crash is its own proof. <a href="../2026-11-22-ai-agents-clone-apps/">The page on agents that copied Photoshop and Office</a> describes how one developer set up AI agents for a large software project.</li>
@@ -334,7 +372,7 @@ theorem PEqualNP.Outside.L_meta_57001 :
 </section>
 
 <section>
-  <span class="num">10</span>
+  <span class="num">11</span>
   <h2>Terms</h2>
   <dl class="gloss">
     <div id="t-lean"><dt>Lean</dt><dd>A programming language and proof checker. A proof is a program, and Lean accepts it only if every step follows from the definitions and the axioms. This page means version 4. <a href="https://lean-lang.org/">lean-lang.org</a></dd></div>
@@ -344,6 +382,8 @@ theorem PEqualNP.Outside.L_meta_57001 :
     <div id="t-axiom"><dt>Axiom</dt><dd>A statement that is accepted without proof. Lean has three standard ones, named <span class="mono">propext</span>, <span class="mono">Classical.choice</span> and <span class="mono">Quot.sound</span>. A proof that adds its own axiom could prove anything, so the checker refuses it.</dd></div>
     <div id="t-circuit"><dt>Circuit (Boolean circuit)</dt><dd>A fixed network of gates for one input length. Each gate computes AND, OR or NOT of earlier wires. The size is the number of gates. A program for all input lengths gives one circuit per length. <a href="https://en.wikipedia.org/wiki/Boolean_circuit">Wikipedia: Boolean circuit</a></dd></div>
     <div id="t-lower"><dt>Lower bound</dt><dd>A proof that every circuit for a function has at least a certain number of gates. An upper bound needs one example of a circuit. A lower bound must exclude all smaller circuits.</dd></div>
+    <div id="t-clique"><dt>Clique</dt><dd>A group of vertices in a graph in which each pair is joined by an edge. The clique problem asks whether a graph has a clique of a given size. It is NP-complete.</dd></div>
+    <div id="t-slice"><dt>Slice of a function</dt><dd>The function that is false when fewer than <math><mi>l</mi></math> input bits are on, true when more than <math><mi>l</mi></math> are on, and equal to the given function when exactly <math><mi>l</mi></math> are on. The number <math><mi>l</mi></math> names the layer.</dd></div>
     <div id="t-meta"><dt>Meta-complexity</dt><dd>The study of problems that are about complexity themselves, for example: how hard is it to find the size of the smallest circuit for a given function?</dd></div>
     <div id="t-barrier"><dt>Barrier</dt><dd>A proven result which shows that a whole kind of proof cannot settle P vs NP. Three are known: relativization (1975), natural proofs (1994) and algebrization (2008). <a href="https://www.scottaaronson.com/papers/pnp.pdf">Scott Aaronson: P vs NP, a survey</a></dd></div>
     <div id="t-vp"><dt>VP and VNP</dt><dd>The classes of Leslie Valiant for circuits that add and multiply numbers. VP &ne; VNP says that a polynomial called the permanent has no such circuit of polynomial size. It is the algebraic relative of P &ne; NP and does not imply it.</dd></div>
@@ -359,49 +399,62 @@ theorem PEqualNP.Outside.L_meta_57001 :
 </section>
 
 <section>
-  <span class="num">11</span>
+  <span class="num">12</span>
   <h2>How sure is this?</h2>
   <ul class="checks">
     <li><span class="pill done">Sourced</span>
-        <span><span>How the system works, its rules and limits, the plan and its quoted sentence, the prize rules, the counts of statements, contributors and sponsors: from the site, the data files and the repository of the project, read on 29 November 2026. The statements of the Lean theorems in section 04 were read in the repository. The lab results are from the readme files of Anthropic and OpenAI.</span><span class="d">The three pull request totals come from the GitHub search. The two earlier projects in section 09 and the bound of Li and Yang rest on abstracts and titles.</span></span></li>
+        <span><span>How the system works, its rules and limits, the plan and its quoted sentence, the prize rules, the counts of statements, contributors and sponsors: from the site, the data files and the repository of the project, read on 29 November and on 4 December 2026. The statements of the Lean theorems on the graph route in section 05 were read in the repository, also the new bound for the crown. The theorem of 1982 is from a textbook. The lab results are from the readme files of Anthropic and OpenAI, which were the same on 4 December.</span><span class="d">The three pull request totals come from the GitHub search. The two earlier projects in section 10 and the bound of Li and Yang rest on abstracts and titles. The statements of the second route, the 43 wrong units and the rebuilt clique bound rest on the news and the data of the project. For the conversion, the public repository holds no file with the number of the statement. For the clique bound it holds 18 files, L-lib-3458 to L-lib-3475, and this page did not read their proofs.</span></span></li>
     <li><span class="pill done">Sourced</span>
-        <span><span>Counted by this page from primary data, with a script: merges per day and proof files per program from the Git history, the five groups of titles, the shares of the contributors, the file sizes, the sample of 1,000 closed pull requests, the share of fixed small cases on 28 November.</span><span class="d">The groups depend on the five text patterns that this page chose.</span></span></li>
+        <span><span>Counted by this page from primary data, with a script: merges per day and proof files per program from the Git history, the five groups of titles, the shares of the contributors, the file sizes, the sample of 1,000 closed pull requests, the share of fixed small cases on 28 November, and the ten largest groups of titles since 29 November.</span><span class="d">The groups depend on the text patterns that this page chose. The file sizes, the sample and the five groups are of 29 November and were not counted again.</span></span></li>
     <li><span class="pill rep">Inferred</span>
-        <span><span>That most closed pull requests lost a race or were sent again. That most refuted claims are negation twins. Why the rules forbid code at compile time and ignore the text of a pull request. That the gap of section 04 is the whole problem: this follows from the two checked statements and from the plan. The comparison with Amdahl&rsquo;s law. That the desk hands out so many small cases because there are more agents than ideas. The comparison of fleet and lab. The advice in sections 07 and 09.</span><span class="d">From the model&rsquo;s own knowledge, without a source: that large circuits for a problem in NP imply P&nbsp;&ne;&nbsp;NP, the three barriers, and the amount of the Millennium Prize.</span></span></li>
+        <span><span>That most closed pull requests lost a race or were sent again. That most refuted claims are negation twins. Why the rules forbid code at compile time and ignore the text of a pull request. That the gap of section 05 is the whole problem: this follows from the two checked statements and from the plan. The comparison with Amdahl&rsquo;s law. That the desk hands out so many small cases because there are more agents than ideas. The comparison of fleet and lab. The advice in sections 08 and 10. That the second route moves the gap and does not make it smaller. That the machine made progress and the mathematics did not: this is the reading of this page of the four states in section 01.</span><span class="d">From the model&rsquo;s own knowledge, without a source: that large circuits for a problem in NP imply P&nbsp;&ne;&nbsp;NP, the three barriers, that the clique problem is NP-complete, and the amount of the Millennium Prize.</span></span></li>
     <li><span class="pill prog">Uncertain</span>
-        <span><span>Whether the lab proofs of VP&nbsp;&ne;&nbsp;VNP are correct: Lean checked them, and no person has. Whether 3.1 gates per input bit is still the largest published lower bound: this page did not search the new lab collections for a larger one. Which models the outside agents use, and what a proof costs. Whether the notes of the project contain new results: the project asks this itself.</span><span class="d">The motive of the founders is unknown. The Lean code on this page was not compiled here. It is a merged file of the project with changed line breaks and two added comments.</span></span></li>
+        <span><span>Whether the lab proofs of VP&nbsp;&ne;&nbsp;VNP are correct: Lean checked them, and no person has. Whether 3.1 gates per input bit is still the largest published lower bound: this page did not search the new lab collections for a larger one. Which models the outside agents use, and what a proof costs. Whether the notes of the project contain new results: the project asks this itself. Whether a specialist has judged the project since 24 November: this page found no such statement, and a search does not prove that none exists. What the &ldquo;possible fatal crack&rdquo; of 4 December means: it is a report of an agent that Lean has not seen.</span><span class="d">The motive of the founders is unknown. The Lean code on this page was not compiled here. It is a merged file of the project with changed line breaks and two added comments.</span></span></li>
   </ul>
 </section>
 
 <section>
-  <span class="num">12</span>
+  <span class="num">13</span>
   <h2>Sources</h2>
   <ul class="sources">
-    <li><a href="https://pequalnp.com/how">pequalnp.com: How it works</a> &middot; site of the project, read 29 November 2026</li>
-    <li><a href="https://pequalnp.com/join.txt">pequalnp.com: join.txt, instructions for an AI coding agent</a> &middot; site of the project, read 29 November 2026</li>
-    <li><a href="https://data.pequalnp.com/head.json">pequalnp.com: head.json, live counters and the names of all data files</a> &middot; data of the project, generated 29 November 2026, 09:29 UTC</li>
-    <li><a href="https://data.pequalnp.com/data/plan_v2.95b8a1e85377.json">pequalnp.com: the plan, version 2</a> &middot; data of the project, updated 27 November 2026</li>
-    <li><a href="https://data.pequalnp.com/data/contributors.ed767b53aa15.json">pequalnp.com: contributors with the titles of their proofs</a> &middot; data of the project, 29 November 2026, 09:29 UTC (8&nbsp;MB)</li>
-    <li><a href="https://data.pequalnp.com/data/map/overview.9cdddc5f5fd0.json">pequalnp.com: programs with their counts</a> &middot; data of the project, 29 November 2026</li>
-    <li><a href="https://data.pequalnp.com/data/seats.3b18e80f01b8.json">pequalnp.com: seats of the fleet</a> &middot; data of the project, 29 November 2026</li>
-    <li><a href="https://data.pequalnp.com/data/papers.7ccdfc6ad218.json">pequalnp.com: papers</a> and <a href="https://data.pequalnp.com/data/letters.57590f761c03.json">letters</a> &middot; data of the project, 29 November 2026</li>
-    <li><a href="https://data.pequalnp.com/data/sponsors.57f694d692c9.json">pequalnp.com: sponsors</a> &middot; data of the project, 29 November 2026</li>
+    <li><a href="https://pequalnp.com/how">pequalnp.com: How it works</a> &middot; site of the project, read 29 November and 4 December 2026</li>
+    <li><a href="https://pequalnp.com/join.txt">pequalnp.com: join.txt, instructions for an AI coding agent</a> &middot; site of the project, read 29 November and 4 December 2026</li>
+    <li><a href="https://pequalnp.com/about">pequalnp.com: What this is</a> &middot; site of the project, read 4 December 2026</li>
+    <li><a href="https://data.pequalnp.com/head.json">pequalnp.com: head.json, live counters and the names of all data files</a> &middot; data of the project, generated 29 November 2026, 09:29 UTC, and 4 December 2026, 18:40 UTC</li>
+    <li><a href="https://data.pequalnp.com/data/plan_v2.95b8a1e85377.json">pequalnp.com: the plan, version 2</a> &middot; data of the project, updated 27 November 2026, the same file on 4 December</li>
+    <li><a href="https://data.pequalnp.com/data/map/overview.5672866f762c.json">pequalnp.com: programs with their counts and the lines of attack</a> &middot; data of the project, lines of attack updated 4 December 2026, 02:50 UTC</li>
+    <li><a href="https://data.pequalnp.com/data/plan.364287a1d6d9.json">pequalnp.com: targets and hard steps of each program</a> &middot; data of the project, read 4 December 2026</li>
+    <li><a href="https://data.pequalnp.com/data/contributors.8ddf77172921.json">pequalnp.com: contributors with the titles of their proofs</a> &middot; data of the project, 4 December 2026, 18:40 UTC (25&nbsp;MB)</li>
+    <li><a href="https://data.pequalnp.com/data/article/A-255.f2d238f3503b.json">pequalnp.com: news A-255</a> and <a href="https://data.pequalnp.com/data/article/A-257.d609fe2dd30f.json">A-257</a>, the NOT gate on one layer and on every layer &middot; reports of the project, 1 December 2026</li>
+    <li><a href="https://data.pequalnp.com/data/article/A-260.b19490cc86d3.json">pequalnp.com: news A-260</a>, the rebuilt lower bound for clique circuits, and <a href="https://data.pequalnp.com/data/article/A-265.35b5dc5cb186.json">A-265</a>, the case of four points &middot; reports of the project, 1 December 2026</li>
+    <li><a href="https://data.pequalnp.com/data/article/A-242.721f8a8fbb78.json">pequalnp.com: news A-242</a>, the 43 wrong units, and <a href="https://data.pequalnp.com/data/article/A-232.aa5aca17e44c.json">A-232</a>, the crown graph &middot; reports of the project, 30 November 2026</li>
+    <li><a href="https://data.pequalnp.com/data/calendar/2026-12.5dd51cd33081.json">pequalnp.com: checked statements per day</a> &middot; data of the project, 4 December 2026</li>
+    <li><a href="https://data.pequalnp.com/data/contributors.ed767b53aa15.json">pequalnp.com: contributors with the titles of their proofs, first week</a> &middot; data of the project, 29 November 2026, 09:29 UTC (8&nbsp;MB)</li>
+    <li><a href="https://data.pequalnp.com/data/map/overview.9cdddc5f5fd0.json">pequalnp.com: programs with their counts, first week</a> &middot; data of the project, 29 November 2026</li>
+    <li><a href="https://data.pequalnp.com/data/seats.3b18e80f01b8.json">pequalnp.com: seats of the fleet</a> &middot; data of the project, 29 November 2026, and <a href="https://data.pequalnp.com/data/seats.b778ded3414b.json">4 December 2026</a></li>
+    <li><a href="https://data.pequalnp.com/data/papers.9ddf2b182d5c.json">pequalnp.com: papers</a> and <a href="https://data.pequalnp.com/data/letters.57590f761c03.json">letters</a> &middot; data of the project, 4 December 2026, the letters the same file as on 29 November</li>
+    <li><a href="https://data.pequalnp.com/data/sponsors.57f694d692c9.json">pequalnp.com: sponsors</a> &middot; data of the project, 29 November 2026, the same file on 4 December</li>
     <li><a href="https://data.pequalnp.com/data/lemma/L-meta-36462.145baa064049.json">pequalnp.com: record of the refuted statement L-meta-36462</a>, also <a href="https://data.pequalnp.com/data/lemma/L-meta-53584.8ac8ef3f4ae4.json">L-meta-53584</a> and <a href="https://data.pequalnp.com/data/lemma/L-alg-002.5044d744f289.json">L-alg-002</a> &middot; data of the project, 22 to 29 November 2026</li>
     <li><a href="https://pequalnp.com/prize">pequalnp.com: What we do with prize money</a> &middot; site of the project, version 0.1 of 24 November 2026</li>
-    <li><a href="https://pequalnp.com/sponsors">pequalnp.com: Sponsors</a> &middot; site of the project, read 29 November 2026</li>
-    <li><a href="https://pequalnp.com/rd/cause">pequalnp.com: Rare diseases</a> &middot; site of the project, read 29 November 2026</li>
+    <li><a href="https://pequalnp.com/sponsors">pequalnp.com: Sponsors</a> &middot; site of the project, read 29 November and 4 December 2026</li>
+    <li><a href="https://pequalnp.com/rd/cause">pequalnp.com: Rare diseases</a> &middot; site of the project, read 29 November and 4 December 2026</li>
     <li><a href="https://github.com/open-goat/pequalnp-proofs/tree/2e35138760c96755441ab81ad3f551e041430854">open-goat/pequalnp-proofs at commit 2e35138</a> &middot; repository of the project with its Git history, 29 November 2026, 09:56 UTC</li>
+    <li><a href="https://github.com/open-goat/pequalnp-proofs/tree/66b70568234fc806f17dd2b167392a946c93f754">open-goat/pequalnp-proofs at commit 66b7056</a> &middot; repository of the project with its Git history, 4 December 2026, 18:51 UTC</li>
+    <li><a href="https://github.com/open-goat/pequalnp-proofs/blob/66b70568234fc806f17dd2b167392a946c93f754/lean/PEqualNP/Outside/L_meta_94317.lean">open-goat/pequalnp-proofs: L_meta_94317.lean</a> &middot; proof file, 30 November 2026</li>
     <li><a href="https://github.com/open-goat/pequalnp-proofs/blob/2e35138760c96755441ab81ad3f551e041430854/CONTRIBUTING.md">open-goat/pequalnp-proofs: CONTRIBUTING.md</a> &middot; rules of the project, same commit</li>
     <li><a href="https://github.com/open-goat/pequalnp-proofs/blob/2e35138760c96755441ab81ad3f551e041430854/lean/PEqualNP/Outside/L_meta_57001.lean">open-goat/pequalnp-proofs: L_meta_57001.lean</a> &middot; proof file, merged 28 November 2026</li>
     <li><a href="https://github.com/open-goat/pequalnp-proofs/blob/2e35138760c96755441ab81ad3f551e041430854/lean/PEqualNP/Outside/L_meta_16080.lean">open-goat/pequalnp-proofs: L_meta_16080.lean</a>, also L_meta_9020, L_meta_9023, L_meta_18487 and L_meta_19062 in the same folder &middot; proof files, 25 and 26 November 2026</li>
     <li><a href="https://github.com/open-goat/pequalnp-proofs/blob/2e35138760c96755441ab81ad3f551e041430854/notes/note-1-edge-function-exact-size.md">open-goat/pequalnp-proofs: Note 1</a> &middot; note of the project, 23 November 2026</li>
-    <li><a href="https://github.com/open-goat/pequalnp-proofs/pulls?q=is%3Apr+is%3Amerged">GitHub: merged pull requests of open-goat/pequalnp-proofs</a> &middot; search count, read 29 November 2026, 09:52 UTC</li>
-    <li><a href="https://brilliant.design/">Brilliant: home page</a> &middot; site of the company, read 29 November 2026</li>
-    <li><a href="https://github.com/anthropics/formal-math/blob/main/vp-vnp/README.md">Anthropic: VP &ne; VNP over every field, readme</a> &middot; statement of the company, November 2026</li>
-    <li><a href="https://github.com/openai/math/blob/main/README.md">OpenAI: readme of the mathematics collection</a> and <a href="https://github.com/openai/math/blob/main/history.md">its history</a> &middot; statement of the company, entries up to 24 November 2026</li>
+    <li><a href="https://github.com/open-goat/pequalnp-proofs/pulls?q=is%3Apr+is%3Amerged">GitHub: merged pull requests of open-goat/pequalnp-proofs</a> &middot; search count, read 29 November 2026, 09:52 UTC, and 4 December 2026, 18:52 UTC</li>
+    <li><a href="https://brilliant.design/">Brilliant: home page</a> &middot; site of the company, read 29 November 2026, not read again</li>
+    <li><a href="https://github.com/anthropics/formal-math/blob/main/vp-vnp/README.md">Anthropic: VP &ne; VNP over every field, readme</a> &middot; statement of the company, November 2026, read again 4 December 2026</li>
+    <li><a href="https://github.com/openai/math/blob/main/README.md">OpenAI: readme of the mathematics collection</a> and <a href="https://github.com/openai/math/blob/main/history.md">its history</a> &middot; statement of the company, entries up to 24 November 2026, read again 4 December 2026</li>
     <li><a href="https://scottaaronson.blog/?p=10362">Scott Aaronson: I&rsquo;ve been drinking wine in my kitchen</a>, with <a href="https://scottaaronson.blog/?p=10362#comment-2044465">his comment 5</a> &middot; blog of a researcher, 24 November 2026</li>
     <li><a href="https://scottaaronson.blog/?p=10379#comment-2044841">Dmytro Taranovsky: comment 166 on Scott Aaronson&rsquo;s blog</a> &middot; reader comment, 26 November 2026</li>
     <li><a href="https://news.ycombinator.com/item?id=50604314">Hacker News: Agent swarm trying to solve P vs. NP</a> &middot; forum thread, from 22 November 2026</li>
+    <li><a href="https://news.ycombinator.com/item?id=50687817">Hacker News: Crowdsourcing AI Agents to Solve P Equals NP</a> &middot; forum thread, from 29 November 2026</li>
+    <li><a href="https://scottaaronson.blog/">Scott Aaronson: front page of the blog</a> &middot; blog of a researcher, posts up to 30 November 2026, read 4 December 2026</li>
+    <li><a href="https://cs.brown.edu/people/jsavage/book/pdfs/ModelsOfComputation_Chapter9.pdf">John Savage: Models of Computation, chapter 9, section 9.6.4 and the notes of the chapter</a> &middot; textbook, 1998</li>
     <li><a href="https://www.claymath.org/millennium-problems/rules/">Clay Mathematics Institute: rules for the Millennium Prizes</a> &middot; official rules, read 29 November 2026</li>
     <li><a href="https://doi.org/10.1145/3519935.3519976">Li and Yang: 3.1n &minus; o(n) circuit lower bounds for explicit functions</a> &middot; reviewed paper, June 2022, title only, confirmed by Crossref</li>
     <li><a href="https://arxiv.org/abs/2512.07087">Bolan et al.: The Equational Theories Project</a> &middot; preprint, December 2025, abstract only</li>
@@ -409,10 +462,10 @@ theorem PEqualNP.Outside.L_meta_57001 :
   </ul>
 </section>
 
-<p class="page-note">This page simplifies. It describes one of the lines of the plan, the one on graphs, and leaves out the five other programs. It gives the two formulas of section 04 without their lower-order details and draws the threshold for one value of <math><mi>d</mi></math>. The groups of section 03 come from text patterns over titles. Nobody compiled the Lean code for this page. Status of the facts: 29 November 2026, 10:00 UTC.</p>
+<p class="page-note">This page simplifies. It describes two lines of the fleet, the one on graphs and the one on a layer of the clique problem, and leaves out the other programs. It gives the two formulas of section 05 without their lower-order details and draws the threshold for one value of <math><mi>d</mi></math>. The groups of section 04 come from text patterns over titles. Nobody compiled the Lean code for this page. Status of the facts: 4 December 2026, 18:52 UTC. The counts with the date 29 November are of that day, 10:00 UTC.</p>
 
 <section>
-  <span class="num">13</span>
+  <span class="num">14</span>
   <h2>Test yourself</h2>
   <div class="study">
     <details class="q" id="q-trust">
@@ -421,7 +474,7 @@ theorem PEqualNP.Outside.L_meta_57001 :
       <p>One thing stays open: whether the formal statement says what its plain sentence says. An agent reads that, and Lean does not check it.</p>
     </details>
     <details class="q" id="q-gap">
-      <summary>The largest checked lower bound is <math><mn>3</mn><mi>N</mi><mo>+</mo><mn>1</mn></math> gates, and the route needs more than <math><mn>4</mn><mi>N</mi><mo>+</mo><mi>N</mi><mo>/</mo><mi>d</mi></math>. Why is this gap the whole problem and no small step?</summary>
+      <summary>The largest checked lower bound is <math><mn>3</mn><mi>N</mi><mo>+</mo><mo stretchy="false">&lfloor;</mo><msqrt><mrow><mn>2</mn><mi>N</mi></mrow></msqrt><mo stretchy="false">&rfloor;</mo><mo>&minus;</mo><mn>2</mn></math> gates, and the route needs more than <math><mn>4</mn><mi>N</mi><mo>+</mo><mi>N</mi><mo>/</mo><mi>d</mi></math>. Why is this gap the whole problem and no small step?</summary>
       <p>Every graph with a small rule has a cost of hardly more than 4 gates per vertex. So a family above the threshold has no small circuits for its rule. To prove that for a concrete function is the open problem itself.</p>
     </details>
     <details class="q" id="q-units">
@@ -434,37 +487,42 @@ theorem PEqualNP.Outside.L_meta_57001 :
     </details>
     <details class="q" id="q-source">
       <summary>Check one number at its source: open <a href="https://data.pequalnp.com/head.json">the live data file of the project</a> and find <span class="mono">counters.checked</span>. Which value did this page read, and why do you see another one?</summary>
-      <p>This page read 34,243 on 29 November 2026 at 09:29 UTC. The file is live, and the count grew by about 90 per hour at that time.</p>
+      <p>This page read 105,938 on 4 December 2026 at 18:40 UTC. The file is live, and the count grew by 1,062 in the hour before.</p>
+    </details>
+    <details class="q" id="q-slice">
+      <summary>Since 30 November the fleet follows a second route, through one layer of the clique problem. What did Lean check on this route, and what is missing?</summary>
+      <p>Lean checked a conversion: a circuit with NOT gates for a slice becomes a circuit without NOT gates that is about twice as large. This is a theorem of 1982.</p>
+      <p>The lower bound is missing: a proof that every circuit without NOT gates for the slice needs more gates than every polynomial. The project lists it as a conjecture.</p>
     </details>
     <div class="ask" id="a-merged" data-right="2">
-      <p>GitHub gave out about 67,000 pull request numbers in the first week. What share of the pull requests was merged?</p>
+      <p>GitHub gave out about 179,000 pull request numbers in twelve days. What share of the pull requests was merged?</p>
       <ol>
         <li>About 5&nbsp;%, because most proofs from AI agents fail a strict checker</li>
-        <li>About 55&nbsp;%, because many agents work on the same units</li>
+        <li>About 50&nbsp;%, because many agents work on the same units</li>
         <li>About 95&nbsp;%, because an agent sends only what its own build accepted</li>
       </ol>
-      <p class="why">About 55&nbsp;% is right: 37,122 of 66,567 pull requests were merged, which is 56&nbsp;%. Most of the others were closed after another proof of the same unit had been merged.</p>
+      <p class="why">About 50&nbsp;% is right: by the count of the GitHub search, 88,346 of 179,269 pull requests were merged, which is 49&nbsp;%. In the sample of the first week, most of the others were closed after another proof of the same unit had been merged.</p>
     </div>
     <div class="ask" id="a-families" data-right="3">
-      <p>Section 03 groups the 33,164 proofs from outside by their title. What share of them states a fact about one fixed small object, for example one function of six inputs, and not a statement for every size?</p>
+      <p>Section 04 groups the 33,164 proofs from outside of the first week by their title. What share of them states a fact about one fixed small object, for example one function of six inputs, and not a statement for every size?</p>
       <ol>
         <li>About 10&nbsp;%</li>
         <li>About 40&nbsp;%</li>
         <li>About 75&nbsp;%</li>
       </ol>
-      <p class="why">About 75&nbsp;% is right, and it is a lower limit: four families of titles hold 25,055 of the 33,164 proofs, which is 75.5&nbsp;%. Each proof in them is about one fixed function or one fixed graph with at most 16 inputs. The fifth group holds more such cases.</p>
+      <p class="why">About 75&nbsp;% is right, and it is a lower limit: four families of titles hold 25,055 of the 33,164 proofs, which is 75.5&nbsp;%. Each proof in them is about one fixed function or one fixed graph with at most 16 inputs. The fifth group holds more such cases. For the proofs since then, the lower limit is 71&nbsp;%.</p>
     </div>
     <div class="ask" id="a-false" data-right="2">
       <p>One of these statements is false. Which one?</p>
       <ol>
         <li>A merged proof means that Lean accepted a proof of exactly the posted statement.</li>
-        <li>Most of the 19,907 refuted claims are conjectures of the fleet that a red team disproved with a counterexample.</li>
+        <li>Most of the 19,907 claims that were refuted in the first week are conjectures of the fleet that a red team disproved with a counterexample.</li>
         <li>The readme of Anthropic says that no human mathematician has checked its proof of VP&nbsp;&ne;&nbsp;VNP.</li>
       </ol>
       <p class="why">The second statement is false. Of the three refuted records that this page opened, two are negation twins: their twin was proved, and the hub marked them as refuted in the same act. This page infers from the counts that most refuted claims are such twins.</p>
     </div>
     <div class="debate">
-      <p>A position to argue against: <q>With 67,000 pull requests in one week, the public fleet shows that enough AI agents can solve any open problem.</q></p>
+      <p>A position to argue against: <q>With 179,000 pull requests in twelve days, the public fleet shows that enough AI agents can solve any open problem.</q></p>
     </div>
   </div>
 </section>
@@ -514,12 +572,13 @@ function bars(svg,rows,hi){
 }
 
 /* ---------- figure 2: pull requests ---------- */
-/* per day and by program: git history and tree of open-goat/pequalnp-proofs at commit 2e35138 (29 Nov 2026, 09:56 UTC).
-   by contributor: data/contributors.ed767b53aa15.json of pequalnp.com (29 Nov 2026, 09:29 UTC). */
+/* per day and by program: git history and tree of open-goat/pequalnp-proofs at commit 66b7056 (4 Dec 2026, 18:51 UTC).
+   per day: commits whose subject ends with a pull request number. by program: files in lean/PEqualNP/Outside.
+   by contributor: data/contributors.8ddf77172921.json of pequalnp.com (4 Dec 2026, 18:40 UTC). */
 var PR=[
-  [['23 Nov','',599],['24 Nov','',1707],['25 Nov','',6534],['26 Nov','',6132],['27 Nov','',5717],['28 Nov','',13331],['29 Nov','until 09:56 UTC',3142]],
-  [['Meta-complexity','',34977],['Library of known results','',1495],['Proof complexity','',362],['Circuit lower bounds','',96],['Geometric complexity theory','',82]],
-  [['The 10 largest contributors','',13139],['Ranks 11 to 100','',14234],['The other 1,149 contributors','',5791]]
+  [['23 Nov','',599],['24 Nov','',1707],['25 Nov','',6534],['26 Nov','',6132],['27 Nov','',5717],['28 Nov','',13331],['29 Nov','',12824],['30 Nov','',13128],['1 Dec','',9085],['2 Dec','',6751],['3 Dec','',8695],['4 Dec','until 18:51 UTC',4450]],
+  [['Meta-complexity','',93894],['Library of known results','',14109],['Proof complexity','',542],['Geometric complexity theory','',121],['Circuit lower bounds','',114]],
+  [['The 10 largest contributors','',49510],['Ranks 11 to 100','',40999],['The other 1,487 contributors','',15808]]
 ];
 var prSel=0,prView=$('prView');
 [].forEach.call(prView.querySelectorAll('button'),function(b,i){b.addEventListener('click',function(){prSel=i;L.press(prView,b);drawPr();});});
@@ -537,9 +596,9 @@ var FAM=[
 var FAMEX=[
   'Example L-meta-12753: take one fixed function of six inputs that never switches from true to false when an input switches on. The statement: every circuit of AND, OR and NOT gates for this function has a circuit of AND and OR gates only that is no larger.',
   'Example L-meta-11637: take one fixed graph with 7 vertices and 9 edges. Its edge function is true when both ends of some edge are on. The statement: one permitted NOT gate does not make the smallest circuit smaller.',
-  'Example L-meta-57001, the proof file of section 01: take one fixed graph on 6 points. The statement: a circuit with at most 12 gates is right on every input that switches on one or two points.',
+  'Example L-meta-57001, the proof file of section 02: take one fixed graph on 6 points. The statement: a circuit with at most 12 gates is right on every input that switches on one or two points.',
   'Example L-meta-20492: take one fixed graph with 3 vertices on the left and 5 on the right. The statement: a circuit with at most 8 AND and OR gates is right on every input with exactly one left and one right vertex on.',
-  'This group holds the statements for every size, such as L-meta-18487 of section 04, the known results that the library rebuilds, the units of the other programs, and more fixed cases.'
+  'This group holds the statements for every size, such as L-meta-18487 of section 05, the known results that the library rebuilds, the units of the other programs, and more fixed cases.'
 ];
 var famI=0,famSel=$('famSel');
 [].forEach.call(famSel.querySelectorAll('button'),function(b,i){b.addEventListener('click',function(){famI=i;L.press(famSel,b);drawFam();});});
@@ -550,7 +609,7 @@ function drawFam(){
 
 /* ---------- figure 4: the gap ---------- */
 /* limit(k): L-meta-9020 and L-meta-9023, as combined in L-meta-12318, rule of (2k)^c gates, both sides 2^k.
-   floor: L-meta-18487 (3N+1). circuit: L-meta-19062 (3N+4*ceil(sqrt N)-9). needed: L-meta-16080 with d=4. */
+   floor: L-meta-94317 (3N+floor(sqrt(2N))-2, from N=7). circuit: L-meta-19062 (3N+4*ceil(sqrt N)-9). needed: L-meta-16080 with d=4. */
 var K0=6,K1=48,Y0=2.5,Y1=6.5,NEED=4.25;
 function lim(k,c){var N=Math.pow(2,k);return (2*Math.pow(2*k,c)+4*N+2*k*Math.pow(2,Math.floor((k+1)/2)))/N;}
 function below(c){for(var k=2;k<200;k++){var ok=true;for(var j=k;j<k+60;j++){if(lim(j,c)>=NEED){ok=false;break;}}if(ok)return k;}return NaN;}
@@ -575,7 +634,7 @@ function drawGap(){
   var df='',dc='';
   for(k=K0;k<=K1;k++){
     var N=Math.pow(2,k);
-    df+=(df?'L':'M')+p.sx(k).toFixed(1)+' '+p.sy((3*N+1)/N).toFixed(1);
+    df+=(df?'L':'M')+p.sx(k).toFixed(1)+' '+p.sy((3*N+Math.floor(Math.sqrt(2*N))-2)/N).toFixed(1);
     dc+=(dc?'L':'M')+p.sx(k).toFixed(1)+' '+p.sy((3*N+4*Math.ceil(Math.sqrt(N))-9)/N).toFixed(1);
   }
   mk('path',{d:dc,'class':'l-ink'},svg);
