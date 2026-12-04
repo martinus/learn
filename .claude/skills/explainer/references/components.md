@@ -45,15 +45,20 @@ Use the variables and write no colour values in a page, because the dark mode sw
 
 | Variable | Use |
 |---|---|
-| `--paper`, `--surface` | page background, background of cards and figures |
-| `--ink`, `--muted`, `--rule` | text, secondary text, lines |
-| `--c1` | main series of a chart, links, active controls |
-| `--c2` | second series, or a permitted range (`--band` is its transparent fill) |
-| `--c3` | highlight: the thing the reader must look at |
+| `--paper`, `--surface` | page background (sand), background of cards and figures (lighter than the page) |
+| `--ink` | text, and all that the reader can click: links, buttons, the pressed button of a group |
+| `--muted`, `--rule` | secondary text and labels, lines |
+| `--c1` | main series of a chart (teal) |
+| `--c2` | second series (plum) |
+| `--c3` | highlight: the thing the reader must look at (terracotta) |
+| `--c4` | a third series, only where a chart needs one, and the edge or label of a permitted range (`--band` is its transparent fill) (green) |
+| `--sun` | the top edge of the status box, nothing else |
 | `--good`, `--warn` | state only (passed, open), never decoration |
 | `--tint` | quiet background for small boxes |
 
-Give each colour one meaning per page and keep it.
+Give each colour one meaning per page and keep it. A colour in the text never means "link": a link is dark and underlined. The summary cards take `--c1`, `--c4` and `--c2` as "first, second, third" from the theme. Do not name a colour in the page text ("the green zone"). Name the thing ("the shaded zone", "the dashed line"), because a new look changes the colours: the first Riemann page says "green zone" and "red line", so the theme must keep `--band` green and `--c3` reddish.
+
+Fonts: the page text is a serif font (`--font-text`), also in cards and boxes. The sans font (`--font-ui`) is for labels, controls, tables and everything inside a figure except its title, and the theme sets it there. In the `<style>` of a page, text in a chart and a small label use `var(--font-ui)`. Reason: the reader asked why two boxes of a draft used two fonts, so the font must follow the kind of text and not the box.
 
 The fixed-width font (`--font-mono`) means code: a code block, terminal output, a log, and a code word with the class `mono`. Do not use it as a style for labels, dates, numbers or chart text, and not for a formula. `check` rejects it in the `<style>` of a page.
 
@@ -158,7 +163,7 @@ For a story in progress, directly under the status box. Closed at the start, new
 
 ### Summary cards
 
-Three cards under the lead, or two. `check` rejects a fourth, because it stands alone in a second row at 1440 px.
+Three cards under the lead, or two, one under the other. The theme gives each a number and a colour, and it has three. So `check` rejects a fourth. Keep each heading to one or two short words: it stands in a narrow column beside the text.
 
 ```html
 <div class="short">
@@ -308,7 +313,7 @@ Every graphic sits in a `<figure>`. The order inside is fixed: title, controls, 
 
 - Legend marks: `sw` (line in `--c1`), `sw c2` (dashed), `sw c3`, `sw ink`, `sw band` (filled range).
 - Action button: `<button type="button" class="act">`.
-- Button group, to choose one of a few views: `<div class="seg" id="view" role="group" aria-label="...">` inside `<div class="ctl">`, with one `<button type="button" aria-pressed="true">` for the view at the start and `aria-pressed="false"` for the others. On a click, call `L.press(group, button)` and redraw. `shots <slug> "view:2"` shows the third button.
+- Button group, to choose one of a few views: `<div class="seg" id="view" role="group" aria-label="...">` inside `<div class="ctl">`, with one `<button type="button" aria-pressed="true">` for the view at the start and `aria-pressed="false"` for the others. On a click, call `L.press(group, button)` and redraw. Each button is a pill 42 px high, and the group wraps on a phone, so keep each label short. `shots <slug> "view:2"` shows the third button.
 - Small picture next to text: `<div class="split"><svg ...></svg><div class="txt">...</div></div>`. It stacks on a phone.
 - Chart mark classes: lines `l-c1`, `l-c2`, `l-c3`, `l-ink`, `l-base`; filled range `f-band`; dots `d-c1`, `d-c3`; text `lbl`, `t-c2`, `t-c3`.
 - A picture with a fixed layout (diagram, map) is a normal inline `<svg viewBox="...">` with `max-width` and the classes above.

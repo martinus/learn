@@ -111,6 +111,9 @@ function loadComments(open){
 }
 
 /* ---- section navigation: a row under the site bar, and a rail in the left margin on wide screens ---- */
+/* The heading of a section as text. A page of the build has the two languages in one heading (.l-en, .l-de):
+   take only the one that shows. */
+function headText(sec){var h=sec.querySelector('h2').cloneNode(true);[].forEach.call(h.querySelectorAll(lang==='de'?'.l-en':'.l-de'),function(e){e.parentNode.removeChild(e);});return h.textContent.trim();}
 var NAV=null;
 var NAV_TXT={label:{en:'Sections of this page',de:'Abschnitte dieser Seite'},open:{en:'Show all sections',de:'Alle Abschnitte zeigen'}};
 function navLink(sec){
@@ -143,7 +146,7 @@ function buildNav(){
 function fillNav(){
   if(!NAV)return;
   var lists=[NAV.rail,NAV.menu];
-  NAV.secs.forEach(function(s,i){var t=s.querySelector('h2').textContent.trim();lists.forEach(function(l){l.children[i].querySelector('.t').textContent=t;});});
+  NAV.secs.forEach(function(s,i){var t=headText(s);lists.forEach(function(l){l.children[i].querySelector('.t').textContent=t;});});
   var lab=NAV_TXT.label[lang]||NAV_TXT.label.en;
   NAV.rail.setAttribute('aria-label',lab);NAV.menu.setAttribute('aria-label',lab);
   NAV.btn.setAttribute('aria-label',NAV_TXT.open[lang]||NAV_TXT.open.en);
@@ -159,7 +162,7 @@ function markNav(){
   NAV.cur=cur;
   [NAV.rail,NAV.menu].forEach(function(l){[].forEach.call(l.children,function(a,k){if(k===cur)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});});
   NAV.now.classList.toggle('on',cur>=0);
-  if(cur>=0){NAV.btn.querySelector('.n').textContent=NAV.secs[cur].id.replace(/^s/,'');NAV.btn.querySelector('.t').textContent=NAV.secs[cur].querySelector('h2').textContent.trim();}
+  if(cur>=0){NAV.btn.querySelector('.n').textContent=NAV.secs[cur].id.replace(/^s/,'');NAV.btn.querySelector('.t').textContent=headText(NAV.secs[cur]);}
   else{NAV.menu.hidden=true;NAV.btn.setAttribute('aria-expanded','false');}
 }
 
