@@ -92,7 +92,7 @@ Decide before you write HTML:
 
 ### 6. Graphics
 
-Rules: `references/components.md`. Compute the data in the page script. For data from a source, name the source and the date of the data in the caption. Each graphic shows something useful before the reader touches it. Register one redraw function with `Learn.onChange(...)`.
+Rules: `references/components.md`. Compute the data in the page script. For data from a source, name the source and the date of the data in the caption. If you counted the data yourself with a rule of your own (text patterns, a filter over a list), write the rule in a comment next to the data. Reason: without the rule, an update cannot count again, and one chart had to stay at its first state. Each graphic shows something useful before the reader touches it. Register one redraw function with `Learn.onChange(...)`.
 
 ### 7. Metadata and cover
 
