@@ -348,7 +348,7 @@ class Explainer:
         head = re.search(r"<header>(.*?)</header>", main, re.S)
         head = head.group(1) if head else ""
         if head.partition('<div class="short">')[2].count("<h3") > 3:
-            self.err('more than three summary cards (<div class="short">): a fourth card stands alone in a second row at 1440 px')
+            self.err('more than three summary cards (<div class="short">): the theme has a number and a colour for three cards only')
         if str(self.meta.get("published", "")) < STUDY_SINCE:
             return
         if '<div class="short">' not in head:

@@ -15,7 +15,7 @@ This file lists decisions about the site and the reason for each. Read it before
 - **On a page with German text, German numbers use a dot between thousands and a comma before decimals:** 1.000.000 and 30,1. The theme formats them with the locale `de-DE`, not `de-AT`, because `de-AT` writes a space (1 000 000). Reason: the dot is the common form for readers in Austria and Germany, and the text of a page uses it too, so a page shows one format.
 - **Terms are explained in a small box over the text.** Each term from outside software, each abbreviation and each symbol has an entry in the "Terms" section at the end of the page. In the text, the term shows that entry in a box: on hover, on a tap, and on keyboard focus. Without script it is a link to the entry. Reason: the reader is new to most fields of the pages, and forgets a term that the text explained three sections earlier. The text of the box is in the glossary only, so each term is explained once, and the page is complete in print and for a screen reader. The sentence where a term first occurs still says what it means, because a phone has no hover.
 - **Pages link to other sites in the text.** The first mention of a project, an organisation, a paper or a tool links to its own page, and a glossary entry may link to a page that explains the concept further. The theme marks such a link with a small arrow. Reason: the reader can go one step deeper without a search. A link is not a source, so a page with many links still lists its sources at the end. A link loads nothing until the reader follows it, so it does not conflict with the privacy rules.
-- **A fixed-width font is only for source code, terminal output and log files.** Labels, dates, numbers, formulas and the text in charts use the text font. Reason: Martin reads a fixed-width font as code, so it must not be a decoration. `check` rejects it in the style of a page.
+- **A fixed-width font is only for source code, terminal output and log files.** Labels, dates, numbers and the text in charts use the label font, and a formula uses a math font. Reason: Martin reads a fixed-width font as code, so it must not be a decoration. `check` rejects it in the style of a page.
 - **Plain language** (the idea of ISO 24495 and Simplified Technical English) for pages and for documents in this repository. Reason: short and exact sentences are fast to read, also for a reader who knows the subject. Plain language is a rule for the sentences. It is not a rule to make the content simple: a page uses the exact terms of software.
 
 ## Privacy
@@ -24,6 +24,15 @@ This file lists decisions about the site and the reason for each. Read it before
 - **No Google Analytics.** Reason: in Austria it needs a consent banner. Martin decided against a banner.
 - **Visits are counted with Cloudflare Web Analytics.** It uses no cookies. Cloudflare adds its script when it delivers the site, so it is not in this repository. The privacy page describes it.
 - **The privacy page shows a contact e-mail address and "Austria", but no home address.** Martin decides what personal data is on the site. Do not add personal data without his request.
+
+## Look
+
+Martin selected the look on 4 December 2026 from prototypes, in four rounds. The first theme had a grey-blue ground, a sans font for the text and one blue accent.
+
+- **The text is in a serif font (Literata), on a sand ground, with cards that are lighter than the ground.** Reason: Martin wanted pages that feel fresh and are pleasant to read for a long time. He found a pure white ground too hard on the eyes.
+- **The font follows the kind of text, not the box.** The serif font is for all text that the reader reads, also in a card. The sans font (Figtree) is for labels, controls, tables and everything inside a figure except its title. Reason: in a prototype, two boxes used two fonts without a rule, and Martin asked why.
+- **Each colour has one job.** Dark ink is all that the reader can click, so a link is dark and underlined. Teal, green and plum number the summary cards, and teal and plum are the series of a chart. Terracotta is the highlight. Mustard marks the status box. Green and amber as states mean "passed" and "open". A permitted range in a chart is a green fill. Reason: Martin found one accent colour boring, and found several colours without a rule confusing.
+- **The two fonts are variable fonts with an open licence, and they are files of the site.** One file holds all weights. The file with Greek letters loads only on a page that has them.
 
 ## Technology
 
