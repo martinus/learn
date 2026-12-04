@@ -344,10 +344,12 @@ class Explainer:
                           for m in QUESTION_RE.finditer(block) if re.search(r'\bid="', m.group(1) or m.group(3) or "")]
         if block and not re.search(r'<div class="debate">\s*<p\b[^>]*>.*?<q\b[^>]*>.+?</q>', block, re.S) and 'class="debate"' in block:
             self.err('<div class="debate"> must hold one <p> with the position in <q>')
-        if str(self.meta.get("published", "")) < STUDY_SINCE:
-            return
         head = re.search(r"<header>(.*?)</header>", main, re.S)
         head = head.group(1) if head else ""
+        if head.partition('<div class="short">')[2].count("<h3") > 3:
+            self.err('more than three summary cards (<div class="short">): a fourth card stands alone in a second row at 1440 px')
+        if str(self.meta.get("published", "")) < STUDY_SINCE:
+            return
         if not re.search(r'<p class="lead"[^>]*>.*?<div class="guess">\s*<p\b[^>]*>', head, re.S):
             self.err('the question for a guess is missing: <div class="guess"><p>...</p></div> in <header>, directly after the lead')
         if '<div class="short">' not in head:

@@ -158,7 +158,7 @@ For a story in progress, directly under the status box. Closed at the start, new
 
 ### Summary cards
 
-Two to four cards under the lead.
+Three cards under the lead, or two. `check` rejects a fourth, because it stands alone in a second row at 1440 px.
 
 ```html
 <div class="short">
