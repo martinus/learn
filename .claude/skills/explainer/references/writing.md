@@ -69,6 +69,7 @@ The page text uses plain language: short, exact sentences are fast to read, also
 - A link is not a source. A fact on the page still needs its entry in "Sources".
 - Link another page of this site where it explains a term that this page needs: `<a href="../<folder>/">`, with `#s02` for one section. `check` tests that the folder exists.
 - Write the link on the name itself: "the [Planck satellite]", not "see [here]". At most about one link per paragraph, so the text stays readable.
+- Order the sentence so that a word follows a link to another server, and no comma or full stop. The theme draws the icon after such a link as a box of its own, so the line can break after it, and the comma then starts the next line. Remove this rule when the theme keeps the icon and the next character together.
 - Use a comparison only where it speeds up a new idea, and prefer an exact one from software (a cache, a queue, a checksum, interface and implementation). Say where it stops holding. One comparison per idea.
 
 ## Formulas and code
@@ -95,7 +96,7 @@ The page text uses plain language: short, exact sentences are fast to read, also
 
 Nothing between the title and the page note asks the reader a question or hides a part. The reader found questions in the text annoying. Most of the time, the aim is only to read.
 
-Length: as a rough guide, 1,500 to 3,000 words from the title to the section "Terms". `texts` prints this number. It is no limit. A page may be longer if each section still tells the reader something new, and no fact is cut to reach a number.
+Length: as a rough guide, 1,500 to 3,000 words from the title to the section "Terms". `texts` prints this number. It is no limit. A page may be longer if each section still tells the reader something new, and no fact is cut to reach a number. A page outside software that follows "Understanding first" gets long, because each idea needs its paragraphs: the second version of the page on magnets has 4,500 words. If a page passes 3,000 words, first test whether it needs each of its ideas, and say the number in the pull request.
 
 ## Questions for learning
 

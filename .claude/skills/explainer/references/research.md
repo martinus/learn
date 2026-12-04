@@ -10,6 +10,7 @@ Your training data ends at a cutoff and the world has moved on since. Treat what
 
 - Take today's date from the environment. Use it in queries and in every "status of ..." on the page.
 - Search for every fact that can change or be disputed, even when you feel sure: software versions, prices, laws, records, counts, who holds a position, the state of a project, the newest study, anything from the last few years.
+- For a record ("the strongest", "the largest", "the first"), open the list of records at its source and read the whole list, then search once for a newer record. The first version of the page on magnets named a record of 45.22 tesla, and the list of the laboratory that it linked had a record of 48.7 tesla in another row.
 - Skip the search for stable common knowledge (mathematics, the definition of an algorithm, the text of a published standard) and for work that needs no outside facts (layout, a calculation). Searching for these wastes the session.
 - Without a search tool, tell the user before you start. The page then rests on the user's sources and on stable knowledge only, and "How sure is this?" says so.
 
@@ -76,7 +77,7 @@ Keep it while you collect. It stays in your working notes. Its content goes into
 
 **Uncertain:** disputed, unresolved, or weakly supported (single source, weak source, abstract only). Say it in the same sentence and say why. If you cannot say why it is uncertain, you do not know enough about it: search more or remove it.
 
-**Own knowledge:** stable textbook knowledge may be explained without a source (how a hash table works, what a derivative is). If a main statement of the page rests on your own knowledge, find a source for it anyway.
+**Own knowledge:** stable textbook knowledge may be explained without a source (how a hash table works, what a derivative is). If a main statement of the page rests on your own knowledge, find a source for it anyway. Say what comes from your own knowledge once, as a list in "How sure is this?". Do not say it in the text: six sentences such as "this is textbook physics from the knowledge of the model" interrupted the reader on one page.
 
 ## Section "How sure is this?"
 
