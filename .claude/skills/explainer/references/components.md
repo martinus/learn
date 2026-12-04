@@ -232,15 +232,7 @@ A phone shows about four short columns. The columns beyond that are hidden until
 
 ## Learning parts
 
-The reader produces something before and after reading: a guess, a prediction, answers from memory. `assets/study.js` adds the forms and buttons and stores the answers in the browser. Write only the HTML below. `writing.md` ("Questions for learning") says what a good question is. `check` requires all four parts on a page published from 29 November 2026 on, and tests their form on every page. The template holds one of each.
-
-**Guess before reading.** In `<header>`, directly after the lead. The status box, the change list and the summary cards stay hidden until the reader saves a guess or presses "Skip".
-
-```html
-<div class="guess">
-  <p>Before you read on, write your guess. How large is ...?</p>
-</div>
-```
+All questions of a page are in the section "Test yourself", the last section. The page shows this section closed: one line with the number of questions and the button "Show the questions". Nothing else on a page asks the reader a question or hides a part, because the reader wants to read without a stop. `assets/study.js` adds the buttons and stores the answers in the browser. Write only the HTML below. `writing.md` ("Questions for learning") says what a good question is. `check` requires the section on a page published from 29 November 2026 on, and tests the form of each question on every page. The template holds one question of each kind.
 
 **Question with one right answer** (`ask`). `data-right` is the number of the right `<li>`, counted from 1. The reader picks an answer, says how sure it is, and then sees the result and `<p class="why">`.
 
@@ -256,11 +248,9 @@ The reader produces something before and after reading: a guess, a prediction, a
 </div>
 ```
 
-- In a `<figure>`, directly after `fig-title`: a prediction. The rest of the figure stays hidden until the reader answers or presses "Show it without an answer". It is asked one time.
-- In the block `study`: a question that is repeated.
 - No `<div>` inside. 2 to 5 answers. `<p class="why">` names the right answer in words, because without script the page shows the list and this paragraph, and nothing marks an answer.
 
-**Question to answer from memory** (`q`). Only in the block `study`. The `<summary>` is the question, the elements after it are the answer. Under the open answer, the reader says "Yes", "Partly" or "No" to "Did you know it?".
+**Question to answer from memory** (`q`). The `<summary>` is the question, the elements after it are the answer. Under the open answer, the reader says "Yes", "Partly" or "No" to "Did you know it?".
 
 ```html
 <details class="q" id="q-sigma">
@@ -269,11 +259,11 @@ The reader produces something before and after reading: a guess, a prediction, a
 </details>
 ```
 
-**The section "Test yourself",** directly before "Terms". The heading is exactly this, and `<div class="study">` follows it and is the last element of the section. It holds three or more `q`, one or more `ask`, and one position to argue against, in `<q>`:
+**The section "Test yourself",** after the page note and directly before `</main>`. The heading is exactly this, and `<div class="study">` follows it and is the last element of the section. It holds three or more `q`, one or more `ask`, and one position to argue against, in `<q>`. A question in any other place is an error of `check`:
 
 ```html
 <section>
-  <span class="num">08</span>
+  <span class="num">11</span>
   <h2>Test yourself</h2>
   <div class="study">
     <details class="q" id="q-w"> ... </details>
@@ -285,17 +275,17 @@ The reader produces something before and after reading: a guess, a prediction, a
 </section>
 ```
 
-The script adds to this block: the guess of the reader from the first screen, a box "Explain it back" that compares the text of the reader with the summary cards, two buttons that copy a prompt for an AI model (feedback on the explanation, and a debate about the position), and the record of the reader.
+The script adds to this block: the line that opens it, a box "Explain it back" that compares the text of the reader with the summary cards, two buttons that copy a prompt for an AI model (feedback on the explanation, and a debate about the position), and the record of the reader.
 
 - **Ids.** An `ask` id starts with `a-`, a `q` id with `q-`. The browser stores the answer under the folder name and this id. Never change the id of a published question. Give a question with a new meaning a new id.
 - **Repetition.** A question of the block is due again 3 days after "Yes" or a right answer, then after 7, 30, 90 and 180 days. After "Partly" it is due sooner (2 days at the start) and keeps its step. After "No" or a wrong answer it is due on the next day and starts again. The site bar shows the number of due questions on every page, with a link to `/review/`. The build writes that page from the `study` blocks of all pages, in English.
 - **A term or a link in a question.** A term tip works on the page. On the review page the build removes the tip, and a link to `#s03` gets the address of the page.
-- **Pictures and `try`.** `shots` and `try` show every figure at once and store nothing (`?review`, `?only`, `?study=open`). `try` answers each question once and prints which answer the page marks as right: compare each line with the answer that you mean. For a picture of an answered question: `shots <slug> "a-leave:0,a-leave:3"`. The numbers count the buttons of the question from 0: first the answers, then "A guess", "Fairly sure", "Sure". To see a figure that waits, and the guess form, open the page with `serve`.
+- **Pictures and `try`.** `shots` and `try` show the section open and store nothing (`?review`, `?only`, `?study=open`). `try` answers each question once and prints which answer the page marks as right: compare each line with the answer that you mean. For a picture of an answered question: `shots <slug> "a-leave:0,a-leave:3"`. The numbers count the buttons of the question from 0: first the answers, then "A guess", "Fairly sure", "Sure". To see the closed section, open the page with `serve`.
 - **German text.** Put `data-i18n` on the `<p>` of a question, each `<li>`, the `<summary>`, each answer paragraph and the `<q>`. Wrap the words before the `<q>` in a `<span>` with its own key. The heading "Test yourself" stays in English in the HTML and gets a key like every heading. The texts that the script adds follow the language of the page at load.
 
 ## Figures
 
-Every graphic sits in a `<figure>`. The order inside is fixed: title, controls, legend, chart, numbers, caption. A prediction (`ask`, see "Learning parts") comes directly after the title.
+Every graphic sits in a `<figure>`. The order inside is fixed: title, controls, legend, chart, numbers, caption.
 
 ```html
 <figure>
@@ -399,7 +389,7 @@ URL settings for screenshots. They apply to one page view and are not stored. Co
 | `?review=1` | the page writes its content height into `data-review-height` on `<html>` |
 | `?font=1.5` | text size: 0.875, 1, 1.125, 1.25, 1.375 or 1.5. Pictures for review ignore the size that the browser stored |
 | `?set=year:1950,orbitals:4` | move controls before the picture: the id of a slider or a select with its value, or the id of a button group with the number of the button, counted from 0 |
-| `?study=open` | the learning parts hide nothing and store nothing. `?review` and `?only` include this |
+| `?study=open` | the section "Test yourself" is open, and the page stores no answer. `?review` and `?only` include this |
 
 ## Comments
 

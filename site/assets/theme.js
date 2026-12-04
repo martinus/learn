@@ -16,8 +16,8 @@
    Term tips: <a class="term" href="#t-x"> shows the glossary entry with id t-x in a small box (see initTips).
    Comments: the footer button [data-comments-on] loads comments.js and comments.css from this folder.
    The browser remembers that comments are on, and loads them again on the next explainer.
-   Learning parts: assets/study.js, loaded after this file. start() calls LearnStudy.init(). ?study=open shows every
-   figure at once and stores nothing, as the pictures for review do (tools/learn.py try uses it).
+   Learning parts: assets/study.js, loaded after this file. start() calls LearnStudy.init(). ?study=open shows the
+   section "Test yourself" open and stores nothing, as the pictures for review do (tools/learn.py try uses it).
    Text of a page: English is in the HTML. German is in <script type="application/json" id="i18n-de">,
    with one entry for each data-i18n and data-i18n-aria key. */
 (function(){

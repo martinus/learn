@@ -70,29 +70,29 @@ The page text uses plain language: short, exact sentences are fast to read, also
 ## Page structure
 
 1. **Opening:** topic line, title, three or four sentences on what the question is and why it matters. It says what the main term of the title is.
-2. **The question for a guess** (next heading).
-3. **Status box:** only for a story in progress or one important limit. A page on a story in progress also starts its sections with the state of each claim and one timeline, so that an update changes these two and not the explanation (`SKILL.md`, "Update a page").
-4. **Three summary cards.** A reader who stops here has the essentials. The reader sees them before any section, so they use only terms that the opening explained. "Explain it back" shows the cards as the main points of the page, so each card is a full statement.
-5. **Numbered sections,** each answering one sub-question.
-6. **"What this means in practice":** if the topic affects the reader's work or life. If it does not, say so.
-7. **"Test yourself":** the questions (next heading).
-8. **Terms:** the glossary that the term tips show.
-9. **"How sure is this?"** then **"Sources"** (`research.md`).
-10. **Page note:** where the page simplifies, and the date of the facts.
+2. **Status box:** only for a story in progress or one important limit. A page on a story in progress also starts its sections with the state of each claim and one timeline, so that an update changes these two and not the explanation (`SKILL.md`, "Update a page").
+3. **Three summary cards.** A reader who stops here has the essentials. The reader sees them before any section, so they use only terms that the opening explained. "Explain it back" shows the cards as the main points of the page, so each card is a full statement.
+4. **Numbered sections,** each answering one sub-question.
+5. **"What this means in practice":** if the topic affects the reader's work or life. If it does not, say so.
+6. **Terms:** the glossary that the term tips show.
+7. **"How sure is this?"** then **"Sources"** (`research.md`).
+8. **Page note:** where the page simplifies, and the date of the facts.
+9. **"Test yourself":** the questions (next heading). It is the last section, and the page shows it closed.
 
-Length: as a rough guide, 1,500 to 3,000 words from the title to the section "Test yourself". `texts` prints this number. It is no limit. A page may be longer if each section still tells the reader something new, and no fact is cut to reach a number.
+Nothing between the title and the page note asks the reader a question or hides a part. The reader found questions in the text annoying. Most of the time, the aim is only to read.
+
+Length: as a rough guide, 1,500 to 3,000 words from the title to the section "Terms". `texts` prints this number. It is no limit. A page may be longer if each section still tells the reader something new, and no fact is cut to reach a number.
 
 ## Questions for learning
 
-Reading a clear page feels like learning, but little stays. The reader keeps more after producing an answer: a guess before the text, and answers from memory after it. Markup: "Learning parts" in `components.md`.
+Reading a clear page feels like learning, but little stays. The reader keeps more after producing an answer from memory. All questions of a page are in its last section, "Test yourself". It is closed until the reader opens it, so the text must be complete without it. Markup: "Learning parts" in `components.md`.
 
+- **Each question is clear alone.** The reader meets it at the end of the page and again on the review page, without the text or the figure that it is about. Give the values that the reader needs in the question, and name the section if the question is about one example or one chart.
 - **Every answer is a fact of the page.** A question adds no fact. Its answer keeps the limits of the text: a value that the page computed is "computed on this page", and an inference stays marked. The second fact check covers each answer and each `why`.
-- **The guess** asks what the summary cards answer, in one or two questions. The reader can answer in two or three sentences with the opening alone. Ask for a size or a mechanism ("How large is ...?", "How does ...?"), not for yes or no.
-- **A prediction** (an `ask` in a figure) goes into the figure whose result a reader expects least. One or two per page. The reader can reason it out from the text above the figure. The text above must not state the answer.
-- **Wrong answers** are errors that a careful reader could make: the reverse direction, the common misreading, a value that is off by the usual mistake. No joke answers, and about the same length for each answer. Move the right answer to a different position in each question.
+- **Wrong answers** (of an `ask`) are errors that a careful reader could make: the reverse direction, the common misreading, a value that is off by the usual mistake. No joke answers, and about the same length for each answer. Move the right answer to a different position in each question.
 - **Questions from memory** (`q`, three to five) ask for an explanation: why, how, what follows. A question for one number or one date trains nothing. Take them from different main sections. An answer has one to three sentences.
 - **One `q` sends the reader to a source:** "Open ... and find ...", with the link to one source of the page and a number that is easy to find there (a table, the abstract). Use a source that opens without payment. Reason: the reader checks a fact of an AI page at its origin, one time per page.
-- **One `ask` in "Test yourself" is "One of these statements is false. Which one?"** with three statements from different sections. The false one is a misreading that the page corrects. The `why` says which one is false and what the page says instead.
+- **One `ask` is "One of these statements is false. Which one?"** with three statements from different sections. The false one is a misreading that the page corrects. The `why` says which one is false and what the page says instead.
 - **The position to argue against** is one sentence that the page shows to be wrong or too strong, and that a reasonable person could hold: the headline version of the story is often right. An AI model will defend it against the reader.
 
 ## Numbers and times

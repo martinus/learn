@@ -8,7 +8,7 @@
  "title": {"en": "Do brain games like dual n-back keep the mind fit?"},
  "summary": {"en": "Dual n-back is a memory game that is sold as training for intelligence. Trials since 2008 show a large gain in the game and almost none in other abilities, and they show why small studies without a real control group found more. One speed exercise has a disputed result on dementia after 20 years, and the WHO guideline of 2026 rates physical activity higher than any brain game."},
  "published": "2026-12-02",
- "updated": "2026-12-02",
+ "updated": "2026-12-04",
  "languages": ["en"],
  "tags": ["science"],
  "model": "Claude Fable 5.2"
@@ -66,9 +66,6 @@ td small{display:block;color:var(--muted)}
   <h1>Do brain games like dual n-back keep the mind fit?</h1>
   <!-- learn:byline -->
   <p class="lead">Dual n-back is a memory game. Positions and letters appear one after the other, and the player says whether the current one equals the one a few steps back. In 2008 a study reported that practice with this game raises fluid intelligence, the ability to solve problems that are new to a person. Many apps now sell this game and other brain training with a similar promise. This page shows what the trials of the 18 years since then found, which training has the best evidence, and what a training needs so that it can work.</p>
-  <div class="guess">
-    <p>Before you read on, write your guess. People practise dual n-back for some weeks and get much better at it. How much of this gain appears in a reasoning test that they did not practise? And which properties of a trial decide most whether it reports such a gain?</p>
-  </div>
   <div class="status">
     <b>Limit: almost no trials at the age of 40 to 65</b>
     <span>Most trials tested students or people over 60. A Cochrane review looked for trials of at least three months with healthy people between 40 and 65 and found one (search up to March 2018). What this page says about middle age therefore comes mostly from other age groups.</span>
@@ -139,15 +136,6 @@ Stream&lt;2&gt; position, letter;
 
   <figure>
     <div class="fig-title">Gain after n-back training, by kind of test</div>
-    <div class="ask" id="a-step" data-right="3">
-      <p>Before you look at the chart: players gain 0.62 standard deviations on n-back tasks that they did not practise, and 0.16 on reasoning tests. Other working-memory tests, such as repeating a list of digits, lie between the two in similarity. Where does the gain on them lie?</p>
-      <ol>
-        <li>Near 0.6, because these tests use the same memory.</li>
-        <li>Near 0.4, halfway between the two.</li>
-        <li>Near 0.2, close to the reasoning tests.</li>
-      </ol>
-      <p class="why">Near 0.2: the gain on other working-memory tests is 0.24 standard deviations. Only the untrained n-back tasks stand out. All other kinds of test lie together.</p>
-    </div>
     <div class="ctl">
       <div class="seg fig-seg" id="gradView" role="group" aria-label="Which trials the chart shows">
         <button type="button" aria-pressed="true">All 33 trials</button>
@@ -204,15 +192,6 @@ Stream&lt;2&gt; position, letter;
 
   <figure>
     <div class="fig-title">What a significance test lets through when the true effect is zero</div>
-    <div class="ask" id="a-small" data-right="2">
-      <p>Before you look at the chart: a training has no effect at all. Trials with 15 people per group test it, and only results that pass the significance test in favour of the training are published. What is the average gain in the published trials?</p>
-      <ol>
-        <li>About 0.5 standard deviations.</li>
-        <li>About 0.9 standard deviations.</li>
-        <li>About 0.2 standard deviations.</li>
-      </ol>
-      <p class="why">About 0.9 standard deviations, computed on this page. With 15 people per group, a gain below 0.75 does not pass the test, so every published result is larger than that.</p>
-    </div>
     <div class="ctl">
       <label for="grpS"><span>People per group</span> <output id="grpOut">15</output></label>
       <input type="range" id="grpS" min="10" max="100" step="5" value="15">
@@ -363,45 +342,6 @@ Stream&lt;2&gt; position, letter;
 
 <section>
   <span class="num">09</span>
-  <h2>Test yourself</h2>
-  <div class="study">
-    <details class="q" id="q-step">
-      <summary>Why does the pattern of gains in the 33 n-back trials speak against a larger working memory?</summary>
-      <p>A larger working memory should help every task that uses it, with a slope from similar to distant tasks. The meta-analysis found a step: 0.62 standard deviations on untrained n-back tasks, and about 0.2 on all other kinds of test, including other working-memory tests. This fits a method that the player learns for the n-back task.</p>
-    </details>
-    <details class="q" id="q-small">
-      <summary>How can trials of a training without any effect report an average gain of 0.9 standard deviations?</summary>
-      <p>With 15 people per group, the significance test lets through only gains above 0.75 standard deviations. If only results that pass are published, their average is 0.91, as computed on this page. Small groups and selection together produce the gain.</p>
-    </details>
-    <details class="q" id="q-control">
-      <summary>What does an active control group remove from a comparison, and how large can it be?</summary>
-      <p>It removes the effect of expectation, because both groups train and both expect a benefit. In the experiment with two flyers, people who expected a benefit scored higher by an amount equal to 5 to 10 IQ points after one hour of training, and people without this expectation showed no change.</p>
-    </details>
-    <details class="q" id="q-active">
-      <summary>Why do experts doubt the 25&nbsp;% lower dementia rate in the ACTIVE trial?</summary>
-      <p>The three comparisons that the randomisation protects show no significant difference. The result comes from one of six subgroups, without a correction for multiple tests, in an analysis that was not planned in advance. Its interval reaches from a reduction of 41&nbsp;% to one of 5&nbsp;%.</p>
-    </details>
-    <details class="q" id="q-source">
-      <summary>Check one number at its source: open the <a href="https://link.springer.com/article/10.3758/s13423-016-1217-0">meta-analysis by Soveri and colleagues</a> and find in the abstract how many effect sizes and trials it combines.</summary>
-      <p>203 effect sizes from 33 published, randomised, controlled trials.</p>
-    </details>
-    <div class="ask" id="a-false" data-right="1">
-      <p>One of these statements is false. Which one?</p>
-      <ol>
-        <li>In the ACTIVE trial, each of the three trainings lowered the rate of dementia diagnoses significantly against the control group.</li>
-        <li>In the meta-analysis of 33 trials, dual n-back gave no larger gains than single n-back.</li>
-        <li>The WHO guideline of 2026 gives physical activity a strong recommendation and cognitive training a conditional one.</li>
-      </ol>
-      <p class="why">The statement about the ACTIVE trial is false. As randomised, none of the three trainings differed significantly from the control group. Only the subgroup with speed training and booster sessions did.</p>
-    </div>
-    <div class="debate">
-      <p>A position to argue against: <q>Dual n-back makes people smarter, and the trials that found nothing simply trained too little.</q></p>
-    </div>
-  </div>
-</section>
-
-<section>
-  <span class="num">10</span>
   <h2>Terms</h2>
   <dl class="gloss">
     <div id="t-wm"><dt>Working memory</dt><dd>The ability to keep information for a short time and to work with it, for example to hold a phone number while dialling. Tests measure how many items a person can hold and update. <a href="https://en.wikipedia.org/wiki/Working_memory">Wikipedia: Working memory</a></dd></div>
@@ -434,7 +374,7 @@ Stream&lt;2&gt; position, letter;
 </section>
 
 <section>
-  <span class="num">11</span>
+  <span class="num">10</span>
   <h2>How sure is this?</h2>
   <ul class="checks">
     <li><span class="pill done">Sourced</span>
@@ -447,7 +387,7 @@ Stream&lt;2&gt; position, letter;
 </section>
 
 <section>
-  <span class="num">12</span>
+  <span class="num">11</span>
   <h2>Sources</h2>
   <ul class="sources">
     <li><a href="https://link.springer.com/article/10.3758/s13423-016-1217-0">Soveri, Antfolk, Karlsson, Salo, Laine: Working memory training revisited: a multi-level meta-analysis of n-back training studies</a> &middot; reviewed paper, Psychonomic Bulletin &amp; Review, August 2017</li>
@@ -487,6 +427,63 @@ Stream&lt;2&gt; position, letter;
 </section>
 
 <p class="page-note">This page simplifies in three places. It treats the effect sizes of different meta-analyses as comparable, although they use different tests and corrections. It describes the dual n-back task in its common form, and trials vary the details. It leaves out training for children and for people with an illness, where the evidence differs. The page gives no medical advice. Status of the facts: 2 December 2026.</p>
+
+<section>
+  <span class="num">12</span>
+  <h2>Test yourself</h2>
+  <div class="study">
+    <details class="q" id="q-step">
+      <summary>Why does the pattern of gains in the 33 n-back trials speak against a larger working memory?</summary>
+      <p>A larger working memory should help every task that uses it, with a slope from similar to distant tasks. The meta-analysis found a step: 0.62 standard deviations on untrained n-back tasks, and about 0.2 on all other kinds of test, including other working-memory tests. This fits a method that the player learns for the n-back task.</p>
+    </details>
+    <details class="q" id="q-small">
+      <summary>How can trials of a training without any effect report an average gain of 0.9 standard deviations?</summary>
+      <p>With 15 people per group, the significance test lets through only gains above 0.75 standard deviations. If only results that pass are published, their average is 0.91, as computed on this page. Small groups and selection together produce the gain.</p>
+    </details>
+    <details class="q" id="q-control">
+      <summary>What does an active control group remove from a comparison, and how large can it be?</summary>
+      <p>It removes the effect of expectation, because both groups train and both expect a benefit. In the experiment with two flyers, people who expected a benefit scored higher by an amount equal to 5 to 10 IQ points after one hour of training, and people without this expectation showed no change.</p>
+    </details>
+    <details class="q" id="q-active">
+      <summary>Why do experts doubt the 25&nbsp;% lower dementia rate in the ACTIVE trial?</summary>
+      <p>The three comparisons that the randomisation protects show no significant difference. The result comes from one of six subgroups, without a correction for multiple tests, in an analysis that was not planned in advance. Its interval reaches from a reduction of 41&nbsp;% to one of 5&nbsp;%.</p>
+    </details>
+    <details class="q" id="q-source">
+      <summary>Check one number at its source: open the <a href="https://link.springer.com/article/10.3758/s13423-016-1217-0">meta-analysis by Soveri and colleagues</a> and find in the abstract how many effect sizes and trials it combines.</summary>
+      <p>203 effect sizes from 33 published, randomised, controlled trials.</p>
+    </details>
+    <div class="ask" id="a-step" data-right="3">
+      <p>Players gain 0.62 standard deviations on n-back tasks that they did not practise, and 0.16 on reasoning tests. Other working-memory tests, such as repeating a list of digits, lie between the two in similarity. Where does the gain on them lie?</p>
+      <ol>
+        <li>Near 0.6, because these tests use the same memory.</li>
+        <li>Near 0.4, halfway between the two.</li>
+        <li>Near 0.2, close to the reasoning tests.</li>
+      </ol>
+      <p class="why">Near 0.2: the gain on other working-memory tests is 0.24 standard deviations. Only the untrained n-back tasks stand out. All other kinds of test lie together.</p>
+    </div>
+    <div class="ask" id="a-small" data-right="2">
+      <p>A training has no effect at all. Trials with 15 people per group test it, and only results that pass the significance test in favour of the training are published. What is the average gain in the published trials?</p>
+      <ol>
+        <li>About 0.5 standard deviations.</li>
+        <li>About 0.9 standard deviations.</li>
+        <li>About 0.2 standard deviations.</li>
+      </ol>
+      <p class="why">About 0.9 standard deviations, computed on this page. With 15 people per group, a gain below 0.75 does not pass the test, so every published result is larger than that.</p>
+    </div>
+    <div class="ask" id="a-false" data-right="1">
+      <p>One of these statements is false. Which one?</p>
+      <ol>
+        <li>In the ACTIVE trial, each of the three trainings lowered the rate of dementia diagnoses significantly against the control group.</li>
+        <li>In the meta-analysis of 33 trials, dual n-back gave no larger gains than single n-back.</li>
+        <li>The WHO guideline of 2026 gives physical activity a strong recommendation and cognitive training a conditional one.</li>
+      </ol>
+      <p class="why">The statement about the ACTIVE trial is false. As randomised, none of the three trainings differed significantly from the control group. Only the subgroup with speed training and booster sessions did.</p>
+    </div>
+    <div class="debate">
+      <p>A position to argue against: <q>Dual n-back makes people smarter, and the trials that found nothing simply trained too little.</q></p>
+    </div>
+  </div>
+</section>
 
 </main>
 <!-- learn:footer -->

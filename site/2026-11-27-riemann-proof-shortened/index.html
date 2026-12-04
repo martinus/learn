@@ -8,7 +8,7 @@
  "title": {"en": "How a 17-million-line proof shrank to 113,000 lines"},
  "summary": {"en": "Five days after the machine-checked proof of the Riemann Hypothesis appeared, a team at Anthropic published the same five theorems in 1/154 of the text. What was cut, how it was cut, which checks each version has passed, what the long and the short version teach about proofs written by AI, and what the four days after it added."},
  "published": "2026-11-27",
- "updated": "2026-11-29",
+ "updated": "2026-12-04",
  "languages": ["en"],
  "tags": ["mathematics", "ai"],
  "model": "Claude Fable 5.2"
@@ -45,9 +45,6 @@
   <h1>How a 17-million-line proof shrank to 113,000 lines</h1>
   <!-- learn:byline -->
   <p class="lead">The <a class="term" href="#t-rh">Riemann Hypothesis</a> is a statement from 1859 about the zeros of one function. It fixes how evenly the prime numbers are spread. On 20 November 2026 Levent Alpöge published a proof that he found with the AI Claude: 17.4 million lines for the proof checker <a class="term" href="#t-lean">Lean</a>. Five days later a team at Anthropic published the same theorems in 112,827 lines. This page explains what was cut and how, which checks each version has passed, and what the two versions teach. The problem itself is the subject of <a href="../2026-11-21-riemann-hypothesis-claim/">an earlier page</a>.</p>
-  <div class="guess">
-    <p>Before you read on, write your guess. A proof of 17.4 million lines became one of 113,000 lines in five days. How was that possible? And what does the shorter proof change for the question whether the proof is right?</p>
-  </div>
   <div class="status">
     <b>Status: three versions that programs accept, none that a person has reviewed</b>
     <span>The last check of the original proof finished on 25 November 2026 at 21:49 UTC. The checks of the two short editions finished on 26 November. On 28 November the mathematician Michael Rubinstein published an outline of the short proof. It states the three central theorems and does not prove them. No mathematician has read one of the three versions to the end, and the Clay institute lists the problem as &ldquo;Active&rdquo;, not as solved (read on 29 November).</span>
@@ -55,7 +52,8 @@
   <details class="changes">
     <summary><span>What changed on this page</span></summary>
     <ol>
-      <li><time>29 Nov 2026</time><span>Four days after the short proof. Section 03 explains the idea of the argument after the outline of a mathematician, with a new chart. Section 04 has the new texts for people. Section 05 says what the community repository did after the switch. New parts for learning: a question for your guess, a question before two charts, and section 07 &ldquo;Test yourself&rdquo;.</span></li>
+      <li><time>4 Dec 2026 </time><span>The page no longer asks questions during the text. The box for a guess on the first screen is gone, and each chart shows at once. All questions are now in the last section, &ldquo;Test yourself&rdquo;, which is closed until you open it. No fact of the page changed.</span></li>
+      <li><time>29 Nov 2026</time><span>Four days after the short proof. Section 03 explains the idea of the argument after the outline of a mathematician, with a new chart. Section 04 has the new texts for people. Section 05 says what the community repository did after the switch. New parts for learning: a question for your guess, a question before two charts, and the section &ldquo;Test yourself&rdquo;.</span></li>
       <li><time>27 Nov 2026</time><span>After a comment of a reader: section 05 links the cleanup of the original and says how far it came, 21 % fewer lines in five days. Section 02 links the branch.</span></li>
       <li><time>27 Nov 2026</time><span>First version.</span></li>
     </ol>
@@ -89,15 +87,6 @@ theorem riemannHypothesis :
 
   <figure>
     <div class="fig-title">Three proofs of the same five theorems</div>
-    <div class="ask" id="a-export" data-right="3">
-      <p>Before you look at the chart: the compact edition has a quarter of the lines of the readable edition. The kernels do not check the source. They check an &ldquo;export&rdquo;, a file with the proof after Lean has expanded all automation. How large is the export of the compact edition?</p>
-      <ol>
-        <li>About a quarter of the readable export, like the source</li>
-        <li>About half of it, because both contain the same parts of Mathlib</li>
-        <li>Larger than the readable export</li>
-      </ol>
-      <p class="why">It is larger: 5.17 GB against 4.49 GB. Short source that leans on automation expands into larger proof terms. The view &ldquo;Export&rdquo; of the chart shows it.</p>
-    </div>
     <div class="ctl">
       <div class="seg" id="metric" role="group" aria-label="What the bars measure">
         <button type="button" aria-pressed="true">Lines</button>
@@ -206,15 +195,6 @@ theorem riemannHypothesis :
 
   <figure>
     <div class="fig-title">One whole number bounds the primes from above</div>
-    <div class="ask" id="a-cheb" data-right="2">
-      <p>Before you look at the chart: for <math><mi>n</mi><mo>=</mo><mn>1,000</mn></math> the right side of the formula is 1,386. How large is the left side, the sum of <math><mi>ln</mi><mo>&#8289;</mo><mi>p</mi></math> over the primes between 1,000 and 2,000?</p>
-      <ol>
-        <li>About 140, a tenth of the bound</li>
-        <li>About 980, seven tenths of the bound</li>
-        <li>About 1,380, almost the bound</li>
-      </ol>
-      <p class="why">It is about 980. About one number in <math><mi>ln</mi><mo>&#8289;</mo><mi>p</mi></math> is prime, and each prime adds <math><mi>ln</mi><mo>&#8289;</mo><mi>p</mi></math>. So the sum is close to the count of all numbers between 1,000 and 2,000, which is 1,000. The bound holds, and it is 41&nbsp;% too high.</p>
-    </div>
     <div class="ctl">
       <label for="nS"><span>Primes above <math><mi>n</mi></math> and up to <math><mn>2</mn><mi>n</mi></math></span> <output id="nOut"><math><mi>n</mi><mo>=</mo><mn>1,000</mn></math></output></label>
       <input type="range" id="nS" min="10" max="2000" step="10" value="1000">
@@ -346,41 +326,6 @@ theorem riemannHypothesis :
 
 <section>
   <span class="num">07</span>
-  <h2>Test yourself</h2>
-  <div class="study">
-    <details class="q" id="q-long">
-      <summary>Why was the first version so much longer than needed? Give two reasons.</summary>
-      <p>The AI went for the goal and built no library, so the proof repeats work. It also carried dead code: a structure for a large theorem that about 6,000 files import and nothing needs. And it had many small files, 99 lines on average as computed on this page.</p>
-    </details>
-    <details class="q" id="q-switch">
-      <summary>Why could the community replace its main branch by 477,000 lines of other authors in less than two hours, without reading them?</summary>
-      <p>The same 16 lines of statements and the same Comparator run decide what counts as a proof. A program checks both completely. This page infers that no review of the new text was needed for this decision.</p>
-    </details>
-    <details class="q" id="q-cheb">
-      <summary>How can one whole number give an upper bound for a sum over primes? And what does the short proof use in place of the binomial coefficient, according to Rubinstein&rsquo;s outline?</summary>
-      <p>Many primes divide the number, and the number is not too large. So the logarithms of these primes add up to at most the logarithm of the number. The outline says that the proof uses a determinant built from derivatives of theta functions. This page has not checked that.</p>
-    </details>
-    <details class="q" id="q-source">
-      <summary>Check one number at its source: open <a href="https://math.mit.edu/~drew/shortgrh/">Sutherland&rsquo;s page about the shorter proof</a> and find the sizes of the two exports in the table &ldquo;What was verified&rdquo;.</summary>
-      <p>4,485,867,644 bytes for the readable edition and 5,172,274,528 bytes for the compact edition. The edition with less source has the larger export.</p>
-    </details>
-    <div class="ask" id="a-false" data-right="2">
-      <p>One of these statements is false. Which one?</p>
-      <ol>
-        <li>The compact edition has fewer lines than the readable edition and a larger export.</li>
-        <li>With Rubinstein&rsquo;s outline, a mathematician has read and confirmed the whole short proof.</li>
-        <li>After the switch the community repository merged more than 3,000 pull requests, and its number of lines hardly changed.</li>
-      </ol>
-      <p class="why">The second statement is false. The outline states the three central theorems and does not prove them, and its author wrote that he is still trying to understand one construction. No mathematician has read one of the versions to the end.</p>
-    </div>
-    <div class="debate">
-      <p>A position to argue against: <q>The proof has passed every machine check in three versions, so the reading by mathematicians is only a formality.</q></p>
-    </div>
-  </div>
-</section>
-
-<section>
-  <span class="num">08</span>
   <h2>Terms</h2>
   <dl class="gloss">
     <div id="t-rh"><dt>Riemann Hypothesis</dt><dd>The conjecture of Bernhard Riemann from 1859: every zero of the zeta function, apart from the known ones at &minus;2, &minus;4, &hellip;, has the real part 1/2. It is equivalent to a sharp bound on how far the count of primes can differ from its prediction. <a href="../2026-11-21-riemann-hypothesis-claim/">The earlier page explains it</a></dd></div>
@@ -405,7 +350,7 @@ theorem riemannHypothesis :
 </section>
 
 <section>
-  <span class="num">09</span>
+  <span class="num">08</span>
   <h2>How sure is this?</h2>
   <ul class="checks">
     <li><span class="pill done">Sourced</span>
@@ -418,7 +363,7 @@ theorem riemannHypothesis :
 </section>
 
 <section>
-  <span class="num">10</span>
+  <span class="num">09</span>
   <h2>Sources</h2>
   <ul class="sources">
     <li><a href="https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207">Luke Sernau and colleagues at Anthropic, with Claude: lsernau/grh-lean, commit 72fead1</a> &middot; source code with README, guide and list of references, 25 November 2026</li>
@@ -448,6 +393,59 @@ theorem riemannHypothesis :
 </section>
 
 <p class="page-note">The charts take their numbers from the sources named in the captions. Section 03 simplifies advanced mathematics. It follows the comments in the source code, which an AI wrote, and an outline that AI models wrote for a mathematician. Times of checks come from different machines and versions of Lean. Status of the facts: 29 November 2026. The counts of the short editions and of the cleanup are from 27 November.</p>
+
+<section>
+  <span class="num">10</span>
+  <h2>Test yourself</h2>
+  <div class="study">
+    <details class="q" id="q-long">
+      <summary>Why was the first version so much longer than needed? Give two reasons.</summary>
+      <p>The AI went for the goal and built no library, so the proof repeats work. It also carried dead code: a structure for a large theorem that about 6,000 files import and nothing needs. And it had many small files, 99 lines on average as computed on this page.</p>
+    </details>
+    <details class="q" id="q-switch">
+      <summary>Why could the community replace its main branch by 477,000 lines of other authors in less than two hours, without reading them?</summary>
+      <p>The same 16 lines of statements and the same Comparator run decide what counts as a proof. A program checks both completely. This page infers that no review of the new text was needed for this decision.</p>
+    </details>
+    <details class="q" id="q-cheb">
+      <summary>How can one whole number give an upper bound for a sum over primes? And what does the short proof use in place of the binomial coefficient, according to Rubinstein&rsquo;s outline?</summary>
+      <p>Many primes divide the number, and the number is not too large. So the logarithms of these primes add up to at most the logarithm of the number. The outline says that the proof uses a determinant built from derivatives of theta functions. This page has not checked that.</p>
+    </details>
+    <details class="q" id="q-source">
+      <summary>Check one number at its source: open <a href="https://math.mit.edu/~drew/shortgrh/">Sutherland&rsquo;s page about the shorter proof</a> and find the sizes of the two exports in the table &ldquo;What was verified&rdquo;.</summary>
+      <p>4,485,867,644 bytes for the readable edition and 5,172,274,528 bytes for the compact edition. The edition with less source has the larger export.</p>
+    </details>
+    <div class="ask" id="a-export" data-right="3">
+      <p>The compact edition has a quarter of the lines of the readable edition. The kernels do not check the source. They check an &ldquo;export&rdquo;, a file with the proof after Lean has expanded all automation. How large is the export of the compact edition?</p>
+      <ol>
+        <li>About a quarter of the readable export, like the source</li>
+        <li>About half of it, because both contain the same parts of Mathlib</li>
+        <li>Larger than the readable export</li>
+      </ol>
+      <p class="why">It is larger: 5.17 GB against 4.49 GB. Short source that leans on automation expands into larger proof terms. The view &ldquo;Export&rdquo; of the chart in section 01 shows it.</p>
+    </div>
+    <div class="ask" id="a-cheb" data-right="2">
+      <p>The argument of Chebyshev in section 03 gives a bound: the sum of <math><mi>ln</mi><mo>&#8289;</mo><mi>p</mi></math> over the primes above <math><mi>n</mi></math> and up to <math><mn>2</mn><mi>n</mi></math> is at most <span class="nw"><math><mi>n</mi><mspace width="0.2em"></mspace><mi>ln</mi><mo>&#8289;</mo><mn>4</mn></math>.</span> For <math><mi>n</mi><mo>=</mo><mn>1,000</mn></math> the bound is 1,386. How large is the sum itself, over the primes between 1,000 and 2,000?</p>
+      <ol>
+        <li>About 140, a tenth of the bound</li>
+        <li>About 980, seven tenths of the bound</li>
+        <li>About 1,380, almost the bound</li>
+      </ol>
+      <p class="why">It is about 980. About one number in <math><mi>ln</mi><mo>&#8289;</mo><mi>p</mi></math> is prime, and each prime adds <math><mi>ln</mi><mo>&#8289;</mo><mi>p</mi></math>. So the sum is close to the count of all numbers between 1,000 and 2,000, which is 1,000. The bound holds, and it is 41&nbsp;% too high.</p>
+    </div>
+    <div class="ask" id="a-false" data-right="2">
+      <p>One of these statements is false. Which one?</p>
+      <ol>
+        <li>The compact edition has fewer lines than the readable edition and a larger export.</li>
+        <li>With Rubinstein&rsquo;s outline, a mathematician has read and confirmed the whole short proof.</li>
+        <li>After the switch the community repository merged more than 3,000 pull requests, and its number of lines hardly changed.</li>
+      </ol>
+      <p class="why">The second statement is false. The outline states the three central theorems and does not prove them, and its author wrote that he is still trying to understand one construction. No mathematician has read one of the versions to the end.</p>
+    </div>
+    <div class="debate">
+      <p>A position to argue against: <q>The proof has passed every machine check in three versions, so the reading by mathematicians is only a formality.</q></p>
+    </div>
+  </div>
+</section>
 
 </main>
 <!-- learn:footer -->

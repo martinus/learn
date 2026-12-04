@@ -11,7 +11,7 @@ An explainer is one self-contained page that answers one question: `site/YYYY-MM
 - **Reader:** one person. A software engineer, 45, long C++ experience, lives in Austria. Skip what this reader knows and explain the mechanism. Profile: `references/writing.md`.
 - **Language:** English only. German only on explicit request ("Add German").
 - **Evidence:** current sources, searched in this session. The reader can tell for every statement whether it is sourced, inferred or uncertain.
-- **Learning:** the page makes the reader produce answers: a guess before the text, a prediction before a figure, and questions at the end that come back after some days.
+- **Learning:** the page asks nothing while the reader reads. Its last section, "Test yourself", holds questions that come back after some days, and it is closed until the reader opens it.
 
 ## Constraints
 
@@ -75,7 +75,7 @@ Decide before you write HTML:
 - A rough number of words for each section, as a plan and not as a limit. The length in `references/writing.md` is a guide, and `texts` also counts captions, tables, number boxes and timelines.
 - Where a formula or code explains faster than prose: a formula for a mathematical relation, code for an algorithm, a data layout or an interface.
 - Where the page simplifies, and what is uncertain.
-- The learning parts (`writing.md`, "Questions for learning"): the question for the guess, the figure that gets a prediction, the questions of "Test yourself" and the position to argue against. Plan them with the sections, because a prediction needs text above its figure that lets the reader reason and does not give the answer.
+- The questions of "Test yourself" and the position to argue against (`writing.md`, "Questions for learning").
 - The terms that get a tip, and the pages that the text links to (`writing.md`, "Terms and comparisons" and "Links").
 
 ### 4. Scaffold
@@ -88,7 +88,7 @@ Decide before you write HTML:
 - No `data-i18n` attributes. They belong to pages with German text, and `check` rejects them on an English page.
 - Mark every inference and every uncertain statement in its own sentence.
 - Mark each term from outside software as a term tip, with its entry in the "Terms" section. Link the first mention of a project, organisation, paper or tool to its own page.
-- The last four sections are "Test yourself", "Terms", "How sure is this?" and "Sources" (`<ul class="sources">`), followed by `<p class="page-note">`. Markup of the learning parts: "Learning parts" in `components.md`.
+- The page ends with the sections "Terms", "How sure is this?" and "Sources" (`<ul class="sources">`), then `<p class="page-note">`, then the section "Test yourself". Its markup: "Learning parts" in `components.md`.
 
 ### 6. Graphics
 
@@ -154,7 +154,7 @@ Only on request. The tool supports `en` and `de`. Any other language first needs
 - **Small correction:** fix the text and set `updated` to today.
 - **New state of a story:** research first (step 2). Then revise every place that repeats the state: status box, summary cards, lists, body text, `summary` in the metadata, "How sure is this?" and the page note. They must agree, so re-read the whole page instead of appending a paragraph. Keep the news apart from the explanation: the first sections hold the state of each claim with its kind of evidence and one timeline, and the later sections explain. Put new facts into these two parts and add no section for a round of news, because a page that grew this way through two updates had 13 sections and the user asked for a new structure. Update every "status of ..." date, add an entry at the top of the change list (`details.changes`; add the list if the page has none), and set `updated` to today.
 - **A page that has German text keeps it.** Change the German value of a key in the same commit as the English text. `check` finds a missing key but not a stale translation. Remove German only on request.
-- **A page from before 29 November 2026 has no learning parts.** Add them with an update that brings a new state of a story, or on request. A small correction leaves them out. Once a page has them, an update keeps the id of each question and corrects each answer that the new state changes.
+- **A page from before 29 November 2026 has no section "Test yourself".** Add it with an update that brings a new state of a story, or on request. A small correction leaves it out. Once a page has it, an update keeps the id of each question and corrects each answer that the new state changes.
 - **A new section in the middle** shifts the numbers of all later sections. Search the page for `section 0`, and with German text for `Abschnitt 0`, and correct every reference, also in the old entries of the change list. `check` cannot see a reference to the wrong section.
 - **Keep the reader of the page.** The two older pages address a lay reader. New text on them keeps that level and uses their pictures and terms, because two levels on one page serve neither reader.
 - The folder name never changes, because it is the URL.
@@ -175,7 +175,7 @@ The reader writes comments on a live page (footer button "Comment on this page")
 
 ## Change the theme or the tool
 
-- `site/assets/theme.css`, `theme.js` and `study.js` (the learning parts) affect every page. Run `python3 tools/learn.py shots` (no slug) on `main` first and then with your change. The second run lists the pictures that have another size, where a part moved, and those that have other content. Look at each picture in the list, or at a sample of each kind if the list is the same for all pages. A list that is longer than your change explains is a fault. Each run takes a few minutes, so start it in the background. Also run `try` for one page: a script error in `theme.js` stops every page, and only the browser console shows it. `shots` and `try` never show a figure that waits for an answer, the guess form in use, a stored answer or the review page. After a change of `study.js`, use them in a browser on `serve`, or with a short script for the installed Chromium.
+- `site/assets/theme.css`, `theme.js` and `study.js` (the learning parts) affect every page. Run `python3 tools/learn.py shots` (no slug) on `main` first and then with your change. The second run lists the pictures that have another size, where a part moved, and those that have other content. Look at each picture in the list, or at a sample of each kind if the list is the same for all pages. A list that is longer than your change explains is a fault. The exception is one picture of a page that your change cannot reach: two runs of the same state can differ in one picture. To be sure, run `shots <slug>` in a second worktree of `main` and compare the two files. Each run takes a few minutes, so start it in the background. After its line "Built ...", a run reads only `_site/`. So edit `site/` and the tool while the first run takes its pictures, and start no other build (`shots`, `try`, `serve`) before it ends. Also run `try` for one page: a script error in `theme.js` stops every page, and only the browser console shows it. `shots` and `try` never show the closed section "Test yourself", a stored answer or the review page. After a change of `study.js`, use them in a browser on `serve`, or with a short script for the installed Chromium.
 - A new part goes into the theme only when a second page needs it. Until then it lives in the `<style>` of its page.
 - Document every shared part in `references/components.md`.
 - Keep the names of the colour variables, because pages use them.
@@ -215,7 +215,7 @@ Keep no list of lessons and no log of sessions: a lesson that is not a rule or a
 - [ ] Every code example is correct, and was compiled or is reported as not compiled.
 - [ ] Every term, abbreviation and symbol from outside software is explained where the reader first meets it, and has a term tip (`terms`).
 - [ ] Every link in the text and in the glossary opens the exact page it names.
-- [ ] The guess, each prediction and each question of "Test yourself" can be answered from the page, and each answer says what the page says.
+- [ ] Nothing before the page note asks the reader a question. Each question of "Test yourself" can be answered from the page, and each answer says what the page says.
 - [ ] Section headings are short enough for the navigation.
 - [ ] The page note says where the page simplifies and gives the date of the facts.
 - [ ] `updated` is today.

@@ -36,9 +36,6 @@
   <h1>Did AI break encryption? The rumour and the facts</h1>
   <!-- learn:byline -->
   <p class="lead">RSA keys are safe while nobody can factor a large number. Most other keys of the internet, and those of Bitcoin, rest on <a class="term" href="#t-ecc">elliptic curves</a>. Since November 2026, rumours say that AI models of OpenAI or Anthropic broke one of these systems. On 2 December, the US government confirmed that AI companies have disclosed discoveries that affect cryptography in use. It did not say which cryptography. On 3 December, the cryptographer Bruce Schneier wrote that a source told him that the curve <a class="term" href="#t-curves">P-256</a> &ldquo;was broken&rdquo;, and browser makers began to move away from this curve. No attack is public. This page separates what is published, what officials say, what unnamed sources say and what people infer.</p>
-  <div class="guess">
-    <p>Before you read on, write your guess. A cryptographer calls a curve &ldquo;broken&rdquo;, and nobody can read your traffic. How can both be true? And what could an attacker do to Bitcoin with a broken curve: read something, or forge something?</p>
-  </div>
   <div class="status">
     <b>Status: a discovery is confirmed, and its content is not public</b>
     <span>On 4 December 2026 at 15:30 UTC, nobody has published an attack on a key that is in use. The US government confirms that AI companies disclosed discoveries, and it sees no immediate and widespread threat. One unnamed source says that the discovery concerns the curve P-256. Chrome will stop trusting certificate authorities with P-256 keys on 15 March 2027. Nine Bitcoin developers made new signatures their top priority, and they write that they know of no concrete attack.</span>
@@ -46,6 +43,7 @@
   <details class="changes">
     <summary><span>What changed on this page</span></summary>
     <ol>
+      <li><time>4 Dec 2026, later</time><span>The page no longer asks questions during the text. The box for a guess on the first screen is gone, and each chart shows at once. All questions are now in the last section, &ldquo;Test yourself&rdquo;, which is closed until you open it. No fact of the page changed.</span></li>
       <li><time>4 Dec 2026</time><span>The page has a new structure and is shorter. Section 01 gives the state of each claim, and section 02 is one timeline. New: the report that the curve P-256 is affected, the reactions of Chrome, Mozilla and Let&rsquo;s Encrypt, a public paper on elliptic curves, and section 05 on Bitcoin. The first figure now compares curve sizes. Removed: the parts on other papers of the autumn, on the schedule for the quantum threat and on P&nbsp;&ne;&nbsp;NP, the figure on the cost of factoring, and three questions.</span></li>
       <li><time>3 Dec 2026</time><span>Anthropic published its result: a quantum algorithm for lattice problems that is too slow for every real key. The page got parts on this result and on the warning of the US government of 2 December, with two readings of the warning.</span></li>
       <li><time>30 Nov 2026</time><span>The trail led to lattice problems: a workshop at MIT, a review group of 21 cryptographers and a comment of Scott Aaronson of 29 November. The page got questions for learning.</span></li>
@@ -120,15 +118,6 @@
 
   <figure>
     <div class="fig-title">Steps of an assumed attack, by curve size</div>
-    <div class="ask" id="a-margin" data-right="2">
-      <p>Before you look at the chart: an attack with <math><mi>d</mi><mo>=</mo><mn>3</mn></math> takes P-256 from <math><msup><mn>2</mn><mn>128</mn></msup></math> steps down to <span class="nw"><math><msup><mn>2</mn><mn>85</mn></msup></math>.</span> How many steps does the same attack need for P-384?</p>
-      <ol>
-        <li><math><msup><mn>2</mn><mn>96</mn></msup></math></li>
-        <li><math><msup><mn>2</mn><mn>128</mn></msup></math></li>
-        <li><math><msup><mn>2</mn><mn>192</mn></msup></math></li>
-      </ol>
-      <p class="why">It needs <math><msup><mn>2</mn><mn>128</mn></msup></math> steps, because 384 / 3 = 128. Under this attack, P-384 has the level that P-256 promised before. Computed on this page.</p>
-    </div>
     <div class="ctl">
       <label for="dS"><span>Steps of the assumed attack</span> <output id="dOut"><math><msup><mn>2</mn><mrow><mi>b</mi><mo>/</mo><mn>3.0</mn></mrow></msup></math></output></label>
       <input type="range" id="dS" min="2" max="4" step="0.1" value="3">
@@ -164,15 +153,6 @@
 
   <figure>
     <div class="fig-title">Which parts hold when a problem becomes easy</div>
-    <div class="ask" id="a-curves" data-right="3">
-      <p>Before you look at the list: assume a practical attack on elliptic curves, and on nothing else. What happens to a recorded session that used the hybrid key exchange?</p>
-      <ol>
-        <li>It can be read, because X25519 is the half that protects the key.</li>
-        <li>It stays secret only if it is older than the attack.</li>
-        <li>It stays secret, because the attacker still needs the ML-KEM half.</li>
-      </ol>
-      <p class="why">It stays secret. The session key is derived from both results, so the attacker must also break ML-KEM, which rests on lattice problems.</p>
-    </div>
     <div class="ctl">
       <span>Assume a practical attack on one or more of</span>
       <div class="seg fig-seg" role="group" aria-label="Choose the problems that become easy" id="brk">
@@ -233,49 +213,6 @@
 
 <section>
   <span class="num">07</span>
-  <h2>Test yourself</h2>
-  <div class="study">
-    <details class="q" id="q-class">
-      <summary>Why can an algorithm of a faster class be useless against a real key?</summary>
-      <p>The class describes the growth for large inputs and says nothing about one fixed size. At a fixed size, the constants decide. The algorithm from Bochum for elliptic curves is subexponential, so in the limit it beats Pollard&rsquo;s rho. Its authors estimate that it becomes the faster method only at a curve size of about <math><msup><mn>2</mn><msup><mn>10</mn><mn>15</mn></msup></msup></math> bits, and they see no improvement at 256 bits.</p>
-    </details>
-    <details class="q" id="q-galactic">
-      <summary>Anthropic&rsquo;s algorithm is quasi-polynomial. Why does it not endanger ML-KEM?</summary>
-      <p>It needs a quantum computer with billions of logical qubits, as Cloudflare estimates. The review group puts its cost for the smallest parameter sets far above <math><msup><mn>2</mn><mn>1000</mn></msup></math> quantum operations. And its bound is quasi-polynomial only in the degree <span class="nw"><math><mi>n</mi></math>,</span> which the standards keep at 256. In the number of polynomials <span class="nw"><math><mi>k</mi></math>,</span> through which the standards raise their security, the bound is exponential.</p>
-    </details>
-    <details class="q" id="q-readings">
-      <summary>How does Valsorda get from the advisory of the NSA to a warning about 256-bit curves, and what speaks against his reading?</summary>
-      <p>The advisory lists the algorithms to look for. Among the elliptic curves, the list spares only P-384 and P-521, so it covers P-256. From this he infers that the 256-bit curves are weaker than thought. Against it: the rules of the NSA have left out the 256-bit curve since 2015, as Adam Back notes, so the same list could appear without a new attack. The NSA has confirmed neither reading. Since 3 December, one unnamed source of Schneier supports Valsorda, and Chrome, Mozilla and Let&rsquo;s Encrypt act as if he were right.</p>
-    </details>
-    <details class="q" id="q-hybrid">
-      <summary>Assume a practical attack on lattice problems, and on nothing else. Which parts of an encrypted connection fall, and which hold?</summary>
-      <p>ML-KEM and ML-DSA fall where they work alone. The hybrid key exchange holds, because its session key also depends on X25519. Certificates with RSA or ECDSA hold, because they rest on factoring and on elliptic curves. This is a result of the figure in section 04. No source reports such an attack.</p>
-    </details>
-    <details class="q" id="q-bitcoin">
-      <summary>What could an attacker do to Bitcoin with a practical attack on its curve, and why is the fix slower than on the web?</summary>
-      <p>The attacker could compute the private key from a visible public key and spend its coins. Nothing can be decrypted later, because Bitcoin encrypts nothing. The fix is slower for three reasons: Bitcoin has no second signature scheme in place, many public keys are already visible on the chain, and every holder must move the coins to a new output type after the network has agreed on one.</p>
-    </details>
-    <details class="q" id="q-source2">
-      <summary>Open the <a href="https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166">joint statement of the Bitcoin developers</a>. How many people signed it, and what do they say about their own knowledge of an attack?</summary>
-      <p>Nine people signed it. They write that they are not aware of any concrete attack and that they have no non-public information.</p>
-    </details>
-    <div class="ask" id="a-false2" data-right="1">
-      <p>One of these statements is false. Which one?</p>
-      <ol>
-        <li>The NSA wrote that elliptic curves of 256 bits are broken.</li>
-        <li>Anthropic&rsquo;s algorithm for lattice problems needs a quantum computer.</li>
-        <li>A hybrid key exchange holds while one of its two problems stays hard.</li>
-      </ol>
-      <p class="why">The first statement is false. The US government wrote that AI companies disclosed discoveries that affect some cryptography in use, and it named no algorithm. That P-256 is affected is the inference of one engineer and the word of one unnamed source (section 01).</p>
-    </div>
-    <div class="debate">
-      <p>A position to argue against: <q>The AI labs have broken the encryption of the internet and keep it secret.</q></p>
-    </div>
-  </div>
-</section>
-
-<section>
-  <span class="num">08</span>
   <h2>Terms</h2>
   <dl class="gloss">
     <div id="t-bip"><dt>BIP (Bitcoin Improvement Proposal)</dt><dd>A numbered design document that proposes a change to Bitcoin. A draft is a proposal for discussion. It changes the network only after the users and miners adopt software that implements it. <a href="https://github.com/bitcoin/bips">github.com/bitcoin/bips</a></dd></div>
@@ -301,7 +238,7 @@
 </section>
 
 <section>
-  <span class="num">09</span>
+  <span class="num">08</span>
   <h2>How sure is this?</h2>
   <ul class="checks">
     <li><span class="pill done">Sourced</span>
@@ -314,7 +251,7 @@
 </section>
 
 <section>
-  <span class="num">10</span>
+  <span class="num">09</span>
   <h2>Sources</h2>
   <ul class="sources">
     <li><a href="https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf">ONCD, NSA, CISA: Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities</a> &middot; official statement, 2 December 2026</li>
@@ -359,6 +296,67 @@
 </section>
 
 <p class="page-note">This page simplifies in four places. The chart of section 03 assumes one form of attack, counts abstract steps and puts Curve25519, which has 255 bits, with the curves of 256 bits. Section 03 gives one bound of one of the four papers of Anthropic. The figure in section 04 treats the problems as independent and each break as total. Real attacks are often partial and specific to one curve or one parameter set. Section 05 leaves out the details of Bitcoin&rsquo;s address types. Status of the facts: 4 December 2026, 15:30 UTC.</p>
+
+<section>
+  <span class="num">10</span>
+  <h2>Test yourself</h2>
+  <div class="study">
+    <details class="q" id="q-class">
+      <summary>Why can an algorithm of a faster class be useless against a real key?</summary>
+      <p>The class describes the growth for large inputs and says nothing about one fixed size. At a fixed size, the constants decide. The algorithm from Bochum for elliptic curves is subexponential, so in the limit it beats Pollard&rsquo;s rho. Its authors estimate that it becomes the faster method only at a curve size of about <math><msup><mn>2</mn><msup><mn>10</mn><mn>15</mn></msup></msup></math> bits, and they see no improvement at 256 bits.</p>
+    </details>
+    <details class="q" id="q-galactic">
+      <summary>Anthropic&rsquo;s algorithm is quasi-polynomial. Why does it not endanger ML-KEM?</summary>
+      <p>It needs a quantum computer with billions of logical qubits, as Cloudflare estimates. The review group puts its cost for the smallest parameter sets far above <math><msup><mn>2</mn><mn>1000</mn></msup></math> quantum operations. And its bound is quasi-polynomial only in the degree <span class="nw"><math><mi>n</mi></math>,</span> which the standards keep at 256. In the number of polynomials <span class="nw"><math><mi>k</mi></math>,</span> through which the standards raise their security, the bound is exponential.</p>
+    </details>
+    <details class="q" id="q-readings">
+      <summary>How does Valsorda get from the advisory of the NSA to a warning about 256-bit curves, and what speaks against his reading?</summary>
+      <p>The advisory lists the algorithms to look for. Among the elliptic curves, the list spares only P-384 and P-521, so it covers P-256. From this he infers that the 256-bit curves are weaker than thought. Against it: the rules of the NSA have left out the 256-bit curve since 2015, as Adam Back notes, so the same list could appear without a new attack. The NSA has confirmed neither reading. Since 3 December, one unnamed source of Schneier supports Valsorda, and Chrome, Mozilla and Let&rsquo;s Encrypt act as if he were right.</p>
+    </details>
+    <details class="q" id="q-hybrid">
+      <summary>Assume a practical attack on lattice problems, and on nothing else. Which parts of an encrypted connection fall, and which hold?</summary>
+      <p>ML-KEM and ML-DSA fall where they work alone. The hybrid key exchange holds, because its session key also depends on X25519. Certificates with RSA or ECDSA hold, because they rest on factoring and on elliptic curves. This is a result of the figure in section 04. No source reports such an attack.</p>
+    </details>
+    <details class="q" id="q-bitcoin">
+      <summary>What could an attacker do to Bitcoin with a practical attack on its curve, and why is the fix slower than on the web?</summary>
+      <p>The attacker could compute the private key from a visible public key and spend its coins. Nothing can be decrypted later, because Bitcoin encrypts nothing. The fix is slower for three reasons: Bitcoin has no second signature scheme in place, many public keys are already visible on the chain, and every holder must move the coins to a new output type after the network has agreed on one.</p>
+    </details>
+    <details class="q" id="q-source2">
+      <summary>Open the <a href="https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166">joint statement of the Bitcoin developers</a>. How many people signed it, and what do they say about their own knowledge of an attack?</summary>
+      <p>Nine people signed it. They write that they are not aware of any concrete attack and that they have no non-public information.</p>
+    </details>
+    <div class="ask" id="a-margin" data-right="2">
+      <p>The chart of section 03 assumes an attack on a curve of <math><mi>b</mi></math> bits that needs <math><msup><mn>2</mn><mrow><mi>b</mi><mo>/</mo><mi>d</mi></mrow></msup></math> steps. An attack with <math><mi>d</mi><mo>=</mo><mn>3</mn></math> takes P-256 from <math><msup><mn>2</mn><mn>128</mn></msup></math> steps down to <span class="nw"><math><msup><mn>2</mn><mn>85</mn></msup></math>.</span> How many steps does the same attack need for P-384?</p>
+      <ol>
+        <li><math><msup><mn>2</mn><mn>96</mn></msup></math></li>
+        <li><math><msup><mn>2</mn><mn>128</mn></msup></math></li>
+        <li><math><msup><mn>2</mn><mn>192</mn></msup></math></li>
+      </ol>
+      <p class="why">It needs <math><msup><mn>2</mn><mn>128</mn></msup></math> steps, because 384 / 3 = 128. Under this attack, P-384 has the level that P-256 promised before. Computed on this page.</p>
+    </div>
+    <div class="ask" id="a-curves" data-right="3">
+      <p>Assume a practical attack on elliptic curves, and on nothing else. What happens to a recorded session that used the hybrid key exchange?</p>
+      <ol>
+        <li>It can be read, because X25519 is the half that protects the key.</li>
+        <li>It stays secret only if it is older than the attack.</li>
+        <li>It stays secret, because the attacker still needs the ML-KEM half.</li>
+      </ol>
+      <p class="why">It stays secret. The session key is derived from both results, so the attacker must also break ML-KEM, which rests on lattice problems.</p>
+    </div>
+    <div class="ask" id="a-false2" data-right="1">
+      <p>One of these statements is false. Which one?</p>
+      <ol>
+        <li>The NSA wrote that elliptic curves of 256 bits are broken.</li>
+        <li>Anthropic&rsquo;s algorithm for lattice problems needs a quantum computer.</li>
+        <li>A hybrid key exchange holds while one of its two problems stays hard.</li>
+      </ol>
+      <p class="why">The first statement is false. The US government wrote that AI companies disclosed discoveries that affect some cryptography in use, and it named no algorithm. That P-256 is affected is the inference of one engineer and the word of one unnamed source (section 01).</p>
+    </div>
+    <div class="debate">
+      <p>A position to argue against: <q>The AI labs have broken the encryption of the internet and keep it secret.</q></p>
+    </div>
+  </div>
+</section>
 
 </main>
 <!-- learn:footer -->
