@@ -8,7 +8,7 @@ argument-hint: "<question to explain> | update <page>: <what changed>"
 
 An explainer is one self-contained page that answers one question: `site/YYYY-MM-DD-slug/index.html` plus `cover.svg`. Defaults, unless the user says otherwise in this task:
 
-- **Reader:** one person. A software engineer, 45, long C++ experience, lives in Austria. Skip what this reader knows and explain the mechanism. Profile: `references/writing.md`.
+- **Reader:** one person. A software engineer, 45, long C++ experience, lives in Austria. Outside software this reader is a novice. Skip what a software engineer knows. Build every other idea from the ground, with few numbers and formulas. Profile and rules: `references/writing.md`.
 - **Language:** English only. German only on explicit request ("Add German").
 - **Evidence:** current sources, searched in this session. The reader can tell for every statement whether it is sourced, inferred or uncertain.
 - **Learning:** the page asks nothing while the reader reads. Its last section, "Test yourself", holds questions that come back after some days, and it is closed until the reader opens it.
@@ -37,7 +37,7 @@ Read each file when you reach the work it covers. A new page needs the first thr
 | `references/components.md` | writing HTML, charts or the cover; changing the theme |
 | `docs/decisions.md` | changing the theme, the tool, a template or a site-wide rule |
 
-`site/2026-11-24-dark-energy-survey-final/` is the model for a new page: English only and written for this reader. The two older pages target a lay reader and carry German `data-i18n` keys, so copy neither their depth nor their keys.
+`site/2026-11-24-dark-energy-survey-final/` is the model for the structure and the parts of a new page: English only and written for this reader. It has more numbers and formulas than `references/writing.md` allows now ("Understanding first"), so do not copy its density. The two older pages target a lay reader and carry German `data-i18n` keys, so copy neither their depth nor their keys.
 
 ## Commands
 
@@ -47,7 +47,7 @@ python3 tools/learn.py check                 # validate all pages, change nothin
 python3 tools/learn.py shots [slug]          # build, then screenshots into _shots/ (needs Chrome)
 python3 tools/learn.py shots slug "id:value" "id:value"  # more screenshots, one set for each position of a slider or button number
 python3 tools/learn.py try slug              # use every slider and button once, report script errors (needs Chrome)
-python3 tools/learn.py texts slug            # page text as plain lines and its word count, for the final read
+python3 tools/learn.py texts slug            # page text as plain lines, its word count and the paragraphs with many numbers or formulas, for the final read
 python3 tools/learn.py terms slug            # each abbreviation and symbol with the sentence of its first use
 python3 tools/learn.py serve                 # build, then http://localhost:8000
 ```
@@ -70,10 +70,11 @@ Decide before you write HTML:
 
 - The one sentence the reader should remember.
 - What this reader already knows. The page skips it.
+- The chain of ideas: the three to five ideas that the answer rests on, in the order in which the reader needs them, and for each one what the reader must know before it. An idea without its base gets the base first or leaves the plan (`writing.md`, "Understanding first").
 - 4 to 8 sections, each answering one sub-question. One explains how the thing works at the level of the mechanism.
 - One graphic per main section: what it shows at rest, and the one thing the reader can change.
 - A rough number of words for each section, as a plan and not as a limit. The length in `references/writing.md` is a guide, and `texts` also counts captions, tables, number boxes and timelines.
-- Where a formula or code explains faster than prose: a formula for a mathematical relation, code for an algorithm, a data layout or an interface.
+- The formulas that the page works with, three at most as a rule, and where code explains an algorithm, a data layout or an interface faster than prose.
 - Where the page simplifies, and what is uncertain.
 - The questions of "Test yourself" and the position to argue against (`writing.md`, "Questions for learning").
 - The terms that get a tip, and the pages that the text links to (`writing.md`, "Terms and comparisons" and "Links").
@@ -117,7 +118,7 @@ Repeat until a full pass finds nothing: run, look, fix.
 4. The pictures show the page at rest. For each control, also take pictures of its end positions, both in one call: `python3 tools/learn.py shots <slug> "id:min,id:min" "id:max,id:max"`, with the id of a slider and a value, or the id of a button group and the number of the button, counted from 0. The files end with `-set1` and `-set2`. Such a call writes only these files, and a later call without positions deletes them. So after a change, run the call without positions first, and look at the size of a picture before you trust it: a section that grew has a taller picture. A moving line that crosses a label, and a drawing that leaves its frame, show only there. `python3 tools/learn.py try <slug>` uses every slider and button once at 390 px. It reports script errors, a result that is not a number, a term tip that does not open, a formula, a code block or a table that is wider than its block, a line that breaks next to a formula, a number in the page source that differs from what the script writes at the start, a chart label that lies under a line or under another label, touches another label or crosses the edge of its figure, in any position it sets, and a page that is wider than the window. Run it before the first `shots`, because it is faster and each fault it names saves one round of pictures. Read its lines: each control must change what its figure shows, and each question must mark the answer that you mean as right. With a browser tool, also run `serve`, scroll at 390 px and open the section list under the site bar. Without one, say in the pull request that nobody scrolled the page by hand.
 5. Second fact check. Re-open every source and compare every fact, number, name and date on the page with it. Include summary cards, captions, glossary entries, `aria-label` texts and every question with its answers, and compare what a caption says about a chart with the data in the page script. Remove what you cannot confirm. Search once more for news that is newer than your sources.
 6. Find every statement without a source. It is marked as an inference, or it is stable textbook knowledge. Otherwise find a source or delete it.
-7. `python3 tools/learn.py texts <slug>` and read the whole text as the reader. Each sentence is clear without the sentences after it. Each section tells this reader something new. The last line gives the number of words. Give it in the pull request. Do not cut a fact to reach a number: the length in `references/writing.md` is a guide. Then `python3 tools/learn.py terms <slug>`: for each abbreviation and symbol in its list, the sentence shown or the one before it says what the term means, and the term has `tip`. Then look for terms that the list cannot find, such as "optical depth", and give them a tip too. Read the opening and the cards once more alone: they need no knowledge from a section.
+7. `python3 tools/learn.py texts <slug>` and read the whole text as the reader. Each sentence is clear without the sentences after it. Each section tells this reader something new. The last lines give the number of words, the numbers and formulas in the paragraphs, and each paragraph with many of them. Change each listed paragraph, or give its reason in the pull request. Give it in the pull request. Do not cut a fact to reach a number: the length in `references/writing.md` is a guide. Then `python3 tools/learn.py terms <slug>`: for each abbreviation and symbol in its list, the sentence shown or the one before it says what the term means, and the term has `tip`. Then look for terms that the list cannot find, such as "optical depth", and give them a tip too. Read the opening and the cards once more alone: they need no knowledge from a section.
 8. Compile and run every code example if a compiler is available. If the page script simulates what the example does, let the compiled example count the same thing and compare. Two implementations that agree check each other, and a number that neither of them gives is wrong: on one page this test showed that an explanation in the text was false.
 
 Then go through "Done when".
@@ -208,6 +209,7 @@ Keep no list of lessons and no log of sessions: a lesson that is not a rule or a
 - [ ] `check` and `try` pass, and you looked at every picture from `shots`: 390 px without horizontal scrolling, controls large enough for a finger, 1440 px with sharp and complete figures and a correct section list, light and dark both readable.
 - [ ] The first screen says what the page answers and why it matters.
 - [ ] The page explains the mechanism, and explains nothing that a software engineer already knows.
+- [ ] Each idea that the page names is explained on it, in an order in which a novice can follow. No paragraph is in the list of `texts` without a reason.
 - [ ] Each section makes one clear statement, and each main section has a graphic with correct axes, units and caption numbers.
 - [ ] Every fact that can change was searched in this session and carries a date.
 - [ ] Every fact, number, name and date was compared with its source a second time.

@@ -1,8 +1,8 @@
 # Page text
 
-Aim: the reader understands each sentence on the first reading and learns something from it.
+Aim: after one reading, the reader can explain the answer of the page to a colleague, with its reasons.
 
-Contents: The reader · Sentences · Terms and comparisons · Links · Formulas and code · Page structure · Questions for learning · Numbers and times · Honesty in the text · German · Final read
+Contents: The reader · Understanding first · Sentences · Terms and comparisons · Links · Formulas and code · Page structure · Questions for learning · Numbers and times · Honesty in the text · German · Final read
 
 ## The reader
 
@@ -10,26 +10,40 @@ Write for this reader unless the user names another:
 
 - A software engineer, 45 years old in 2026, with a long career and C++ experience. Lives in Austria.
 - Intelligent, short of time, sceptical. Asks "How do they know that?" and "What does it cost?". Answer both.
+- A novice outside software. Physics, chemistry, biology, medicine, law, finance and mathematics beyond the daily work of an engineer are at the level of school, many years ago.
+- Reads a page once, to understand the topic. The reader does not look up values there.
 
 This is Martin, the publisher. The page is public and others read it, so do not name or describe the reader on the page, and put no personal data there.
 
 **Knows, so do not explain:** programming, data structures, algorithms and their cost, how a computer works (memory, caches, threads, networks), the usual tools (compiler, Git, shell), and the mathematics and logic an engineer uses. Use the exact terms.
 
-**Does not know, so explain at first use, in one sentence:** terms of other fields (medicine, law, finance, biology, physics beyond school, history). An abbreviation and a symbol are terms too: say in words what CPL, Λ or σ stands for, and write "is proportional to" instead of ∝. The first use is where the reader meets the term, also in the opening or in a card. The term tip does not replace it: the sentence must be clear without a hover, because a phone has none. Specialist corners of software outside daily work (database internals, the inside of a machine learning model) also need an explanation, starting from what an engineer knows.
-
-**Depth:**
-
-- Explain the mechanism: how it works, with which numbers, at what cost, within which limits, and how it fails.
-- Say how a result was measured. A number without its method is worth little to this reader.
-- Start where a news article stops. Skip what a headline already says.
-- Keep the difficult part. It is the reason for the page.
-- Delete a section that tells this reader nothing new.
+**Does not know:** everything outside software. A term, which is a name for a thing, needs one sentence at its first use. An idea, which is a reason why something happens (spin, a quantum effect, a statistical test), needs more than one sentence: "Understanding first". Terms come from every other field (medicine, law, finance, biology, physics, history). An abbreviation and a symbol are terms too: say in words what CPL, Λ or σ stands for, and write "is proportional to" instead of ∝. The first use is where the reader meets the term, also in the opening or in a card. The term tip does not replace it: the sentence must be clear without a hover, because a phone has none. Specialist corners of software outside daily work (database internals, the inside of a machine learning model) also need an explanation, starting from what an engineer knows.
 
 **Focus:**
 
 - Metric units, euro, 24-hour clock.
 - Where a topic differs by country (law, tax, prices, health system, energy, product availability): Austria first, then the EU, then elsewhere. Do not explain what everyone in Austria knows.
 - Where a topic depends on age or life situation (health, money, work), take a person of about 45 in mid-career as the main case.
+
+## Understanding first
+
+The reader found a page too dense that had exact values, constants and formulas in most paragraphs. The same page named the ideas under its topic (a quantum effect, spin, a result of relativity) in one sentence each and went on, so the reader could not follow it. A page is there to be understood. It is no collection of facts.
+
+- **Few ideas, each one explained in full.** Three to five ideas carry a page. Leave out a fact that is true and interesting if the answer does not need it.
+- **Build a chain.** Each step rests on the step before it, on daily experience or on software. For each idea, ask what the reader must know before it, and put that first. Write the chain as a list before you write HTML (`SKILL.md`, step 3).
+- **Explain each idea that the page names.** Say what it means in plain words, why it is so, and give one example or picture. If nobody knows why, or physics takes it as a basic fact, say that. "This is a result of special relativity" names a field and explains nothing. If the full reason needs more than the page can hold, give the core of the reason in a paragraph, say that it is the short form, and link to more. An idea that the answer does not need stays out.
+- **Start with a concrete case:** an observation from daily life, an experiment, an example with small numbers. The general statement comes after it.
+- **One new idea in a paragraph.** Say what follows from it before the next idea starts.
+- **Words before a formula.** Say a relation in words: "at twice the distance, the force is an eighth". Show the formula only if the page works with it afterwards, in a figure or in an argument, and only after the words. A page seldom needs more than three formulas.
+- **Few numbers.** A number is in the text if the reader needs it to understand the idea, or if it is the answer or the news of the page. Round it and compare it: "a few thousand times too weak", not "2,600 times". Leave out constants with their digits, and the names and years of discoverers that the story does not need. An exact value that some reader may want goes into a figure, a table or a caption.
+- **Say how they know,** in one plain sentence, where a statement is surprising. Leave out the details of the measurement.
+- **Keep the difficult part and give it room.** It is the reason for the page. Take the room from the facts around it.
+- **In software, start where a news article stops.** Outside software, start at the beginning.
+- Delete a section that tells this reader nothing new.
+
+On a story in progress, the state of each claim and the timeline carry the counts and dates of the news. These rules hold for the sections that explain.
+
+`texts` counts the numbers and formulas in the paragraphs and lists each paragraph with many of them. Give each listed paragraph a reason, or change it. The two pages for a lay reader have about 2 numbers for each 100 words.
 
 ## Sentences
 
@@ -59,9 +73,9 @@ The page text uses plain language: short, exact sentences are fast to read, also
 
 ## Formulas and code
 
-- For a mathematical relation, show the formula (markup: "Formula" in `components.md`). Do not write an equation as code: a function that only evaluates a formula says less than the formula and takes longer to read.
-- Use the same notation in the formula and in the text around it, and explain each symbol where it first occurs.
-- Say where a formula comes from: the principle that it follows from, or who stated it and when, with a source. This reader asks "How do they know that?" of a formula too.
+- "Understanding first" says when a page shows a formula. Markup: "Formula" in `components.md`. Do not write an equation as code: a function that only evaluates a formula says less than the formula and takes longer to read.
+- Use the same notation in the formula and in the text around it, and say in words what each symbol stands for where it first occurs.
+- Say in one sentence which principle the formula follows from. This reader asks "How do they know that?" of a formula too.
 - For an algorithm, a data layout or an interface, show code. This reader reads ten lines of code faster than a paragraph about them.
 - C++ unless the topic has its own language. Name the required standard, for example C++20.
 - At most about 25 lines per example, and only the parts the idea needs.
@@ -97,7 +111,7 @@ Reading a clear page feels like learning, but little stays. The reader keeps mor
 
 ## Numbers and times
 
-- Exact value with unit, plus what was measured and when. Round only when the exact value carries no meaning.
+- "Understanding first" says which numbers a page needs. Round a number to what the idea needs: "about 770 °C". Give the exact value, with its unit and with what was measured and when, only where it is the result that the page reports.
 - Give a very large or very small number a relation: a ratio, an order of magnitude, a value the reader knows.
 - Format: 1,000,000 and 30.1.
 - Times with zone, in UTC. Add Austrian time (CET or CEST) when the time of day matters to the reader.
@@ -128,3 +142,5 @@ Read the whole text once as the reader and test every sentence twice:
 
 - Would a software engineer who is new to this subject understand it now? If not, change it or add the missing step before it.
 - Does it tell this reader something? If not, delete it.
+
+Then test every section: can the reader say in two sentences what it showed and why? Does each idea that it names have its explanation on the page?

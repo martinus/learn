@@ -14,7 +14,7 @@
                                           value, or the id of a button group and the number of the button,
                                           counted from 0.
                                           The pictures of the first SET end with -set1, and so on
-  python3 tools/learn.py texts SLUG       print the text of one explainer, to read it one more time.
+  python3 tools/learn.py texts SLUG       print the text of one explainer, its length and its dense paragraphs.
                                           For a page with German text: English and German, key by key
   python3 tools/learn.py terms SLUG       list each abbreviation and each Greek or mathematical symbol of one
                                           explainer with the sentence where it first occurs
@@ -1101,7 +1101,38 @@ def print_length(src):
         if not line.startswith("(label for screen readers)"):
             words += len(line.split())
     print('\n%s words from the title to the section "Terms", without code. A rough guide is 1,500 to 3,000. It is no limit (writing.md, "Page structure").' % f"{words:,}")
+    print_density(src)
     return 0
+
+
+def print_density(src):
+    """Print how many numbers and formulas the paragraphs of the sections hold, and name the densest paragraphs.
+    The reader found a page with many numbers and formulas too dense to follow (writing.md, "Understanding first").
+    Figures, tables, lists and code do not count: a reader who wants a value finds it there."""
+    body = re.search(r'<main class="explainer">(.*?)</main>', src, re.S)
+    if not body:
+        return
+    text = re.sub(r"<(figure|pre|script|style|svg|details|table)\b.*?</\1>", " ", body.group(1), flags=re.S | re.I)
+    section, words, numbers, formulas, dense = "top", 0, 0, 0, []
+    for m in re.finditer(r'<span class="num">(\d+)</span>\s*<h2\b[^>]*>(.*?)</h2>|<p\b[^>]*>(.*?)</p>', text, re.S | re.I):
+        if m.group(1):
+            if re.match(r"(Terms|How sure is this\?|Sources|Test yourself)$", strip_tags(m.group(2)).strip()):
+                break
+            section = "section " + m.group(1)
+            continue
+        f = len(re.findall(r"<math\b", m.group(3), re.I))
+        plain = " ".join(strip_tags(re.sub(r"<math\b.*?</math>", " ", m.group(3), flags=re.S | re.I)).split())
+        n = len(re.findall(r"(?<![\w-])\d[\d,.]*", re.sub(r"[Ss]ections? \d\d( and \d\d)?", "", plain)))
+        words, numbers, formulas = words + len(plain.split()), numbers + n, formulas + f
+        if n >= 5 or f >= 4:
+            dense.append("  %s, numbers %d, formulas %d: %s ..." % (section, n, f, " ".join(plain.split()[:9])))
+    if not words:
+        return
+    print("%d numbers and %d formulas in the paragraphs, which is %.1f numbers for each 100 words. "
+          "The two pages for a lay reader have about 2 (writing.md, \"Understanding first\")." % (numbers, formulas, 100.0 * numbers / words))
+    if dense:
+        print("Paragraphs with 5 or more numbers, or 4 or more formulas. Each one needs a reason:")
+        print("\n".join(dense))
 
 
 BLOCK_TAGS = "p|h[1-6]|li|div|section|header|figure|figcaption|dt|dd|tr|summary|ul|ol|dl|table|br"
