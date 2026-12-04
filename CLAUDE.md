@@ -27,11 +27,11 @@ python3 tools/learn.py new YYYY-MM-DD-slug
 ## Workflow
 
 - Start from a fresh `main` (`git checkout main && git pull`), then branch. `main` is protected and rejects direct pushes.
-- Look at the open pull requests first and stay out of the files they touch. Two pull requests that both change the theme block each other. One topic per pull request.
+- Look at the open pull requests first and stay out of the files they touch. Two pull requests that both change the theme block each other. One task per pull request, together with its reflection.
 - Read `docs/decisions.md` before you change how the site works (theme, tool, templates, privacy, hosting). It gives the reason behind each rule. If you change a decision, update the file in the same pull request.
 - Hand over as a pull request that says what changed and what you did not test. For page content it also lists the sources and what is sourced, inferred and uncertain.
-- End every task with the reflection of the skill ("Reflect"): it turns what the session showed into a change of these files or of the tool, in its own pull request. Reason: the next session starts without this one.
-- Merge only when the user asks, with squash. Give the squash commit its own message, the title and two or three sentences. Without one, GitHub copies every commit of the branch into the message, and the branch of a cloud session also holds the commits of its earlier pull requests. A merge to `main` publishes: GitHub Actions deploys in about a minute, and a failing `check` leaves the old site online. After a merge, wait until the deploy run has finished, and then open the live page to confirm. A request before the deploy gets a 404, and Cloudflare keeps that answer for this address for three minutes.
+- End every task with the reflection of the skill ("Reflect"): it turns what the session showed into a change of these files or of the tool, in the same pull request as the task. Reason: the next session starts without this one.
+- Merge the pull request of a page yourself, with squash, when the reflection is in it and `check` has passed on its last commit. The user decided this: a page publishes without a wait for him, and nobody reviews it, so your own checks are the last ones. A pull request without a page (only the theme, the tool, a template or these files) waits until the user asks for the merge. Give the squash commit its own message, the title and two or three sentences. Without one, GitHub copies every commit of the branch into the message, and the branch of a cloud session also holds the commits of its earlier pull requests. A merge to `main` publishes: GitHub Actions deploys in about a minute, and a failing `check` leaves the old site online. After a merge, wait until the deploy run has finished, and then open the live page to confirm. A request before the deploy gets a 404, and Cloudflare keeps that answer for this address for three minutes.
 
 ## Rules
 

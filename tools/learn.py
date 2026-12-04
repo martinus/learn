@@ -11,7 +11,8 @@
   python3 tools/learn.py shots SLUG SET [SET ...]
                                           add pictures with controls in other positions. SET is a list
                                           such as year:1950,orbitals:4 with the id of a slider and its
-                                          value, or the id of a button group and the number of the button.
+                                          value, or the id of a button group and the number of the button,
+                                          counted from 0.
                                           The pictures of the first SET end with -set1, and so on
   python3 tools/learn.py texts SLUG       print the text of one explainer, to read it one more time.
                                           For a page with German text: English and German, key by key
@@ -749,6 +750,17 @@ def take_shot(chrome, job):
     return target if target.is_file() else None
 
 
+def button_count(text, ident):
+    """The number of buttons in the button group (<div class="seg">) with this id. None for every other element:
+    a slider, a single button, or a question, whose buttons assets/study.js builds in the browser.
+    theme.js presses nothing for a number outside the range, and the picture then shows the page at rest."""
+    m = re.search(r'<div\b[^>]*\bid="%s"[^>]*>' % re.escape(ident), text)
+    if not m or not re.search(r'class="[^"]*\bseg\b', m.group(0)):
+        return None
+    end = text.find("</div>", m.end())
+    return text[m.end():end if end >= 0 else len(text)].count("<button")
+
+
 def cmd_shots(slug, settings=()):
     """settings: one or more of "id:value,id:value". Then the pictures show these controls in the given positions,
     only for the sections that contain one of them, and the pictures at rest stay in the folder. The pictures of the
@@ -789,6 +801,13 @@ def cmd_shots(slug, settings=()):
                 if missing:
                     print("No element with the id %s in %s." % (", ".join(missing), it.slug), file=sys.stderr)
                     return 1
+                for kv in setting.split(","):
+                    ident, _, value = kv.partition(":")
+                    count = button_count(text, ident)
+                    if count is not None and not (value.isdigit() and int(value) < count):
+                        print("The button group %s in %s has %d buttons, with the numbers 0 to %d. There is no button %s."
+                              % (ident, it.slug, count, count - 1, value or "without a number"), file=sys.stderr)
+                        return 1
                 # Only the sections that contain one of the controls.
                 parts = [bodies[k] for k in range(1, len(bodies), 2) if any('id="%s"' % i in bodies[k + 1] for i in ids)]
                 groups.append((parts, "&set=" + urllib.parse.quote(setting, safe=":,"), "-set%d" % n))

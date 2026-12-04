@@ -17,14 +17,14 @@ An explainer is one self-contained page that answers one question: `site/YYYY-MM
 
 They hold for every task. Each has its reason, so you can judge cases that the text does not cover.
 
-- **You are the only fact check.** The user merges without reviewing content, and a merge publishes. Verify every fact against its source yourself, twice (step 8).
+- **You are the only fact check.** Nobody reviews the content, and you merge the pull request yourself, which publishes the page. Verify every fact against its source yourself, twice (step 8).
 - **Every fact that can change or be disputed has a source** in the list at the end of the page. Only stable textbook knowledge may come from your own knowledge, and the page says where it does. Rules: `references/research.md`.
 - **Nothing invented:** no quotes, numbers or people that a source does not give. Quote at most one phrase under 15 words per source and say the rest in your own words, because the page must respect the copyright of its sources.
 - **A page loads nothing from other servers:** no fonts, scripts, images or trackers. Austrian and EU privacy law is the reason, and `check` rejects it.
 - **No pictures of real people, no logos.**
 - **The AI disclosure stays.** The build writes it from `model` at the four `<!-- learn:... -->` markers. Keep each marker exactly once. Never state that a person checked or reviewed the page, because nobody did.
 - **Plain HTML, CSS and JavaScript, no frameworks or packages.** `tools/learn.py` uses only the Python standard library. The site should still build in ten years.
-- **Open a pull request and stop.** The user decides every merge.
+- **One pull request holds the page and the reflection, and you merge it** (steps 9 to 11). The user decided that a page publishes without a wait for him. A pull request without a page waits for the user.
 
 ## Reference files
 
@@ -114,7 +114,7 @@ Repeat until a full pass finds nothing: run, look, fix.
 1. `python3 tools/learn.py check` reports no errors.
 2. `python3 tools/learn.py shots <slug>`, then open every picture in `_shots/<slug>/`. Files are `<width>-<mode>-<lang>-<part>.png`: 390 px light, 390 px dark, 1440 px light, for `top` and each section. Every earlier page had a layout fault that `check` did not catch and the pictures showed. Your image tool scales down a picture that is taller than about 2,000 px, and small faults then disappear. Cut such a picture into parts first, for example `magick in.png -crop 390x1250 +repage part-%d.png`. Then join the parts side by side, so that one look covers a whole section: `magick part-*.png -background gray +smush 12 sheet.png`. Where `magick` is missing, the older ImageMagick is installed: write `convert` in its place, with the same arguments.
 3. Open `_site/<slug>/share.png` if the build wrote it. The title fits and the cover is clear.
-4. The pictures show the page at rest. For each control, also take pictures of its end positions, both in one call: `python3 tools/learn.py shots <slug> "id:min,id:min" "id:max,id:max"`, with the id of a slider and a value, or the id of a button group and the number of the button. The files end with `-set1` and `-set2`. Such a call writes only these files, and a later call without positions deletes them. So after a change, run the call without positions first, and look at the size of a picture before you trust it: a section that grew has a taller picture. A moving line that crosses a label, and a drawing that leaves its frame, show only there. `python3 tools/learn.py try <slug>` uses every slider and button once at 390 px. It reports script errors, a result that is not a number, a term tip that does not open, a formula, a code block or a table that is wider than its block, a line that breaks next to a formula, a number in the page source that differs from what the script writes at the start, a chart label that lies under a line or under another label, touches another label or crosses the edge of its figure, in any position it sets, and a page that is wider than the window. Run it before the first `shots`, because it is faster and each fault it names saves one round of pictures. Read its lines: each control must change what its figure shows, and each question must mark the answer that you mean as right. With a browser tool, also run `serve`, scroll at 390 px and open the section list under the site bar. Without one, say in the pull request that nobody scrolled the page by hand.
+4. The pictures show the page at rest. For each control, also take pictures of its end positions, both in one call: `python3 tools/learn.py shots <slug> "id:min,id:min" "id:max,id:max"`, with the id of a slider and a value, or the id of a button group and the number of the button, counted from 0. The files end with `-set1` and `-set2`. Such a call writes only these files, and a later call without positions deletes them. So after a change, run the call without positions first, and look at the size of a picture before you trust it: a section that grew has a taller picture. A moving line that crosses a label, and a drawing that leaves its frame, show only there. `python3 tools/learn.py try <slug>` uses every slider and button once at 390 px. It reports script errors, a result that is not a number, a term tip that does not open, a formula, a code block or a table that is wider than its block, a line that breaks next to a formula, a number in the page source that differs from what the script writes at the start, a chart label that lies under a line or under another label, touches another label or crosses the edge of its figure, in any position it sets, and a page that is wider than the window. Run it before the first `shots`, because it is faster and each fault it names saves one round of pictures. Read its lines: each control must change what its figure shows, and each question must mark the answer that you mean as right. With a browser tool, also run `serve`, scroll at 390 px and open the section list under the site bar. Without one, say in the pull request that nobody scrolled the page by hand.
 5. Second fact check. Re-open every source and compare every fact, number, name and date on the page with it. Include summary cards, captions, glossary entries, `aria-label` texts and every question with its answers, and compare what a caption says about a chart with the data in the page script. Remove what you cannot confirm. Search once more for news that is newer than your sources.
 6. Find every statement without a source. It is marked as an inference, or it is stable textbook knowledge. Otherwise find a source or delete it.
 7. `python3 tools/learn.py texts <slug>` and read the whole text as the reader. Each sentence is clear without the sentences after it. Each section tells this reader something new. The last line gives the number of words. Give it in the pull request. Do not cut a fact to reach a number: the length in `references/writing.md` is a guide. Then `python3 tools/learn.py terms <slug>`: for each abbreviation and symbol in its list, the sentence shown or the one before it says what the term means, and the term has `tip`. Then look for terms that the list cannot find, such as "optical depth", and give them a tip too. Read the opening and the cards once more alone: they need no knowledge from a section.
@@ -128,7 +128,16 @@ Branch `explainer/<slug>`, commit, push, open a pull request. A cloud session th
 
 ### 10. Reflect
 
-Follow "Reflect" below. Every task ends with it, also an update, an answer to comments and a change of the theme or the tool.
+Follow "Reflect" below. Every task ends with it, also an update, an answer to comments and a change of the theme or the tool. Its changes go into the same pull request.
+
+### 11. Merge and confirm
+
+Only for a pull request that holds a page. A pull request without a page stops here and waits for the user.
+
+1. Wait until `check` has passed on the last commit of the pull request. If it fails, fix the cause and do not merge.
+2. Merge with squash, and give the squash commit its own message (`CLAUDE.md`, "Workflow").
+3. Wait until the deploy run has finished, then open the live page and confirm that it shows the new version.
+4. Say in your reply what is live, what you did not test, and what the reflection changed.
 
 ## Add German
 
@@ -143,14 +152,14 @@ Only on request. The tool supports `en` and `de`. Any other language first needs
 ## Update a page
 
 - **Small correction:** fix the text and set `updated` to today.
-- **New state of a story:** research first (step 2). Then revise every place that repeats the state: status box, summary cards, lists, body text, `summary` in the metadata, "How sure is this?" and the page note. They must agree, so re-read the whole page instead of appending a paragraph. Update every "status of ..." date, add an entry at the top of the change list (`details.changes`; add the list if the page has none), and set `updated` to today.
+- **New state of a story:** research first (step 2). Then revise every place that repeats the state: status box, summary cards, lists, body text, `summary` in the metadata, "How sure is this?" and the page note. They must agree, so re-read the whole page instead of appending a paragraph. Keep the news apart from the explanation: the first sections hold the state of each claim with its kind of evidence and one timeline, and the later sections explain. Put new facts into these two parts and add no section for a round of news, because a page that grew this way through two updates had 13 sections and the user asked for a new structure. Update every "status of ..." date, add an entry at the top of the change list (`details.changes`; add the list if the page has none), and set `updated` to today.
 - **A page that has German text keeps it.** Change the German value of a key in the same commit as the English text. `check` finds a missing key but not a stale translation. Remove German only on request.
 - **A page from before 29 November 2026 has no learning parts.** Add them with an update that brings a new state of a story, or on request. A small correction leaves them out. Once a page has them, an update keeps the id of each question and corrects each answer that the new state changes.
 - **A new section in the middle** shifts the numbers of all later sections. Search the page for `section 0`, and with German text for `Abschnitt 0`, and correct every reference, also in the old entries of the change list. `check` cannot see a reference to the wrong section.
 - **Keep the reader of the page.** The two older pages address a lay reader. New text on them keeps that level and uses their pictures and terms, because two levels on one page serve neither reader.
 - The folder name never changes, because it is the URL.
 - If an old statement was wrong, say so in the pull request instead of silently replacing it.
-- Then do steps 8 to 10. In step 8, the second fact check covers every fact that the change adds or edits and every state with a date. Say in the pull request which older facts you did not open again.
+- Then do steps 8 to 11. In step 8, the second fact check covers every fact that the change adds or edits and every state with a date. Say in the pull request which older facts you did not open again.
 
 ## Comments from the reader
 
@@ -161,7 +170,7 @@ The reader writes comments on a live page (footer button "Comment on this page")
 3. **Question:** answer it in the pull request. If this reader needs the answer to understand the page, also add it to the page.
 4. **Correction:** research it (`references/research.md`) before you change anything. The reader can be wrong. Change the page only if current sources support the correction. If they do not, keep the text and give the sources in the pull request.
 5. **Request:** do it if it fits this skill. If it does not, say why in the pull request. A request that needs a change of the theme or the tool gets its own pull request ("Change the theme or the tool"), and the pull request of the page links it.
-6. Then "Update a page": `updated` is today, and a story in progress gets an entry in the change list. Then steps 8 to 10. Branch: `explainer/<slug>-comments`.
+6. Then "Update a page": `updated` is today, and a story in progress gets an entry in the change list. Then steps 8 to 11. Branch: `explainer/<slug>-comments`.
 7. The pull request lists each comment (short), what you did, and the sources. If the prompt came from a GitHub issue, write `Closes #<number>`.
 
 ## Change the theme or the tool
@@ -174,7 +183,7 @@ The reader writes comments on a live page (footer button "Comment on this page")
 
 ## Reflect
 
-Every task ends with a reflection, after its pull request is open and while the session is still in your context. The aim: the next session reaches the same quality with less work. These files and the tool are the only memory between sessions, because each session starts without the last one.
+Every task ends with a reflection, after its pull request is open, before the merge, and while the session is still in your context. The aim: the next session reaches the same quality with less work. These files and the tool are the only memory between sessions, because each session starts without the last one.
 
 1. **Collect.** Go through the session and note:
    - what the user corrected, asked for a second time, or named as a preference
@@ -189,7 +198,7 @@ Every task ends with a reflection, after its pull request is open and while the 
    3. Add a rule in the file that an agent reads at the moment it needs the rule: a step of the work in `SKILL.md`, a how-to in a reference file, a rule for every session in this repository in `CLAUDE.md`, a changed decision in `docs/decisions.md`.
 4. **Write** like the rest of these files: one specific rule that can be checked, with its reason, in the terms that the file already uses. No emphasis words and no dates. For each rule that you add, look for one to merge or remove, because every line costs attention in every later session.
 5. **Check the files.** `SKILL.md` has fewer than 500 lines and `CLAUDE.md` fewer than 200. A reference file with more than 100 lines starts with a contents line. `SKILL.md` links every reference file, and a reference file links no further file. Read each changed passage once as an agent that does not know this session.
-6. **Hand over** in a separate pull request from a fresh `main`, branch `skill/reflect-<slug>`. Reason: a page must not wait for a change of the agent files, and the user can judge separately what changes the work of all later sessions. The description lists each finding, what you changed for it, and each finding that you dropped, with the reason. A change of the tool or the theme also follows "Change the theme or the tool". If no finding passes the filter, open no pull request and say so in your reply. A pull request that comes from a reflection needs no reflection of its own.
+6. **Hand over** in the pull request of the task: one more commit on its branch, and a part "Reflection" in the description. Reason: the user wants one pull request for each task, and a second one from the same session would touch the same files as the reflections of other sessions. The part lists each finding, what you changed for it, and each finding that you dropped, with the reason. A change of the tool or the theme also follows "Change the theme or the tool". If no finding passes the filter, change nothing and say so in the description and in your reply.
 
 Keep no list of lessons and no log of sessions: a lesson that is not a rule or a check in its place is not read. Do not store a lesson in a private memory of your tool, because other agents and cloud sessions read only this repository.
 
@@ -211,4 +220,4 @@ Keep no list of lessons and no log of sessions: a lesson that is not a rule or a
 - [ ] The page note says where the page simplifies and gives the date of the facts.
 - [ ] `updated` is today.
 - [ ] With German text: every key is translated and says the same as the English.
-- [ ] After the hand-over: the reflection is done.
+- [ ] The reflection is in the pull request. For a page: the pull request is merged, and the live page shows the new version.

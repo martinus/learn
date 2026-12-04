@@ -71,7 +71,7 @@ The page text uses plain language: short, exact sentences are fast to read, also
 
 1. **Opening:** topic line, title, three or four sentences on what the question is and why it matters. It says what the main term of the title is.
 2. **The question for a guess** (next heading).
-3. **Status box:** only for a story in progress or one important limit.
+3. **Status box:** only for a story in progress or one important limit. A page on a story in progress also starts its sections with the state of each claim and one timeline, so that an update changes these two and not the explanation (`SKILL.md`, "Update a page").
 4. **Three summary cards.** A reader who stops here has the essentials. The reader sees them before any section, so they use only terms that the opening explained. "Explain it back" shows the cards as the main points of the page, so each card is a full statement.
 5. **Numbered sections,** each answering one sub-question.
 6. **"What this means in practice":** if the topic affects the reader's work or life. If it does not, say so.
