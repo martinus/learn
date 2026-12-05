@@ -2,7 +2,7 @@
 
 Aim: after one reading, the reader can explain the answer of the page to a colleague, with its reasons.
 
-Contents: The reader · Understanding first · Sentences · Terms and comparisons · Links · Formulas and code · Page structure · Questions for learning · Numbers and times · Honesty in the text · German · Final read
+Contents: The reader · Understanding first · A story, and not a list of facts · Sentences · Terms and comparisons · Links · Formulas and code · Page structure · Questions for learning · Numbers and times · Honesty in the text · German · Final read
 
 ## The reader
 
@@ -45,6 +45,18 @@ On a story in progress, the state of each claim and the timeline carry the count
 
 `texts` counts the numbers and formulas in the paragraphs and lists each paragraph with many of them. Give each listed paragraph a reason, or change it. The two pages for a lay reader have about 2 numbers for each 100 words.
 
+## A story, and not a list of facts
+
+The reader said of a page that explained every idea: it feels like a list of facts, with no story and nothing that makes it interesting. A page needs a thread that pulls the reader from the first paragraph to the last.
+
+- **Open with the puzzle.** Find what is strange about the topic: something that should not be possible, that nobody could explain for a long time, or that goes against what the reader expects. The opening states it. The cards below still give the answer, for the reader who stops there.
+- **One thread through all sections.** A section starts with the question that the section before it left open, and it ends with what is open now. A section that only adds a fact to the last one breaks the thread.
+- **Show the search.** Say who was stuck on the question, what they tried, and what went wrong: a doubt, an error, an accident, a right result with a wrong reason. Take a person or an episode only if it carries an idea of the chain. An episode is a fact, so it needs a source. If the source doubts the episode, say so.
+- **Say what is surprising,** in a plain sentence, at the place where the reader can see it: "the compass showed an effect of relativity on a desk".
+- **Close the circle.** The last section before "Terms" comes back to the puzzle of the opening and says what is still open.
+- The facts carry the interest. Do not add it with adjectives ("amazing"), with a tease or with a joke. "Sentences" and "Honesty in the text" still hold.
+- A story costs words. Take them from captions and from facts beside the thread.
+
 ## Sentences
 
 The page text uses plain language: short, exact sentences are fast to read, also for an expert. Plain sentences do not mean simple content.
@@ -53,6 +65,8 @@ The page text uses plain language: short, exact sentences are fast to read, also
 - One word for one thing across the page. If it is "zone", it stays "zone".
 - Verbs instead of nouns built from verbs: "check", not "perform a verification". The simple word: "use", not "utilize".
 - No idioms, irony or wordplay. They slow reading and invite misreading.
+- No phrase that the reader can take for a term of the field. In a text on physics, "the problem is deeper than one weak force" reads as a statement about the weak force of nuclear physics. Read each pair of adjective and noun once for this: weak force, strong field, dark matter, free energy, normal form.
+- Negate with "not": "a nail is not a magnet". The form "a nail is no magnet" is rare in English and slows the reader.
 - Avoid these patterns: "not X, but Y", a colon before a surprise, rhetorical questions in a series, filler such as "it is worth noting".
 - Section headings say what the section tells: "Why it took 167 years", not "Background". Keep them short, because the navigation shows them.
 
@@ -96,7 +110,7 @@ The page text uses plain language: short, exact sentences are fast to read, also
 
 Nothing between the title and the page note asks the reader a question or hides a part. The reader found questions in the text annoying. Most of the time, the aim is only to read.
 
-Length: as a rough guide, 1,500 to 3,000 words from the title to the section "Terms". `texts` prints this number. It is no limit. A page may be longer if each section still tells the reader something new, and no fact is cut to reach a number. A page outside software that follows "Understanding first" gets long, because each idea needs its paragraphs: the second version of the page on magnets has 4,500 words. If a page passes 3,000 words, first test whether it needs each of its ideas, and say the number in the pull request.
+Length: as a rough guide, 1,500 to 3,000 words from the title to the section "Terms". `texts` prints this number. It is no limit. A page may be longer if each section still tells the reader something new, and no fact is cut to reach a number. A page outside software that follows "Understanding first" gets long, because each idea needs its paragraphs: the page on magnets has 5,200 words with its story. If a page passes 3,000 words, first test whether it needs each of its ideas, and say the number in the pull request.
 
 ## Questions for learning
 
