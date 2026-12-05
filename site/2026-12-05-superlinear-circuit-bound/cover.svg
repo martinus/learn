@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Six wires run from left to right through a sorting network with vertical bars. A glowing path crosses the wires, and a slowly rising line lies above a flat one.">
+<defs>
+<radialGradient id="scg" cx="170" cy="90" r="230" gradientUnits="userSpaceOnUse"><stop offset="0" style="stop-color:var(--c1);stop-opacity:.24"/><stop offset=".45" style="stop-color:var(--c3);stop-opacity:.10"/><stop offset="1" style="stop-color:var(--c1);stop-opacity:0"/></radialGradient>
+<linearGradient id="scs" x1="30" y1="150" x2="290" y2="30" gradientUnits="userSpaceOnUse"><stop offset="0" style="stop-color:var(--c1)"/><stop offset=".55" style="stop-color:var(--c3)"/><stop offset="1" style="stop-color:var(--c2)"/></linearGradient>
+<filter id="scb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<rect x="-60" y="-40" width="440" height="260" style="fill:url(#scg)"/>
+<g style="fill:none;stroke:var(--ink);stroke-width:1;opacity:.28">
+<path d="M28 40H292M28 62H292M28 84H292M28 106H292M28 128H292M28 150H292"/>
+</g>
+<g style="stroke:var(--ink);stroke-width:1.8;opacity:.75">
+<path d="M62 40V62M62 84V106M62 128V150M96 40V84M104 62V106M96 128V150M138 62V84M138 106V128M172 40V106M180 84V150M214 62V84M214 106V128M248 84V106"/>
+</g>
+<g style="fill:var(--ink);opacity:.8">
+<circle cx="62" cy="40" r="2.6"/><circle cx="62" cy="62" r="2.6"/><circle cx="62" cy="84" r="2.6"/><circle cx="62" cy="106" r="2.6"/><circle cx="62" cy="128" r="2.6"/><circle cx="62" cy="150" r="2.6"/>
+<circle cx="96" cy="40" r="2.6"/><circle cx="96" cy="84" r="2.6"/><circle cx="104" cy="62" r="2.6"/><circle cx="104" cy="106" r="2.6"/><circle cx="96" cy="128" r="2.6"/><circle cx="96" cy="150" r="2.6"/>
+<circle cx="138" cy="62" r="2.6"/><circle cx="138" cy="84" r="2.6"/><circle cx="138" cy="106" r="2.6"/><circle cx="138" cy="128" r="2.6"/>
+<circle cx="172" cy="40" r="2.6"/><circle cx="172" cy="106" r="2.6"/><circle cx="180" cy="84" r="2.6"/><circle cx="180" cy="150" r="2.6"/>
+<circle cx="214" cy="62" r="2.6"/><circle cx="214" cy="84" r="2.6"/><circle cx="214" cy="106" r="2.6"/><circle cx="214" cy="128" r="2.6"/>
+<circle cx="248" cy="84" r="2.6"/><circle cx="248" cy="106" r="2.6"/>
+</g>
+<path d="M28 150H62V128H96V150H180V84H214V62H292" style="fill:none;stroke:url(#scs);stroke-width:9;stroke-linecap:round;stroke-linejoin:round;opacity:.5" filter="url(#scb)"/>
+<path d="M28 150H62V128H96V150H180V84H214V62H292" style="fill:none;stroke:url(#scs);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round"/>
+<circle cx="28" cy="150" r="5.5" style="fill:var(--c1)"/><circle cx="292" cy="62" r="5.5" style="fill:var(--c2)"/><circle cx="292" cy="62" r="2.2" style="fill:var(--surface)"/>
+</svg>
