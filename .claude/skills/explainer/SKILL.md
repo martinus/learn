@@ -71,6 +71,7 @@ Decide before you write HTML:
 - The one sentence the reader should remember.
 - What this reader already knows. The page skips it.
 - The chain of ideas: the three to five ideas that the answer rests on, in the order in which the reader needs them, and for each one what the reader must know before it. An idea without its base gets the base first or leaves the plan (`writing.md`, "Understanding first").
+- The story: the puzzle that the opening states, the question that each section takes from the section before it, and the people and episodes of the search that carry an idea, each with its source (`writing.md`, "A story, and not a list of facts").
 - 4 to 8 sections, each answering one sub-question. One explains how the thing works at the level of the mechanism.
 - One graphic per main section: what it shows at rest, and the one thing the reader can change.
 - A rough number of words for each section, as a plan and not as a limit. The length in `references/writing.md` is a guide, and `texts` also counts captions, tables, number boxes and timelines.
@@ -208,7 +209,7 @@ Keep no list of lessons and no log of sessions: a lesson that is not a rule or a
 ## Done when
 
 - [ ] `check` and `try` pass, and you looked at every picture from `shots`: 390 px without horizontal scrolling, controls large enough for a finger, 1440 px with sharp and complete figures and a correct section list, light and dark both readable.
-- [ ] The first screen says what the page answers and why it matters.
+- [ ] The first screen says what the page answers and why it matters, and it opens with a puzzle. Each section takes up what the section before it left open.
 - [ ] The page explains the mechanism, and explains nothing that a software engineer already knows.
 - [ ] Each idea that the page names is explained on it, in an order in which a novice can follow. No paragraph is in the list of `texts` without a reason.
 - [ ] Each section makes one clear statement, and each main section has a graphic with correct axes, units and caption numbers.
