@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Did an AI proof find the first superlinear circuit bound?</title>
+<script type="application/json" id="explainer-meta">
+{
+ "title": {"en": "Did an AI proof find the first superlinear circuit bound?"},
+ "summary": {"en": "OpenAI's paper on the exponent of matrix multiplication contains one step that outside researchers call larger than the result itself: a test for duplicates in a list needs more logic gates than any constant times the input. For fifty years, no proof for any concrete problem got past about 4 gates per input bit. The page explains the barrier, the claim, the idea of the proof, and what is checked."},
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "languages": ["en"],
+ "tags": ["mathematics", "ai"],
+ "model": "Claude Fable 5.2"
+}
+</script>
+<!-- learn:head -->
+<style>
+/* Styles that only this explainer uses. Shared parts are in assets/theme.css. */
+.fig-seg{flex-wrap:wrap;border-radius:14px;align-self:flex-start}
+.fig-seg button{padding:.62rem .8rem;font-size:.86rem}
+.l-ref{fill:none;stroke:var(--muted);stroke-width:1.3;stroke-dasharray:2 3}
+.l-wire{fill:none;stroke:var(--muted);stroke-width:1.2}
+.l-path{fill:none;stroke:var(--c1);stroke-width:1.6;opacity:.75}
+.l-hot{fill:none;stroke:var(--c3);stroke-width:2.6}
+.d-ink{fill:var(--ink)}
+.b-val{fill:var(--surface);stroke:var(--c1);stroke-width:1.4}
+.b-hot{fill:var(--surface);stroke:var(--c3);stroke-width:2.2}
+.b-box{fill:var(--tint);stroke:var(--rule);stroke-width:1.2}
+.t-ink{fill:var(--ink);font:500 12px var(--font-ui)}
+.t-c1{fill:var(--c1);font:500 11px var(--font-ui)}
+.t-c2{fill:var(--c2);font:500 11px var(--font-ui)}
+.halo{paint-order:stroke;stroke:var(--surface);stroke-width:4}
+.sw.ref{border-top:2px dotted var(--muted)}
+</style>
+</head>
+<body>
+<!-- learn:header -->
+<main class="explainer">
+
+<header>
+  <span class="eyebrow">Computer science &middot; status of 5 December 2026</span>
+  <h1>Did an AI proof find the first superlinear circuit bound?</h1>
+  <!-- learn:byline -->
+  <p class="lead">To find out whether a list holds a value twice, sort the list and compare neighbours. Nobody knows a much cheaper way to do this with a logic <a class="term" href="#t-circuit">circuit</a>, a fixed wiring of gates such as AND, OR and NOT. Until November 2026, nobody could prove that none exists. The proofs stood far lower: for no concrete problem, easy or hard, could anyone show that a circuit needs more than about 4 gates for each bit of input. On 24 November 2026, OpenAI published a paper that an AI model wrote about another question, the cost of matrix multiplication. One step of its proof says that the duplicate test needs a number of gates that grows faster than the input. The paper does not say that this is new. Outside researchers did, and they call it the larger result. Such bounds matter because they are the planned road to <a class="term" href="#t-pnp">P vs NP</a>, the question whether every problem with a quickly checkable answer also has a quick algorithm. This page explains the barrier, the claim, the idea of the proof, and what is checked.</p>
+  <div class="status">
+    <b>Status: a claim inside an AI paper that no person has explained yet</b>
+    <span>The paper is a <a class="term" href="#t-preprint">preprint</a> of 24 November 2026. On 25 November, Or Zamir of Tel Aviv University and Ryan Williams of MIT named the consequence for circuits. Two notes of 25 and 26 November write the step to circuits out, and their authors report that the computer proof of OpenAI passes the check on their machines. New Scientist wrote on 4 December that OpenAI did not notice the result, and a researcher of OpenAI answered on the same day: &ldquo;we knew&rdquo;. On 5 December 2026, this page found no text in which an expert explains why the bound is true, and no review by a journal.</span>
+  </div>
+  <details class="changes">
+    <summary><span>What changed on this page</span></summary>
+    <ol>
+      <li><time>5 Dec 2026</time><span>First version.</span></li>
+    </ol>
+  </details>
+  <div class="short">
+    <div><h3>The barrier</h3><span>Counting shows that almost every problem needs a huge circuit. For a problem that anyone can name, the best proof stood at about 3 gates per input bit in 1984, and a preprint of November 2026 claims about 4.</span></div>
+    <div><h3>The claim</h3><span>A circuit that tests a list for duplicates needs more gates per input bit, the longer the list is. The number grows without limit, and it grows very slowly. Sorting shows how many gates are enough, and a gap remains between the two.</span></div>
+    <div><h3>The limits</h3><span>The claim is far from an answer to P vs NP: the duplicate test is an easy problem, and the bound lies only a little above the input size. The proof comes from an AI paper without review. Two outside authors report that its computer check passes, and experts say that they do not understand the proof yet.</span></div>
+  </div>
+</header>
+
+<section>
+  <span class="num">01</span>
+  <h2>The state of each claim</h2>
+  <p>The news holds five claims, and they have different states. This section takes them one by one. The later sections explain the ideas behind them.</p>
+  <ul class="checks">
+    <li><span class="pill done">Yes</span>
+        <span><span><strong>The paper contains the bound, for a wider kind of machine.</strong> Its Theorem 2.2 says: every <a class="term" href="#t-network">tensor network</a> that tests a list for duplicates is larger than the input by a factor that grows with the length of the list. A tensor network is a generalization of a circuit. The abstract of the paper names this bound, and the paper uses it as a tool.</span><span class="d">The paper of OpenAI, dated 24 November 2026. This page read its sections 1, 2 and 4 in full. Section 04 below gives the statement.</span></span></li>
+    <li><span class="pill rep">Reported</span>
+        <span><span><strong>It gives the first bound above linear for normal circuits.</strong> Or Zamir of Tel Aviv University and Ryan Williams wrote on 25 November that the paper yields a lower bound for circuits that test a list for duplicates. Williams gave its form: <math><mi>n</mi><mo>&middot;</mo><msup><mrow><mo stretchy="false">(</mo><mi>log</mi><mspace width="0.15em"></mspace><mi>n</mi><mo stretchy="false">)</mo></mrow><mi>a</mi></msup></math>. Two notes, by Daniel Weis and by Rickard Robin, write the step from networks to circuits out, each with a proof in Lean. New Scientist calls the result the first superlinear lower bound for any problem on Boolean circuits. The paper does not state this consequence.</span><span class="d">Posts of Zamir and Williams on X, notes of 25 and 26 November on GitHub, Scientific American of 1 December, New Scientist of 4 December. That the bound is the first of its kind rests on these voices: both notes say that their authors know no earlier one. Section 04 shows the step.</span></span></li>
+    <li><span class="pill rep">Reported</span>
+        <span><span><strong>The bound is correct.</strong> A computer proof of OpenAI in the proof checker <a class="term" href="#t-lean">Lean</a> contains the bound for networks. Two outside authors report that this proof and their own step to circuits pass the check. According to New Scientist, researchers do not yet understand how the proof reaches the bound.</span><span class="d">This page read the Lean files and the two notes and ran nothing. A check that passes says that each step follows. It does not explain the proof, and neither author checked its mathematics by hand. Section 06 has the details.</span></span></li>
+    <li><span class="pill prog">Disputed</span>
+        <span><span><strong>Nobody at OpenAI noticed.</strong> New Scientist wrote that the find suggests this. Dan Roberts, a researcher at OpenAI, answered on X with two words: &ldquo;we knew&rdquo;. An editor of New Scientist replied that the press office of OpenAI had not answered the question, and that the paper makes little of the result.</span><span class="d">Posts of 4 December, 20:56 and 21:21 UTC. The article that this page read on 5 December carries no correction. OpenAI has published no statement on it.</span></span></li>
+    <li><span class="pill no">No</span>
+        <span><span><strong>P vs NP is solved, or nearly.</strong> No source says so. The bound is for an easy problem, and it is a little above linear. An answer to P vs NP needs a bound above every polynomial, for a hard problem.</span><span class="d">Section 07 gives the distance and three views of experts.</span></span></li>
+  </ul>
+  <ol class="steps">
+    <li><time>6 Oct</time><span>OpenAI releases several hundred mathematical papers that an internal AI model wrote. One of them shows that matrix multiplication can reach the exponent 9/4.</span></li>
+    <li><time>24 Nov</time><span>Date of the paper &ldquo;The matrix multiplication exponent is nine fourths&rdquo;. It claims that no algorithm can beat 9/4, and it becomes public in the night to 25 November.</span></li>
+    <li><time>25 Nov</time><span>At 00:53 UTC, Or Zamir writes on X that a first superlinear circuit bound is hidden in the paper. At 00:59 UTC, Ryan Williams posts the paper. Seven minutes later he writes that it can prove a lower bound for the duplicate test on Boolean circuits, and at 01:11 UTC he gives the form of the bound. The note of Daniel Weis, with the step to circuits and a Lean proof of it, carries the same date.</span></li>
+    <li><time>26 Nov</time><span>Date of the note of Rickard Robin, with a second Lean proof of the step and a run of the whole proof through a second checker.</span></li>
+    <li><time>1 Dec</time><span>Scientific American writes that the paper first proves a lower bound for the duplicate test, a result that could stand alone. It quotes Williams: &ldquo;It&rsquo;s really a major advance&rdquo;.</span></li>
+    <li><time>4 Dec</time><span>New Scientist publishes its article at 14:00 UTC. At 20:56 UTC, Dan Roberts of OpenAI answers &ldquo;we knew&rdquo;.</span></li>
+  </ol>
+</section>
+
+<section>
+  <span class="num">02</span>
+  <h2>A circuit that finds duplicates</h2>
+  <p>The problem has the name <a class="term" href="#t-ed">element distinctness</a>. The input is a list of words, and the answer is 1 if all words differ and 0 if a word repeats. A program solves it with a hash set in expected linear time, or with a sort and one pass over the neighbours.</p>
+  <p>A circuit has less to work with. It is a fixed wiring of gates, and each gate reads two bits and writes one. It has no loop, no branch, no memory and no address. So a hash table does not carry over directly, because a jump to a computed address is one step for a program and many gates for a circuit. A sort carries over well. A <a class="term" href="#t-sortnet">sorting network</a> is a fixed sequence of units that each compare two words and swap them if they are in the wrong order. The sequence does not depend on the data, so it is a circuit. After it, one more row of gates tests whether two neighbours are equal.</p>
+
+  <figure>
+    <div class="fig-title">Sort, then compare neighbours</div>
+    <div class="ctl">
+      <div class="seg fig-seg" id="listSeg" role="group" aria-label="Choose the input list">
+        <button type="button" aria-pressed="true" data-v="0">All different</button>
+        <button type="button" aria-pressed="false" data-v="1">One pair equal</button>
+        <button type="button" aria-pressed="false" data-v="2">Three equal</button>
+      </div>
+    </div>
+    <svg class="chart" id="cNet" role="img" aria-label="A sorting network for four words. Five units compare and swap two words each. Behind them, three tests compare neighbours, and one gate joins the three results into the answer."></svg>
+    <div class="stats">
+      <div><small>Units that compare and swap</small><b>5</b></div>
+      <div><small>Tests of neighbours</small><b>3</b></div>
+      <div><small>Equal neighbours</small><b id="rEq">0</b></div>
+      <div><small>Answer</small><b id="rAns">1, all differ</b></div>
+    </div>
+    <figcaption>Four words run from left to right. A vertical bar is one unit: it moves the smaller word to the upper wire. The wiring is the same for every list, and only the values change. Each word here has 2 bits, so its value is 0 to 3. Drawn and computed on this page.</figcaption>
+  </figure>
+
+  <p>How large is this circuit? Take a list of <math><msup><mn>2</mn><mi data-term="t-w" tabindex="0">w</mi></msup></math> words with <math><mn>2</mn><mi>w</mi></math> bits each, as the paper does. Shorter words would make the test pointless, because a list with more words than possible values always repeats one. The input then has <math><mi data-term="t-n" tabindex="0">n</mi><mo>=</mo><mn>2</mn><mi>w</mi><mo>&middot;</mo><msup><mn>2</mn><mi>w</mi></msup></math> bits, and <math><mi>w</mi></math> is close to <math><msub><mi>log</mi><mn>2</mn></msub><mspace width="0.15em"></mspace><mi>n</mi></math>.</p>
+  <p>A sorting network of 1968 leads to about <math><msup><mi>w</mi><mn>2</mn></msup></math> gates for each input bit. A network of 1983 needs about <math><mi>w</mi></math> gates for each input bit, with a constant factor so large that nobody builds it. So about <math><mi>n</mi><mo>&middot;</mo><mi>log</mi><mspace width="0.15em"></mspace><mi>n</mi></math> gates are enough.</p>
+  <p>The count of gates is worth the trouble for one reason. Every program can be unrolled into a circuit: fix the input length, and write down what each step does to each bit. A program with <math><mi>T</mi></math> steps becomes a circuit with about <math><mi>T</mi><mo>&middot;</mo><mi>log</mi><mspace width="0.15em"></mspace><mi>T</mi></math> gates. A proof that a problem needs many gates is therefore a proof that no fast program exists, in any language and on any hardware. A statement of this kind is a <a class="term" href="#t-lower">lower bound</a>. The open question of this section is how to prove one.</p>
+</section>
+
+<section>
+  <span class="num">03</span>
+  <h2>Stuck at linear for fifty years</h2>
+  <p>One kind of proof is easy, and it helps little. A function of <math><mi>n</mi></math> input bits is a table with <math><msup><mn>2</mn><mi>n</mi></msup></math> rows, so there are <math><msup><mn>2</mn><msup><mn>2</mn><mi>n</mi></msup></msup></math> different functions. There are far fewer small circuits than functions. Claude Shannon counted both in 1949 and found that almost every function needs about <math><msup><mn>2</mn><mi>n</mi></msup><mo>/</mo><mi>n</mi></math> gates. The count does not say which functions these are. It is like a proof that most files cannot be compressed, which names no such file.</p>
+  <p>For a function that someone can name, the proofs are far weaker. In 1984 the record was about 3 gates for each input bit. Papers of 2016 and 2022 raised it by small fractions, to about 3.1. A preprint of October 2026 claims about 3.5, and its second version of 3 November 2026 claims about 4. These records hold for one special function each, and they count circuits with any gates of two inputs. A bound of this form, a constant times <math><mi>n</mi></math>, is linear. A bound that grows faster than every constant times <math><mi>n</mi></math> is <a class="term" href="#t-super">superlinear</a>, and none was known.</p>
+
+  <figure>
+    <div class="fig-title">What exists and what is proven</div>
+    <div class="ctl">
+      <label for="nS"><span>Number of input bits</span> <output id="nOut"><math><mi>n</mi><mo>=</mo><mn>64</mn></math></output></label>
+      <input type="range" id="nS" min="16" max="80" step="1" value="64">
+    </div>
+    <div class="legend">
+      <span><i class="sw c3"></i><span>almost every function needs this many gates</span></span>
+      <span><i class="sw"></i><span>proven for a named function: 4 gates per bit</span></span>
+    </div>
+    <svg class="chart" id="cGap" role="img" aria-label="Two curves on a logarithmic axis against the number of input bits. The number of gates that almost every function needs rises from about four thousand at 16 bits to above ten to the power of 22 at 80 bits. The proven bound for a named function stays between 56 and 280."></svg>
+    <div class="stats">
+      <div><small>Almost every function</small><b id="rAll">2.88 × 10¹⁷</b></div>
+      <div><small>Proven for a named function</small><b id="rNamed">256</b></div>
+      <div><small>Ratio</small><b id="rRatio">1.13 × 10¹⁵</b></div>
+    </div>
+    <figcaption>Hard functions exist in huge numbers, and no proof can point at one. The upper curve is <math><msup><mn>2</mn><mi>n</mi></msup><mo>/</mo><mi>n</mi></math>, an order of magnitude from the counting argument. The lower curve is <math><mn>4</mn><mi>n</mi></math>, the claim of the preprint of November 2026 without its small correction term. The vertical axis is logarithmic. Computed on this page.</figcaption>
+  </figure>
+
+  <p>Two attempts show why the proofs stopped there. The first is the method behind the records, <a class="term" href="#t-elim">gate elimination</a>. Set one input bit to a constant. A few gates near it now have a fixed output or copy their other input, so they can go. Repeat this for each input bit. The paper of 2016 names this method as its base. Each round removes one input and a constant number of gates, so the method ends at a constant times <math><mi>n</mi></math>. The last sentence is the short form of this page, and the record papers spend their length on raising the constant.</p>
+  <p>The second attempt looked at the wiring alone. In the 1970s, Leslie Valiant studied functions whose circuit must join every group of inputs to every group of outputs of the same size by separate paths. He conjectured that a graph with this property needs far more wires than a constant times <math><mi>n</mi></math>. That would have been a superlinear bound. Then he disproved his own conjecture: such graphs exist with a linear number of wires. They are called <a class="term" href="#t-superc">superconcentrators</a>. So the fact that everything must be connected to everything proves nothing above linear.</p>
+  <p>Strong bounds were known only for limited machines. A sort that may only compare needs about <math><mi>n</mi><mo>&middot;</mo><mi>log</mi><mspace width="0.15em"></mspace><mi>n</mi></math> comparisons, and the proof uses that limit. A circuit may do anything with its bits and may use each result many times. Ryan Williams told <a href="https://www.newscientist.com/article/2602472-openai-solved-a-huge-problem-in-computer-science-and-didnt-even-notice/">New Scientist</a> that this kind of problem was seen as &ldquo;essentially a black hole for research since the early 70s&rdquo;. A way out needs a quantity that a circuit must have a lot of, and that a single wire can supply only a little of. Section 05 shows the quantity that the paper uses. First, the next section gives the statement.</p>
+</section>
+
+<section>
+  <span class="num">04</span>
+  <h2>What the paper proves</h2>
+  <p>The paper has another aim. It wants to show that no algorithm multiplies two matrices with an exponent below 9/4. The page <a href="../2026-11-25-matrix-multiplication-exponent/">on the exponent of matrix multiplication</a> explains that question. The proof is indirect. It assumes a faster matrix product, and it shows that this product could shrink the duplicate test again and again, until the test is cheaper than a floor. The floor is Theorem 2.2. It holds without any assumption about matrices, so it is a result of its own.</p>
+  <p>The floor is stated for a <a class="term" href="#t-network">tensor network</a>. Each vertex of such a network holds a small table of numbers, with one entry for each setting of its bits, and a vertex has at most three bits. A wire joins two vertices and carries one bit. For one input, the network adds up over all settings of the inner wires, and each term is the product of the table entries that the setting selects. The numbers come from a <a class="term" href="#t-field">finite field</a>, for example the integers modulo a prime.</p>
+  <p>A circuit is a special case. A gate with two inputs and one output becomes a table with three bits: the entry is 1 where the output bit fits the two input bits, and 0 elsewhere. A wire that feeds several gates gets a table that copies a bit, and the output wire is fixed to 1. For an input that the circuit accepts, exactly one setting of the inner wires fits all tables: the one that the circuit computes. The sum is then 1. For every other input no setting fits, and the sum is 0. The paper uses this construction for the sorting circuit of section 02. <a href="https://github.com/danielweis/list-distinctness-circuits">A note by Daniel Weis</a> of 25 November 2026 proves that it works for every circuit: the network has fewer than five vertices and wires for each gate. So a network is at least as strong as a circuit, and a floor for networks is a floor for circuits, with a fifth of the size.</p>
+  <p>Now the statement. Take the list of <math><msup><mn>2</mn><mi>w</mi></msup></math> words with <math><mn>2</mn><mi>w</mi></math> bits each, and <math><mi>n</mi></math> input bits in total. Count the vertices and wires of a network as its size. Then, for every long enough list:</p>
+  <div class="formula"><math display="block">
+    <mtext>size</mtext><mo>&gt;</mo><mi data-term="t-n" tabindex="0">n</mi><mo>&middot;</mo><msup><mi data-term="t-w" tabindex="0">w</mi><mi data-term="t-sigma" tabindex="0">&sigma;</mi></msup>
+  </math></div>
+  <p>Here <math><mi>&sigma;</mi></math> (sigma) is a fixed positive number that depends only on the field. The size for each input bit is therefore more than <math><msup><mi>w</mi><mi>&sigma;</mi></msup></math>, about <math><msup><mrow><mo stretchy="false">(</mo><mi>log</mi><mspace width="0.15em"></mspace><mi>n</mi><mo stretchy="false">)</mo></mrow><mi>&sigma;</mi></msup></math>, and this number passes every constant when the list grows. The theorem says more: a network may test up to <math><msup><mn>2</mn><mi>w</mi></msup></math> separate lists at once and share work between them, and the floor still holds for each list. The same statement stands in the Lean proof of OpenAI:</p>
+<pre class="code"><code>-- abridged from ListBounds.lean
+-- P w t m: some network of size m
+-- tests t lists of 2^w words each
+def listBits (w : ℕ) : ℕ :=
+  2 * w * 2 ^ w
+
+def ManyList (P) : Prop :=
+  ∃ σ : ℝ, 0 &lt; σ ∧
+  ∀ᶠ w in atTop, ∀ t m : ℕ,
+    1 ≤ t → t ≤ listBits w →
+    P w t m →
+    t * listBits w * w ^ σ &lt; 3 * m
+</code></pre>
+  <p>The line with <span class="mono">∀ᶠ w in atTop</span> reads &ldquo;for all <math><mi>w</mi></math> from some point on&rdquo;. The last line is the floor, with a factor 3 that comes from the way this file counts the size.</p>
+  <p>The paper gives no number for <math><mi>&sigma;</mi></math>. Its proof has two cases, and section 05 explains them. In one case every value below 1/2 works. In the other case the value is below 1/4 and depends on constants that the paper does not compute. The chart shows what such a power means.</p>
+
+  <figure>
+    <div class="fig-title">Gates per input bit: floor and ceiling</div>
+    <div class="ctl">
+      <label for="sgS"><span>The power in the floor</span> <output id="sgOut"><math><mi>σ</mi><mo>=</mo><mn>0.25</mn></math></output></label>
+      <input type="range" id="sgS" min="0.05" max="0.5" step="0.05" value="0.25">
+    </div>
+    <div class="legend">
+      <span><i class="sw c3"></i><span>claimed floor</span></span>
+      <span><i class="sw"></i><span>sorting network of 1983</span></span>
+      <span><i class="sw c2"></i><span>sorting network of 1968</span></span>
+      <span><i class="sw ref"></i><span>4, the record for any named function</span></span>
+      <span><i class="sw band"></i><span>open range</span></span>
+    </div>
+    <svg class="chart" id="cFloor" role="img" aria-label="Four lines on logarithmic axes show the gates for each input bit against w, the logarithm of the number of words. The two sorting networks rise steeply. The claimed floor rises slowly and reaches the level 4 only for very long lists. A band between the floor and the lower sorting line marks the open range."></svg>
+    <div class="stats">
+      <div><small>Floor at <math><mi>w</mi><mo>=</mo><mn>64</mn></math></small><b id="rF64">2.8</b></div>
+      <div><small>Sorting of 1983 at <math><mi>w</mi><mo>=</mo><mn>64</mn></math></small><b>64</b></div>
+      <div><small>Floor reaches 4 at</small><b id="rCross"><math><mi>w</mi><mo>=</mo><mn>256</mn></math></b></div>
+      <div><small>Words in that list</small><b id="rWords">1.16 × 10⁷⁷</b></div>
+    </div>
+    <figcaption>The floor rises without limit, and it rises slowly. In the start position it reaches the old record of 4 only for a list with more words than any computer can hold. The truth lies somewhere in the band. The lines are <math><msup><mi>w</mi><mi>&sigma;</mi></msup></math>, <math><mi>w</mi></math> and <math><msup><mi>w</mi><mn>2</mn></msup></math> with all constant factors set to 1, so the chart compares growth and gives no real counts. Both axes are logarithmic. Computed on this page.</figcaption>
+  </figure>
+
+  <p>The chart corrects two easy readings. The bound is no large number: for any list that fits into a computer, it may lie below the old record. And it is not tight: sorting needs more, and nobody knows where between the two lines the true cost lies. The news is the shape of the line. For the first time, a proof for a named problem gives a line that rises.</p>
+</section>
+
+<section>
+  <span class="num">05</span>
+  <h2>The proof idea: bits must travel far</h2>
+  <p>How can a proof get above linear, when gate elimination and the wiring argument could not? The paper answers in three steps. This section follows its section 4, which is three pages long. The heavy parts are in two companion papers that this page did not read in full.</p>
+  <p><strong>Step 1: a duplicate test can check a delivery.</strong> Give each of <math><mi data-term="t-N" tabindex="0">N</mi></math> records a tag, the number of the slot where it should go, and a payload. One duplicate test over the tags checks that no two records want the same slot, so the tags form a permutation. A second duplicate test checks that the payload expected at each slot is the payload of the record with that tag. So two cheap duplicate tests give a cheap network that verifies a delivery. Now fix the tags. The network must join each payload bit to its slot. The proof uses that the wiring stays the same for every permutation, and only the tables change.</p>
+
+  <figure>
+    <div class="fig-title">One wiring for every delivery</div>
+    <div class="ctl">
+      <button type="button" class="act" id="permBtn">Another permutation</button>
+    </div>
+    <svg class="chart" id="cPerm" role="img" aria-label="Eight records on the left, each with a tag from 1 to 8, enter a box with a fixed wiring. Eight slots on the right leave it. Inside the box, a path joins each record to the slot that its tag names. One record and its path are highlighted."></svg>
+    <div class="stats">
+      <div><small>Records and slots</small><b>8</b></div>
+      <div><small>Tag bits per record</small><b>3</b></div>
+      <div><small>Possible deliveries</small><b>40,320</b></div>
+      <div><small>Shown here</small><b id="rPerm">no. 1</b></div>
+    </div>
+    <figcaption>The number in a record is its tag. The box stands for one network that must serve all 40,320 permutations of eight records, which is 8 factorial. The paths inside only show where the bits must arrive. How a real network does this is not drawn. Drawn on this page, with permutations from a random number generator.</figcaption>
+  </figure>
+
+  <p><strong>Step 2: charge each wire by its length.</strong> The paper measures a network with a <a class="term" href="#t-price">price</a>. A price is a number for a table of numbers. It never rises when each place changes only its own part of the table. An engineer may read it as a potential function, as in an amortized analysis: a quantity that every permitted step can only lower. Such functions go back to work of Volker Strassen from 1988. In them, a bit that two places share costs the distance between the two places, and the places lie in a geometric space. A delivery is a set of direct wires, one from each payload bit to its slot. The network produces these direct wires from its inner wires by local steps. So the inner wires together are at least as long as the direct wires together.</p>
+  <p><strong>Step 3: choose a space in which slots are far apart.</strong> The paper shows that the vertices can be placed in such a space with two properties. A wire of the network has a mean length of at most 1. And a payload bit that could go to any of <math><mi>N</mi></math> slots has a mean distance to its slot of at least about <math><msqrt><mrow><mi>log</mi><mspace width="0.15em"></mspace><mi>N</mi></mrow></msqrt></math>. With <math><mi data-term="t-r" tabindex="0">r</mi></math> payload bits and <math><mi data-term="t-m" tabindex="0">m</mi></math> wires, step 2 gives, up to a constant factor:</p>
+  <div class="formula"><math display="block">
+    <mi data-term="t-m" tabindex="0">m</mi><mo>&ge;</mo><mi data-term="t-r" tabindex="0">r</mi><mo>&middot;</mo><msqrt><mrow><mi>log</mi><mspace width="0.15em"></mspace><mi data-term="t-N" tabindex="0">N</mi></mrow></msqrt>
+  </math></div>
+  <p>The network needs more wires than payload bits, by a factor that grows with the list. With <math><mi>N</mi></math> close to <math><msup><mn>2</mn><mi>w</mi></msup></math>, the factor is about <math><msqrt><mi>w</mi></msqrt></math>. This is the case in which every <math><mi>&sigma;</mi></math> below 1/2 works.</p>
+  <p>Here is the difference to the wiring argument of the 1970s. That argument asked whether enough paths exist, and a thin graph can have enough paths. This argument adds up lengths, and a thin graph has too little total length when the slots are far apart. This comparison is a reading of this page. The paper does not make it.</p>
+  <p>Step 3 does not work over every field. The paper says that a field &ldquo;has <a class="term" href="#t-ports">ports</a>&rdquo; when certain graphs exist that stay tight in every such space: two random vertices are never much farther apart than two neighbours. Then no placement spreads the slots, and the paper takes a second way. It shows that a cheap duplicate test would shrink a family of networks that count the runs of a universal machine. A companion paper proves a floor for that family, so the duplicate test cannot be cheap. The paper does not need to know which fields have ports, because each case gives some positive <math><mi>&sigma;</mi></math>.</p>
+  <p>One caution belongs here. These three steps are the proof in the text of the paper. The computer proof of section 06 goes another way. Both outside notes report that it uses one route for every finite field, without the question of ports: a cheap delivery check would compress networks that another theorem proves to be hard. So the computer did not check the argument with lengths in the form shown here.</p>
+  <p class="aside">This is a sketch of an argument that experts have not digested. According to New Scientist, Ryan Williams has yet to grasp how the proof works, and he calls it a whole new framework for reasoning about the limits of computations.</p>
+</section>
+
+<section>
+  <span class="num">06</span>
+  <h2>What a computer checked</h2>
+  <p>If no person understands the proof, who says that it is right? The paper alone gives little ground. An AI model wrote it, no journal has reviewed it, and the README of the collection calls its papers &ldquo;raw research data&rdquo; in which results without a Lean proof may have faults. The floor rests on two companion papers of the same day, one on the geometry of prices and one on lower bounds for arithmetic circuits.</p>
+  <p>The stronger ground is a second object. OpenAI published a proof in <a class="term" href="#t-lean">Lean</a>, a programming language in which a proof is a program and a small kernel checks each step. The tool <a class="term" href="#t-comparator">Comparator</a> compares such a proof with a short file that holds only the statement. For this paper, the short file states the exponent 9/4 and two related formulas for matrices. It says nothing about lists or Boolean circuits.</p>
+  <p>The floor is inside the proof. This page read the files in the state of 5 December 2026, 01:03 UTC. One file builds the sorting circuit of section 02 as a network. One holds the statement <span class="mono">ManyList</span> shown above. A third states it as a theorem for every finite field. Lean checks an inner step as strictly as the final statement. The difference is trust in the wording: nobody outside has to read the short file for the exponent twice, but a reader of the floor must read the definitions around <span class="mono">ManyList</span> to know what it says. This page read the 96 lines that define a network there, and they match the description in section 04.</p>
+  <p>Two people outside OpenAI went further, and each published a note on GitHub. Daniel Weis proved the bound for circuits in Lean, in a note dated 25 November. His statement takes the definitions of a circuit and of the duplicate test from two public Lean libraries. So, as he writes, the bound for circuits does not depend on what the definitions of OpenAI mean. He reports that the proof of OpenAI built on a laptop in 34 minutes without errors. <a href="https://github.com/rille111/matmul-9-4-listdistinct">Rickard Robin</a> of the company Kumobits in Stockholm published a second Lean proof of the step, in a note dated 26 November. He reports that a second, independent checker accepted all 45,579 declarations that the result uses.</p>
+  <p>Both notes carry warnings. Both authors worked with AI assistants. Neither author checked the mathematics of the proof of OpenAI by hand: Weis writes that he did not verify the two main steps of the proof in the paper, and Robin read about 1,000 of 94,000 lines of Lean. Both report that the Lean proof does not split into the two cases of section 05. Robin calls this a real gap for readers: the text of the paper does not describe the proof that the computer checked.</p>
+  <ul class="checks">
+    <li><span class="pill done">In Lean</span>
+        <span><span>The floor for networks over every finite field, for up to <math><mi>n</mi></math> lists at once, as an inner step.</span><span class="d">Files <span class="mono">ListBounds.lean</span>, <span class="mono">Network.lean</span>, <span class="mono">Distinctness.lean</span> and <span class="mono">BatchDescent/Hard.lean</span> of the folder for the matrix exponent. This page read them and did not compile them.</span></span></li>
+    <li><span class="pill done">In two notes</span>
+        <span><span>The last step, from every Boolean circuit to a network, with a Lean proof in each note. The paper does not state this step, and the Lean proof of OpenAI does not hold it.</span><span class="d">Notes of Daniel Weis and of Rickard Robin. This page read the notes and the main theorems of the Lean file of Weis and did not compile them. New Scientist reports that Or Zamir is confident of this step.</span></span></li>
+    <li><span class="pill rep">Reported</span>
+        <span><span>Runs of the Lean proof outside OpenAI: by Weis on 24 and 25 November, and by Robin on 26 November with a second checker.</span><span class="d">This page did not repeat the runs. It found no report of a fault, and no run by a research group. The note of Weis names no employer of its author.</span></span></li>
+    <li><span class="pill prog">Open</span>
+        <span><span>A text in which an expert explains why the floor is true.</span><span class="d">Searches of 5 December 2026 found none. Both notes say that their authors did not check the mathematics of the proof.</span></span></li>
+  </ul>
+  <p>Experts differ in how much the Lean proof settles for them. Scott Aaronson wrote on <a href="https://scottaaronson.blog/?p=10379">his blog</a> on 25 November that his working assumption is now this: a proof that comes directly from OpenAI or Anthropic is correct, unless something speaks against it. His reason is that both companies have backed their claims with Lean certificates several times. A correct proof that nobody can read still leaves the field with work: the method is the part that others could use for the next bound.</p>
+</section>
+
+<section>
+  <span class="num">07</span>
+  <h2>How far this is from P vs NP</h2>
+  <p>The road to P vs NP through circuits is short to state. A problem in the class NP has answers that a program can check quickly. If one such problem needs circuits whose size grows faster than every polynomial in <math><mi>n</mi></math>, then no fast program solves it, and P is not NP. The page <a href="../2026-11-29-ai-fleet-p-vs-np/">on a public attack on P vs NP</a> explains the classes.</p>
+  <p>Against this goal, the new bound is small in two ways. First, the duplicate test is no hard problem. Sorting solves it, so its cost is at most about <math><mi>n</mi><mo>&middot;</mo><mi>log</mi><mspace width="0.15em"></mspace><mi>n</mi></math>, and no bound for it can ever pass that. Second, the bound lies between <math><mi>n</mi></math> and <math><mi>n</mi><mo>&middot;</mo><mi>log</mi><mspace width="0.15em"></mspace><mi>n</mi></math>. The goal lies above every fixed power of <math><mi>n</mi></math>, however high. This comparison is an inference of this page from the two statements.</p>
+  <p>What changes is the answer to an older question: whether any method at all gets above linear for circuits without limits. Experts weigh this differently.</p>
+  <div class="who">
+    <div><strong>Or Zamir</strong> calls it the first sign that such bounds can be shown. He told New Scientist that many researchers now change their bets on a proof for P vs NP: if the chance was 1&nbsp;% before, it is perhaps 5&nbsp;% now.</div>
+    <div><strong>Scott Aaronson</strong> wrote on 25 November, about the whole release and without a word on the circuit bound, that he now feels that &ldquo;a proof of P ≠ NP is not far&rdquo;.</div>
+    <div><strong>Lance Fortnow</strong> wrote on 3 December, without a word on this bound, that he expects no proof in his lifetime &ldquo;by man or machine&rdquo;.</div>
+  </div>
+  <p>New Scientist also holds out a tool that checks any piece of code for whether it is optimal, and adds that the way there is very long. Nothing in the paper is such a tool.</p>
+  <p>For daily code, nothing changes. A hash set still finds duplicates in expected linear time on a real machine. The bound does not contradict that, because it counts gates, and a program step that reads memory at a computed address costs many gates. This is an inference of this page.</p>
+  <p>So the puzzle of the opening has a first answer, with conditions. For fifty years, nobody could prove that any named problem needs more gates than a constant times its input. A machine that was asked about matrices has now produced such a proof on its way, for the plainest problem one can think of, and the paper did not mark it as new. Outside authors have written out the step to circuits and report that the computer check passes. Three things are open: an explanation of the proof by a person who understands it, the fate of the two companion papers, and whether the method reaches beyond <math><mi>n</mi><mo>&middot;</mo><mi>log</mi><mspace width="0.15em"></mspace><mi>n</mi></math>, where the hard problems are.</p>
+</section>
+
+<section>
+  <span class="num">08</span>
+  <h2>Terms</h2>
+  <dl class="gloss">
+    <div id="t-circuit"><dt>Circuit (Boolean circuit)</dt><dd>A fixed wiring of gates without loops. Each gate reads two bits and writes one, and a result may feed many gates. One circuit handles one input length. Its size is the number of its gates. <a href="https://en.wikipedia.org/wiki/Boolean_circuit">Wikipedia: Boolean circuit</a></dd></div>
+    <div id="t-pnp"><dt>P vs NP</dt><dd>The open question whether every problem whose answers a program can check quickly also has a program that finds an answer quickly. P is the class of the quickly solvable problems, NP the class of the quickly checkable ones. <a href="https://www.claymath.org/millennium/p-vs-np/">Clay Mathematics Institute: P vs NP</a></dd></div>
+    <div id="t-preprint"><dt>Preprint</dt><dd>A scientific paper that its authors publish themselves, before any journal has had it reviewed by independent experts.</dd></div>
+    <div id="t-lower"><dt>Lower bound</dt><dd>A proof that every solution of a problem costs at least a certain amount. An upper bound is the opposite: one solution that costs at most a certain amount.</dd></div>
+    <div id="t-super"><dt>Superlinear</dt><dd>Growing faster than every constant times the input size. The cost for each input bit then passes every fixed number when the input grows.</dd></div>
+    <div id="t-ed"><dt>Element distinctness</dt><dd>The problem to decide whether all entries of a list differ. In the paper, the list has <math><msup><mn>2</mn><mi>w</mi></msup></math> words of <math><mn>2</mn><mi>w</mi></math> bits each. <a href="https://en.wikipedia.org/wiki/Element_distinctness_problem">Wikipedia: Element distinctness problem</a></dd></div>
+    <div id="t-sortnet"><dt>Sorting network</dt><dd>A fixed sequence of units that each compare two values and swap them if needed. The sequence is the same for all inputs, so it can be built as a circuit. <a href="https://en.wikipedia.org/wiki/Sorting_network">Wikipedia: Sorting network</a></dd></div>
+    <div id="t-elim"><dt>Gate elimination</dt><dd>A method for lower bounds. It sets one input bit to a constant, removes the gates that this makes useless, and repeats. It proves bounds of a constant times the input size.</dd></div>
+    <div id="t-superc"><dt>Superconcentrator</dt><dd>A graph with inputs and outputs in which every group of inputs reaches every group of outputs of the same size by paths that share no vertex. Such graphs exist with a number of wires that is linear in the number of inputs.</dd></div>
+    <div id="t-network"><dt>Tensor network</dt><dd>A graph in which each vertex holds a small table of numbers and each wire carries a bit shared by two vertices. Its value for an input is the sum, over all settings of the inner wires, of the product of the selected table entries. A Boolean circuit is a special case.</dd></div>
+    <div id="t-field"><dt>Finite field</dt><dd>A finite set of numbers with addition, subtraction, multiplication and division by everything except zero. The integers modulo a prime are the simplest kind.</dd></div>
+    <div id="t-n"><dt><math><mi>n</mi></math></dt><dd>The number of input bits. For the list of the paper, <math><mi>n</mi><mo>=</mo><mn>2</mn><mi>w</mi><mo>&middot;</mo><msup><mn>2</mn><mi>w</mi></msup></math>.</dd></div>
+    <div id="t-w"><dt><math><mi>w</mi></math></dt><dd>The logarithm to base 2 of the number of words in the list. Each word has <math><mn>2</mn><mi>w</mi></math> bits. It is close to the logarithm of the number of input bits.</dd></div>
+    <div id="t-sigma"><dt><math><mi>&sigma;</mi></math> (sigma)</dt><dd>The power of <math><mi>w</mi></math> in the floor of the paper. It is a fixed positive number that depends only on the field. The paper gives no value. It is below 1/2 in one case of the proof and below 1/4 in the other.</dd></div>
+    <div id="t-N"><dt><math><mi>N</mi></math></dt><dd>The number of records in a delivery, which is also the number of slots. In the proof it is half the number of words of the list.</dd></div>
+    <div id="t-r"><dt><math><mi>r</mi></math></dt><dd>The number of payload bits that a delivery must bring to their slots.</dd></div>
+    <div id="t-m"><dt><math><mi>m</mi></math></dt><dd>The number of wires of the network. It is at most a constant times the size of the network.</dd></div>
+    <div id="t-price"><dt>Price</dt><dd>A number that a fixed rule gives to each table of numbers. Prices add when independent tables are combined, and they never rise when each place changes only its own part of a table. A bit that two places share costs the distance between them.</dd></div>
+    <div id="t-ports"><dt>Ports</dt><dd>A word of the paper. A field has ports when graphs of any size and fixed degree exist that no permitted space can stretch: the mean squared distance of two random vertices is at most a constant times that of two neighbours.</dd></div>
+    <div id="t-lean"><dt>Lean</dt><dd>A programming language and proof checker. A proof is a program, and a small kernel checks that each step follows from the definitions and the earlier steps. <a href="https://lean-lang.org/">lean-lang.org</a></dd></div>
+    <div id="t-comparator"><dt>Comparator</dt><dd>A tool of the Lean project for proofs from an author whom the reader does not trust. It checks that a proof file proves the same statement as a short file with only the statement, and that it adds no axioms. <a href="https://github.com/leanprover/comparator">Comparator on GitHub</a></dd></div>
+  </dl>
+</section>
+
+<section>
+  <span class="num">09</span>
+  <h2>How sure is this?</h2>
+  <ul class="checks">
+    <li><span class="pill done">Sourced</span>
+        <span><span>The statement of the floor, the list sizes, the two cases and the outline of the proof come from the paper of OpenAI, sections 1, 2 and 4. The Lean statement comes from the files of the repository. The posts of Zamir, Williams and Roberts were read in their own words. The step from circuits to networks, the reports of runs and the difference between the Lean proof and the paper come from the notes of Weis and Robin. The records of 1984 and 2016 come from the abstract of the 2016 paper. Those of 2022 and 2026 come from the page of the report of 2026, in its version of 3 November. The story of Valiant comes from a survey of 2006.</span><span class="d">Only from reporting: what Zamir and Williams think of the result and of the proof (New Scientist, Scientific American).</span></span></li>
+    <li><span class="pill rep">Inferred</span>
+        <span><span>The comparison with the wiring argument of the 1970s. That the bound does not touch programs with hash tables. The distance to P vs NP in section 07. All charts are computed on this page, and the chart of section 04 sets all constants to 1.</span><span class="d">From the model&rsquo;s own knowledge: Shannon&rsquo;s count of 1949, the cost of unrolling a program into a circuit, the sorting network of 1983, the bound for sorts that only compare, the short form of gate elimination, and that Lean checks inner steps.</span></span></li>
+    <li><span class="pill prog">Uncertain</span>
+        <span><span>Whether the floor is true. An AI model wrote the proof, no expert has explained it, and the text of the paper rests on two papers of the same kind. The runs of the computer check are reports of two authors who worked with AI assistants, in notes without review. Whether the bound is really the first of its kind: two experts say so in the press, both notes know no earlier one, and this page found no survey that confirms it after the fact. What OpenAI knew: the only source is a post of two words.</span><span class="d">This page did not run the Lean proof, and did not read the two companion papers in full. Section 05 is its own reading of the paper.</span></span></li>
+  </ul>
+</section>
+
+<section>
+  <span class="num">10</span>
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf">OpenAI: The matrix multiplication exponent is nine fourths</a> &middot; preprint written by an AI model, dated 24 November 2026</li>
+    <li><a href="https://github.com/openai/math/blob/main/lean/OAI/LinearAlgebra/MatrixExponent/ListBounds.lean">OpenAI: ListBounds.lean, the statement of the floor in Lean</a> &middot; source code, state of 5 December 2026, 01:03 UTC</li>
+    <li><a href="https://github.com/openai/math/blob/main/lean/OAI/LinearAlgebra/MatrixExponent/Network.lean">OpenAI: Network.lean, the definition of a network in Lean</a> &middot; source code, same state</li>
+    <li><a href="https://github.com/openai/math/blob/main/lean/OAI/LinearAlgebra/MatrixExponent/BatchDescent/Hard.lean">OpenAI: BatchDescent/Hard.lean, the floor for every finite field</a> &middot; source code, same state</li>
+    <li><a href="https://github.com/openai/math/blob/main/lean/docs/379.md">OpenAI: scope of the Lean formalization, family 379</a> &middot; documentation, read on 5 December 2026</li>
+    <li><a href="https://github.com/openai/math/blob/main/README.md">OpenAI: README of the repository openai/math</a> &middot; documentation, read on 5 December 2026</li>
+    <li><a href="https://github.com/openai/math/blob/main/preprints/Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026/paper.pdf">OpenAI: Circuit lower bounds for Hamiltonian cycle and the permanent</a> &middot; companion preprint written by an AI model, 24 November 2026, first three pages</li>
+    <li><a href="https://github.com/danielweis/list-distinctness-circuits">Daniel Weis: The list-distinctness theorem behind &omega; = 9/4 implies superlinear Boolean circuit lower bounds</a> &middot; note with a Lean file on GitHub, 25 November 2026, written with the help of an AI model, no review</li>
+    <li><a href="https://github.com/rille111/matmul-9-4-listdistinct">Rickard Robin: A Lean checked Boolean circuit corollary of OpenAI&rsquo;s list distinctness theorem</a> &middot; note with a Lean file on GitHub, 26 November 2026, written with the help of AI assistants, no review. Read: README, abstract and the table of differences to the paper</li>
+    <li><a href="https://x.com/OREAXEAX/status/2125396378734199075">Or Zamir on X</a> &middot; two posts of 25 November 2026, 00:53 and 01:09 UTC</li>
+    <li><a href="https://x.com/rrwilliams/status/2125397027357925425">Ryan Williams on X</a> &middot; three posts of 25 November 2026, 00:59 to 01:11 UTC</li>
+    <li><a href="https://x.com/danintheory/status/2128956641773297962">Dan Roberts on X</a> &middot; post of 4 December 2026, 20:56 UTC</li>
+    <li><a href="https://x.com/jjaron/status/2128962884478840925">Jacob Aron of New Scientist on X</a> &middot; reply of 4 December 2026, 21:21 UTC</li>
+    <li><a href="https://scottaaronson.blog/?p=10379">Scott Aaronson: blog post on the release of 24 November</a> &middot; comment by an expert, 25 November 2026</li>
+    <li><a href="https://blog.computationalcomplexity.org/2026/12/uneasy-lies-head-that-wears-crown.html">Lance Fortnow: Uneasy Lies the Head that Wears the Crown</a> &middot; comment by an expert, 3 December 2026</li>
+    <li><a href="https://arxiv.org/abs/2611.07972">Chukhin, Gajulapalli, Golovnev, Mihajlin: A Little Derandomization Goes a Long Way</a> &middot; preprint, 5 November 2026, introduction, used for the road to P vs NP. It still names the record of 3.5</li>
+    <li><a href="https://eccc.weizmann.ac.il/report/2026/260/">Mishra, Santhanam: An Explicit 4n − O(log(n)) Size Lower Bound against General Boolean Circuits</a> &middot; report of 19 October 2026 with the bound 3.5n, second version of 3 November 2026 with 4n, abstracts only</li>
+    <li><a href="https://csrc.nist.gov/pubs/conference/2016/10/11/betterthan3n-lower-bound-circuit-complexity-explic/final">Find, Golovnev, Hirsch, Kulikov: A better-than-3n lower bound for the circuit complexity of an explicit function</a> &middot; conference paper of 2016, abstract only</li>
+    <li><a href="https://www.cs.huji.ac.il/~nati/PAPERS/expander_survey.pdf">Hoory, Linial, Wigderson: Expander graphs and their applications</a> &middot; survey in a journal, 2006, section 1.1.1</li>
+    <li><a href="https://www.newscientist.com/article/2602472-openai-solved-a-huge-problem-in-computer-science-and-didnt-even-notice/">New Scientist: OpenAI solved a huge problem in computer science and didn&rsquo;t even notice</a> &middot; reporting, 4 December 2026</li>
+    <li><a href="https://www.scientificamerican.com/article/openais-new-math-breakthrough-might-yield-better-ai-someday/">Scientific American: OpenAI&rsquo;s new math breakthrough might yield better AI, someday</a> &middot; reporting, 1 December 2026</li>
+    <li><a href="https://sequoiacap.com/podcast/training-data-dan-roberts">Sequoia Capital: OpenAI Researcher Dan Roberts on What Physics Can Teach Us About AI</a> &middot; title of a podcast page, used only for the employer of Dan Roberts</li>
+    <li><a href="https://news.ycombinator.com/item?id=50767519">Hacker News: thread on the New Scientist article</a> &middot; forum, 4 December 2026, a weak source, used only to find the posts on X</li>
+  </ul>
+</section>
+
+<p class="page-note">This page simplifies. It gives the floor for one list, and the paper proves it for many lists at once. It sketches one of the two cases of the proof and names the other. It leaves out how the paper gets from the floor to matrix multiplication, which the page on the exponent describes. An AI model wrote this page, and no person has checked it. Status of the facts: 5 December 2026.</p>
+
+<section>
+  <span class="num">11</span>
+  <h2>Test yourself</h2>
+  <div class="study">
+    <details class="q" id="q-network">
+      <summary>The paper proves its floor for tensor networks. Why does the floor then also hold for Boolean circuits?</summary>
+      <p>Every circuit can be rewritten as a tensor network of about the same size: each gate becomes a small table of 0 and 1, and exactly one setting of the inner wires contributes for an accepted input. So a network is at least as strong as a circuit, and what no network can do, no circuit can do. The paper shows this step for its sorting circuit, and a note by Daniel Weis proves it for every circuit.</p>
+    </details>
+    <details class="q" id="q-stuck">
+      <summary>Why did gate elimination and the wiring argument of the 1970s both stop at a linear bound?</summary>
+      <p>Gate elimination removes one input and a constant number of gates in each round, so it ends at a constant times the input size. The wiring argument asked for graphs that join every group of inputs to every group of outputs, and Valiant found such graphs with a linear number of wires.</p>
+    </details>
+    <details class="q" id="q-length">
+      <summary>How does the proof in section 05 get a factor that grows with the list?</summary>
+      <p>Two duplicate tests can verify a delivery of records to tagged slots, so the network must join each payload bit to one of many possible slots. A price charges each wire by its length. In a suitable space, a network wire has a mean length of at most 1, and a slot is at a distance of about the square root of the logarithm of the number of slots. So the network needs that many times more wires than payload bits.</p>
+    </details>
+    <details class="q" id="q-pnp">
+      <summary>Why is the claimed bound no answer to P vs NP?</summary>
+      <p>An answer needs a problem from NP whose circuits grow faster than every polynomial. The duplicate test is an easy problem that sorting solves with about n·log n gates, and the claimed floor lies between n and n·log n.</p>
+    </details>
+    <details class="q" id="q-source">
+      <summary>Check one number at its source: open <a href="https://github.com/openai/math/blob/main/lean/OAI/LinearAlgebra/MatrixExponent/ListBounds.lean">ListBounds.lean</a> and find the definition of <span class="mono">listBits</span>. How many input bits does a list have?</summary>
+      <p>The file defines <span class="mono">listBits w</span> as <span class="mono">2 * w * 2 ^ w</span>: a list has 2 to the power w words of 2w bits each. This is the number n of this page.</p>
+    </details>
+    <div class="ask" id="a-super" data-right="3">
+      <p>The claimed floor for the duplicate test is superlinear. What does that say about the gates for each input bit?</p>
+      <ol>
+        <li>Their number doubles when the list doubles.</li>
+        <li>Their number is a fixed constant above 4.</li>
+        <li>Their number passes every constant as the list grows.</li>
+      </ol>
+      <p class="why">The third answer is right. The floor is n times a small power of log n, so the gates for each input bit grow without limit, and very slowly. For lists that fit into a computer, the floor may lie below 4.</p>
+    </div>
+    <div class="ask" id="a-false" data-right="2">
+      <p>One of these statements is false. Which one?</p>
+      <ol>
+        <li>Before 24 November 2026, the best bound that anyone had claimed for a named function was about 4 gates per input bit.</li>
+        <li>The paper of OpenAI states the bound for Boolean circuits as one of its main theorems.</li>
+        <li>The Lean proof of OpenAI contains the floor for networks as an inner step.</li>
+      </ol>
+      <p class="why">The second statement is false. The paper states the floor for tensor networks, as a tool for its result on matrix multiplication, and it never states the consequence for Boolean circuits. Or Zamir and Ryan Williams named that consequence on 25 November.</p>
+    </div>
+    <div class="debate">
+      <p>A position to argue against: <q>An AI of OpenAI solved a problem at the centre of P vs NP, and nobody at OpenAI noticed.</q></p>
+    </div>
+  </div>
+</section>
+
+</main>
+<!-- learn:footer -->
+<script>
+(function(){
+'use strict';
+var L=window.Learn,mk=L.mk;
+function $(id){return document.getElementById(id);}
+var SUP='⁰¹²³⁴⁵⁶⁷⁸⁹';
+function sup(e){return String(e).split('').map(function(c){return SUP[+c];}).join('');}
+/* a count as text: all digits below ten million, then mantissa and power of ten */
+function big(v){
+  if(v<1e7)return L.fmt(Math.round(v));
+  var e=Math.floor(Math.log(v)/Math.LN10),m=v/Math.pow(10,e);
+  if(m>=9.995){m=1;e++;}
+  return L.sgn(m,2)+' × 10'+sup(e);
+}
+function pow10(e){return e===0?'1':e===1?'10':e===2?'100':'10'+sup(e);}
+var LOG2=Math.LN2/Math.LN10;
+
+/* ---------- figure 1: sorting network for four words, then three neighbour tests ---------- */
+var LISTS=[[2,0,3,1],[2,0,2,1],[1,3,1,1]];
+var LAYERS=[[[0,1],[2,3]],[[0,2],[1,3]],[[1,2]]];
+var listNo=0,listSeg=$('listSeg');
+[].forEach.call(listSeg.querySelectorAll('button'),function(b){b.addEventListener('click',function(){listNo=+b.getAttribute('data-v');L.press(listSeg,b);drawNet();});});
+function drawNet(){
+  var svg=$('cNet'),h=214,w=L.frame(svg,h);
+  var ys=[40,86,132,178];
+  var X={v0:.07,c1:.17,v1:.27,c2a:.36,c2b:.41,v2:.51,c3:.61,v3:.71,t:.84,o:.95};
+  function x(k){return Math.round(X[k]*w);}
+  var vals=[LISTS[listNo].slice()];
+  LAYERS.forEach(function(layer){
+    var v=vals[vals.length-1].slice();
+    layer.forEach(function(c){if(v[c[0]]>v[c[1]]){var s=v[c[0]];v[c[0]]=v[c[1]];v[c[1]]=s;}});
+    vals.push(v);
+  });
+  ys.forEach(function(y){mk('line',{x1:x('v0'),x2:x('t'),y1:y,y2:y,'class':'l-wire'},svg);});
+  function comp(xx,a,b){
+    mk('line',{x1:xx,x2:xx,y1:ys[a],y2:ys[b],'class':'l-ink'},svg);
+    mk('circle',{cx:xx,cy:ys[a],r:3.4,'class':'d-ink'},svg);mk('circle',{cx:xx,cy:ys[b],r:3.4,'class':'d-ink'},svg);
+  }
+  comp(x('c1'),0,1);comp(x('c1'),2,3);comp(x('c2a'),0,2);comp(x('c2b'),1,3);comp(x('c3'),1,2);
+  var sorted=vals[3],eq=0;
+  /* neighbour tests and the gate that joins them */
+  var ox=x('o'),oy=(ys[0]+ys[3])/2;
+  for(var i=0;i<3;i++){
+    var same=sorted[i]===sorted[i+1],ty=(ys[i]+ys[i+1])/2;
+    if(same)eq++;
+    mk('line',{x1:x('t'),x2:x('t'),y1:ys[i],y2:ys[i+1],'class':'l-wire'},svg);
+    mk('line',{x1:x('t'),x2:ox,y1:ty,y2:oy,'class':'l-wire'},svg);
+    mk('circle',{cx:x('t'),cy:ty,r:10,'class':same?'b-hot':'b-val'},svg);
+    L.label(svg,x('t'),ty+4,same?'=':'≠',same?'t-c3':'t-ink','middle');
+  }
+  ['v0','v1','v2','v3'].forEach(function(k,j){
+    vals[j].forEach(function(v,i){
+      var hot=j===3&&((i<3&&sorted[i]===sorted[i+1])||(i>0&&sorted[i]===sorted[i-1]));
+      mk('rect',{x:x(k)-11,y:ys[i]-11,width:22,height:22,rx:5,'class':hot?'b-hot':'b-val'},svg);
+      L.label(svg,x(k),ys[i]+4,String(v),'t-ink','middle');
+    });
+  });
+  mk('rect',{x:ox-12,y:oy-13,width:24,height:26,rx:5,'class':eq?'b-hot':'b-val'},svg);
+  L.label(svg,ox,oy+4,eq?'0':'1','t-ink','middle');
+  L.label(svg,x('v0')-11,14,'list');
+  L.label(svg,x('v3'),14,'sorted','lbl','middle');
+  L.label(svg,w-4,14,'answer','lbl','end');
+  $('rEq').textContent=L.fmt(eq);
+  $('rAns').textContent=eq?'0, a word repeats':'1, all differ';
+}
+
+/* ---------- figure 2: 2^n/n gates for almost every function, 4 n proven for a named one ---------- */
+var nS=$('nS');
+function drawGap(){
+  var n=+nS.value;
+  $('nOut').innerHTML='<math><mi>n</mi><mo>=</mo><mn>'+L.fmt(n)+'</mn></math>';
+  var svg=$('cGap'),h=250,w=L.frame(svg,h),m={l:40,r:12,t:26,b:26};
+  var N0=16,N1=80,Y=24;
+  function sx(v){return m.l+(v-N0)/(N1-N0)*(w-m.l-m.r);}
+  function sy(v){return h-m.b-v/Y*(h-m.t-m.b);}
+  function all(v){return v*LOG2-Math.log(v)/Math.LN10;}
+  function named(v){return Math.log(4*v)/Math.LN10;}
+  var g=mk('g',{'class':'ax'},svg);
+  [0,6,12,18,24].forEach(function(e){mk('line',{x1:m.l,x2:w-m.r,y1:sy(e),y2:sy(e)},g);mk('text',{x:m.l-6,y:sy(e)+4,'text-anchor':'end'},g).textContent=pow10(e);});
+  [16,32,48,64,80].forEach(function(v){mk('text',{x:sx(v),y:h-7,'text-anchor':v===16?'start':v===80?'end':'middle'},g).textContent=v===80?'80 bits':String(v);});
+  var d1='',d2='';
+  for(var v=N0;v<=N1;v++){d1+=(v>N0?'L':'M')+sx(v).toFixed(1)+' '+sy(all(v)).toFixed(1);d2+=(v>N0?'L':'M')+sx(v).toFixed(1)+' '+sy(named(v)).toFixed(1);}
+  mk('path',{d:d1,'class':'l-c3'},svg);mk('path',{d:d2,'class':'l-c1'},svg);
+  mk('line',{x1:sx(n),x2:sx(n),y1:m.t,y2:h-m.b,'class':'l-ref'},svg);
+  mk('circle',{cx:sx(n),cy:sy(all(n)),r:4,'class':'d-c3'},svg);mk('circle',{cx:sx(n),cy:sy(named(n)),r:4,'class':'d-c1'},svg);
+  L.label(svg,m.l,13,'gates');
+  var a=Math.pow(2,n)/n,b=4*n;
+  $('rAll').textContent=big(a);
+  $('rNamed').textContent=L.fmt(Math.round(b));
+  $('rRatio').textContent=big(a/b);
+}
+nS.addEventListener('input',drawGap);
+
+/* ---------- figure 3: gates per input bit against w, all constants set to 1 ----------
+   floor w^sigma (Theorem 2.2), sorting network of 1983 about w, of 1968 about w^2, old record 4 */
+var sgS=$('sgS'),REC=4;
+function pow2text(wv){
+  var e=wv*LOG2;
+  if(e<7)return L.fmt(Math.round(Math.pow(2,wv)));
+  if(e<1e4){var f=Math.floor(e),mt=Math.pow(10,e-f);if(mt>=9.995){mt=1;f++;}return L.sgn(mt,2)+' × 10'+sup(f);}
+  return '10 to the power '+big(e);
+}
+function drawFloor(){
+  var s=+sgS.value;
+  $('sgOut').innerHTML='<math><mi>σ</mi><mo>=</mo><mn>'+L.sgn(s,2)+'</mn></math>';
+  var svg=$('cFloor'),h=270,w=L.frame(svg,h),m={l:40,r:12,t:26,b:26};
+  var X0=Math.log(4)/Math.LN10,X1=4,Y=8;
+  function sx(v){return m.l+(v-X0)/(X1-X0)*(w-m.l-m.r);}
+  function sy(v){return h-m.b-v/Y*(h-m.t-m.b);}
+  var g=mk('g',{'class':'ax'},svg);
+  [0,2,4,6,8].forEach(function(e){mk('line',{x1:m.l,x2:w-m.r,y1:sy(e),y2:sy(e)},g);mk('text',{x:m.l-6,y:sy(e)+4,'text-anchor':'end'},g).textContent=pow10(e);});
+  [1,2,3,4].forEach(function(e){mk('text',{x:sx(e),y:h-7,'text-anchor':e===4?'end':'middle'},g).textContent=(e===1?'w = ':'')+L.fmt(Math.pow(10,e));});
+  mk('path',{d:'M'+sx(X0).toFixed(1)+' '+sy(s*X0).toFixed(1)+'L'+sx(X1).toFixed(1)+' '+sy(s*X1).toFixed(1)+'L'+sx(X1).toFixed(1)+' '+sy(X1).toFixed(1)+'L'+sx(X0).toFixed(1)+' '+sy(X0).toFixed(1)+'Z','class':'f-band'},svg);
+  var yr=Math.log(REC)/Math.LN10;
+  mk('line',{x1:m.l,x2:w-m.r,y1:sy(yr),y2:sy(yr),'class':'l-ref'},svg);
+  function line(k,cls){mk('path',{d:'M'+sx(X0).toFixed(1)+' '+sy(k*X0).toFixed(1)+'L'+sx(X1).toFixed(1)+' '+sy(k*X1).toFixed(1),'class':cls},svg);}
+  line(2,'l-c2');line(1,'l-c1');line(s,'l-c3');
+  var xc=yr/s;
+  if(xc<=X1)mk('circle',{cx:sx(xc),cy:sy(yr),r:4.5,'class':'d-c3'},svg);
+  L.label(svg,m.l,13,'gates per input bit');
+  L.label(svg,sx(2.9)-6,sy(5.8)-10,'1968','t-c2 halo','end');
+  L.label(svg,sx(3.3)-6,sy(3.3)-10,'1983','t-c1 halo','end');
+  var wc=Math.ceil(Math.pow(REC,1/s)-1e-9); /* first whole w with w^sigma >= 4 */
+  $('rF64').textContent=L.sgn(Math.pow(64,s),1);
+  $('rCross').innerHTML='<math><mi>w</mi><mo>=</mo><mn>'+(wc<1e7?L.fmt(Math.round(wc)):big(wc))+'</mn></math>';
+  $('rWords').textContent=pow2text(wc);
+}
+sgS.addEventListener('input',drawFloor);
+
+/* ---------- figure 4: eight records, one fixed box, a permutation chosen by a small generator ---------- */
+var PN=8,permNo=1,seed=20261205,perm=[4,1,6,0,7,2,5,3];
+function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;}
+function shuffle(){for(var i=PN-1;i>0;i--){var j=Math.floor(rnd()*(i+1)),t=perm[i];perm[i]=perm[j];perm[j]=t;}}
+function drawPerm(){
+  var svg=$('cPerm'),h=250,w=L.frame(svg,h);
+  var xl=Math.round(.08*w),xr=Math.round(.92*w),bl=Math.round(.27*w),br=Math.round(.73*w),top=30,step=(h-top-16)/(PN-1);
+  function y(i){return top+i*step;}
+  mk('rect',{x:bl,y:top-16,width:br-bl,height:h-top,rx:10,'class':'b-box'},svg);
+  for(var i=0;i<PN;i++){
+    var hot=i===0,a=y(i),b=y(perm[i]),mid=(bl+br)/2;
+    mk('line',{x1:xl,x2:bl,y1:a,y2:a,'class':hot?'l-hot':'l-wire'},svg);
+    mk('line',{x1:br,x2:xr,y1:b,y2:b,'class':hot?'l-hot':'l-wire'},svg);
+    mk('path',{d:'M'+bl+' '+a.toFixed(1)+'C'+mid+' '+a.toFixed(1)+' '+mid+' '+b.toFixed(1)+' '+br+' '+b.toFixed(1),'class':hot?'l-hot':'l-path'},svg);
+  }
+  for(i=0;i<PN;i++){
+    mk('rect',{x:xl-11,y:y(i)-10,width:22,height:20,rx:5,'class':i===0?'b-hot':'b-val'},svg);
+    L.label(svg,xl,y(i)+4,String(perm[i]+1),'t-ink','middle');
+    mk('rect',{x:xr-11,y:y(i)-10,width:22,height:20,rx:5,'class':i===perm[0]?'b-hot':'b-val'},svg);
+    L.label(svg,xr,y(i)+4,String(i+1),'t-ink','middle');
+  }
+  L.label(svg,xl-11,11,'records');
+  L.label(svg,xr+11,11,'slots','lbl','end');
+  L.label(svg,(bl+br)/2,11,'fixed wiring','lbl','middle');
+  $('rPerm').textContent='no. '+L.fmt(permNo);
+}
+$('permBtn').addEventListener('click',function(){shuffle();permNo++;drawPerm();});
+
+L.onChange(function(){drawNet();drawGap();drawFloor();drawPerm();});
+})();
+</script>
+</body>
+</html>
