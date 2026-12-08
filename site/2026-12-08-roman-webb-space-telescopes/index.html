@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Roman and Webb: why the new telescope is the smaller one</title>
+<script type="application/json" id="explainer-meta">
+{
+ "title": {"en": "Roman and Webb: why the new telescope is the smaller one"},
+ "summary": {"en": "NASA showed the first images of its Roman Space Telescope on 7 December 2026. Its mirror is as wide as the Hubble mirror and much smaller than the Webb mirror. This page explains how both telescopes work, why one Roman picture covers 100 times more sky, and what each telescope can tell us."},
+ "published": "2026-12-08",
+ "updated": "2026-12-08",
+ "languages": ["en"],
+ "tags": ["science", "technology"],
+ "model": "Claude Fable 5.2"
+}
+</script>
+<!-- learn:head -->
+<style>
+/* Styles that only this explainer uses. Shared parts are in assets/theme.css. */
+.photo{border-radius:12px;overflow:hidden;line-height:0;background:var(--tint)}
+.photo img{display:block;width:100%;height:auto}
+.photo.tall{max-width:calc(36*var(--u));width:100%;margin-inline:auto}
+.wipe{max-width:calc(28*var(--u));width:100%;margin-inline:auto}
+.wipe{position:relative;border-radius:12px;overflow:hidden;line-height:0;background:var(--tint)}
+.wipe img{display:block;width:100%;height:auto}
+.wipe .top{position:absolute;inset:0}
+.wipe .top img{height:100%;object-fit:cover}
+.wipe i{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--surface)}
+.wipe b{position:absolute;bottom:.6rem;font:600 .8rem/1.2 var(--font-ui);background:var(--surface);color:var(--ink);padding:.25rem .6rem;border-radius:999px}
+.wipe b.l{left:.6rem}
+.wipe b.r{right:.6rem}
+.chart .b1{fill:var(--c1)}
+.chart .b3{fill:var(--c3)}
+.chart .rng{fill:var(--tint);stroke:var(--ink);stroke-width:1.2}
+.chart .tile{fill:none;stroke:var(--c3);stroke-width:1.2}
+.chart .det{fill:var(--tint);stroke:var(--c1);stroke-width:1.4}
+.chart .moon{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:5 4}
+.chart .mark{stroke:var(--ink);stroke-width:2}
+.chart text.halo{paint-order:stroke;stroke:var(--surface);stroke-width:4}
+</style>
+</head>
+<body>
+<!-- learn:header -->
+<main class="explainer">
+
+<header>
+  <span class="eyebrow">Astronomy</span>
+  <h1>Roman and Webb: why the new telescope is the smaller one</h1>
+  <!-- learn:byline -->
+  <p class="lead">On 7 December 2026, NASA showed the first images of its new space telescope, the Nancy Grace Roman Space Telescope. Its main mirror is 2.4 metres wide. That is the size of the Hubble mirror of 1990, and much less than the 6.5 metres of the James Webb Space Telescope, which was launched in 2021. The Roman mirror is also second-hand: it was built for a spy satellite. This page explains how the two telescopes work, and why the smaller mirror is the right tool for questions that Webb cannot answer.</p>
+  <div class="status">
+    <b>Status: first images released, the surveys have not started</b>
+    <span>Roman was launched on 30 August 2026. NASA released the first images on 7 December 2026 and expects full science operations by 1 January 2027. All numbers for what Roman will find are forecasts. Status of the facts: 8 December 2026.</span>
+  </div>
+  <div class="short">
+    <div><h3>Webb: deep</h3><span>Webb has a mirror of 6.5 metres and works at about &minus;225&nbsp;&deg;C. It sees very faint and very distant objects, and it splits their light into its wavelengths. One picture covers a tiny patch of sky.</span></div>
+    <div><h3>Roman: wide</h3><span>Roman has a mirror of 2.4 metres and a camera with 300 million pixels. One picture is as sharp as a Hubble picture and covers about 100 times more sky.</span></div>
+    <div><h3>Two jobs</h3><span>Some questions need one faint object in detail. Other questions need hundreds of millions of galaxies or stars, and only a wide view can collect them. Roman finds the objects, and Webb looks at them more closely.</span></div>
+  </div>
+</header>
+
+<section>
+  <span class="num">01</span>
+  <h2>What NASA showed on 7 December</h2>
+  <p>The <a href="https://science.nasa.gov/mission/roman-space-telescope/">Roman Space Telescope</a> left the Earth on 30 August 2026 on a Falcon Heavy rocket. It then travelled for three months to a place 1.5 million kilometres from the Earth, which astronomers call <a class="term" href="#t-l2">L2</a>. The Webb telescope works at the same place. On the way, the team switched on each part of Roman and adjusted it. NASA calls this phase <a class="term" href="#t-commissioning">commissioning</a>.</p>
+  <p>On 7 December, NASA released seven first views of the sky: six pictures and one short video. The largest picture has more than 10 billion pixels. The picture below is one of the six.</p>
+
+  <figure>
+    <div class="fig-title">One picture from the Roman camera</div>
+    <div class="photo"><img src="fornax.jpg" width="1280" height="845" alt="A large pale galaxy with faint shells of stars around it, and a smaller spiral galaxy next to it, in a field of thousands of small stars and galaxies. The edge of the picture has rectangular steps."></div>
+    <figcaption>The two large objects are the galaxies NGC&nbsp;1316, also called Fornax&nbsp;A, and NGC&nbsp;1317. They are about 65 million <a class="term" href="#t-ly">light-years</a> away. NASA writes that Roman took this scene as a single frame in 9 hours, and that other telescopes would need more than 100 images and over a month. This page infers that the steps at the edge are the outline of the 18 detectors of the camera. Image: NASA, STScI, Caltech/IPAC. Image processing: Alyssa Pagan, Joseph DePasquale, Robert Hurt, Dario Fadda, Maxime Rizzo. Released on 7 December 2026.</figcaption>
+  </figure>
+
+  <p>The way to this picture was long. The list shows the main steps.</p>
+  <ol class="steps">
+    <li><time>2010</time><span>Astronomers in the United States rank a wide-field infrared survey telescope as the most important large space mission of the next decade. Its working name is WFIRST.</span></li>
+    <li><time>2011</time><span>A spy agency of the United States offers NASA two unused telescopes with mirrors of 2.4 metres. Section 06 tells this episode.</span></li>
+    <li><time>20 May 2020</time><span>NASA names the telescope after Nancy Grace Roman, its first chief astronomer.</span></li>
+    <li><time>25 Dec 2021</time><span>The Webb telescope is launched. Its first images follow in July 2022.</span></li>
+    <li><time>4 Dec 2025</time><span>The construction of Roman is complete.</span></li>
+    <li><time>30 Aug 2026</time><span>Roman is launched from the Kennedy Space Center in Florida.</span></li>
+    <li><time>7 Dec 2026</time><span>NASA releases the first images.</span></li>
+    <li><time>by 1 Jan 2027</time><span>NASA expects the start of full science operations.</span></li>
+  </ol>
+
+  <p>The picture of Fornax&nbsp;A looks like many pictures from space. The news is a property that no single picture shows: the area of sky that it covers. This area is larger than the full Moon. A Webb picture covers about one hundredth of it.</p>
+  <p>So the puzzle has two parts. The first part is why NASA did not give Roman a larger mirror than Webb. The second part is why Webb cannot do the work of Roman. The answer starts with something that both telescopes share: they look at <a class="term" href="#t-infrared">infrared</a> light.</p>
+</section>
+
+<section>
+  <span class="num">02</span>
+  <h2>Infrared sees through dust</h2>
+  <p>Light is a wave, and the length of one wave is its <a class="term" href="#t-wavelength">wavelength</a>. The eye sees wavelengths from about 0.4 to 0.7 micrometres, from violet to red. A micrometre (µm) is a thousandth of a millimetre. Light with longer waves than red is infrared light. The eye does not see it, but a thermal camera does.</p>
+  <p>The picture below shows why astronomers want it. Both halves show the same clouds of gas and dust, in which new stars form. The <a href="https://science.nasa.gov/mission/hubble/">Hubble Space Telescope</a> took the first picture in visible light, and Webb took the second in infrared light.</p>
+
+  <figure>
+    <div class="fig-title">The same clouds in visible and in infrared light</div>
+    <div class="ctl">
+      <label for="wipe"><span>Move the border between the two pictures</span> <output id="wipeOut">Hubble 50 %, Webb 50 %</output></label>
+      <input type="range" id="wipe" min="0" max="100" step="1" value="50">
+    </div>
+    <div class="wipe" id="wipeBox">
+      <img src="pillars-webb.jpg" width="700" height="966" alt="Webb picture in infrared light: the same three columns of gas and dust look thinner and partly transparent, and hundreds of stars are visible around and behind them.">
+      <div class="top" id="wipeTop"><img src="pillars-hubble.jpg" width="700" height="966" alt="Hubble picture in visible light: three dark columns of gas and dust in front of a glowing background, with few stars."></div>
+      <i id="wipeLine"></i>
+      <b class="l">Hubble, visible</b>
+      <b class="r">Webb, infrared</b>
+    </div>
+    <figcaption>The &ldquo;Pillars of Creation&rdquo; in the Eagle Nebula, 6,500 light-years away. In visible light the dust is dark and hides what is behind it. In infrared light the columns are partly transparent, and many more stars appear. The colours of the Webb picture are not real colours: the picture shows the shortest infrared wavelengths in blue and the longest in red. The dark corner at the top is outside the Webb picture. Image: NASA, ESA, CSA, STScI, Hubble Heritage Project. Image processing: Joseph DePasquale, Anton Koekemoer, Alyssa Pagan. Hubble picture of 2014, Webb picture of 2022.</figcaption>
+  </figure>
+
+  <p>The reason is the length of the waves. Short waves bounce off the grains of dust. Longer waves pass the grains more easily. NASA gives this explanation on its page about infrared astronomy. Stars form inside such clouds, so the birth of a star is hidden in visible light and open in infrared light.</p>
+  <p>Infrared has a second use. Every object sends out light because it is warm, and a cooler object sends out longer waves. The Sun is hot, and its light is strongest in the visible range. A planet, a cloud of dust or a person is much cooler, and its own glow is only infrared light. So cool objects, which are dark for the eye, are bright for an infrared telescope.</p>
+  <p>The third use is the strangest, and it is the main reason for Webb. The oldest light in the universe arrives as infrared light, although it did not start as infrared light.</p>
+</section>
+
+<section>
+  <span class="num">03</span>
+  <h2>Old light arrives as infrared</h2>
+  <p>Light needs time to travel. Light from a galaxy that is very far away has been on its way for billions of years, so it shows the galaxy as it was then. A telescope that sees far also sees the past.</p>
+  <p>During this travel, the universe expands. Space itself gets larger, and each wave of the light is stretched with it. Astronomers call this stretch <a class="term" href="#t-redshift">redshift</a> and write it as the number <math><mi>z</mi></math>. A wave that left a galaxy with the wavelength <math><msub><mi>λ</mi><mtext>left</mtext></msub></math> arrives with the wavelength</p>
+  <div class="formula"><math display="block">
+    <msub><mi data-term="t-wavelength" tabindex="0">λ</mi><mtext>arrives</mtext></msub><mo>=</mo>
+    <mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi data-term="t-redshift" tabindex="0">z</mi><mo stretchy="false">)</mo>
+    <mo>&sdot;</mo><msub><mi>λ</mi><mtext>left</mtext></msub>
+  </math></div>
+  <p>For a galaxy with <math><mi>z</mi><mo>=</mo><mn>1</mn></math>, each wave arrives twice as long as it left. The most distant galaxy with a confirmed distance, as far as this page found, is <a href="https://arxiv.org/abs/2505.11263">MoM-z14</a> with <math><mi>z</mi><mo>=</mo><mn>14.44</mn></math>. Webb found it. Its waves arrive more than 15 times as long as they left. According to the paper, the light left the galaxy only 280 million years after the Big Bang. The universe is 13.8 billion years old.</p>
+
+  <figure>
+    <div class="fig-title">Where the visible light of a distant galaxy arrives</div>
+    <div class="ctl">
+      <label for="zs"><span>Redshift of the galaxy</span> <output id="zo">z = 14.4</output></label>
+      <input type="range" id="zs" min="0" max="15" step="0.1" value="14.4">
+    </div>
+    <svg class="chart" id="cZ" role="img" aria-label="A wavelength axis from 0.1 to 40 micrometres. One block shows visible light as it leaves a galaxy. A second block shows the same light when it arrives, moved to longer wavelengths by the redshift. Two bars show the ranges that Roman and Webb can see."></svg>
+    <div class="stats">
+      <div><small>Each wave arrives longer by the factor</small><b id="rStretch">15.4</b></div>
+      <div><small>The visible light arrives at</small><b id="rBand">6.2 to 10.8 µm</b></div>
+      <div><small>Age of the universe when the light left</small><b id="rAge">0.29 billion years</b></div>
+      <div><small>Who can see this light</small><b id="rWho">Webb: all. Roman: nothing.</b></div>
+    </div>
+    <figcaption>The start position is close to the galaxy MoM-z14. The light that left it as visible light arrives far in the infrared, where only Webb can see it. The wavelength axis is logarithmic. The ranges of the telescopes are from NASA (Roman: March 2026). The age is computed on this page with the standard model of the universe and the values of the <a class="term" href="#t-planck">Planck</a> satellite of 2018. For MoM-z14 this gives 284 million years, close to the 280 million years in the paper.</figcaption>
+  </figure>
+
+  <p>Astronomers measure the stretch of a galaxy in its light. They split the light into its wavelengths. The result is a <a class="term" href="#t-spectrum">spectrum</a>: the brightness at each wavelength. Hydrogen gas between the galaxies swallows all light with waves shorter than 0.12&nbsp;µm, so each spectrum of a distant galaxy has a sharp edge there. In the spectrum of MoM-z14, the edge is not at 0.12&nbsp;µm. It is at about 1.9&nbsp;µm. The ratio of the two values is the stretch. The value of 1.9&nbsp;µm is computed on this page from the redshift in the paper.</p>
+  <p>The chart shows the limit of Roman. Its camera ends at 2.3&nbsp;µm. For the most distant galaxies it can see the edge, but not the light behind it that was once visible. NASA writes that Roman will probably not see as far back as Webb. Webb sees up to 28.5&nbsp;µm.</p>
+  <p>Dust, cool objects and old light are three reasons for an infrared telescope. But infrared light makes two demands on the telescope. The first is about the mirror.</p>
+</section>
+
+<section>
+  <span class="num">04</span>
+  <h2>What the mirror decides</h2>
+  <p>The main mirror of a telescope does two things. First, it collects light. NASA compares it with a bucket in the rain: a wider bucket collects more water. A faint galaxy sends very little light, so a wider mirror sees fainter galaxies in the same time. The Webb mirror has an area of 25 square metres. A round mirror of 2.4 metres has 4.5 square metres. So Webb collects more than five times as much light as Roman. This ratio is computed on this page.</p>
+  <p>Second, the mirror sets how sharp the picture is. This follows from the wave nature of light. A wave that passes through an opening spreads out a little behind it. Physicists call this <a class="term" href="#t-diffraction">diffraction</a>. For a telescope, the opening is the mirror. The result is that a star, which is a point, becomes a small blurred disc in the picture. Two stars that are closer together than the size of this disc melt into one spot.</p>
+  <p>The size of the disc depends on two values only. It grows with the wavelength <math><mi>λ</mi></math>, and it shrinks with the diameter <math><mi>D</mi></math> of the mirror. The smallest angle <math><mi>θ</mi></math> between two stars that a round mirror can separate is about</p>
+  <div class="formula"><math display="block">
+    <mi data-term="t-theta" tabindex="0">θ</mi><mo>&asymp;</mo><mn>1.22</mn><mo>&sdot;</mo>
+    <mfrac><mi data-term="t-wavelength" tabindex="0">λ</mi><mi data-term="t-d" tabindex="0">D</mi></mfrac>
+  </math></div>
+  <p>The factor 1.22 comes from the round shape of the mirror. Astronomers measure such small angles in <a class="term" href="#t-arcsec">arcseconds</a>. A 1-euro coin at a distance of 4.8 kilometres is one arcsecond wide.</p>
+
+  <figure>
+    <div class="fig-title">Two stars, 0.15 arcseconds apart, seen with two mirrors</div>
+    <div class="ctl">
+      <label for="lam"><span>Wavelength of the light</span> <output id="lamOut">2.0 µm</output></label>
+      <input type="range" id="lam" min="0.5" max="5" step="0.1" value="2">
+    </div>
+    <div class="legend">
+      <span><i class="sw"></i><span>mirror of 2.4 m (Hubble, Roman)</span></span>
+      <span><i class="sw c2"></i><span>mirror of 6.5 m (Webb)</span></span>
+    </div>
+    <svg class="chart" id="cB" role="img" aria-label="Brightness along a line through two stars, for a mirror of 2.4 metres and a mirror of 6.5 metres. At a wavelength of 2 micrometres the small mirror shows one wide hump and the large mirror shows two peaks."></svg>
+    <div class="stats">
+      <div><small>Smallest angle, mirror of 2.4 m</small><b id="rT24">0.21 arcsec</b></div>
+      <div><small>The mirror of 2.4 m shows</small><b id="rV24">one blur</b></div>
+      <div><small>Smallest angle, mirror of 6.5 m</small><b id="rT65">0.08 arcsec</b></div>
+      <div><small>The mirror of 6.5 m shows</small><b id="rV65">two stars</b></div>
+    </div>
+    <figcaption>In the start position, at 2&nbsp;µm in the infrared, the small mirror melts the two stars into one blur, and the large mirror separates them. At 0.6&nbsp;µm, in visible light, the small mirror separates them too. The horizontal axis is the angle on the sky in arcseconds, and the two short marks show where the stars are. Each curve is scaled to its own peak. Computed on this page for ideal round mirrors. A real telescope has a second mirror in front of the main mirror, and the Webb mirror has gaps, so real star images differ a little.</figcaption>
+  </figure>
+
+  <p>The chart shows the first demand of infrared light. A wave that is three times as long needs a mirror that is three times as wide for the same sharpness. The Webb mirror is 2.7 times as wide as the Hubble mirror. At 2&nbsp;µm, Webb separates details of 0.07 arcseconds, according to its documentation. The formula gives about the same value for the Hubble mirror in red light.</p>
+  <p>Roman has the mirror size of Hubble, so it has the sharpness of Hubble. NASA gives 0.13 arcseconds for the star images of Roman at 1.6&nbsp;µm. For the same wavelength, a Webb picture is 2.7 times finer.</p>
+  <p>So a telescope for the oldest light needs a very wide mirror. The second demand is harder. A warm mirror shines in infrared light itself.</p>
+</section>
+
+<section>
+  <span class="num">05</span>
+  <h2>Webb: a wide mirror, folded and cold</h2>
+  <p>The <a href="https://science.nasa.gov/mission/webb/">Webb telescope</a> is the answer to both demands. Its mirror is 6.5 metres wide. A mirror of this width does not fit into a rocket in one piece. So the mirror consists of 18 six-sided segments, and it was folded for the launch. The segments are made of the light metal beryllium and carry a thin layer of gold, because gold reflects infrared light well. In space, small motors behind each segment moved it into place. NASA writes that the segments are aligned to one ten-thousandth of the thickness of a hair.</p>
+  <p>The second demand is the cold. Section 02 said that every object shines because it is warm. An object at room temperature shines most strongly at a wavelength of about 10&nbsp;µm. That is in the middle of the range that Webb observes. A telescope at room temperature would be like a camera whose lens glows. So the Webb telescope works at about &minus;225&nbsp;&deg;C, which is less than 50 <a class="term" href="#t-kelvin">kelvin</a>.</p>
+  <p>Webb reaches this temperature without a cooling machine. A sunshield of the size of a tennis court stands between the telescope and the Sun. It has five thin layers of plastic foil with a metal coating. Each layer is colder than the layer before it, and the heat leaves sideways through the gaps. NASA gives about 85&nbsp;&deg;C for the hot side and about &minus;233&nbsp;&deg;C for the cold side.</p>
+  <p>The shield works only if all sources of heat are on one side. This is the reason for the place L2. Seen from there, the Sun, the Earth and the Moon are always in the same direction. One instrument of Webb, for the longest waves, needs less than 7 kelvin. No shield reaches that, so this instrument has a cooling machine.</p>
+
+  <figure>
+    <div class="fig-title">What the wide, cold mirror sees in 12.5 hours</div>
+    <div class="photo tall"><img src="deepfield.jpg" width="1000" height="1021" alt="A dark field full of thousands of small galaxies in many colours. Some galaxies near the centre are stretched into thin arcs around a group of pale galaxies. A few stars have long spikes."></div>
+    <figcaption>The first deep image of Webb, of July 2022. NASA writes that it covers a patch of sky of about the size of a grain of sand that a person holds at arm's length, and that it shows thousands of galaxies. The thin arcs are distant galaxies. The mass of the group of galaxies in the foreground bends their light, and section 07 comes back to this effect. Image: NASA, ESA, CSA, STScI.</figcaption>
+  </figure>
+
+  <p>Webb does more than take pictures. Much of its work is to take the spectrum of a single object. A spectrum shows what the object is made of, because each kind of atom and molecule swallows light at its own set of wavelengths. The pattern of missing light is like a fingerprint.</p>
+  <p>One example is the planet WASP-39&nbsp;b, which circles a star 700 light-years away. When the planet passes in front of its star, a little starlight passes through the air of the planet. Webb measured which wavelengths were weaker during this time. The spectrum had the fingerprint of carbon dioxide between 4.1 and 4.6&nbsp;µm. NASA reported it in August 2022 as the first clear evidence for this gas on a planet outside the solar system.</p>
+  <p>All this has a price. The camera of Webb sees a very small area in one picture, about one seventieth of the disc of the full Moon. The whole sky has room for more than 15 million such pictures. Both values are computed on this page from the camera data. And astronomers ask for most of the time of Webb for single targets. A map of a large part of the sky is out of reach for Webb. Some questions need exactly such a map.</p>
+</section>
+
+<section>
+  <span class="num">06</span>
+  <h2>Roman: the same mirror, 100 times the sky</h2>
+  <p>In 2010, astronomers in the United States made their list of wishes for the next decade. At the top for space was not a larger telescope. It was a telescope for wide maps of the infrared sky. Section 07 explains what these maps are for. NASA started to plan such a telescope.</p>
+  <p>Then came a gift. <a href="https://physicstoday.aip.org/news/the-roman-space-telescope-isnt-the-only-us-observatory-built-from-spy-tech">Physics Today</a> reports that the National Reconnaissance Office, the agency for the spy satellites of the United States, offered NASA two unused telescopes in 2011. Their mirrors had the size of the Hubble mirror and were much lighter. The agency has not said which programme they came from. According to the magazine, the gift moved NASA to build a telescope that could do more, and cost more, than first planned. NASA confirms where the mirror came from, and writes that the team gave it a new shape and a new surface. The Roman mirror weighs 186 kilograms. The Hubble mirror weighs 828 kilograms.</p>
+  <p>So the mirror was fixed at 2.4 metres. The wide view comes from what is behind the mirror. Three things work together.</p>
+  <ul class="plain">
+    <li><strong>A shorter focal length.</strong> The mirrors of a telescope bring the light to a focus. The <a class="term" href="#t-focal">focal length</a> says how large the picture of the sky is at this place. With a short focal length, the same area of sky makes a smaller picture, so more sky fits onto a detector. NASA writes that the focal length of Roman is about three times shorter than that of Hubble.</li>
+    <li><strong>A third curved mirror.</strong> A simple telescope is sharp only in the middle of its picture. Hubble has two curved mirrors. Roman has three, and the third one keeps the picture sharp far from the middle.</li>
+    <li><strong>A large camera.</strong> The camera of Roman, the <a class="term" href="#t-wfi">Wide Field Instrument</a>, has 18 detectors with about 16.8 million pixels each. Together they have 300 million pixels on an area of about the size of a laptop screen.</li>
+  </ul>
+  <p>One pixel of Roman covers 0.11 arcseconds of sky. That is close to the size of the blur that a mirror of 2.4 metres makes in infrared light (section 04). So the camera does not waste the sharpness of the mirror, and it does not waste pixels. One picture covers 0.28 <a class="term" href="#t-sqdeg">square degrees</a>. The disc of the full Moon has about 0.2 square degrees.</p>
+
+  <figure>
+    <div class="fig-title">How many pictures cover an area of the size of the full Moon</div>
+    <div class="ctl">
+      <div class="seg" id="tel" role="group" aria-label="Telescope">
+        <button type="button" aria-pressed="false">Roman</button>
+        <button type="button" aria-pressed="true">Webb</button>
+        <button type="button" aria-pressed="false">Hubble</button>
+      </div>
+    </div>
+    <div class="legend">
+      <span><i class="sw c3"></i><span>one picture of the selected telescope</span></span>
+      <span><i class="sw"></i><span>the 18 detectors of one Roman picture</span></span>
+      <span><i class="sw ink"></i><span>outline of the full Moon (dashed)</span></span>
+    </div>
+    <svg class="chart" id="cF" role="img" aria-label="The outline of the full Moon, half a degree wide, with the pictures of one telescope laid over it as a grid. The 18 detectors of one Roman picture are drawn at the same scale and are wider than the Moon."></svg>
+    <div class="stats">
+      <div><small>Pictures that cover the disc of the Moon</small><b id="rTiles">76</b></div>
+      <div><small>Sky in one picture, in square arcminutes</small><b id="rArea">9.7</b></div>
+      <div><small>One Roman picture holds as much sky as</small><b id="rRatio">104 Webb pictures</b></div>
+    </div>
+    <figcaption>Everything is drawn at the same scale. In the start position, the grid shows the camera NIRCam of Webb. &ldquo;Hubble&rdquo; is its camera ACS. The Moon only gives the scale. The number of pictures is counted on this page for a regular grid without overlap, and the small gaps between the detectors are ignored. The real rows of the Roman detectors are slightly curved. Fields of view: NASA for Roman (March 2026) and Hubble, the Webb documentation for NIRCam.</figcaption>
+  </figure>
+
+  <p>The <a class="term" href="#t-fov">field of view</a> of Roman is about 100 times that of the Webb camera, and about 100 times that of the Hubble camera for visible light. The documentation of Roman gives these ratios. NASA writes that Roman can map the sky 1,000 times faster than Hubble.</p>
+  <p>Roman is cold too, but not as cold as Webb. Its detectors work at about &minus;183&nbsp;&deg;C. They reach this with cooling plates that face dark space. Roman has no sunshield of the size of a tennis court. This page infers the reason: Roman stops at 2.3&nbsp;µm, and at such short infrared waves a cool telescope does not yet shine enough to disturb the picture.</p>
+  <p>A wide and sharp camera makes a lot of data. Roman sends about 1.4 terabytes to the Earth each day, at up to 500 megabits per second. Three ground stations in New Mexico, Australia and Japan receive the data. Rain weakens the radio signal, so the ground system finds what did not arrive and asks the telescope to send it again.</p>
+  <p>An audit of NASA of 2024 expects 20,000 terabytes from Roman in five years. For Webb it expects 1,000 terabytes in the same time. Hubble made about 172 terabytes in 30 years.</p>
+  <p>Now the first part of the puzzle is solved. A larger mirror would have made Roman sharper and deeper, but not wider. The open part is what a wide map is good for.</p>
+</section>
+
+<section>
+  <span class="num">07</span>
+  <h2>What the wide view is for</h2>
+  <p>Most of the first five years of Roman belong to three large programmes. Astronomers planned them together, years before the launch. About a quarter of the time stays open for other proposals. Each programme uses the wide view in a different way.</p>
+
+  <h3>Count galaxies to weigh the universe</h3>
+  <p>The expansion of the universe gets faster, and nobody knows why. The unknown cause has the name <a class="term" href="#t-de">dark energy</a>. The page on <a href="../2026-11-24-dark-energy-survey-final/">the Dark Energy Survey</a> explains how a telescope on the ground measured it. A second unknown is <a class="term" href="#t-dm">dark matter</a>: matter that sends out no light and shows itself only through its gravity.</p>
+  <p>Roman attacks both with one effect. Mass bends light. The deep image of Webb in section 05 shows the strong form: arcs around a heavy group of galaxies. The weak form is everywhere. All the matter between a distant galaxy and the telescope changes the shape of the galaxy in the picture by about one percent. Nobody can see this in one galaxy, because nobody knows its true shape. But neighbours in the sky are bent in the same direction. Over millions of galaxies, this common pattern becomes a map of all matter, also of the dark matter. Astronomers call the method <a class="term" href="#t-wl">weak lensing</a>.</p>
+  <p>The largest programme of Roman covers more than 5,000 square degrees, about 12 percent of the sky, in less than a year and a half. NASA expects the shapes and positions of hundreds of millions of galaxies. For a part of the area, a glass element in front of the camera spreads the light of each object into a short spectrum, so one picture gives the redshift of many galaxies at once. Shapes and distances together show how the matter clumped over billions of years. That history depends on how dark energy acted.</p>
+  <p>This is the reason for the two properties of Roman. The method needs very many galaxies, so it needs the wide view. And it needs shapes that are exact to much better than one percent, so it needs the sharp and steady picture of a telescope in space. A NASA scientist said that the power of Roman comes from <q>how big a view it gives us, and how small we can make the uncertainties</q>.</p>
+
+  <h3>Watch the same field again and again</h3>
+  <p>The second programme takes a picture of the same area of more than 18 square degrees every five days, for two years. It looks for one kind of exploding star, the <a class="term" href="#t-sn">type Ia supernova</a>. These explosions all have nearly the same true brightness. So the brightness that arrives gives the distance, and the redshift gives the stretch of the universe since then. NASA expects thousands of them. A telescope with a small view cannot find them, because nobody knows where the next star will explode.</p>
+  <p>The third programme looks towards the centre of our galaxy, the Milky Way. It takes a picture of each of six fields every 12 minutes, for 72 days at a time, and follows hundreds of millions of stars.</p>
+
+  <figure>
+    <div class="fig-title">The centre of the Milky Way, from 28 Roman pictures</div>
+    <div class="photo tall"><img src="milkyway.jpg" width="1000" height="1107" alt="A field packed with stars. The upper part is bluish. In the lower part, dark dust clouds with fine branches lie in front of an orange glow of stars."></div>
+    <figcaption>NASA writes that this picture contains 300 million stars. It consists of 28 fields of view of Roman. A part of this region is the target of the third programme. Image: NASA, STScI, Caltech/IPAC. Image processing: Alyssa Pagan, Joseph DePasquale, Robert Hurt, Dario Fadda, Maxime Rizzo. Released on 7 December 2026.</figcaption>
+  </figure>
+
+  <p>The aim is to find planets, with the same effect as before: mass bends light. Sometimes a star passes almost exactly in front of a second, more distant star. The gravity of the near star then works like a lens. It collects more light of the far star towards us, and the far star gets brighter for a time and then fades again. The name of the effect is <a class="term" href="#t-ml">microlensing</a>.</p>
+
+  <figure>
+    <div class="fig-title">How a star in front makes a star behind brighter</div>
+    <div class="ctl">
+      <label for="u0"><span>How far the near star misses the line of sight</span> <output id="u0Out">0.30 ring radii</output></label>
+      <input type="range" id="u0" min="0.15" max="1" step="0.05" value="0.3">
+    </div>
+    <svg class="chart" id="cM" role="img" aria-label="Brightness of the far star over time. The curve rises to a peak when the near star passes and falls again in the same way. A closer pass gives a higher peak."></svg>
+    <div class="stats">
+      <div><small>Brightness at the peak, compared with normal</small><b id="rPeak">3.4 times</b></div>
+    </div>
+    <figcaption>The vertical axis is the brightness of the far star, and 1 is its normal brightness. The horizontal axis is time. The unit of the slider is the radius of the <a class="term" href="#t-ring">Einstein ring</a>, the zone around the near star in which the lens effect is strong. One unit of time is the time in which the near star moves by one such radius. Computed on this page with the standard formula for a single star as lens. A planet is not in the curve.</figcaption>
+  </figure>
+
+  <p>The curve of a single star is smooth and has the same shape on both sides. If the near star has a planet, the planet is a second, small lens. It adds a short extra bump to the curve. The bump shows that the planet exists, although nobody sees the planet or its star.</p>
+  <p>Such a pass is rare for any one star. So the method works only for a telescope that watches very many stars at once, and often. NASA expects more than a thousand planets from this programme. They will be planets that other methods miss: planets far from their star, and planets with no star at all.</p>
+
+  <h3>A test for a later telescope</h3>
+  <p>Roman carries a second, small instrument, the <a class="term" href="#t-corona">coronagraph</a>. It blocks the light of a star, so that a faint planet beside the star becomes visible. Mirrors that change their shape correct the last errors. The aim is to see planets that are almost a billion times fainter than their star. One of the seven first views is a video of a test on a bright star, and NASA writes that the parts work in space as planned. The instrument is a test of the technology for a later telescope that will look for planets like the Earth.</p>
+</section>
+
+<section>
+  <span class="num">08</span>
+  <h2>Two telescopes, two jobs</h2>
+  <p>The two cards put the main data side by side.</p>
+  <div class="worlds">
+    <div class="world a">
+      <span class="tag">Deep</span>
+      <h3>James Webb Space Telescope</h3>
+      <dl>
+        <dt>Launch</dt><dd>25 December 2021</dd>
+        <dt>Mirror</dt><dd>6.5 m, 18 segments</dd>
+        <dt>Wavelengths</dt><dd>0.6 to 28.5 µm</dd>
+        <dt>Sky in one picture</dt><dd>9.7 square arcminutes (camera NIRCam)</dd>
+        <dt>Sharpness</dt><dd>0.07 arcseconds at 2 µm</dd>
+        <dt>Temperature</dt><dd>telescope below 50 kelvin</dd>
+        <dt>Gives us</dt><dd>pictures and detailed spectra of selected objects</dd>
+        <dt>Data in 5 years</dt><dd>about 1,000 terabytes expected</dd>
+      </dl>
+    </div>
+    <div class="world b">
+      <span class="tag">Wide</span>
+      <h3>Roman Space Telescope</h3>
+      <dl>
+        <dt>Launch</dt><dd>30 August 2026</dd>
+        <dt>Mirror</dt><dd>2.4 m, one piece</dd>
+        <dt>Wavelengths</dt><dd>0.48 to 2.3 µm</dd>
+        <dt>Sky in one picture</dt><dd>about 1,000 square arcminutes (0.28 square degrees)</dd>
+        <dt>Sharpness</dt><dd>0.13 arcseconds at 1.6 µm</dd>
+        <dt>Temperature</dt><dd>detectors at about 90 kelvin</dd>
+        <dt>Gives us</dt><dd>maps of large areas, short spectra of everything in the picture, and the same field many times</dd>
+        <dt>Data in 5 years</dt><dd>about 20,000 terabytes expected</dd>
+      </dl>
+    </div>
+  </div>
+  <p>A telescope gives three kinds of information. A picture gives the position, the shape and the brightness of an object. A spectrum gives its material, its temperature and its redshift. A series of pictures of the same field gives what changes. Webb is strongest in the second kind, for one object at a time. Roman is strongest in the first and the third kind, for millions of objects at once.</p>
+  <p>NASA plans to use the two together. Roman finds rare objects in its maps, for example an exploding star or a very bright young galaxy. Webb then takes a detailed spectrum of this one object. NASA writes that Roman is not the successor of Hubble or of Webb.</p>
+  <p>This answers the puzzle of the start. The size of the mirror decides how faint and how fine a telescope sees. The camera and the focal length decide how much sky it sees at once. Webb goes to the limit in the first direction, and Roman in the second. A mirror from a spy satellite was good enough for that. This page infers the reason: a spy satellite and a survey telescope want the same thing, a sharp picture of a wide area.</p>
+  <p>For daily life, the new telescope changes nothing. For people with curiosity it changes something: NASA makes the data of Roman public as soon as they are processed, with no time in which only one team may use them. The price of Roman is 4.3 billion US dollars for the whole project, according to the audit office of the US Congress in 2026.</p>
+  <p>The large questions are open. Roman has not started its programmes. Nobody knows yet what dark energy is, or how many planets drift between the stars. The first answers need years of data.</p>
+</section>
+
+<section>
+  <span class="num">09</span>
+  <h2>Terms</h2>
+  <dl class="gloss">
+    <div id="t-arcsec"><dt>Arcsecond, arcminute</dt><dd>Units for small angles on the sky. One degree has 60 arcminutes, and one arcminute has 60 arcseconds. The full Moon is about 30 arcminutes wide. <a href="https://en.wikipedia.org/wiki/Minute_and_second_of_arc">Wikipedia: Minute and second of arc</a></dd></div>
+    <div id="t-commissioning"><dt>Commissioning</dt><dd>The phase after the launch in which the team switches on each part of a spacecraft, tests it and adjusts it, before the regular work starts.</dd></div>
+    <div id="t-corona"><dt>Coronagraph</dt><dd>An instrument that blocks the light of a star inside the telescope, so that faint objects close to the star become visible. <a href="https://science.nasa.gov/mission/roman-space-telescope/coronagraph/">NASA: Roman Coronagraph</a></dd></div>
+    <div id="t-d"><dt><math><mi>D</mi></math> (diameter)</dt><dd>The diameter of the main mirror of a telescope: 2.4 metres for Hubble and Roman, 6.5 metres for Webb.</dd></div>
+    <div id="t-de"><dt>Dark energy</dt><dd>The name for the unknown cause that makes the expansion of the universe faster. Nobody knows what it is. <a href="https://science.nasa.gov/dark-energy/">NASA: Dark energy</a></dd></div>
+    <div id="t-dm"><dt>Dark matter</dt><dd>Matter that sends out no light. Astronomers know it only from its gravity, for example from the way it bends light.</dd></div>
+    <div id="t-diffraction"><dt>Diffraction</dt><dd>A wave spreads out when it passes through an opening or past an edge. For a telescope this makes each star a small disc, and it limits the sharpness. <a href="https://en.wikipedia.org/wiki/Angular_resolution">Wikipedia: Angular resolution</a></dd></div>
+    <div id="t-ring"><dt>Einstein ring</dt><dd>The zone on the sky around a star or a galaxy in which its gravity bends the light of an object behind it strongly. If the object is exactly behind, its light arrives as a ring of this size.</dd></div>
+    <div id="t-fov"><dt>Field of view</dt><dd>The area of sky that a telescope with its camera sees in one picture.</dd></div>
+    <div id="t-focal"><dt>Focal length</dt><dd>The length that says how large a telescope draws the sky on its detector. Twice the focal length gives a picture that is twice as large, so the same detector holds a quarter of the sky area.</dd></div>
+    <div id="t-infrared"><dt>Infrared</dt><dd>Light with longer waves than red light, from about 0.7 µm up. The eye does not see it. Warm objects send it out.</dd></div>
+    <div id="t-kelvin"><dt>Kelvin</dt><dd>The temperature scale that starts at the lowest possible temperature. 0 kelvin is &minus;273.15&nbsp;&deg;C, and one kelvin is as large as one degree Celsius.</dd></div>
+    <div id="t-l2"><dt>L2 (second Lagrange point)</dt><dd>A place 1.5 million kilometres from the Earth, on the side away from the Sun. A spacecraft there moves around the Sun together with the Earth, so the Sun, the Earth and the Moon stay in one direction. <a href="https://science.nasa.gov/mission/webb/orbit/">NASA: Webb's orbit</a></dd></div>
+    <div id="t-ly"><dt>Light-year</dt><dd>The distance that light travels in one year, about 9.5 million million kilometres. Light from an object 65 million light-years away has been on its way for 65 million years.</dd></div>
+    <div id="t-ml"><dt>Microlensing</dt><dd>The gravity of a star, or of a planet, bends the light of a more distant star that is almost exactly behind it. The distant star looks brighter for a time. <a href="https://science.nasa.gov/mission/roman-space-telescope/microlensing/">NASA: Microlensing</a></dd></div>
+    <div id="t-planck"><dt>Planck</dt><dd>A satellite of the European Space Agency that measured the oldest light of the universe until 2013. Its results of 2018 give the standard values for the age and the expansion of the universe.</dd></div>
+    <div id="t-redshift"><dt>Redshift (<math><mi>z</mi></math>)</dt><dd>The stretch of light by the expansion of the universe. Light with the redshift <math><mi>z</mi></math> arrives with waves that are longer by the factor 1&nbsp;+&nbsp;<math><mi>z</mi></math>. A larger <math><mi>z</mi></math> means a more distant galaxy and older light.</dd></div>
+    <div id="t-spectrum"><dt>Spectrum</dt><dd>The light of an object, split into its wavelengths: the brightness at each wavelength. Atoms and molecules leave patterns in it that show the material, and the position of the patterns gives the redshift.</dd></div>
+    <div id="t-sqdeg"><dt>Square degree</dt><dd>A unit for an area on the sky: a square with sides of one degree. It has 3,600 square arcminutes. The whole sky has about 41,253 square degrees.</dd></div>
+    <div id="t-theta"><dt><math><mi>θ</mi></math> (theta)</dt><dd>On this page: the smallest angle between two points of light that a telescope can still show as two points.</dd></div>
+    <div id="t-sn"><dt>Type Ia supernova</dt><dd>The explosion of a certain kind of star. All such explosions reach nearly the same true brightness, so the brightness that arrives gives the distance.</dd></div>
+    <div id="t-wavelength"><dt>Wavelength (<math><mi>λ</mi></math>)</dt><dd>The length of one wave of light. This page gives it in micrometres (µm), thousandths of a millimetre. Visible light has about 0.4 to 0.7 µm.</dd></div>
+    <div id="t-wl"><dt>Weak lensing</dt><dd>The matter between a distant galaxy and the telescope bends its light and changes its shape in the picture by a small amount. The average over very many galaxies gives a map of the matter.</dd></div>
+    <div id="t-wfi"><dt>Wide Field Instrument (WFI)</dt><dd>The main camera of Roman: 18 detectors with 300 million pixels for light from 0.48 to 2.3 µm. <a href="https://science.nasa.gov/mission/roman-space-telescope/wide-field-instrument/">NASA: Wide Field Instrument</a></dd></div>
+  </dl>
+</section>
+
+<section>
+  <span class="num">10</span>
+  <h2>How sure is this?</h2>
+  <ul class="checks">
+    <li><span class="pill done">Sourced</span>
+        <span><span>The launch, the first images and the plan for the start of science come from the NASA release of 7 December 2026 and the NASA blog of the mission. The data of the Roman camera come from the NASA performance page (version of March 2026) and the Roman documentation. The data of Webb come from the NASA fact sheet and the Webb documentation. The three programmes, the data volumes and the price come from NASA pages, an audit of NASA of 2024 and the audit office of the US Congress (2026).</span><span class="d">Only reporting: the year 2011, the number of two telescopes, their weight and the effect of the gift on the plans of NASA come from Physics Today. NASA itself confirms that the mirror came from the National Reconnaissance Office.</span></span></li>
+    <li><span class="pill rep">Inferred</span>
+        <span><span>Computed on this page: the age of the universe in the redshift chart, the two curves for ideal round mirrors, the number of pictures that cover the Moon, the ratio of the light that the two mirrors collect, the number of Webb pictures in the whole sky, the place of the hydrogen edge for MoM-z14, and the curve of the lens. Inferred without a source: that the steps at the edge of the first picture are the outline of the detectors, that Roman needs no large sunshield because it stops at 2.3&nbsp;µm, and that a spy satellite and a survey telescope want the same kind of picture.</span><span class="d">From the knowledge of the model, without a source: that light is a wave and what diffraction is, the formula for the smallest angle, that warm objects shine and at which wavelength, how atoms leave patterns in a spectrum, the wavelength of the hydrogen edge, the formula for the lens, the size of the weak lensing effect, the size of a 1-euro coin, and the size of the whole sky.</span></span></li>
+    <li><span class="pill prog">Uncertain</span>
+        <span><span>Roman has not started its programmes. The numbers of galaxies, exploding stars and planets are forecasts of NASA. The data volumes are expectations of 2024. &ldquo;Most distant galaxy&rdquo; is the state of a search on 8 December 2026, and a new record can come at any time.</span><span class="d">NASA pages give different ratios for the field of view: one page says that a Roman picture is 50 times larger than a Webb picture. This page uses the areas in the documentation of the two cameras, which give about 100. On 7 December, the news agency AFP reported that a last small engine burn on 8 December should put Roman into its orbit at L2. This page found no NASA report that confirms the burn. The page gives no price for Webb, because the reports of the audit office about Webb did not open.</span></span></li>
+  </ul>
+</section>
+
+<section>
+  <span class="num">11</span>
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/">NASA: NASA Releases First Images From Nancy Grace Roman Space Telescope</a> &middot; press release, 7 December 2026</li>
+    <li><a href="https://science.nasa.gov/mission/roman-space-telescope/first-images/">NASA: Roman's First Images</a> &middot; official page with the images and their captions, December 2026</li>
+    <li><a href="https://science.nasa.gov/blogs/roman/">NASA: blog of the Roman mission</a> &middot; official reports on the launch, the fuel, the camera, the ground stations and the guiding, 30 August to 13 November 2026</li>
+    <li><a href="https://science.nasa.gov/missions/roman-space-telescope/roman-commissioning/">NASA: Roman Commissioning</a> &middot; official page, read on 8 December 2026</li>
+    <li><a href="https://science.nasa.gov/mission/roman-space-telescope/wfi-technical/">NASA: WFI Technical</a> &middot; performance data of the Roman camera, version 1.4, March 2026</li>
+    <li><a href="https://roman-docs.stsci.edu/roman-instruments/the-wide-field-instrument">Space Telescope Science Institute: The Wide Field Instrument</a> &middot; documentation of Roman, read on 8 December 2026</li>
+    <li><a href="https://science.nasa.gov/mission/roman-space-telescope/roman-observatory/">NASA: The Roman Observatory</a> &middot; official page with the history of the project, read on 8 December 2026</li>
+    <li><a href="https://science.nasa.gov/mission/hubble/observatory/hubble-vs-roman/">NASA: Hubble vs. Roman</a> &middot; official page on the mirrors, the focal length and the cameras, read on 8 December 2026</li>
+    <li><a href="https://science.nasa.gov/roman-and-webb/">NASA: Roman and Webb</a> &middot; official page on how the two telescopes work together, read on 8 December 2026</li>
+    <li><a href="https://science.nasa.gov/mission/roman-space-telescope/core-community-surveys/">NASA: Core Community Surveys</a> &middot; official page on the three programmes and their share of the time, read on 8 December 2026</li>
+    <li><a href="https://science.nasa.gov/mission/roman-space-telescope/high-latitude-wide-area-survey/">NASA: High-Latitude Wide-Area Survey</a>, <a href="https://science.nasa.gov/mission/roman-space-telescope/high-latitude-time-domain-survey/">High-Latitude Time-Domain Survey</a>, <a href="https://science.nasa.gov/mission/roman-space-telescope/galactic-bulge-time-domain-survey/">Galactic Bulge Time-Domain Survey</a> &middot; official pages, read on 8 December 2026</li>
+    <li><a href="https://science.nasa.gov/mission/roman-space-telescope/microlensing/">NASA: Microlensing</a> &middot; official page, read on 8 December 2026</li>
+    <li><a href="https://www.nasa.gov/universe/primary-mirror-for-nasas-roman-space-telescope-completed/">NASA: Primary Mirror for NASA's Roman Space Telescope Completed</a> &middot; article on the origin of the mirror, 3 September 2020</li>
+    <li><a href="https://oig.nasa.gov/wp-content/uploads/2024/07/ig-24-014.pdf">NASA Office of Inspector General: NASA's Management of the Nancy Grace Roman Space Telescope Project (IG-24-014)</a> &middot; audit with the expected data volumes, 31 July 2024</li>
+    <li><a href="https://files.gao.gov/reports/GAO-26-108556/index.html">US Government Accountability Office: NASA, Assessments of Major Projects (GAO-26-108556)</a> &middot; audit with the cost of Roman, July 2026</li>
+    <li><a href="https://science.nasa.gov/mission/webb/fact-sheet/">NASA: Webb fact sheet</a> &middot; official data of Webb, read on 8 December 2026</li>
+    <li><a href="https://science.nasa.gov/mission/webb/webbs-mirrors/">NASA: Webb's Mirrors</a>, <a href="https://science.nasa.gov/mission/webb/webbs-sunshield/">Webb's Sunshield</a>, <a href="https://science.nasa.gov/mission/webb/orbit/">Webb's Orbit</a>, <a href="https://science.nasa.gov/mission/webb/cryocooler/">Cryocooler</a> &middot; official pages, read on 8 December 2026</li>
+    <li><a href="https://jwst-docs.stsci.edu/jwst-near-infrared-camera">Space Telescope Science Institute: JWST Near Infrared Camera</a> &middot; documentation of Webb with the field of view and the sharpness, read on 8 December 2026</li>
+    <li><a href="https://science.nasa.gov/mission/webb/science-overview/science-explainers/infrared-astronomy/">NASA: Infrared Astronomy</a> &middot; official page on dust, cool objects and redshift, read on 8 December 2026</li>
+    <li><a href="https://science.nasa.gov/missions/webb/nasas-webb-takes-star-filled-portrait-of-pillars-of-creation/">NASA: Webb Takes Star-Filled Portrait of Pillars of Creation</a> &middot; article with the two pictures, 19 October 2022</li>
+    <li><a href="https://science.nasa.gov/missions/webb/nasas-webb-delivers-deepest-infrared-image-of-universe-yet/">NASA: Webb Delivers Deepest Infrared Image of Universe Yet</a> &middot; article with the first deep image, 12 July 2022</li>
+    <li><a href="https://science.nasa.gov/missions/webb/nasas-webb-detects-carbon-dioxide-in-exoplanet-atmosphere/">NASA: Webb Detects Carbon Dioxide in Exoplanet Atmosphere</a> &middot; article, 25 August 2022</li>
+    <li><a href="https://arxiv.org/abs/2505.11263">Naidu and others: A Cosmic Miracle: A Remarkably Luminous Galaxy at z = 14.44 Confirmed with JWST</a> &middot; paper on the galaxy MoM-z14, preprint of May 2025, abstract only</li>
+    <li><a href="https://arxiv.org/abs/1807.06209">Planck Collaboration: Planck 2018 results. VI. Cosmological parameters</a> &middot; reviewed paper, data until 2013, abstract only</li>
+    <li><a href="https://www.nasa.gov/nasa-brand-center/images-and-media/">NASA: Images and Media Usage Guidelines</a> and <a href="https://www.stsci.edu/copyright">Space Telescope Science Institute: Content Use Policy</a> &middot; rules for the use of the pictures, read on 8 December 2026</li>
+    <li><a href="https://physicstoday.aip.org/news/the-roman-space-telescope-isnt-the-only-us-observatory-built-from-spy-tech">Physics Today: The Roman Space Telescope isn't the only US observatory built from spy tech</a> &middot; reporting, 28 August 2026</li>
+    <li><a href="https://www.france24.com/en/americas/20261207-nasa-roman-space-telescope-universe-images">France 24 with AFP: NASA's new Roman telescope reveals the vast beauty of the universe</a> &middot; reporting, 7 December 2026</li>
+  </ul>
+</section>
+
+<p class="page-note">This page simplifies. It describes one camera of Webb and leaves out its other three instruments. It treats the mirrors as ideal round mirrors, and it describes the bending of light by mass without the theory behind it, general relativity. The pictures are from NASA and its partners and are not under the licence of this site. NASA and the Space Telescope Science Institute permit their use with the credit that each caption gives. Status of the facts: 8 December 2026.</p>
+
+<section>
+  <span class="num">12</span>
+  <h2>Test yourself</h2>
+  <div class="study">
+    <details class="q" id="q-mirror-infrared">
+      <summary>Why does a telescope for infrared light need a wider mirror than a telescope for visible light, if both should be equally sharp?</summary>
+      <p>Light is a wave and spreads out a little when it passes the opening of the telescope, so each star becomes a small disc. The disc grows with the wavelength and shrinks with the diameter of the mirror. Infrared waves are longer, so the mirror must be wider by the same factor.</p>
+    </details>
+    <details class="q" id="q-roman-wide">
+      <summary>The Roman mirror is as wide as the Hubble mirror. How does Roman get a picture that covers about 100 times more sky?</summary>
+      <p>Three things work together. The focal length is about three times shorter, so more sky fits onto a detector. A third curved mirror keeps the picture sharp far from the middle. And the camera has 18 detectors with 300 million pixels that fill this large sharp area.</p>
+    </details>
+    <details class="q" id="q-webb-cold">
+      <summary>Why must the Webb telescope be so cold, and how does it stay cold?</summary>
+      <p>Every warm object shines in infrared light, and a telescope at room temperature would shine most strongly in the range that Webb observes. A sunshield with five layers keeps the heat of the Sun away. At the place L2, the Sun, the Earth and the Moon are always on the same side, so one shield blocks all three.</p>
+    </details>
+    <details class="q" id="q-microlensing-wide">
+      <summary>Why does the search for planets with microlensing need a telescope with a wide view?</summary>
+      <p>The effect appears only when one star passes almost exactly in front of another star, and that is rare for any one star. So the telescope must watch hundreds of millions of stars at once, and often, to catch enough passes and the short bump of a planet.</p>
+    </details>
+    <details class="q" id="q-source-fov">
+      <summary>Check one number at its source: open the NASA page <a href="https://science.nasa.gov/mission/roman-space-telescope/wfi-technical/">WFI Technical</a> and find the field of view of the Roman camera.</summary>
+      <p>The page gives 0.4 by 0.8 degrees, which is 0.281 square degrees without the gaps between the detectors. This page rounds it to 0.28 square degrees.</p>
+    </details>
+    <div class="ask" id="a-redshift" data-right="2">
+      <p>A galaxy has the redshift z = 3. A wave left it as visible light with a wavelength of 0.5 µm. With which wavelength does it arrive?</p>
+      <ol>
+        <li>1.5 µm</li>
+        <li>2.0 µm</li>
+        <li>3.5 µm</li>
+      </ol>
+      <p class="why">It arrives with 2.0 µm. The wave is longer by the factor 1 + z, which is 4, and not by the factor z.</p>
+    </div>
+    <div class="ask" id="a-false" data-right="3">
+      <p>One of these statements is false. Which one?</p>
+      <ol>
+        <li>The Webb mirror collects more than five times as much light as the Roman mirror.</li>
+        <li>In infrared light, clouds of dust are partly transparent.</li>
+        <li>A Roman picture shows finer details than a Webb picture, because Roman is newer.</li>
+      </ol>
+      <p class="why">The third statement is false. Roman has the mirror size and the sharpness of Hubble. At the same wavelength, the wider Webb mirror gives a picture that is 2.7 times finer. The strength of Roman is the area of one picture.</p>
+    </div>
+    <div class="debate">
+      <p>A position to argue against: <q>Roman is a weaker telescope than Webb, because its mirror is much smaller.</q></p>
+    </div>
+  </div>
+</section>
+
+</main>
+<!-- learn:footer -->
+<script>
+(function(){
+'use strict';
+var L=window.Learn;
+function $(id){return document.getElementById(id);}
+
+/* ---- Figure 1: the border between two pictures ---- */
+function drawWipe(){
+  var v=+$('wipe').value;
+  $('wipeTop').style.clipPath='inset(0 '+(100-v)+'% 0 0)';
+  $('wipeLine').style.left=v+'%';
+  $('wipeOut').textContent='Hubble '+L.fmt(v)+' %, Webb '+L.fmt(100-v)+' %';
+}
+
+/* ---- Figure 2: redshift ---- */
+/* Age of the universe at the redshift z, in billion years. Flat universe with matter and a constant dark energy,
+   Planck 2018: H0 = 67.4 km/s/Mpc, matter share 0.315. Radiation is left out, which changes the result by under 1 % here. */
+function age(z){var Om=0.315,OL=0.685,H=977.8/67.4;return 2/(3*Math.sqrt(OL))*Math.asinh(Math.sqrt(OL/Om)*Math.pow(1+z,-1.5))*H;}
+var ROMAN=[0.48,2.3],WEBB=[0.6,28.5],VIS=[0.4,0.7],EDGE=0.1216; /* micrometres. EDGE: the Lyman-alpha line of hydrogen */
+function sees(r,a,b){return a>=r[0]&&b<=r[1]?'all':(b<=r[0]||a>=r[1]?'nothing':'a part');}
+function um(v){return L.sgn(v,v<10?1:0);}
+function drawZ(){
+  var z=+$('zs').value,f=1+z,a=VIS[0]*f,b=VIS[1]*f;
+  $('zo').textContent='z = '+L.sgn(z,1);
+  $('rStretch').textContent=L.sgn(f,1);
+  $('rBand').textContent=L.sgn(a,1)+' to '+L.sgn(b,1)+' µm';
+  var t=age(z);
+  $('rAge').textContent=(t>=1?L.sgn(t,1):L.sgn(t,2))+' billion years';
+  $('rWho').textContent='Webb: '+sees(WEBB,a,b)+'. Roman: '+sees(ROMAN,a,b)+'.';
+  var svg=$('cZ'),w=L.frame(svg,236),x0=Math.log10(0.1),x1=Math.log10(40);
+  function X(l){return 10+(Math.log10(l)-x0)/(x1-x0)*(w-20);}
+  function block(l0,l1,y,cls){L.mk('rect',{x:X(l0),y:y,width:Math.max(2,X(Math.min(l1,40))-X(l0)),height:14,rx:3,'class':cls},svg);}
+  var g=L.mk('g',{'class':'ax'},svg);
+  [0.1,0.3,1,3,10,30].forEach(function(v){
+    L.mk('line',{x1:X(v),x2:X(v),y1:14,y2:206},g);
+    L.mk('text',{x:X(v),y:226,'text-anchor':'middle'},g).textContent=(v<1?L.sgn(v,1):L.fmt(v))+(v===30?' µm':'');
+  });
+  L.label(svg,X(VIS[0]),26,'left as visible light','lbl halo');
+  block(VIS[0],VIS[1],32,'b1');
+  var right=X(a)>w*0.45;
+  L.label(svg,right?X(Math.min(b,40)):X(a),68,'the same light when it arrives','t-c3 halo',right?'end':'start');
+  block(a,b,74,'b3');
+  var e=EDGE*f,er=X(e)>w*0.5;
+  L.mk('line',{x1:X(e),x2:X(e),y1:104,y2:120,'class':'mark'},svg);
+  L.label(svg,X(e)+(er?-8:8),117,'hydrogen edge: '+L.sgn(e,2)+' µm','lbl halo',er?'end':'start');
+  L.label(svg,X(ROMAN[0]),146,'Roman sees 0.48 to 2.3 µm','lbl halo');
+  block(ROMAN[0],ROMAN[1],152,'rng');
+  L.label(svg,X(WEBB[0]),184,'Webb sees 0.6 to 28.5 µm','lbl halo');
+  block(WEBB[0],WEBB[1],190,'rng');
+}
+
+/* ---- Figure 3: two stars and two mirrors ---- */
+/* Bessel function J1, rational approximation from Numerical Recipes (bessj1). */
+function j1(x){
+  var ax=Math.abs(x),y,a,b,z,xx,r;
+  if(ax<8){y=x*x;
+    a=x*(72362614232.0+y*(-7895059235.0+y*(242396853.1+y*(-2972611.439+y*(15704.48260+y*(-30.16036606))))));
+    b=144725228442.0+y*(2300535178.0+y*(18583304.74+y*(99447.43394+y*(376.9991397+y))));
+    return a/b;}
+  z=8/ax;y=z*z;xx=ax-2.356194491;
+  a=1+y*(0.183105e-2+y*(-0.3516396496e-4+y*(0.2457520174e-5+y*(-0.240337019e-6))));
+  b=0.04687499995+y*(-0.2002690873e-3+y*(0.8449199096e-5+y*(-0.88228987e-6+y*0.105787412e-6)));
+  r=Math.sqrt(0.636619772/ax)*(Math.cos(xx)*a-z*Math.sin(xx)*b);
+  return x<0?-r:r;
+}
+var ARC=206264.8,SEP=0.15; /* arcseconds in one radian; distance of the two stars in arcseconds */
+/* Brightness of one star at the angle t (arcseconds) from its centre, for an ideal round mirror of the
+   diameter D (metres) at the wavelength lam (micrometres): the Airy pattern. */
+function airy(t,D,lam){var x=Math.PI*D*(t/ARC)/(lam*1e-6);if(Math.abs(x)<1e-6)return 1;var v=2*j1(x)/x;return v*v;}
+function pair(t,D,lam){return airy(t-SEP/2,D,lam)+airy(t+SEP/2,D,lam);}
+function drawB(){
+  var lam=+$('lam').value;
+  $('lamOut').textContent=L.sgn(lam,1)+' µm';
+  var svg=$('cB'),p=L.plot(svg,{h:230,x0:-0.4,x1:0.4,y0:0,y1:1.3});
+  [[2.4,'l-c1','rT24','rV24'],[6.5,'l-c2','rT65','rV65']].forEach(function(m){
+    var D=m[0],pts=[],mx=0,i,t,v;
+    for(i=0;i<=400;i++){t=-0.4+i*0.002;v=pair(t,D,lam);pts.push([t,v]);if(v>mx)mx=v;}
+    var d='';
+    pts.forEach(function(q,k){d+=(k?'L':'M')+p.sx(q[0]).toFixed(1)+' '+p.sy(q[1]/mx).toFixed(1);});
+    L.mk('path',{d:d,'class':m[1]},svg);
+    $(m[2]).textContent=L.sgn(1.22*lam*1e-6/D*ARC,2)+' arcsec';
+    /* "two stars" if the middle between the stars is at least 5 % darker than the brightest place */
+    $(m[3]).textContent=pair(0,D,lam)<0.95*mx?'two stars':'one blur';
+  });
+  [-SEP/2,SEP/2].forEach(function(s){L.mk('line',{x1:p.sx(s),x2:p.sx(s),y1:p.sy(0),y2:p.sy(0)+7,'class':'mark'},svg);});
+  L.label(svg,p.m.l+6,20,'brightness');
+  L.label(svg,p.w-p.m.r-4,20,'angle in arcseconds','lbl','end');
+}
+
+/* ---- Figure 4: fields of view on the Moon ---- */
+/* Width and height of one picture in degrees. Roman: NASA, WFI performance v1.4. Webb: NIRCam, two fields of 2.2
+   arcminutes with a gap, 5.1 x 2.2 arcminutes together. Hubble: ACS Wide Field Channel, 0.056 degrees (NASA). */
+var TEL=[{n:'Roman',w:0.8,h:0.4,area:0.281*3600},{n:'Webb',w:5.1/60,h:2.2/60,area:9.7},{n:'Hubble',w:0.056,h:0.056,area:0.056*0.056*3600}];
+var MOON=0.25,sel=1; /* radius of the full Moon in degrees (NASA: 0.5 degrees wide) */
+/* The fewest pictures of the size fw x fh in a regular grid that cover a disc of the radius r. Rule: try the grid
+   with a picture centred on the disc and with an edge through the centre, for each axis, and take the smallest count
+   of the pictures that touch the disc. */
+function tiles(fw,fh,r){
+  var best=null;
+  [[0,0],[-fw/2,0],[0,-fh/2],[-fw/2,-fh/2]].forEach(function(o){
+    var out=[],nx=Math.ceil(r/fw)+1,ny=Math.ceil(r/fh)+1,i,j,x,y,cx,cy;
+    for(i=-nx;i<=nx;i++)for(j=-ny;j<=ny;j++){
+      x=o[0]+i*fw;y=o[1]+j*fh;cx=Math.max(x,Math.min(0,x+fw));cy=Math.max(y,Math.min(0,y+fh));
+      if(cx*cx+cy*cy<r*r-1e-12)out.push([x,y]);
+    }
+    if(!best||out.length<best.length)best=out;
+  });
+  return best;
+}
+function drawF(){
+  var T=TEL[sel],svg=$('cF'),w0=Math.max(260,svg.getBoundingClientRect().width||640);
+  var s=Math.min((w0-16)/0.84,330/0.84),H=Math.round(0.84*s+16),w=L.frame(svg,H),cx=w/2,cy=H/2;
+  var list=tiles(T.w,T.h,MOON);
+  function detectors(ox,oy){ /* 18 squares of 0.125 degrees in 6 columns and 3 rows that fill 0.8 x 0.4 degrees */
+    for(var c=0;c<6;c++)for(var r=0;r<3;r++)L.mk('rect',{x:cx+(ox+c*0.135)*s,y:cy+(oy+r*0.1375)*s,width:0.125*s,height:0.125*s,'class':'det'},svg);
+  }
+  if(sel===0)list.forEach(function(q){detectors(q[0],q[1]);});else detectors(-0.4,-0.2);
+  list.forEach(function(q){L.mk('rect',{x:cx+q[0]*s,y:cy+q[1]*s,width:T.w*s,height:T.h*s,'class':'tile'},svg);});
+  L.mk('circle',{cx:cx,cy:cy,r:MOON*s,'class':'moon'},svg);
+  $('rTiles').textContent=L.fmt(list.length);
+  $('rArea').textContent=T.area<100?L.sgn(T.area,1):L.fmt(T.area);
+  $('rRatio').textContent=L.fmt(TEL[0].area/T.area)+' '+T.n+(sel===0?' picture':' pictures');
+}
+
+/* ---- Figure 5: a star as a lens ---- */
+/* Brightness of the far star when the near star is u ring radii from the line of sight (point lens, Paczynski 1986). */
+function mag(u){return (u*u+2)/(u*Math.sqrt(u*u+4));}
+function drawM(){
+  var u0=+$('u0').value;
+  $('u0Out').textContent=L.sgn(u0,2)+' ring radii';
+  $('rPeak').textContent=L.sgn(mag(u0),1)+' times';
+  var svg=$('cM'),p=L.plot(svg,{h:230,x0:-2,x1:2,y0:0,y1:9}),d='',i,t;
+  L.mk('line',{x1:p.sx(-2),x2:p.sx(2),y1:p.sy(1),y2:p.sy(1),'class':'l-base'},svg);
+  for(i=0;i<=400;i++){t=-2+i*0.01;d+=(i?'L':'M')+p.sx(t).toFixed(1)+' '+p.sy(mag(Math.sqrt(u0*u0+t*t))).toFixed(1);}
+  L.mk('path',{d:d,'class':'l-c1'},svg);
+  L.label(svg,p.m.l+6,20,'brightness');
+  L.label(svg,p.w-p.m.r-4,20,'time','lbl','end');
+}
+
+function draw(){drawWipe();drawZ();drawB();drawF();drawM();}
+$('wipe').addEventListener('input',drawWipe);
+$('zs').addEventListener('input',drawZ);
+$('lam').addEventListener('input',drawB);
+$('u0').addEventListener('input',drawM);
+[].forEach.call($('tel').querySelectorAll('button'),function(b,i){b.addEventListener('click',function(){sel=i;L.press($('tel'),b);drawF();});});
+
+/* Learn.onChange calls draw at the start, and again when the page width changes. */
+L.onChange(draw);
+})();
+</script>
+</body>
+</html>
