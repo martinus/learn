@@ -205,6 +205,24 @@ class Explainer:
         ):
             if re.search(pat, src, re.I):
                 self.err("the page loads %s. Put the file into the folder of the explainer." % what)
+        # A picture file. Without width and height the text jumps when the picture arrives, and a reader who
+        # cannot see the picture needs alt. The size limit keeps the page fast on a phone.
+        for tag in re.findall(r"<img\b[^>]*>", src, re.I):
+            m = re.search(r'\bsrc="([^"]*)"', tag)
+            name = m.group(1) if m else ""
+            if re.match(r"(?:https?:)?//|data:", name):
+                continue
+            file = self.folder / name
+            if not name or not file.is_file():
+                self.err('<img src="%s">: this file is not in the folder of the explainer' % name)
+                continue
+            if file.stat().st_size > 400 * 1024:
+                self.err("%s has %d kB. A picture has 400 kB at most: make it smaller "
+                         "(components.md, \"Photos\")" % (name, file.stat().st_size // 1024))
+            if not re.search(r'\balt="[^"]{10,}"', tag):
+                self.err('<img src="%s"> needs alt="..." that says what the picture shows' % name)
+            if not (re.search(r'\bwidth="\d+"', tag) and re.search(r'\bheight="\d+"', tag)):
+                self.err('<img src="%s"> needs width and height in pixels of the file, so that the text does not jump' % name)
         # A fixed-width font means code on this site. A page uses it through <pre class="code"> and the class "mono".
         for style in re.findall(r"<style>(.*?)</style>", src, re.S):
             if re.search(r"font-mono|monospace", style):
@@ -1102,7 +1120,26 @@ def print_length(src):
             words += len(line.split())
     print('\n%s words from the title to the section "Terms", without code. A rough guide is 1,500 to 3,000. It is no limit (writing.md, "Page structure").' % f"{words:,}")
     print_density(src)
+    print_questions(src)
     return 0
+
+
+def print_questions(src):
+    """Print each sentence with a question mark between the title and the page note. Nothing there asks the reader
+    a question (writing.md, "Page structure"), and a question that the text asks itself reads the same way.
+    Quotes, headings, the list of sources and "Test yourself" do not count."""
+    body = re.search(r'<main class="explainer">(.*?)(?:<p class="page-note"|</main>)', src, re.S)
+    if not body:
+        return
+    text = re.sub(r"<(pre|script|style|svg|q|h[1-6]|details)\b.*?</\1>|<ul class=\"sources\".*?</ul>", " ", body.group(1), flags=re.S | re.I)
+    found = []
+    for m in re.finditer(r"<(p|li|figcaption|dd|span)\b[^>]*>(.*?)</\1>", text, re.S | re.I):
+        plain = " ".join(strip_tags(m.group(2)).split())
+        found += [q.strip() for q in re.findall(r"[^.!?]*\?(?=\s|$)", plain) if q.strip() not in found]
+    if found:
+        print("Sentences with a question mark before the page note. Write each one as a statement, "
+              "unless it is the title of a work or the question of a study:")
+        print("\n".join("  " + q for q in found))
 
 
 def print_density(src):

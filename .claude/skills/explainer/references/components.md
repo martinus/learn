@@ -317,6 +317,17 @@ Every graphic sits in a `<figure>`. The order inside is fixed: title, controls, 
 - Small picture next to text: `<div class="split"><svg ...></svg><div class="txt">...</div></div>`. It stacks on a phone.
 - Chart mark classes: lines `l-c1`, `l-c2`, `l-c3`, `l-ink`, `l-base`; filled range `f-band`; dots `d-c1`, `d-c3`; text `lbl`, `t-c2`, `t-c3`.
 - A picture with a fixed layout (diagram, map) is a normal inline `<svg viewBox="...">` with `max-width` and the classes above.
+- Photos: next heading.
+
+### Photos
+
+A page holds a photo only if the user asks for pictures or if the topic is a picture, for example an image from a telescope. A drawing of your own explains a mechanism better. Model: `site/2026-12-08-roman-webb-space-telescopes/`, with the classes `photo` and `wipe` in the `<style>` of the page. `wipe` lays two pictures of the same area over each other, and a slider moves the border with `clip-path`.
+
+- Rights: take a picture only if its owner permits the use on a page that you read in this session. NASA and the Space Telescope Science Institute permit it with a credit. No picture of a real person and no logo.
+- The caption ends with the credit in the words of the owner and with the date of the picture. The page note says that the pictures are not under the licence of the site. Reason: the footer puts all graphics under CC BY 4.0, and that is false for a picture of another owner.
+- File: a JPEG in the folder of the page, 1,280 px wide at most, without metadata: `convert in.png -resize '1280x1280>' -strip -quality 85 name.jpg`. `check` rejects a file over 400 kB, a missing file, and an `<img>` without `alt`, `width` and `height`. An address of `assets.science.nasa.gov/dynamicimage/` returns a smaller copy with `?w=1280&fit=clip`.
+- Open the file with your image tool before you write `alt` and the caption, and describe only what it shows. A mosaic can have dark corners without data: cut them off, or name them in the caption.
+- Two pictures that the reader compares need the same cut: crop both with the same `-crop` values.
 
 ## Chart helpers in `theme.js`
 
