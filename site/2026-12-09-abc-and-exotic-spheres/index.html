@@ -6,7 +6,7 @@
 <script type="application/json" id="explainer-meta">
 {
  "title": {"en": "Did AI settle abc and the 4D Poincaré conjecture?"},
- "summary": {"en": "In four days of December 2026, two famous problems of mathematics were declared settled with AI. OpenAI published six manuscripts and a computer proof which say that a four-dimensional sphere exists in more than one smooth form. A mathematician at Anthropic announced a proof of the abc conjecture and published 41 statements without a proof. What the two problems are, how the claimed proof for the sphere works, and why the two claims do not have the same weight."},
+ "summary": {"en": "In four days of December 2026, two famous problems of mathematics were declared settled with AI. OpenAI published six manuscripts and a computer proof which say that a four-dimensional sphere exists in more than one smooth form. A mathematician at Anthropic announced a proof of the abc conjecture, with 41 statements and no proof, and named one new definition as the key. What the two problems are, what such a definition could unlock, and why the two claims do not have the same weight."},
  "published": "2026-12-09",
  "updated": "2026-12-09",
  "languages": ["en"],
@@ -28,6 +28,8 @@
 .sw.ref{border-top:2px dotted var(--muted)}
 .sw.cut{border-top:3px dashed var(--c3)}
 .sw.k2{border-top:4px dotted var(--c4)}
+.sw.disc{width:14px;height:14px;border:1.2px solid var(--ink);border-radius:50%;background:var(--surface)}
+.sw.dot{width:9px;height:9px;border:0;border-radius:50%;background:var(--c1)}
 /* knot figure: an arc carries its colour as a class, and a number in a small disc */
 .k0,.k1,.k2{fill:none;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
 .k0{stroke:var(--c1)}
@@ -52,7 +54,7 @@ table.dims small{display:block;color:var(--muted)}
   <span class="eyebrow">Mathematics &middot; status of 9 December 2026</span>
   <h1>Did AI settle abc and the 4D Poincaré conjecture?</h1>
   <!-- learn:byline -->
-  <p class="lead">Within four days of December 2026, two famous open problems of mathematics were declared settled, each with the help of an AI model. OpenAI published six manuscripts on a question that goes back to Henri Poincaré: how to recognise a sphere. They say that in four dimensions a space can be a sphere for every test that allows stretching, and still differ from the ordinary sphere when no kink is allowed. Three days later, Levent Alpöge, a mathematician at Anthropic, announced a proof of the abc <a class="term" href="#t-conjecture">conjecture</a>, a rule about sums of whole numbers such as <span class="nw">3 + 125 = 128</span>. The first claim came with a computer proof of more than 400,000 lines. The second came with 41 files, and in each of them the word <span class="mono">sorry</span> stands in the place of the proof. This page explains both problems, and why the two claims do not have the same weight.</p>
+  <p class="lead">Within four days of December 2026, two famous open problems of mathematics were declared settled, each with the help of an AI model. OpenAI published six manuscripts on a question that goes back to Henri Poincaré: how to recognise a sphere. They say that in four dimensions a space can be a sphere for every test that allows stretching, and still differ from the ordinary sphere when no kink is allowed. Three days later, Levent Alpöge, a mathematician at Anthropic, announced a proof of the abc <a class="term" href="#t-conjecture">conjecture</a>, a rule about sums of whole numbers such as <span class="nw">3 + 125 = 128</span>. The first claim came with a computer proof of more than 400,000 lines. The second came with 41 files, and in each of them the word <span class="mono">sorry</span> stands in the place of the proof. This page explains both problems, the definition that the second claim names as its key, and why the two claims do not have the same weight.</p>
   <div class="status">
     <b>Status: one claim with a proof that a program accepts, one claim without a public proof</b>
     <span>The manuscripts of OpenAI are dated 4 December 2026. Their computer proof covers one statement: at least one such sphere exists. A site for independent audits reports that it built this proof again and passed it through three checking programs by 6 December. No expert has confirmed the 465 pages of the manuscripts. Alpöge posted his list of results on 7 December at 23:21 UTC and wrote that the proofs will be out soon. On 9 December 2026, this page found no proof and no definition from him in public.</span>
@@ -60,12 +62,13 @@ table.dims small{display:block;color:var(--muted)}
   <details class="changes">
     <summary><span>What changed on this page</span></summary>
     <ol>
+      <li><time>9 Dec 2026</time><span>Two new sections. Section 04 shows the twin of abc for polynomials, which is a theorem. Section 05 is about the definition that the announcement names as its key: shtukas, the lecture series of Peter Scholze, and the dispute whether AI now builds new theory. New entries in the list of claims and in the timeline.</span></li>
       <li><time>9 Dec 2026</time><span>First version.</span></li>
     </ol>
   </details>
   <div class="short">
     <div><h3>The sphere</h3><span>OpenAI claims that four-dimensional spaces exist that are spheres when stretching is allowed and are not spheres when every kink is forbidden. A proof checker accepts a proof that one such space exists. The manuscripts claim much more, and no expert has confirmed them.</span></div>
-    <div><h3>The sums</h3><span>Levent Alpöge and an unnamed colleague announce a proof of the abc conjecture and of seven more groups of results. They published 41 exact statements and no proof. Until a proof is public, nobody can check the claim.</span></div>
+    <div><h3>The sums</h3><span>Levent Alpöge and an unnamed colleague announce a proof of the abc conjecture and of seven more groups of results. They published 41 exact statements and no proof. The post names one new definition as the key to all of them and does not show it. Until both are public, nobody can check the claim.</span></div>
     <div><h3>The difference</h3><span>A proof that a checking program accepts shows that the stated theorem follows from the definitions. It does not show that people understand it. A statement without a proof shows nothing yet. The two claims stand at opposite ends of this scale.</span></div>
   </div>
 </header>
@@ -101,7 +104,7 @@ table.dims small{display:block;color:var(--muted)}
   <p><a class="term" href="#t-lean">Lean</a> is a proof checker: a program that accepts a proof only if every step follows from the step before it. Section 03 shows what a statement in Lean looks like.</p>
   <ul class="checks">
     <li><span class="pill rep">Reported</span>
-        <span><span><strong>A four-dimensional sphere with a second smooth form exists.</strong> The repository of OpenAI contains a Lean proof of this statement. The audit site Go Check Yourself reports that it built the proof without the build scripts of OpenAI and that three checking programs accept it.</span><span class="d">This page read the Lean statement and the audit and ran nothing. Section 06 has the details.</span></span></li>
+        <span><span><strong>A four-dimensional sphere with a second smooth form exists.</strong> The repository of OpenAI contains a Lean proof of this statement. The audit site Go Check Yourself reports that it built the proof without the build scripts of OpenAI and that three checking programs accept it.</span><span class="d">This page read the Lean statement and the audit and ran nothing. Section 08 has the details.</span></span></li>
     <li><span class="pill prog">Open</span>
         <span><span><strong>Infinitely many such spheres exist, and a tool from the theory of knots can detect them.</strong> This is the content of the six manuscripts. An AI model wrote them, and no part of these wider claims is in the Lean proof. The mathematician Paul Wedrich says in Nature of 5 December: &ldquo;We&rsquo;ve just started to look at the details&rdquo;.</span><span class="d">On 9 December, this page found no report of an expert who has checked one of the manuscripts.</span></span></li>
     <li><span class="pill rep">Reported</span>
@@ -109,16 +112,19 @@ table.dims small{display:block;color:var(--muted)}
     <li><span class="pill no">No proof</span>
         <span><span><strong>The abc conjecture is proved.</strong> Alpöge writes that he and a colleague obtained the result with heavy use of the AI model Claude. The public archive contains the statement in three versions and no proof.</span><span class="d">Post of 7 December, 23:21 UTC, and the archive of the same day. Section 03 shows one of the files.</span></span></li>
     <li><span class="pill no">No proof</span>
-        <span><span><strong>Seven more groups of results are proved,</strong> among them <a class="term" href="#t-vojta">Vojta&rsquo;s conjecture</a>, of which abc is a special case, and a new proof of an extended form of the Riemann Hypothesis.</span><span class="d">The same post and the same archive. The post also names a new definition as the key to all results. The archive does not contain it.</span></span></li>
+        <span><span><strong>Seven more groups of results are proved,</strong> among them <a class="term" href="#t-vojta">Vojta&rsquo;s conjecture</a>, of which abc is a special case, and a new proof of an extended form of the Riemann Hypothesis.</span><span class="d">The same post and the same archive.</span></span></li>
+    <li><span class="pill no">Not public</span>
+        <span><span><strong>One new definition is the key to all eight groups.</strong> The post says so and does not give the definition. A number theorist guesses that it is entry six of the list, a candidate for the notion of an absolute <a class="term" href="#t-shtuka">shtuka</a>. For this entry, Alpöge names Peter Scholze and his collaborators as the first.</span><span class="d">Post of 7 December and a blog comment of 8 December. The archive has no file on the definition. Section 05 explains what such a definition would do.</span></span></li>
   </ul>
   <ol class="steps">
+    <li><time>27 Oct</time><span>Peter Scholze starts a lecture series in Bonn on shtukas for whole numbers. Entry six of the later announcement names an object of this kind, and section 05 explains the word.</span></li>
     <li><time>mid Nov</time><span>By his own account, Alpöge sends an argument about four-dimensional spheres to experts.</span></li>
     <li><time>20 Nov</time><span>Alpöge publishes a Lean proof of the Riemann Hypothesis, written with Claude. Another page of this site follows <a href="../2026-11-21-riemann-hypothesis-claim/">that claim and its checks</a>.</span></li>
     <li><time>4 Dec</time><span>OpenAI adds six manuscripts and a Lean proof to its public repository. In UTC, the change arrives on 5 December at 01:03.</span></li>
     <li><time>5 Dec</time><span>Nature reports the claim and quotes three experts. It writes that nobody outside OpenAI has verified the manuscripts yet. Alpöge posts about his own argument at 03:35 UTC.</span></li>
     <li><time>6 Dec</time><span>Go Check Yourself updates its audit at 03:03 UTC: the Lean proof builds, and three checking programs accept it.</span></li>
     <li><time>7 Dec</time><span>At 23:21 UTC, Alpöge posts a list of eight groups of results and a link to an archive with 41 Lean files.</span></li>
-    <li><time>8 Dec</time><span>The preprint site alphaXiv posts a summary of the announcement and marks the two main statements as &ldquo;proof not released&rdquo;. In a blog discussion, the number theorist Yiannis Sakellaridis writes: &ldquo;I think it&rsquo;s better to wait&rdquo;.</span></li>
+    <li><time>8 Dec</time><span>The preprint site alphaXiv posts a summary of the announcement and marks the two main statements as &ldquo;proof not released&rdquo;. In a blog discussion, the number theorist Yiannis Sakellaridis writes: &ldquo;I think it&rsquo;s better to wait&rdquo;. He guesses that the new definition is a version of the shtuka.</span></li>
   </ol>
 </section>
 
@@ -170,7 +176,7 @@ table.dims small{display:block;color:var(--muted)}
   <span class="num">03</span>
   <h2>What the abc announcement holds</h2>
   <p>The announcement is one post on X. Alpöge writes that he and a colleague, who stays anonymous for now, obtained the results a few days after the proof of the Riemann Hypothesis, with heavy use of Claude. The list has eight entries. The abc conjecture is the first. Several others carry the word effective. A theorem of 1983, for example, says that a large class of equations has only finitely many solutions in fractions. Its proof gives no bound for the size of a solution, so no search can be sure that it has found them all. An effective version gives the bound, and a program can then end the search.</p>
-  <p>The post says where all of this comes from: &ldquo;the key thing searched for and eventually found was the right definition&rdquo;. It does not give the definition. Alpöge adds that Peter Scholze and his collaborators were surely first with one of the entries and perhaps with others, and that he does not know their work. Der Standard reports that Scholze spoke in the days before of progress on a theory with this aim. This page did not find a text by Scholze on it.</p>
+  <p>The post says where all of this comes from: &ldquo;the key thing searched for and eventually found was the right definition&rdquo;. It does not give the definition. Alpöge adds that Peter Scholze and his collaborators were surely first with one of the entries and perhaps with others, and that he does not know their work. Der Standard reports that Scholze spoke in the days before of progress on a theory with this aim. A calendar of mathematics events in Bonn lists a lecture series by him since the end of October, and section 05 comes back to it.</p>
   <p>The post links to an archive with 41 files for Lean, 7,424 lines in total. For a software engineer, Lean is easy to place. A theorem is a type, and a proof is a program of this type. The check of a proof is a type check. The keyword <a class="term" href="#t-sorry"><span class="mono">sorry</span></a> is a placeholder that has every type. A file with <span class="mono">sorry</span> compiles with a warning, like a header that declares a function without a body. This is the file for abc, with shorter lines and without its namespaces:</p>
 <pre class="code"><code>def naturalRadical (m : ℕ) : ℕ :=
   ∏ p ∈ m.primeFactors, p
@@ -205,11 +211,76 @@ theorem statement : Statement :=
   <p>This number is far too large to write down: the exponent of the lowest 2 alone has about <math><mn>4</mn><mo>&middot;</mo><msup><mn>10</mn><mn>26</mn></msup></math> digits, by the count of this page. It is still a fixed number. So the announced statement is effective, and it claims more than the conjecture of 1985.</p>
   <p>All 41 files end in the same way, with one <span class="mono">sorry</span> each. What they give is precision. A claim in Lean cannot shift later, and everybody can test whether a file states the theorem that its name promises. Alpöge writes that the archive still contains faulty parts. What the files do not give is a reason to believe the claim. The preprint site <a href="https://www.alphaxiv.org/abs/2612.abc-vojta-announced-results">alphaXiv</a> lists the two main statements as statements without a released proof.</p>
   <p>Experts have a special reason to wait with abc. In 2012, the Japanese mathematician Shinichi Mochizuki posted four long papers with a proof. Few people could follow them. In 2018, Peter Scholze and Jakob Stix spent a week with him in Kyoto and wrote in their report that they &ldquo;came to the conclusion that there is no proof&rdquo;. Mochizuki rejected this, a journal published the papers in 2021, and according to Der Standard most experts regard the proof as incomplete today. For years, a text existed, and nobody could settle whether it was a proof.</p>
-  <p>The new claim has the reverse problem: the statements are exact, and the text is missing. Alpöge&rsquo;s last announcement came with a Lean proof, and checking programs accept it. This one does not, and by his own words it will come later. The other claim of the week is further: it has both a text and a proof file. Its subject needs some preparation.</p>
+  <p>The new claim has the reverse problem: the statements are exact, and the text is missing. Alpöge&rsquo;s last announcement came with a Lean proof, and checking programs accept it. This one does not, and by his own words it will come later. Until then, one sentence of the post is all that says where the results come from.</p>
 </section>
 
 <section>
   <span class="num">04</span>
+  <h2>abc for polynomials</h2>
+  <p>The post gives one clue to how eight groups of results could fall within days: the key was a definition. A definition proves nothing by itself. It works like a data structure: with the right one, a hard problem can shrink to a few lines. Number theorists have long had an idea of where such a definition must come from. Many problems about whole numbers have a twin about polynomials, and the twin is often solved.</p>
+  <p>A polynomial such as <math><msup><mi>x</mi><mn>2</mn></msup><mo>&minus;</mo><mn>1</mn></math> behaves much like a whole number. It splits into factors that split no further, here <math><mo stretchy="false">(</mo><mi>x</mi><mo>&minus;</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></math>, as a number splits into primes. Each factor belongs to a <a class="term" href="#t-root">root</a>: a value of <math><mi>x</mi></math> at which the polynomial is 0. With complex numbers, a polynomial of degree 7 has seven roots, if a root that repeats counts as often as it repeats. So the roots play the part of the primes, the degree plays the part of the size, and the number of different roots plays the part of the radical.</p>
+  <p>Now copy the sum of section 02. The number 128 is the prime 2 taken seven times, so take a polynomial with one root seven times: <math><msup><mi>x</mi><mn>7</mn></msup></math>, with the root 0. The number 125 is the prime 5 taken three times, so take <math><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>&minus;</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mn>3</mn></msup></math>, with the root 1 three times. Among whole numbers, the third number of the sum was 3, a single prime. The figure shows the third polynomial.</p>
+
+  <figure>
+    <div class="fig-title">The roots of a sum of two polynomials</div>
+    <div class="ctl">
+      <label for="mS"><span>The root 0 repeats in <i>a</i></span> <output id="mOut">7 times</output></label>
+      <input type="range" id="mS" min="1" max="8" step="1" value="7">
+    </div>
+    <div class="ctl">
+      <label for="kS"><span>The root 1 repeats in <i>b</i></span> <output id="kOut">3 times</output></label>
+      <input type="range" id="kS" min="1" max="8" step="1" value="3">
+    </div>
+    <div class="legend">
+      <span><i class="sw disc"></i><span>root of <i>a</i> or <i>b</i>, with its number of repeats</span></span>
+      <span><i class="sw dot"></i><span>root of the sum</span></span>
+    </div>
+    <svg class="chart" id="cPoly" role="img" aria-label="The plane of complex numbers. A disc at 0 and a disc at 1 mark the roots of the two polynomials a and b, each with the number of its repeats. Dots mark the roots of the sum a + b. They lie spread around the two discs, and no two of them fall on the same place."></svg>
+    <div class="stats">
+      <div><small>Largest degree</small><b id="pDeg">7</b></div>
+      <div><small>Different roots of all three</small><b id="pRoots">9</b></div>
+      <div><small>Roots of the sum</small><b id="pSum">7, all different</b></div>
+    </div>
+    <figcaption>The first slider is the power of <math><mi>x</mi></math> in <math><mi>a</mi></math>, the second is the power of <math><mn>1</mn><mo>&minus;</mo><mi>x</mi></math> in <math><mi>b</mi></math>. However often the roots 0 and 1 repeat, the sum <math><mi>a</mi><mo>+</mo><mi>b</mi></math> does not copy them: its roots are all different in every position of the sliders. So the number of different roots stays above the largest degree, by exactly 1 when both sliders show the same odd number. Computed on this page.</figcaption>
+  </figure>
+
+  <p>The figure shows one family of sums, and the rule holds for all. Take three polynomials with <math><mi>a</mi><mo>+</mo><mi>b</mi><mo>=</mo><mi>c</mi></math> that share no root and are not all constants. Then the largest of the three degrees is smaller than the number of different roots of the three together. This is the <a class="term" href="#t-mason">Mason&ndash;Stothers theorem</a> of the early 1980s, and the conjecture of 1985 says the same for whole numbers in a weaker form. The theorem needs no <math><mi>ε</mi></math> and no factor <math><mi>K</mi></math>. Its proof takes half a page.</p>
+  <p>The proof needs one tool, the derivative. A root that repeats seven times is still a root of the derivative, six times. So a polynomial and its derivative share exactly the repeated roots, and Euclid&rsquo;s algorithm for the greatest common divisor finds them without a search. The proof counts these shared roots. For whole numbers, nothing like this is known: to learn whether a large number contains a prime twice, no method is known that is much faster than splitting the number into its primes. Whole numbers have no derivative, so the proof cannot be copied. The open point is what whole numbers would need in its place.</p>
+</section>
+
+<section>
+  <span class="num">05</span>
+  <h2>The definition that is missing</h2>
+  <p>The case of abc is one of many. The Riemann Hypothesis has a twin too, for equations in the remainders modulo a prime, and André Weil proved it in the 1940s. The reason for this pattern is that a polynomial is also a function. It has a value at each point of a line, so the tools of geometry apply to it. A whole number can be read in the same way, with some force. Its points are the primes, and its value at a prime is its remainder: 128 has the value 2 at the prime 3 and the value 0 at the prime 2. Number theorists call this space of all primes <a class="term" href="#t-spec">Spec(Z)</a>. It has points, and it lacks most of the other tools.</p>
+  <p>One missing piece is simple to describe. From a line, one can build a plane: the set of all pairs of points. A derivative lives there, because it compares the values at two points that lie close together, and Weil&rsquo;s proof works with such pairs too. For the space of primes, the standard construction of pairs returns the space itself and nothing larger. In a <a href="https://arxiv.org/abs/1712.03708">survey of 2017</a>, Peter Scholze writes of the search for this space of pairs and calls the space hypothetical.</p>
+  <p>The object that the announcement names needs such pairs. In the 1970s, Vladimir Drinfeld defined it on the polynomial side and gave it the Russian word for &ldquo;thing&rdquo;: <a class="term" href="#t-shtuka">shtuka</a>. In rough terms, a shtuka puts a vector space on each point of a space of pairs and adds a rule that compares the whole arrangement with a twisted copy of itself. The rule may fail at a few marked points, the legs. With shtukas, Drinfeld and later Laurent Lafforgue proved the polynomial twin of a large part of the <a class="term" href="#t-langlands">Langlands programme</a>, a web of conjectures at the centre of number theory. In the survey, Scholze proposes that the whole numbers have such objects too: &ldquo;there should exist a theory of shtukas in the number field case&rdquo;. The number field case is the side of the whole numbers. He adds that it is extremely hard to give this a meaning.</p>
+  <div class="scroll-x"><table class="dims">
+    <tr><th></th><th>Polynomials</th><th>Whole numbers</th></tr>
+    <tr><td>Points</td><td>the values of x</td><td>the primes</td></tr>
+    <tr><td>Value at a point</td><td>the result for this x</td><td>the remainder for this prime</td></tr>
+    <tr><td>Zero at a point</td><td>a root</td><td>a prime factor</td></tr>
+    <tr><td>Size</td><td>degree</td><td>number of digits</td></tr>
+    <tr><td>Different zeros</td><td>number of different roots</td><td>radical</td></tr>
+    <tr><td>Derivative</td><td>yes</td><td>none</td></tr>
+    <tr><td>Space of pairs</td><td>a plane</td><td>not known</td></tr>
+    <tr><td>Shtukas</td><td>defined<small>Drinfeld, 1970s</small></td><td>proposed<small>Scholze, 2017</small></td></tr>
+    <tr><td>abc rule</td><td>theorem<small>early 1980s</small></td><td>conjecture<small>1985</small></td></tr>
+  </table></div>
+  <p class="small">The comparison of sections 04 and 05. For the last two rows, the announcement of December claims a definition and a proof in the right column, and it shows neither.</p>
+  <p>Entry six of Alpöge&rsquo;s list is a candidate for the notion of an absolute shtuka, which he calls plausible. It is the entry for which he is certain that Scholze and his collaborators were first. Scholze works on the question in public: since 27 October 2026 he has given a <a href="https://math-events.uni-bonn.de/event/1675/">lecture series</a> at the Max Planck Institute for Mathematics in Bonn, and its title calls shtukas over Spec(Z) a dream. This page found no notes of these lectures.</p>
+  <p>In a <a href="https://math.columbia.edu/~woit/wordpress/?p=16037">blog discussion</a> of 8 December, the number theorist Yiannis Sakellaridis joins the pieces. He considers it reasonable to guess that a version of shtukas with several legs was found for whole numbers. If so, and if most of the other results follow from it, as many do on the polynomial side, then in his view this is far from research that an AI does alone. This is a guess from the wording of the post. Nothing public confirms it, and the archive has no file on shtukas.</p>
+  <p>If the guess is right, the meaning of it is under dispute. In May 2026, nine mathematicians commented on a proof by an AI model of OpenAI, which disproves a conjecture of Paul Erdős from 1946. One of them, Thomas Bloom, <a href="https://arxiv.org/abs/2605.20695">described such results</a> with a picture: mathematics is a cathedral that people built over centuries, and AI helps them to explore more of it. On this view, a model finds new links between known tools and pushes them to their limit.</p>
+  <p>About a day after the announcement, a <a href="https://www.reddit.com/r/mathematics/comments/1yfkygv/yes_ai_is_developing_new_math_outside_the_convex/">thread in the Reddit forum r/mathematics</a> set Alpöge&rsquo;s sentence about the definition against this picture. Its title says that AI now develops mathematics outside the convex hull of what people have made. An account with Bloom&rsquo;s name answered in the thread: if the results come from a large new theory, &ldquo;we&rsquo;re starting to see AI build its own cathedrals&rdquo;. This page could not verify whose account it is. Commenters in the same thread give reasons for caution, and this page shares three of them.</p>
+  <ul class="plain">
+    <li><strong>Who found it.</strong> The sentence of the post is in the passive voice. It does not say whether the model, Alpöge or his colleague found the definition.</li>
+    <li><strong>How new it is.</strong> The aim is nine years old at least, Scholze lectures on it now, and Alpöge credits his group as the first. New would be a definition that works.</li>
+    <li><strong>Whether it holds.</strong> Nobody outside has seen the definition. And a theory shows its worth over years, when other people prove new results with it.</li>
+  </ul>
+  <p>So the abc claim rests on two things that nobody can check yet: a proof and, below it, a definition. The other claim of the week is further: it has both a text and a proof file. Its subject needs some preparation.</p>
+</section>
+
+<section>
+  <span class="num">06</span>
   <h2>A sphere that is not a sphere</h2>
   <p>A circle is the set of points in a plane at distance 1 from a centre. The surface of a ball is the same in space. Mathematicians call both a <a class="term" href="#t-sphere">sphere</a> and count the directions in which a point on it can move: the circle is the sphere of dimension 1, the surface of a ball the sphere of dimension 2. The recipe works in every dimension. The four-dimensional sphere is the set of all lists of five real numbers whose squares add up to 1. Nobody can picture it, and a program can handle it without effort.</p>
   <p>In 1904, Henri Poincaré asked how to recognise a sphere from the inside, without a view from outside. His test uses loops. On the surface of a ball, every closed loop of thread can shrink to a point. On the surface of a doughnut, a loop around the hole cannot. Poincaré asked whether a closed three-dimensional space in which every loop shrinks must be the three-dimensional sphere. Grigori Perelman proved in 2003 that it must. For more dimensions, the test also uses spheres of thread in place of loops, and a space that passes all of these tests is a <a class="term" href="#t-hsphere">homotopy sphere</a>.</p>
@@ -254,7 +325,7 @@ theorem statement : Statement :=
 </section>
 
 <section>
-  <span class="num">05</span>
+  <span class="num">07</span>
   <h2>How to prove that no map exists</h2>
   <p>The way out is an <a class="term" href="#t-invariant">invariant</a>. An invariant is a value that is computed from an object and that cannot change when the object is replaced by an equivalent one. It works like a hash that respects the comparison. Two different values prove that the objects differ. Two equal values prove nothing.</p>
   <p>Knots show the idea on a small scale. A knot is a closed loop of string in space, and two knots are equivalent if one can be moved into the other without a cut. A drawing of a knot consists of arcs: at each crossing, the lower string is broken, and an arc runs from one break to the next. Now colour the arcs with three colours under one rule. At every crossing, the three arcs that meet have one colour or three different ones. A knot is three-colourable if this works with more than one colour. It is a textbook fact that moving the string never changes whether a knot is three-colourable.</p>
@@ -297,7 +368,7 @@ theorem statement : Statement :=
 </section>
 
 <section>
-  <span class="num">06</span>
+  <span class="num">08</span>
   <h2>What the machine has checked</h2>
   <p>OpenAI calls the manuscripts of its repository &ldquo;raw research data&rdquo; and writes that results without a Lean proof could have issues. For the sphere, the repository holds a Lean proof of one theorem. This is its statement, with shorter lines:</p>
 <pre class="code"><code>def SmoothConjectureFor (n : ℕ) :
@@ -332,7 +403,7 @@ theorem smooth_dimension_four_false :
 </section>
 
 <section>
-  <span class="num">07</span>
+  <span class="num">09</span>
   <h2>What this means in practice</h2>
   <p>Nothing in the daily work of a software engineer changes. No program runs faster or becomes unsafe through one of the two claims. The abc conjecture and the exotic spheres are pure mathematics.</p>
   <p>What changes is how to read such news, and it comes almost every week now. Three tests sort a headline of this kind.</p>
@@ -341,11 +412,11 @@ theorem smooth_dimension_four_false :
     <li><strong>Built by somebody else.</strong> A proof that only its authors have run is a report. A build by others, with independent kernels, is a check.</li>
     <li><strong>Checked statement against headline.</strong> For the sphere, the headline speaks of infinitely many exotic spheres and of a new method. The checked theorem says that one exists.</li>
   </ul>
-  <p>The opening asked why the two claims do not have the same weight. The sphere has passed the second test in part and fails the third in part. abc stops at the first. Three things are open on 9 December 2026: the proofs that Alpöge announced, the reading of 465 pages on the sphere by the people who know the field, and an explanation of either result that a person can follow from start to end. A program that accepts a proof does not deliver the third.</p>
+  <p>The opening asked why the two claims do not have the same weight. The sphere has passed the second test in part and fails the third in part. abc stops at the first. Three things are open on 9 December 2026: the proofs and the definition that Alpöge announced, the reading of 465 pages on the sphere by the people who know the field, and an explanation of either result that a person can follow from start to end. A program that accepts a proof does not deliver the third.</p>
 </section>
 
 <section>
-  <span class="num">08</span>
+  <span class="num">10</span>
   <h2>Terms</h2>
   <dl class="gloss">
     <div id="t-conjecture"><dt>Conjecture</dt><dd>A statement that mathematicians expect to be true and that nobody has proved. A conjecture can also turn out to be false.</dd></div>
@@ -359,6 +430,11 @@ theorem smooth_dimension_four_false :
     <div id="t-vojta"><dt>Vojta&rsquo;s conjecture</dt><dd>A conjecture by Paul Vojta about how close the solutions of equations can come to certain special places. The abc conjecture is one special case of it. <a href="https://en.wikipedia.org/wiki/Vojta%27s_conjecture">Wikipedia: Vojta&rsquo;s conjecture</a></dd></div>
     <div id="t-lean"><dt>Lean</dt><dd>A programming language and proof checker. A theorem is a type, a proof is a program of this type, and the check is a type check. <a href="https://lean-lang.org/">lean-lang.org</a></dd></div>
     <div id="t-sorry"><dt>sorry</dt><dd>A keyword of Lean that stands in the place of a missing proof. Lean accepts the file and prints a warning, and a theorem that depends on it is not proved.</dd></div>
+    <div id="t-root"><dt>Root</dt><dd>A value of x at which a polynomial is 0. A root can repeat: (x &minus; 1)&sup2; has the root 1 twice. With complex numbers, a polynomial of degree n has n roots, if each counts as often as it repeats.</dd></div>
+    <div id="t-mason"><dt>Mason&ndash;Stothers theorem</dt><dd>The abc rule for polynomials. For polynomials with a + b = c that share no root and are not all constants, the largest degree is smaller than the number of different roots of a, b and c together. <a href="https://en.wikipedia.org/wiki/Mason%E2%80%93Stothers_theorem">Wikipedia: Mason&ndash;Stothers theorem</a></dd></div>
+    <div id="t-spec"><dt>Spec(Z)</dt><dd>The whole numbers read as a space. Its points are the primes. A whole number is a function on it, and its value at a prime is the remainder of the division by this prime.</dd></div>
+    <div id="t-shtuka"><dt>Shtuka</dt><dd>An object of geometry that Vladimir Drinfeld defined in the 1970s on the polynomial side of number theory. In rough terms: vector spaces over a space of pairs of points, with a rule that compares the arrangement with a twisted copy of itself and may fail at marked points, the legs. The post of Alpöge writes the plural as &ldquo;shtuki&rdquo;.</dd></div>
+    <div id="t-langlands"><dt>Langlands programme</dt><dd>A web of conjectures that Robert Langlands began in the 1960s. It ties the solutions of equations in whole numbers to functions with many symmetries. <a href="https://en.wikipedia.org/wiki/Langlands_program">Wikipedia: Langlands program</a></dd></div>
     <div id="t-mathlib"><dt>Mathlib</dt><dd>The mathematics library of the Lean community. It holds the definitions that a proof builds on, for example what a smooth space is. <a href="https://leanprover-community.github.io/">Lean community</a></dd></div>
     <div id="t-kernel"><dt>Kernel</dt><dd>The small core of Lean that tests each step of a proof. Other programs, the tactics, may be wrong, because the kernel tests their output. Independent kernels in other languages exist.</dd></div>
     <div id="t-sphere"><dt>Sphere</dt><dd>All points at a fixed distance from a centre. Its dimension is the number of directions on it, one less than that of the space around it: the surface of a ball is the two-dimensional sphere.</dd></div>
@@ -376,20 +452,20 @@ theorem smooth_dimension_four_false :
 </section>
 
 <section>
-  <span class="num">09</span>
+  <span class="num">11</span>
   <h2>How sure is this?</h2>
   <ul class="checks">
     <li><span class="pill done">Sourced</span>
-        <span><span>The claims of OpenAI come from its repository: the history, the lead manuscript (abstract and introduction), the notes on three manuscripts, the notes on the Lean proof and the Lean file. The claims of Alpöge come from his two posts and from the archive, which this page unpacked: 41 files, 7,424 lines, one <span class="mono">sorry</span> in each. The report of 2018 on abc was read in the original. The page count of the manuscripts is the sum over the six files.</span><span class="d">Only from reporting: the views of Wedrich and Gompf and the earlier result of Alpöge (Nature), the present view on the proof of 2012 and the remark on Scholze (Der Standard). Der Standard was read as the text that the publisher of this site supplied. The article of Spektrum der Wissenschaft that it cites refused automatic access and was not read.</span></span></li>
+        <span><span>The claims of OpenAI come from its repository: the history, the lead manuscript (abstract and introduction), the notes on three manuscripts, the notes on the Lean proof and the Lean file. The claims of Alpöge come from his two posts and from the archive, which this page unpacked: 41 files, 7,424 lines, one <span class="mono">sorry</span> in each. The report of 2018 on abc was read in the original. The page count of the manuscripts is the sum over the six files. For sections 04 and 05, this page read the survey of Scholze from 2017 (the introduction and the passages on shtukas), the calendar entry of his lecture series, the blog comment of Sakellaridis and the text of Bloom from May 2026.</span><span class="d">Only from reporting: the views of Wedrich and Gompf and the earlier result of Alpöge (Nature), the present view on the proof of 2012 and the remark on Scholze (Der Standard). Der Standard was read as the text that the publisher of this site supplied. The article of Spektrum der Wissenschaft that it cites refused automatic access and was not read. The Reddit thread refused automatic access too. This page used the text of the thread that the publisher supplied, and it could not verify the account with the name of Bloom.</span></span></li>
     <li><span class="pill rep">Inferred</span>
-        <span><span>The size of the factor <math><mi>K</mi></math> and the remark that the announced statement is effective follow from the Lean file. That OpenAI did not shape the definitions to fit its proof follows from the header of its file. The comparison of the two claims by three tests is a view of this page. The chart of section 02 and its counts are computed on this page.</span><span class="d">From the model&rsquo;s own knowledge: the radical and the quality, the chain of hits with powers of 9, the step from abc to Fermat&rsquo;s theorem, the theorem of 1983 on equations (Faltings), the definition of spheres, smooth maps and exotic spheres, three-colourings of knots, why four dimensions are hard, and what gauge theory is.</span></span></li>
+        <span><span>The size of the factor <math><mi>K</mi></math> and the remark that the announced statement is effective follow from the Lean file. That OpenAI did not shape the definitions to fit its proof follows from the header of its file. The comparison of the two claims by three tests is a view of this page. The charts of sections 02 and 04 and their counts are computed on this page. That entry six holds the definition which the post calls the key is a guess of Sakellaridis, and the post does not say it.</span><span class="d">From the model&rsquo;s own knowledge: the radical and the quality, the chain of hits with powers of 9, the step from abc to Fermat&rsquo;s theorem, the theorem of 1983 on equations (Faltings), the Mason&ndash;Stothers theorem and the idea of its proof, the cost of a search for repeated primes, the theorem of Weil, whole numbers as functions on the primes, what a shtuka is and where the word comes from, the definition of spheres, smooth maps and exotic spheres, three-colourings of knots, why four dimensions are hard, and what gauge theory is.</span></span></li>
     <li><span class="pill prog">Uncertain</span>
-        <span><span>Whether either result is true. For abc, no proof is public. For the sphere, the build and the three kernel runs are a report of one audit site, written by one person under a pseudonym with the help of AI models, and this page ran nothing. The description of the proof in section 05 follows the introduction of a manuscript that an AI model wrote and that no expert has confirmed.</span><span class="d">The Nature article is open up to its table. The rest needs an account and was not read. The step &ldquo;four caps&rdquo; comes from an overview on alphaXiv that an AI wrote from the manuscript.</span></span></li>
+        <span><span>Whether either result is true. For abc, no proof is public, and neither is the definition. Whether it works, how new it is, and whether a person or the model found it, is open. For the sphere, the build and the three kernel runs are a report of one audit site, written by one person under a pseudonym with the help of AI models, and this page ran nothing. The description of the proof in section 07 follows the introduction of a manuscript that an AI model wrote and that no expert has confirmed.</span><span class="d">The Nature article is open up to its table. The rest needs an account and was not read. The step &ldquo;four caps&rdquo; comes from an overview on alphaXiv that an AI wrote from the manuscript.</span></span></li>
   </ul>
 </section>
 
 <section>
-  <span class="num">10</span>
+  <span class="num">12</span>
   <h2>Sources</h2>
   <ul class="sources">
     <li><a href="https://github.com/openai/math/blob/main/history.md">OpenAI: history of the repository openai/math</a> &middot; release notes, entry of 4 December 2026</li>
@@ -405,6 +481,10 @@ theorem smooth_dimension_four_false :
     <li><a href="https://x.com/__alpoge__/status/2129057138035294365">Levent Alpöge on X: on his earlier argument</a> &middot; post of 5 December 2026, 03:35 UTC</li>
     <li><a href="https://www.alphaxiv.org/abs/2612.abc-vojta-announced-results">alphaXiv: abc and Vojta conjectures, announced results and Lean statements</a> &middot; summary by the site, 8 December 2026, no research paper</li>
     <li><a href="https://www.alphaxiv.org/abs/2612.exotic-four-spheres-khovanov-homology">alphaXiv: Exotic four-spheres detected by Khovanov homology</a> &middot; page of the preprint with an overview that an AI wrote, 5 December 2026</li>
+    <li><a href="https://arxiv.org/abs/1712.03708">Peter Scholze: p-adic geometry</a> &middot; survey for the International Congress of Mathematicians 2018, posted on 11 December 2017, introduction and the passages on shtukas read</li>
+    <li><a href="https://math-events.uni-bonn.de/event/1675/">Bonn Math Events: Peter Scholze, Lecture series on the dream of Shtukas over Spec(Z)</a> &middot; calendar entry of the first lecture on 27 October 2026, read on 9 December 2026</li>
+    <li><a href="https://arxiv.org/abs/2605.20695">Alon, Bloom, Gowers, Litt, Sawin, Shankar, Tsimerman, Wang, Wood: Remarks on the disproof of the unit distance conjecture</a> &middot; preprint with remarks by nine mathematicians, 20 May 2026, the remark of Thomas Bloom read</li>
+    <li><a href="https://www.reddit.com/r/mathematics/comments/1yfkygv/yes_ai_is_developing_new_math_outside_the_convex/">Reddit, r/mathematics: Yes, AI is developing new math outside the &ldquo;convex hull&rdquo; of human math</a> &middot; forum thread of about 8 December 2026, read as a text that the publisher of this site supplied</li>
     <li><a href="https://www.math.uni-bonn.de/people/scholze/WhyABCisStillaConjecture.pdf">Peter Scholze, Jakob Stix: Why abc is still a conjecture</a> &middot; report by two mathematicians, 2018</li>
     <li><a href="https://doi.org/10.4171/PRIMS/57-1-1">Shinichi Mochizuki: Inter-universal Teichmüller Theory I</a> &middot; journal paper, March 2021, used only for the date of publication</li>
     <li><a href="https://arxiv.org/abs/1907.12194">Morrison, Walker, Wedrich: Invariants of 4-manifolds from Khovanov-Rozansky link homology</a> &middot; reviewed paper, posted in 2019, abstract only</li>
@@ -417,10 +497,10 @@ theorem smooth_dimension_four_false :
   </ul>
 </section>
 
-<p class="page-note">This page simplifies. It states the abc conjecture for whole numbers only, and the announcement is about wider number systems too. It explains &ldquo;smooth&rdquo; with a curve in the plane, and a real exotic sphere has no picture. It gives the proof for the sphere as three steps and leaves out almost all of its 177 pages. It does not explain seven of the eight entries of the announcement. An AI model of Anthropic wrote this page, and one of the two claims comes from a mathematician at Anthropic who worked with models of the same family. No person has checked the page. Status of the facts: 9 December 2026.</p>
+<p class="page-note">This page simplifies. It states the abc conjecture for whole numbers only, and the announcement is about wider number systems too. It explains &ldquo;smooth&rdquo; with a curve in the plane, and a real exotic sphere has no picture. It gives the proof for the sphere as three steps and leaves out almost all of its 177 pages. It speaks of polynomials where number theory speaks of function fields, and it describes a shtuka in two sentences, which is far from its definition. It does not explain six of the eight entries of the announcement. An AI model of Anthropic wrote this page, and one of the two claims comes from a mathematician at Anthropic who worked with models of the same family. No person has checked the page. Status of the facts: 9 December 2026.</p>
 
 <section>
-  <span class="num">11</span>
+  <span class="num">13</span>
   <h2>Test yourself</h2>
   <div class="study">
     <details class="q" id="q-hit">
@@ -441,7 +521,7 @@ theorem smooth_dimension_four_false :
     </details>
     <details class="q" id="q-source">
       <summary>Check one fact at its source: open the <a href="https://github.com/openai/math/blob/main/history.md">history of the repository of OpenAI</a> and find the entry of 4 December 2026. How many manuscripts does it list, and which two approaches does it name?</summary>
-      <p>Six manuscripts. The entry says that they give two approaches to exotic four-spheres, one with Khovanov homology and one with nonabelian monopoles, which is the count from gauge theory of section 05.</p>
+      <p>Six manuscripts. The entry says that they give two approaches to exotic four-spheres, one with Khovanov homology and one with nonabelian monopoles, which is the count from gauge theory of section 07.</p>
     </details>
     <div class="ask" id="a-bound" data-right="2">
       <p>What does the abc conjecture say about the sums a + b = c with a quality above 1.2?</p>
@@ -460,6 +540,15 @@ theorem smooth_dimension_four_false :
         <li>A proof checker has accepted the Khovanov argument of OpenAI&rsquo;s lead manuscript.</li>
       </ol>
       <p class="why">The third statement is false. The Lean proof covers only the statement that one exotic four-dimensional sphere exists, and it uses a count from gauge theory. The Khovanov argument exists as a manuscript of 177 pages that no expert has confirmed.</p>
+    </div>
+    <div class="ask" id="a-poly" data-right="1">
+      <p>The abc rule is a conjecture for whole numbers and a theorem for polynomials. What makes the difference?</p>
+      <ol>
+        <li>Polynomials have a derivative, which finds repeated roots. Whole numbers have no such tool.</li>
+        <li>A polynomial has a finite number of roots, and a whole number can have any number of primes.</li>
+        <li>A computer can test all polynomials, and it cannot test all whole numbers.</li>
+      </ol>
+      <p class="why">The first answer is right. A root that repeats is also a root of the derivative, and the short proof of the Mason&ndash;Stothers theorem rests on this. Whole numbers have no derivative. A definition that brings such tools of geometry to whole numbers is what section 05 is about.</p>
     </div>
     <div class="debate">
       <p>A position to argue against: <q>In one week of December 2026, AI solved both the abc conjecture and the Poincaré conjecture.</q></p>
@@ -526,7 +615,59 @@ function drawAbc(){
 }
 qS.addEventListener('input',drawAbc);
 
-/* ---------- figure 2: the radial map from the circle to x^p + y^p = 1, and to the square as the limit ---------- */
+/* ---------- figure of section 04: the roots of a + b for a = x^m and b = (1 - x)^k ----------
+   The coefficients of the sum are whole numbers below 100, so the Number type holds them exactly.
+   The roots come from the Durand-Kerner iteration with 400 rounds. Two roots closer than 1e-6 count as one.
+   A test of all 64 slider positions gave: two roots are at least 0.199 apart, and |sum(root)| is below 1e-11. */
+function sumPoly(m,k){
+  var n=Math.max(m,k),c=[],i,b=1;
+  for(i=0;i<=n;i++)c.push(0);
+  c[m]+=1;
+  for(i=0;i<=k;i++){c[i]+=(i%2?-b:b);b=b*(k-i)/(i+1);}
+  while(c.length>1&&c[c.length-1]===0)c.pop();
+  return c;
+}
+function polyRoots(c){
+  var n=c.length-1,z=[],i,j,it,t;
+  for(i=0;i<n;i++){t=2*Math.PI*i/n+.4;z.push([.5+1.3*Math.cos(t),1.3*Math.sin(t)]);}
+  for(it=0;it<400;it++)for(i=0;i<n;i++){
+    var fr=c[n],fi=0,dr=c[n],di=0;
+    for(j=n-1;j>=0;j--){t=fr*z[i][0]-fi*z[i][1]+c[j];fi=fr*z[i][1]+fi*z[i][0];fr=t;}
+    for(j=0;j<n;j++)if(j!==i){var xr=z[i][0]-z[j][0],xi=z[i][1]-z[j][1];t=dr*xr-di*xi;di=dr*xi+di*xr;dr=t;}
+    var den=dr*dr+di*di;
+    z[i][0]-=(fr*dr+fi*di)/den;z[i][1]-=(fi*dr-fr*di)/den;
+  }
+  return z;
+}
+var mS=$('mS'),kS=$('kS');
+function times(n){return n===1?'once':L.fmt(n)+' times';}
+function drawPoly(){
+  var m=+mS.value,k=+kS.value,z=polyRoots(sumPoly(m,k)),diff=[];
+  $('mOut').textContent=times(m);
+  $('kOut').textContent=times(k);
+  z.forEach(function(r){if(!diff.some(function(q){return Math.abs(r[0]-q[0])+Math.abs(r[1]-q[1])<1e-6;}))diff.push(r);});
+  /* equal units on both axes; the frame holds 0, 1 and all roots, and is at least 3 units wide */
+  var svg=$('cPoly'),h=300,w=L.frame(svg,h),pad=24,x0=0,x1=1,Y=1;
+  z.forEach(function(r){x0=Math.min(x0,r[0]);x1=Math.max(x1,r[0]);Y=Math.max(Y,Math.abs(r[1]));});
+  if(x1-x0<3){var mid=(x0+x1)/2;x0=mid-1.5;x1=mid+1.5;}
+  var sc=Math.min((w-2*pad)/(x1-x0),(h-2*pad)/(2*Y)),ox=w/2-sc*(x0+x1)/2,oy=h/2;
+  var g=mk('g',{'class':'ax'},svg);
+  mk('line',{x1:0,x2:w,y1:oy,y2:oy},g);
+  L.label(svg,8,14,'imaginary part \u2191');
+  L.label(svg,w-8,h-8,'real part \u2192','lbl','end');
+  diff.forEach(function(r){mk('circle',{cx:ox+sc*r[0],cy:oy-sc*r[1],r:4,'class':'d-c1'},svg);});
+  [[0,m],[1,k]].forEach(function(d){
+    mk('circle',{cx:ox+sc*d[0],cy:oy,r:10,'class':'k-disc'},svg);
+    L.label(svg,ox+sc*d[0],oy+4,String(d[1]),'k-num','middle');
+  });
+  $('pDeg').textContent=L.fmt(Math.max(m,k));
+  $('pRoots').textContent=L.fmt(2+diff.length);
+  $('pSum').textContent=!z.length?'none':L.fmt(z.length)+(diff.length===z.length?', all different':', '+L.fmt(diff.length)+' different');
+}
+mS.addEventListener('input',drawPoly);
+kS.addEventListener('input',drawPoly);
+
+/* ---------- figure 3: the radial map from the circle to x^p + y^p = 1, and to the square as the limit ---------- */
 var rS=$('rS'),PS=[0,16,8,6,4,2];
 function radius(p,th){
   var cx=Math.abs(Math.cos(th)),cy=Math.abs(Math.sin(th));
@@ -562,7 +703,7 @@ function drawKink(){
 }
 rS.addEventListener('input',drawKink);
 
-/* ---------- figure 3: three-colourings of a knot diagram ----------
+/* ---------- figure 4: three-colourings of a knot diagram ----------
    The diagram comes from a curve in space. A crossing is a point where the projection meets itself,
    and the strand with the smaller z is the lower one. An arc runs from one lower passage to the next. */
 var KNOTS=[
@@ -644,7 +785,7 @@ function drawKnot(focusArc){
   $('rCount').textContent=L.fmt(k.multi)+' of '+L.fmt(k.tot);
 }
 
-L.onChange(function(){drawAbc();drawKink();drawKnot();});
+L.onChange(function(){drawAbc();drawPoly();drawKink();drawKnot();});
 })();
 </script>
 </body>

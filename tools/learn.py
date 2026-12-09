@@ -1116,12 +1116,19 @@ def print_length(src):
     with contextlib.redirect_stdout(out):
         print_plain_text(re.sub(r"<pre\b[^>]*>.*?</pre>", " ", src, flags=re.S | re.I))
     words = 0
+    parts = [["top", 0]]
     for line in out.getvalue().split("\n"):
         if re.match(r"## \d+ (Test yourself|Terms|How sure is this\?|Sources)$", line):
             break
+        head = re.match(r"## (\d+) ", line)
+        if head:
+            parts.append([head.group(1), 0])
         if not line.startswith("(label for screen readers)"):
             words += len(line.split())
+            parts[-1][1] += len(line.split())
     print('\n%s words from the title to the section "Terms", without code. A rough guide is 1,500 to 3,000. It is no limit (writing.md, "Page structure").' % f"{words:,}")
+    # One section that is far longer than the others holds two questions, or a part that can go.
+    print("Words in each part: " + ", ".join("%s %s" % (name, f"{n:,}") for name, n in parts) + ".")
     print_density(src)
     print_questions(src)
     return 0
