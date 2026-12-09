@@ -904,7 +904,8 @@ setTimeout(function () {
         [].forEach.call(svg.querySelectorAll('text'), function (t) {
           var cs = w.getComputedStyle(t), r = t.getBoundingClientRect(), s = t.textContent.trim();
           if (s && r.width && cs.visibility !== 'hidden' && +cs.opacity > 0.05)
-            texts.push({t: t, s: s.slice(0, 30), halo: /stroke/.test(cs.paintOrder), l: r.left + 1, r: r.right - 1, u: r.top + 3, b: r.bottom - 3});
+            texts.push({t: t, s: s.slice(0, 30), halo: /stroke/.test(cs.paintOrder), hw: /stroke/.test(cs.paintOrder) ? (parseFloat(cs.strokeWidth) || 0) / 2 * ((t.getScreenCTM() || {a: 1}).a) : 0,
+              l: r.left + 1, r: r.right - 1, u: r.top + 3, b: r.bottom - 3});
         });
         /* filled shapes: a line that runs under one of them is not visible there */
         var covers = [];
@@ -928,6 +929,8 @@ setTimeout(function () {
             if (a.l < b.r - 1 && b.l < a.r - 1 && a.u < b.b - 1 && b.u < a.b - 1) warn(a.s + '|' + b.s, 'the labels "' + a.s + '" and "' + b.s + '" overlap');
             /* two labels in one row with less than 3 px between them read as one word */
             else if (a.u < b.b - 1 && b.u < a.b - 1 && a.l < b.r + 5 && b.l < a.r + 5) warn(a.s + '|' + b.s, 'the labels "' + a.s + '" and "' + b.s + '" touch');
+            /* b is drawn after a, so the halo of b (half of its stroke width) lies on the letters of a in the row above or below */
+            else if (b.hw && a.l < b.r - 1 && b.l < a.r - 1 && a.u < b.b + b.hw + 1 && b.u - b.hw - 1 < a.b) warn(a.s + '|' + b.s, 'the halo of the label "' + b.s + '" covers a part of the label "' + a.s + '"');
           });
         });
         /* a label that runs over the border of the figure lies on the page margin, and a phone cuts it off */
@@ -1044,7 +1047,7 @@ def cmd_try(slug):
     or a table that is too wide,
     a question that does not show its answer,
     a number in the page source that differs from what the script writes, a line that breaks next to a formula,
-    and a chart label under a line or under another label, next to another label without a gap, or over the
+    and a chart label under a line, under another label or under its halo, next to another label without a gap, or over the
     border of its figure, at the start and in each position of a control."""
     chrome = find_chrome()
     if not chrome:
