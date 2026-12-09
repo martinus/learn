@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Did AI settle abc and the 4D Poincaré conjecture?</title>
+<script type="application/json" id="explainer-meta">
+{
+ "title": {"en": "Did AI settle abc and the 4D Poincaré conjecture?"},
+ "summary": {"en": "In four days of December 2026, two famous problems of mathematics were declared settled with AI. OpenAI published six manuscripts and a computer proof which say that a four-dimensional sphere exists in more than one smooth form. A mathematician at Anthropic announced a proof of the abc conjecture and published 41 statements without a proof. What the two problems are, how the claimed proof for the sphere works, and why the two claims do not have the same weight."},
+ "published": "2026-12-09",
+ "updated": "2026-12-09",
+ "languages": ["en"],
+ "tags": ["mathematics", "ai"],
+ "model": "Claude Fable 5.2"
+}
+</script>
+<!-- learn:head -->
+<style>
+/* Styles that only this explainer uses. Shared parts are in assets/theme.css. */
+.fig-seg{flex-wrap:wrap;border-radius:14px;align-self:flex-start}
+.l-ref{fill:none;stroke:var(--muted);stroke-width:1.3;stroke-dasharray:2 3}
+.l-cut{fill:none;stroke:var(--c3);stroke-width:1.8;stroke-dasharray:7 4}
+.l-ray{fill:none;stroke:var(--rule);stroke-width:1}
+.d-ink{fill:var(--ink)}
+.d-ring{fill:none;stroke:var(--c3);stroke-width:1.6}
+.t-ink{fill:var(--ink);font:500 12px var(--font-ui)}
+.halo{paint-order:stroke;stroke:var(--surface);stroke-width:4}
+.sw.ref{border-top:2px dotted var(--muted)}
+.sw.cut{border-top:3px dashed var(--c3)}
+.sw.k2{border-top:4px dotted var(--c4)}
+/* knot figure: an arc carries its colour as a class, and a number in a small disc */
+.k0,.k1,.k2{fill:none;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.k0{stroke:var(--c1)}
+.k1{stroke:var(--c2);stroke-dasharray:9 5}
+.k2{stroke:var(--c4);stroke-dasharray:1 7}
+.k-hit{fill:none;stroke:transparent;stroke-width:26;cursor:pointer;pointer-events:stroke;outline:none}
+.k-hit:focus-visible{stroke:var(--tint)}
+.k-disc{fill:var(--surface);stroke:var(--ink);stroke-width:1.2;pointer-events:none}
+.k-num{fill:var(--ink);font:600 12px var(--font-ui);pointer-events:none}
+.k-bad{fill:none;stroke:var(--c3);stroke-width:2.2;pointer-events:none}
+table.dims{border-collapse:collapse;width:100%;font-family:var(--font-ui);font-size:.92rem}
+table.dims th,table.dims td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--rule);vertical-align:top}
+table.dims th{color:var(--muted);font-weight:600}
+table.dims small{display:block;color:var(--muted)}
+</style>
+</head>
+<body>
+<!-- learn:header -->
+<main class="explainer">
+
+<header>
+  <span class="eyebrow">Mathematics &middot; status of 9 December 2026</span>
+  <h1>Did AI settle abc and the 4D Poincaré conjecture?</h1>
+  <!-- learn:byline -->
+  <p class="lead">Within four days of December 2026, two famous open problems of mathematics were declared settled, each with the help of an AI model. OpenAI published six manuscripts on a question that goes back to Henri Poincaré: how to recognise a sphere. They say that in four dimensions a space can be a sphere for every test that allows stretching, and still differ from the ordinary sphere when no kink is allowed. Three days later, Levent Alpöge, a mathematician at Anthropic, announced a proof of the abc <a class="term" href="#t-conjecture">conjecture</a>, a rule about sums of whole numbers such as <span class="nw">3 + 125 = 128</span>. The first claim came with a computer proof of more than 400,000 lines. The second came with 41 files, and in each of them the word <span class="mono">sorry</span> stands in the place of the proof. This page explains both problems, and why the two claims do not have the same weight.</p>
+  <div class="status">
+    <b>Status: one claim with a proof that a program accepts, one claim without a public proof</b>
+    <span>The manuscripts of OpenAI are dated 4 December 2026. Their computer proof covers one statement: at least one such sphere exists. A site for independent audits reports that it built this proof again and passed it through three checking programs by 6 December. No expert has confirmed the 465 pages of the manuscripts. Alpöge posted his list of results on 7 December at 23:21 UTC and wrote that the proofs will be out soon. On 9 December 2026, this page found no proof and no definition from him in public.</span>
+  </div>
+  <details class="changes">
+    <summary><span>What changed on this page</span></summary>
+    <ol>
+      <li><time>9 Dec 2026</time><span>First version.</span></li>
+    </ol>
+  </details>
+  <div class="short">
+    <div><h3>The sphere</h3><span>OpenAI claims that four-dimensional spaces exist that are spheres when stretching is allowed and are not spheres when every kink is forbidden. A proof checker accepts a proof that one such space exists. The manuscripts claim much more, and no expert has confirmed them.</span></div>
+    <div><h3>The sums</h3><span>Levent Alpöge and an unnamed colleague announce a proof of the abc conjecture and of seven more groups of results. They published 41 exact statements and no proof. Until a proof is public, nobody can check the claim.</span></div>
+    <div><h3>The difference</h3><span>A proof that a checking program accepts shows that the stated theorem follows from the definitions. It does not show that people understand it. A statement without a proof shows nothing yet. The two claims stand at opposite ends of this scale.</span></div>
+  </div>
+</header>
+
+<section>
+  <span class="num">01</span>
+  <h2>The state of each claim</h2>
+  <p>Both pieces of news have the same headline form: an AI helped to solve a famous problem. What is public differs a lot. The two cards compare it, and the list below takes the single claims one by one. The later sections explain the mathematics.</p>
+  <div class="worlds">
+    <div class="world a">
+      <span class="tag">OpenAI, 4 December</span>
+      <h3>The four-dimensional sphere</h3>
+      <dl>
+        <dt>Text</dt><dd>six manuscripts, 465 pages, written by an AI model</dd>
+        <dt>Statement in Lean</dt><dd>yes, one</dd>
+        <dt>Proof in Lean</dt><dd>yes, for that one statement</dd>
+        <dt>Built by others</dt><dd>one audit reports it</dd>
+        <dt>Read by experts</dt><dd>begun</dd>
+      </dl>
+    </div>
+    <div class="world b">
+      <span class="tag">Alpöge, 7 December</span>
+      <h3>The abc conjecture</h3>
+      <dl>
+        <dt>Text</dt><dd>one post on X</dd>
+        <dt>Statement in Lean</dt><dd>yes, 41 files</dd>
+        <dt>Proof in Lean</dt><dd>not public</dd>
+        <dt>Built by others</dt><dd>nothing to build</dd>
+        <dt>Read by experts</dt><dd>nothing to read</dd>
+      </dl>
+    </div>
+  </div>
+  <p><a class="term" href="#t-lean">Lean</a> is a proof checker: a program that accepts a proof only if every step follows from the step before it. Section 03 shows what a statement in Lean looks like.</p>
+  <ul class="checks">
+    <li><span class="pill rep">Reported</span>
+        <span><span><strong>A four-dimensional sphere with a second smooth form exists.</strong> The repository of OpenAI contains a Lean proof of this statement. The audit site Go Check Yourself reports that it built the proof without the build scripts of OpenAI and that three checking programs accept it.</span><span class="d">This page read the Lean statement and the audit and ran nothing. Section 06 has the details.</span></span></li>
+    <li><span class="pill prog">Open</span>
+        <span><span><strong>Infinitely many such spheres exist, and a tool from the theory of knots can detect them.</strong> This is the content of the six manuscripts. An AI model wrote them, and no part of these wider claims is in the Lean proof. The mathematician Paul Wedrich says in Nature of 5 December: &ldquo;We&rsquo;ve just started to look at the details&rdquo;.</span><span class="d">On 9 December, this page found no report of an expert who has checked one of the manuscripts.</span></span></li>
+    <li><span class="pill rep">Reported</span>
+        <span><span><strong>Alpöge reached a similar result on the sphere earlier.</strong> Nature writes that he obtained similar results and did not post them. He wrote on X on 5 December that he had sent an argument to experts in the middle of November.</span><span class="d">No text of this argument is public.</span></span></li>
+    <li><span class="pill no">No proof</span>
+        <span><span><strong>The abc conjecture is proved.</strong> Alpöge writes that he and a colleague obtained the result with heavy use of the AI model Claude. The public archive contains the statement in three versions and no proof.</span><span class="d">Post of 7 December, 23:21 UTC, and the archive of the same day. Section 03 shows one of the files.</span></span></li>
+    <li><span class="pill no">No proof</span>
+        <span><span><strong>Seven more groups of results are proved,</strong> among them <a class="term" href="#t-vojta">Vojta&rsquo;s conjecture</a>, of which abc is a special case, and a new proof of an extended form of the Riemann Hypothesis.</span><span class="d">The same post and the same archive. The post also names a new definition as the key to all results. The archive does not contain it.</span></span></li>
+  </ul>
+  <ol class="steps">
+    <li><time>mid Nov</time><span>By his own account, Alpöge sends an argument about four-dimensional spheres to experts.</span></li>
+    <li><time>20 Nov</time><span>Alpöge publishes a Lean proof of the Riemann Hypothesis, written with Claude. Another page of this site follows <a href="../2026-11-21-riemann-hypothesis-claim/">that claim and its checks</a>.</span></li>
+    <li><time>4 Dec</time><span>OpenAI adds six manuscripts and a Lean proof to its public repository. In UTC, the change arrives on 5 December at 01:03.</span></li>
+    <li><time>5 Dec</time><span>Nature reports the claim and quotes three experts. It writes that nobody outside OpenAI has verified the manuscripts yet. Alpöge posts about his own argument at 03:35 UTC.</span></li>
+    <li><time>6 Dec</time><span>Go Check Yourself updates its audit at 03:03 UTC: the Lean proof builds, and three checking programs accept it.</span></li>
+    <li><time>7 Dec</time><span>At 23:21 UTC, Alpöge posts a list of eight groups of results and a link to an archive with 41 Lean files.</span></li>
+    <li><time>8 Dec</time><span>The preprint site alphaXiv posts a summary of the announcement and marks the two main statements as &ldquo;proof not released&rdquo;. In a blog discussion, the number theorist Yiannis Sakellaridis writes: &ldquo;I think it&rsquo;s better to wait&rdquo;.</span></li>
+  </ol>
+</section>
+
+<section>
+  <span class="num">02</span>
+  <h2>abc: when a sum has few primes</h2>
+  <p>Take the sum <span class="nw">3 + 125 = 128</span>. Split each number into primes: 3 is a prime, 125 is <span class="nw">5 &middot; 5 &middot; 5</span>, and 128 is seven times the factor 2. Only three different primes occur: 2, 3 and 5. Multiply each of them once, and the result is 30. This product is the <a class="term" href="#t-rad">radical</a> of the three numbers. Here the sum 128 is more than four times as large as the radical.</p>
+  <p>The usual case looks different. In <span class="nw">5 + 7 = 12</span>, the primes are 5, 7, 2 and 3. Their product is 210, far above 12.</p>
+  <p>A small radical means that the numbers consist of few primes that repeat often, like 125 and 128. Such numbers are rare, and they get rarer as numbers grow. The sum <span class="nw">3 + 125 = 128</span> needs three of them at once, tied together by an addition. Addition and prime factors have little to do with each other: the primes of two numbers say nothing obvious about the primes of their sum. So a sum like this one looks like a coincidence.</p>
+  <p>The abc conjecture says how far the coincidence can go. David Masser and Joseph Oesterlé stated it in 1985. It is about three positive whole numbers with <math><mi>a</mi><mo>+</mo><mi>b</mi><mo>=</mo><mi>c</mi></math> that are <a class="term" href="#t-coprime">coprime</a>, which means that no prime divides all of them. Without this rule the game is trivial: <span class="nw">2 + 2 = 4</span> and <span class="nw">4 + 4 = 8</span> and every sum of this chain has the radical 2.</p>
+  <p>Call a sum a <a class="term" href="#t-hit">hit</a> when <math><mi>c</mi></math> is larger than the radical. Hits never run out. The sums <span class="nw">1 + 8 = 9</span>, <span class="nw">1 + 80 = 81</span> and <span class="nw">1 + 728 = 729</span> are hits, and the chain goes on with every power of 9. So the conjecture cannot say that hits are finite in number. It says something finer, and it needs a measure for how good a hit is. The measure compares the two logarithms:</p>
+  <div class="formula"><math display="block">
+    <mi data-term="t-q" tabindex="0">q</mi><mo>=</mo>
+    <mfrac><mrow><mi>log</mi><mspace width="0.15em"></mspace><mi>c</mi></mrow><mrow><mi>log</mi><mspace width="0.15em"></mspace><mi data-term="t-rad" tabindex="0">rad</mi><mo stretchy="false">(</mo><mi>a</mi><mi>b</mi><mi>c</mi><mo stretchy="false">)</mo></mrow></mfrac>
+  </math></div>
+  <p>Here <math><mi>rad</mi><mo stretchy="false">(</mo><mi>a</mi><mi>b</mi><mi>c</mi><mo stretchy="false">)</mo></math> is the radical, and <math><mi>q</mi></math> is the <a class="term" href="#t-q">quality</a> of the sum. A quality of 1.2 means that <math><mi>c</mi></math> is the radical to the power 1.2. Every hit has a quality above 1, and <span class="nw">3 + 125 = 128</span> has 1.43.</p>
+  <p>Now the conjecture fits into one sentence. Choose any bound above 1, as close to 1 as you like: only a finite number of sums have a quality above this bound.</p>
+
+  <figure>
+    <div class="fig-title">Every hit with a sum up to 5,000</div>
+    <div class="ctl">
+      <label for="qS"><span>Move the bound for the quality</span> <output id="qOut">above 1.20</output></label>
+      <input type="range" id="qS" min="1" max="1.6" step="0.05" value="1.2">
+    </div>
+    <div class="legend">
+      <span><i class="sw cut"></i><span>the bound</span></span>
+    </div>
+    <svg class="chart" id="cAbc" role="img" aria-label="A dot for each of the 80 sums a + b = c up to 5,000 in which c is larger than the radical. The horizontal axis shows c on a logarithmic scale, the vertical axis the quality from 1.0 to 1.6. Most dots lie just above 1.0, and three lie above 1.4."></svg>
+    <div class="stats">
+      <div><small>Coprime sums up to 5,000</small><b id="rAll">3,800,228</b></div>
+      <div><small>Hits, quality above 1</small><b id="rHits">80</b></div>
+      <div><small>Hits above the bound</small><b id="rAbove">17</b></div>
+      <div><small>Best hit</small><b id="rBest">1 + 4,374 = 4,375</b></div>
+    </div>
+    <figcaption>One dot is one hit, and a ring marks each hit above the bound. The axis of <math><mi>c</mi></math> is logarithmic. Of 3.8 million sums, 80 are hits, and the count falls fast as the bound rises. The conjecture says that this stays so for all numbers: above each bound higher than 1, the chart would hold a finite number of dots even without a right edge. Computed on this page from all sums with <math><mi>a</mi><mo>&lt;</mo><mi>b</mi></math>.</figcaption>
+  </figure>
+
+  <p>A finite number of exceptions can be written in a second way, which a proof needs. If only finitely many sums beat the bound, then one fixed factor <math><mi data-term="t-K" tabindex="0">K</mi></math> covers them all:</p>
+  <div class="formula"><math display="block">
+    <mi>c</mi><mo>&le;</mo><mi data-term="t-K" tabindex="0">K</mi><mo>&middot;</mo>
+    <msup><mrow><mi>rad</mi><mo stretchy="false">(</mo><mi>a</mi><mi>b</mi><mi>c</mi><mo stretchy="false">)</mo></mrow><mrow><mn>1</mn><mo>+</mo><mi data-term="t-eps" tabindex="0">ε</mi></mrow></msup>
+  </math></div>
+  <p>The symbol <math><mi>ε</mi></math> stands for any small positive number, so <math><mn>1</mn><mo>+</mo><mi>ε</mi></math> is the bound. The factor <math><mi>K</mi></math> may depend on <math><mi>ε</mi></math>, and on nothing else. The conjecture says that such a factor exists for every <math><mi>ε</mi></math>. It does not say how large the factor is.</p>
+  <p>Number theorists care about this rule because it would decide many other questions in a few lines. One example shows how. Fermat&rsquo;s Last Theorem says that <math><msup><mi>x</mi><mi>n</mi></msup><mo>+</mo><msup><mi>y</mi><mi>n</mi></msup><mo>=</mo><msup><mi>z</mi><mi>n</mi></msup></math> has no solution in positive whole numbers when <math><mi>n</mi></math> is above 2. Its proof of 1995 has more than a hundred pages. With abc the argument is short. The three powers form a sum. Their radical is at most <math><mi>x</mi><mi>y</mi><mi>z</mi></math>, because a power adds no new prime, and that is less than <math><msup><mi>z</mi><mn>3</mn></msup></math>. With <math><mi>ε</mi><mo>=</mo><mn>1</mn></math>, the rule gives <math><msup><mi>z</mi><mi>n</mi></msup><mo>&le;</mo><mi>K</mi><mo>&middot;</mo><msup><mi>z</mi><mn>6</mn></msup></math>. For a large <math><mi>n</mi></math> this fails for every <math><mi>z</mi></math> above 1, so only small exponents remain.</p>
+  <p>The example also shows what is missing. To say which exponents remain, one must know the size of <math><mi>K</mi></math>. A version of a theorem that names its bounds is called <a class="term" href="#t-effective">effective</a>. The open point of this section is whether the announcement of December contains such a version, and what it rests on.</p>
+</section>
+
+<section>
+  <span class="num">03</span>
+  <h2>What the abc announcement holds</h2>
+  <p>The announcement is one post on X. Alpöge writes that he and a colleague, who stays anonymous for now, obtained the results a few days after the proof of the Riemann Hypothesis, with heavy use of Claude. The list has eight entries. The abc conjecture is the first. Several others carry the word effective. A theorem of 1983, for example, says that a large class of equations has only finitely many solutions in fractions. Its proof gives no bound for the size of a solution, so no search can be sure that it has found them all. An effective version gives the bound, and a program can then end the search.</p>
+  <p>The post says where all of this comes from: &ldquo;the key thing searched for and eventually found was the right definition&rdquo;. It does not give the definition. Alpöge adds that Peter Scholze and his collaborators were surely first with one of the entries and perhaps with others, and that he does not know their work. Der Standard reports that Scholze spoke in the days before of progress on a theory with this aim. This page did not find a text by Scholze on it.</p>
+  <p>The post links to an archive with 41 files for Lean, 7,424 lines in total. For a software engineer, Lean is easy to place. A theorem is a type, and a proof is a program of this type. The check of a proof is a type check. The keyword <a class="term" href="#t-sorry"><span class="mono">sorry</span></a> is a placeholder that has every type. A file with <span class="mono">sorry</span> compiles with a warning, like a header that declares a function without a body. This is the file for abc, with shorter lines and without its namespaces:</p>
+<pre class="code"><code>def naturalRadical (m : ℕ) : ℕ :=
+  ∏ p ∈ m.primeFactors, p
+
+def NaturalInequalityAt
+    (ε K : ℝ) : Prop :=
+  ∀ a b c : ℕ, 0 &lt; a → 0 &lt; b →
+    a.Coprime b → a + b = c →
+    (c : ℝ) ≤ K *
+    (naturalRadical (a * b * c) : ℝ)
+      ^ (1 + ε)
+
+def tower : ℕ → ℕ → ℕ
+  | 0, x =&gt; x
+  | h + 1, x =&gt; 2 ^ tower h x
+
+def AbcInequality : Prop :=
+  ∀ n : ℕ, NaturalInequalityAt
+    (1 / (n + 1))
+    (tower 3 (12 * n + 90) : ℕ)
+
+def Statement : Prop := AbcInequality
+
+-- the whole proof:
+theorem statement : Statement :=
+  sorry
+</code></pre>
+  <p>Read <span class="mono">∏</span> as &ldquo;the product of&rdquo; and <span class="mono">∀</span> as &ldquo;for all&rdquo;. The first two definitions are the formula of section 02. The rest is new. The file does not say that some factor <math><mi>K</mi></math> exists. It names one for each <math><mi>ε</mi></math> of the form <math><mn>1</mn><mo>/</mo><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></math>. The function <span class="mono">tower 3</span> stacks three powers of 2. For <math><mi>ε</mi><mo>=</mo><mn>1</mn></math>, the factor is</p>
+  <div class="formula"><math display="block">
+    <mi>K</mi><mo>=</mo><msup><mn>2</mn><msup><mn>2</mn><msup><mn>2</mn><mn>90</mn></msup></msup></msup>
+  </math></div>
+  <p>This number is far too large to write down: the exponent of the lowest 2 alone has about <math><mn>4</mn><mo>&middot;</mo><msup><mn>10</mn><mn>26</mn></msup></math> digits, by the count of this page. It is still a fixed number. So the announced statement is effective, and it claims more than the conjecture of 1985.</p>
+  <p>All 41 files end in the same way, with one <span class="mono">sorry</span> each. What they give is precision. A claim in Lean cannot shift later, and everybody can test whether a file states the theorem that its name promises. Alpöge writes that the archive still contains faulty parts. What the files do not give is a reason to believe the claim. The preprint site <a href="https://www.alphaxiv.org/abs/2612.abc-vojta-announced-results">alphaXiv</a> lists the two main statements as statements without a released proof.</p>
+  <p>Experts have a special reason to wait with abc. In 2012, the Japanese mathematician Shinichi Mochizuki posted four long papers with a proof. Few people could follow them. In 2018, Peter Scholze and Jakob Stix spent a week with him in Kyoto and wrote in their report that they &ldquo;came to the conclusion that there is no proof&rdquo;. Mochizuki rejected this, a journal published the papers in 2021, and according to Der Standard most experts regard the proof as incomplete today. For years, a text existed, and nobody could settle whether it was a proof.</p>
+  <p>The new claim has the reverse problem: the statements are exact, and the text is missing. Alpöge&rsquo;s last announcement came with a Lean proof, and checking programs accept it. This one does not, and by his own words it will come later. The other claim of the week is further: it has both a text and a proof file. Its subject needs some preparation.</p>
+</section>
+
+<section>
+  <span class="num">04</span>
+  <h2>A sphere that is not a sphere</h2>
+  <p>A circle is the set of points in a plane at distance 1 from a centre. The surface of a ball is the same in space. Mathematicians call both a <a class="term" href="#t-sphere">sphere</a> and count the directions in which a point on it can move: the circle is the sphere of dimension 1, the surface of a ball the sphere of dimension 2. The recipe works in every dimension. The four-dimensional sphere is the set of all lists of five real numbers whose squares add up to 1. Nobody can picture it, and a program can handle it without effort.</p>
+  <p>In 1904, Henri Poincaré asked how to recognise a sphere from the inside, without a view from outside. His test uses loops. On the surface of a ball, every closed loop of thread can shrink to a point. On the surface of a doughnut, a loop around the hole cannot. Poincaré asked whether a closed three-dimensional space in which every loop shrinks must be the three-dimensional sphere. Grigori Perelman proved in 2003 that it must. For more dimensions, the test also uses spheres of thread in place of loops, and a space that passes all of these tests is a <a class="term" href="#t-hsphere">homotopy sphere</a>.</p>
+  <p>The words &ldquo;must be the sphere&rdquo; hide a choice, and the news of December is about this choice. Two spaces can be the same in two ways.</p>
+  <ul class="plain">
+    <li><strong>The same when stretching is allowed.</strong> A map takes each point of one space to one point of the other and tears nothing: near points stay near, in both directions. This is the view of <a class="term" href="#t-topology">topology</a>. A cube and a ball are the same in this sense.</li>
+    <li><strong>The same when kinks are forbidden.</strong> The map and its reverse must also have derivatives of every order. Such a map is called <a class="term" href="#t-smooth">smooth</a>. It carries all of calculus from one space to the other: speeds, slopes, differential equations.</li>
+  </ul>
+
+  <figure>
+    <div class="fig-title">A map with four kinks, and maps without</div>
+    <div class="ctl">
+      <label for="rS"><span>Round the target shape</span> <output id="rOut">square</output></label>
+      <input type="range" id="rS" min="0" max="5" step="1" value="0">
+    </div>
+    <div class="legend">
+      <span><i class="sw ref"></i><span>circle</span></span>
+      <span><i class="sw"></i><span>target shape</span></span>
+    </div>
+    <svg class="chart" id="cKink" role="img" aria-label="A circle inside a square. Rays from the centre carry each point of the circle to one point of the square. At the four corners of the square the image of the circle has a kink. The slider replaces the square by rounder curves without a kink."></svg>
+    <div class="stats">
+      <div><small>Target shape</small><b id="rShape">square</b></div>
+      <div><small>Points with a kink</small><b id="rKinks">4</b></div>
+      <div><small>The map</small><b id="rMap">tears nothing, not smooth</b></div>
+    </div>
+    <figcaption>Each ray moves one point of the circle outwards to the target shape. For the square, this map tears nothing, and it has a kink at four points. The other shapes are the curves <math><msup><mi>x</mi><mi>p</mi></msup><mo>+</mo><msup><mi>y</mi><mi>p</mi></msup><mo>=</mo><mn>1</mn></math> for an even <math><mi>p</mi></math>, and the map to each of them is smooth. Drawn on this page.</figcaption>
+  </figure>
+
+  <p>The figure shows the easy case. A square is a circle when stretching is allowed. The map along the rays has kinks, and a better target removes them. In dimensions 1, 2 and 3 this always works: whatever is a sphere under stretching is also a sphere without kinks.</p>
+  <p>In 1956, John Milnor found that the rule breaks. He built seven-dimensional spaces that are spheres under stretching and for which no smooth map to the ordinary sphere exists. Such a space is an <a class="term" href="#t-exotic">exotic sphere</a>. It has no corner that one could point at. Each small piece of it looks like ordinary flat space, and calculus works on each piece. The difference lies in how the pieces fit together. For software, the closest picture is two objects that are equal under a loose comparison and different under a strict one. Topology is the loose comparison, calculus the strict one.</p>
+  <p>Poincaré&rsquo;s question therefore exists twice in every dimension, once for each comparison. The table gives the answers.</p>
+  <div class="scroll-x"><table class="dims">
+    <tr><th>Dimension</th><th>Stretching allowed</th><th>No kinks</th></tr>
+    <tr><td>2</td><td>true</td><td>true</td></tr>
+    <tr><td>3</td><td>true<small>Perelman, 2003</small></td><td>true</td></tr>
+    <tr><td>4</td><td>true<small>Freedman, 1982</small></td><td>open until now<small>OpenAI claims: false</small></td></tr>
+    <tr><td>5 and more</td><td>true<small>Smale, 1961</small></td><td>false in general<small>Milnor, 1956</small></td></tr>
+  </table></div>
+  <p class="small">After the table in the Nature article of 5 December 2026. Nature gives 1957 for Milnor in its table and 1956 in its list of references. This page uses the year of the paper.</p>
+  <p>One cell stayed empty for decades. Michael Freedman showed in 1982 that every four-dimensional homotopy sphere is a sphere under stretching. Whether it is also a sphere without kinks is the smooth Poincaré conjecture in dimension four. Four is the dimension of space and time together, and Wedrich says in Nature that the question concerns the kind of spaces that physics uses as models of spacetime. It is also the hardest dimension for this question. The methods for five and more dimensions need room to move things past each other, and four dimensions do not have it.</p>
+  <p>People did search for a counterexample. The lead manuscript of OpenAI recalls that candidates were built by cutting spaces apart and gluing them in a new way, and that whole families of them later turned out to be the ordinary sphere. The search had a deeper obstacle. To show that a candidate is exotic, one must prove that among all possible maps, not one is smooth. Nobody can try all maps.</p>
+</section>
+
+<section>
+  <span class="num">05</span>
+  <h2>How to prove that no map exists</h2>
+  <p>The way out is an <a class="term" href="#t-invariant">invariant</a>. An invariant is a value that is computed from an object and that cannot change when the object is replaced by an equivalent one. It works like a hash that respects the comparison. Two different values prove that the objects differ. Two equal values prove nothing.</p>
+  <p>Knots show the idea on a small scale. A knot is a closed loop of string in space, and two knots are equivalent if one can be moved into the other without a cut. A drawing of a knot consists of arcs: at each crossing, the lower string is broken, and an arc runs from one break to the next. Now colour the arcs with three colours under one rule. At every crossing, the three arcs that meet have one colour or three different ones. A knot is three-colourable if this works with more than one colour. It is a textbook fact that moving the string never changes whether a knot is three-colourable.</p>
+
+  <figure>
+    <div class="fig-title">An invariant that anybody can compute</div>
+    <div class="ctl">
+      <div class="seg fig-seg" id="knotSeg" role="group" aria-label="Choose the knot">
+        <button type="button" aria-pressed="true" data-v="0">Trefoil</button>
+        <button type="button" aria-pressed="false" data-v="1">Figure-eight</button>
+      </div>
+    </div>
+    <div class="legend">
+      <span><i class="sw"></i><span>colour 1</span></span>
+      <span><i class="sw c2"></i><span>colour 2</span></span>
+      <span><i class="sw k2"></i><span>colour 3</span></span>
+    </div>
+    <svg class="chart" id="cKnot" role="img" aria-label="A drawing of a knot in which each arc has one of three colours. A ring marks each crossing that breaks the rule."></svg>
+    <div class="stats">
+      <div><small>Crossings that keep the rule</small><b id="rOk">3 of 3</b></div>
+      <div><small>Colours in use</small><b id="rCols">3</b></div>
+      <div><small>This colouring</small><b id="rVerdict">valid</b></div>
+      <div><small>Valid with more than one colour</small><b id="rCount">6 of 27</b></div>
+    </div>
+    <figcaption>Tap an arc to give it the next colour. The number on an arc is its colour, and a ring marks a crossing that breaks the rule. The trefoil has valid colourings with three colours. The figure-eight knot has none, in any of its 81 colourings. The page tests all of them.</figcaption>
+  </figure>
+
+  <p>A plain ring of string has one arc, so it has one colour and is not three-colourable. The trefoil is. Therefore no movement of the string turns a trefoil into a plain ring: the trefoil is truly knotted. The proof is one line, and it needs no survey of all movements.</p>
+  <p>The second knot of the figure shows the limit. The figure-eight knot is not three-colourable, the same as the plain ring, and yet it is truly knotted. The invariant is too weak to see it. Much of knot theory is a search for stronger invariants. A much stronger one is <a class="term" href="#t-khovanov">Khovanov homology</a>, which Mikhail Khovanov introduced in 1999. It follows a fixed recipe over all crossings of a drawing, and its result is a table of vector spaces in place of a yes or a no.</p>
+  <p>A knot is a one-dimensional thing. The step to four-dimensional spaces came in 2019, in a paper by Scott Morrison, Kevin Walker and Paul Wedrich. In short form, their idea is this. Place surfaces inside the four-dimensional space, in the way a knot is a curve inside ordinary space. Treat two arrangements of surfaces as equal if a list of local replacement rules, taken from Khovanov homology, turns one into the other. All arrangements, up to these rules, form one large vector space. It has the name <a class="term" href="#t-lasagna">skein lasagna module</a>, and it is an invariant of the space for smooth maps.</p>
+  <p>The invariant existed, and it was of little use. The topologist Robert Gompf says in Nature that the tool looked promising and that its values were very hard to work out. In 2024, Qiuyu Ren and Michael Willis used it to tell apart two four-dimensional spaces with a boundary. Whether it can tell apart closed spaces, such as a sphere, was a published open question.</p>
+  <p>The lead manuscript of OpenAI claims a yes. Its argument has three steps.</p>
+  <ul class="plain">
+    <li><strong>Build.</strong> Take two knots, form a four-dimensional piece from each, and glue the pieces together with four caps. The manuscript shows that the result is a homotopy sphere for every choice of knots.</li>
+    <li><strong>Same under stretching.</strong> By Freedman&rsquo;s theorem of 1982, every such space is the four-dimensional sphere when stretching is allowed. This step is free.</li>
+    <li><strong>Different without kinks.</strong> On the ordinary sphere, every arrangement of surfaces fits into one small ball, and the rules reduce it to a multiple of the empty arrangement. The invariant has one dimension. In the new spaces, the manuscript takes a <a class="term" href="#t-torus">torus</a>, the surface of a doughnut, and shows that one pair of copies, two pairs, three pairs and so on give arrangements that no rule reduces to each other. The invariant has infinitely many dimensions.</li>
+  </ul>
+  <p>Different values of an invariant mean that no smooth map exists. By its table of contents, most of the 177 pages serve the third step. The knots give each piece its own measurable values, and the difficulty is to show that these values survive when the pieces are glued into a closed space.</p>
+  <p>The release holds a second route that uses no knots. Two other manuscripts count the solutions of an equation from <a class="term" href="#t-gauge">gauge theory</a>, the mathematics of force fields in physics. The count is an invariant too. According to these manuscripts, it is not zero on a space that they build, and this cannot happen on the ordinary sphere. By his post, the argument of Alpöge was of this second kind. All of this is a claim on paper so far, and the question is what has been checked.</p>
+</section>
+
+<section>
+  <span class="num">06</span>
+  <h2>What the machine has checked</h2>
+  <p>OpenAI calls the manuscripts of its repository &ldquo;raw research data&rdquo; and writes that results without a Lean proof could have issues. For the sphere, the repository holds a Lean proof of one theorem. This is its statement, with shorter lines:</p>
+<pre class="code"><code>def SmoothConjectureFor (n : ℕ) :
+    Prop :=
+  ∀ (M : Type u) [TopologicalSpace M]
+    [T2Space M]
+    [ChartedSpace (ℝ^n) M]
+    [IsManifold (𝓡 n) ∞ M],
+    M ≃ₕ 𝕊ⁿ →
+      Nonempty (M ≃ₘ⟮𝓡 n, 𝓡 n⟯ 𝕊ⁿ)
+
+theorem smooth_dimension_four_false :
+    ¬ SmoothConjectureFor.{u} 4 := by
+  intro h
+  obtain ⟨M, t, c, hm, ⟨e⟩, hd⟩ :=
+    Yamabe.exotic_four_sphere_exists
+  -- six more lines
+</code></pre>
+  <p>The definition reads like an interface. For every space <span class="mono">M</span> with the properties in square brackets, which make it a smooth space of dimension <span class="mono">n</span>: if <span class="mono">M</span> passes the tests of a homotopy sphere, written <span class="mono">≃ₕ</span>, then a smooth map to the sphere exists, written <span class="mono">≃ₘ</span>. The theorem says that this is false for <span class="mono">n = 4</span>. The types come from <a class="term" href="#t-mathlib">Mathlib</a>, the mathematics library of the Lean community, and the header of the file says that the statement is adapted from an earlier formal statement of the conjecture. This page infers from this that OpenAI did not shape the definitions to fit its proof.</p>
+  <p>Three facts limit what this theorem means for the news.</p>
+  <ul class="checks">
+    <li><span class="pill done">In Lean</span>
+        <span><span>One four-dimensional space exists that is a sphere under stretching and has no smooth map to the ordinary sphere.</span><span class="d">The theorem above. Inside its proof is also a Lean proof of the step &ldquo;same under stretching&rdquo; for smooth spaces, a special case of Freedman&rsquo;s theorem, as the audit notes.</span></span></li>
+    <li><span class="pill no">Not in Lean</span>
+        <span><span>The argument with Khovanov homology, the infinitely many spheres, and the other results of the six manuscripts.</span><span class="d">OpenAI writes in its notes on the proof: &ldquo;The formalized proof differs from the arguments in the accompanying papers.&rdquo; It builds its space in the way of one manuscript and uses a count from gauge theory.</span></span></li>
+    <li><span class="pill prog">Open</span>
+        <span><span>Whether experts follow the proof, and whether the definitions of Mathlib mean exactly what topologists mean.</span><span class="d">The audit lists the reading by an outside expert as open. It marks the match of the definitions as reviewed by itself, which is not a proof. Nature, 5 December: the manuscripts are not verified by others.</span></span></li>
+  </ul>
+  <p>The proof is large. The audit counts 2,545 files with 417,326 lines of Lean. A proof of this size is trusted for a narrow reason: a small core program of Lean, the <a class="term" href="#t-kernel">kernel</a>, tests every step, and independent kernels exist. The page on the <a href="../2026-11-27-riemann-proof-shortened/#s04">short proof of the Riemann Hypothesis</a> describes this chain of checks.</p>
+  <p>For this proof, the chain has one public report from outside. The site <a href="https://gocheckyourself.org/open-problems/poincare/gcy-audit/">Go Check Yourself</a>, run by one independent researcher under the name Sonny, works with AI models of several companies by its own account. It writes that it built the whole proof with a build file of its own and ran 6,442 build jobs without an error. It reports that three kernels accept the result: the kernel of Lean, one written in Rust and one written in Lean. It also reports that the proof contains no <span class="mono">sorry</span> and only the three standard axioms of Lean. The audit keeps the problem marked as open, because the reading by people is missing.</p>
+  <p>The two claims of the week now stand side by side. For the sphere, a program accepts a proof of the central statement, and the explanation that people can follow is missing. For abc, the central statement is public, and the proof is missing. Neither is settled in the sense in which mathematics used the word until this year: experts have read the argument and agree.</p>
+</section>
+
+<section>
+  <span class="num">07</span>
+  <h2>What this means in practice</h2>
+  <p>Nothing in the daily work of a software engineer changes. No program runs faster or becomes unsafe through one of the two claims. The abc conjecture and the exotic spheres are pure mathematics.</p>
+  <p>What changes is how to read such news, and it comes almost every week now. Three tests sort a headline of this kind.</p>
+  <ul class="plain">
+    <li><strong>Proof or statement.</strong> A Lean file can hold a precise claim and no proof. The word <span class="mono">sorry</span> is the sign.</li>
+    <li><strong>Built by somebody else.</strong> A proof that only its authors have run is a report. A build by others, with independent kernels, is a check.</li>
+    <li><strong>Checked statement against headline.</strong> For the sphere, the headline speaks of infinitely many exotic spheres and of a new method. The checked theorem says that one exists.</li>
+  </ul>
+  <p>The opening asked why the two claims do not have the same weight. The sphere has passed the second test in part and fails the third in part. abc stops at the first. Three things are open on 9 December 2026: the proofs that Alpöge announced, the reading of 465 pages on the sphere by the people who know the field, and an explanation of either result that a person can follow from start to end. A program that accepts a proof does not deliver the third.</p>
+</section>
+
+<section>
+  <span class="num">08</span>
+  <h2>Terms</h2>
+  <dl class="gloss">
+    <div id="t-conjecture"><dt>Conjecture</dt><dd>A statement that mathematicians expect to be true and that nobody has proved. A conjecture can also turn out to be false.</dd></div>
+    <div id="t-coprime"><dt>Coprime</dt><dd>Without a common prime factor. In a sum a + b = c, a prime that divides two of the three numbers divides the third too, so it is enough to test a and b.</dd></div>
+    <div id="t-rad"><dt>Radical, rad(abc)</dt><dd>The product of all different primes that divide a, b or c, each taken once. For 3 + 125 = 128 it is 2 &middot; 3 &middot; 5 = 30.</dd></div>
+    <div id="t-hit"><dt>Hit</dt><dd>On this page: a coprime sum a + b = c in which c is larger than the radical. Its quality is above 1.</dd></div>
+    <div id="t-q"><dt>Quality, q</dt><dd>The logarithm of c divided by the logarithm of the radical. It says to which power the radical must be raised to give c. <a href="https://en.wikipedia.org/wiki/Abc_conjecture">Wikipedia: abc conjecture</a></dd></div>
+    <div id="t-eps"><dt>ε (epsilon)</dt><dd>A small positive number that can be chosen freely. Here 1 + ε is the bound for the quality.</dd></div>
+    <div id="t-K"><dt>K</dt><dd>The fixed factor in the abc inequality. It may depend on ε and on nothing else. The conjecture of 1985 says that it exists, and the announced statement names a value.</dd></div>
+    <div id="t-effective"><dt>Effective</dt><dd>A theorem is effective if it names its bounds, so that a finite search can find all cases. A theorem that only says &ldquo;finitely many&rdquo; is not.</dd></div>
+    <div id="t-vojta"><dt>Vojta&rsquo;s conjecture</dt><dd>A conjecture by Paul Vojta about how close the solutions of equations can come to certain special places. The abc conjecture is one special case of it. <a href="https://en.wikipedia.org/wiki/Vojta%27s_conjecture">Wikipedia: Vojta&rsquo;s conjecture</a></dd></div>
+    <div id="t-lean"><dt>Lean</dt><dd>A programming language and proof checker. A theorem is a type, a proof is a program of this type, and the check is a type check. <a href="https://lean-lang.org/">lean-lang.org</a></dd></div>
+    <div id="t-sorry"><dt>sorry</dt><dd>A keyword of Lean that stands in the place of a missing proof. Lean accepts the file and prints a warning, and a theorem that depends on it is not proved.</dd></div>
+    <div id="t-mathlib"><dt>Mathlib</dt><dd>The mathematics library of the Lean community. It holds the definitions that a proof builds on, for example what a smooth space is. <a href="https://leanprover-community.github.io/">Lean community</a></dd></div>
+    <div id="t-kernel"><dt>Kernel</dt><dd>The small core of Lean that tests each step of a proof. Other programs, the tactics, may be wrong, because the kernel tests their output. Independent kernels in other languages exist.</dd></div>
+    <div id="t-sphere"><dt>Sphere</dt><dd>All points at a fixed distance from a centre. Its dimension is the number of directions on it, one less than that of the space around it: the surface of a ball is the two-dimensional sphere.</dd></div>
+    <div id="t-hsphere"><dt>Homotopy sphere</dt><dd>A closed space that passes the shrink tests of a sphere: every loop, and every sphere of lower dimension inside it, can shrink to a point.</dd></div>
+    <div id="t-topology"><dt>Topology</dt><dd>The part of mathematics that studies spaces under maps that stretch and bend and do not tear.</dd></div>
+    <div id="t-smooth"><dt>Smooth</dt><dd>A map is smooth if it has derivatives of every order. Two spaces are the same without kinks if a smooth map with a smooth reverse joins them. The technical word for such a map is diffeomorphism.</dd></div>
+    <div id="t-exotic"><dt>Exotic sphere</dt><dd>A space that is a sphere when stretching is allowed, and for which no smooth map to the ordinary sphere exists. <a href="https://en.wikipedia.org/wiki/Exotic_sphere">Wikipedia: Exotic sphere</a></dd></div>
+    <div id="t-invariant"><dt>Invariant</dt><dd>A value computed from an object that is the same for all equivalent objects. Different values prove that two objects are not equivalent.</dd></div>
+    <div id="t-khovanov"><dt>Khovanov homology</dt><dd>An invariant of knots from 1999. It assigns a table of vector spaces to a knot. <a href="https://en.wikipedia.org/wiki/Khovanov_homology">Wikipedia: Khovanov homology</a></dd></div>
+    <div id="t-lasagna"><dt>Skein lasagna module</dt><dd>An invariant of four-dimensional spaces from 2019. It is the vector space of all arrangements of surfaces in the space, up to replacement rules from Khovanov homology.</dd></div>
+    <div id="t-torus"><dt>Torus</dt><dd>The surface of a doughnut: a closed surface with one hole.</dd></div>
+    <div id="t-gauge"><dt>Gauge theory</dt><dd>The mathematics of force fields in physics. Since the 1980s, counts of the solutions of its equations serve as invariants of four-dimensional spaces.</dd></div>
+    <div id="t-preprint"><dt>Preprint</dt><dd>A paper that its authors published themselves. No journal and no outside expert has reviewed it.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <span class="num">09</span>
+  <h2>How sure is this?</h2>
+  <ul class="checks">
+    <li><span class="pill done">Sourced</span>
+        <span><span>The claims of OpenAI come from its repository: the history, the lead manuscript (abstract and introduction), the notes on three manuscripts, the notes on the Lean proof and the Lean file. The claims of Alpöge come from his two posts and from the archive, which this page unpacked: 41 files, 7,424 lines, one <span class="mono">sorry</span> in each. The report of 2018 on abc was read in the original. The page count of the manuscripts is the sum over the six files.</span><span class="d">Only from reporting: the views of Wedrich and Gompf and the earlier result of Alpöge (Nature), the present view on the proof of 2012 and the remark on Scholze (Der Standard). Der Standard was read as the text that the publisher of this site supplied. The article of Spektrum der Wissenschaft that it cites refused automatic access and was not read.</span></span></li>
+    <li><span class="pill rep">Inferred</span>
+        <span><span>The size of the factor <math><mi>K</mi></math> and the remark that the announced statement is effective follow from the Lean file. That OpenAI did not shape the definitions to fit its proof follows from the header of its file. The comparison of the two claims by three tests is a view of this page. The chart of section 02 and its counts are computed on this page.</span><span class="d">From the model&rsquo;s own knowledge: the radical and the quality, the chain of hits with powers of 9, the step from abc to Fermat&rsquo;s theorem, the theorem of 1983 on equations (Faltings), the definition of spheres, smooth maps and exotic spheres, three-colourings of knots, why four dimensions are hard, and what gauge theory is.</span></span></li>
+    <li><span class="pill prog">Uncertain</span>
+        <span><span>Whether either result is true. For abc, no proof is public. For the sphere, the build and the three kernel runs are a report of one audit site, written by one person under a pseudonym with the help of AI models, and this page ran nothing. The description of the proof in section 05 follows the introduction of a manuscript that an AI model wrote and that no expert has confirmed.</span><span class="d">The Nature article is open up to its table. The rest needs an account and was not read. The step &ldquo;four caps&rdquo; comes from an overview on alphaXiv that an AI wrote from the manuscript.</span></span></li>
+  </ul>
+</section>
+
+<section>
+  <span class="num">10</span>
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://github.com/openai/math/blob/main/history.md">OpenAI: history of the repository openai/math</a> &middot; release notes, entry of 4 December 2026</li>
+    <li><a href="https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf">OpenAI: Exotic four-spheres detected by Khovanov homology</a> &middot; preprint written by an AI model, 4 December 2026, 177 pages, abstract and introduction read</li>
+    <li><a href="https://github.com/openai/math/blob/main/lean/docs/381.md">OpenAI: scope of the Lean formalization, family 381</a> &middot; documentation, read on 9 December 2026</li>
+    <li><a href="https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Geometry/SmoothPoincare.lean">OpenAI: SmoothPoincare.lean, the statement and the last step of the proof</a> &middot; source code, commit of 5 December 2026, 01:03 UTC</li>
+    <li><a href="https://github.com/openai/math/blob/main/preprints/The-exact-Yamabe-invariant-of-an-exotic-four-sphere-December-4-2026/README.md">OpenAI: note on the manuscript &ldquo;The exact Yamabe invariant of an exotic four-sphere&rdquo;</a> &middot; documentation, 4 December 2026</li>
+    <li><a href="https://github.com/openai/math/blob/main/preprints/Polynomial-monopole-degrees-and-infinitely-many-exotic-four-spheres-December-4-2026/README.md">OpenAI: note on the manuscript &ldquo;Polynomial monopole degrees and infinitely many exotic four-spheres&rdquo;</a> &middot; documentation, 4 December 2026</li>
+    <li><a href="https://github.com/openai/math/blob/main/README.md">OpenAI: README of the repository openai/math</a> &middot; documentation, read on 9 December 2026</li>
+    <li><a href="https://gocheckyourself.org/open-problems/poincare/gcy-audit/">Go Check Yourself: audit of the claimed smooth 4D Poincaré disproof</a> &middot; independent audit by one author, updated 6 December 2026, 03:03 UTC</li>
+    <li><a href="https://x.com/__alpoge__/status/2130080183470411888">Levent Alpöge on X: the list of results</a> &middot; post of 7 December 2026, 23:21 UTC</li>
+    <li><a href="https://alpo.ge/statements_only.tar.gz">Levent Alpöge: statements_only.tar.gz</a> &middot; archive with 41 Lean files, file dates of 7 December 2026</li>
+    <li><a href="https://x.com/__alpoge__/status/2129057138035294365">Levent Alpöge on X: on his earlier argument</a> &middot; post of 5 December 2026, 03:35 UTC</li>
+    <li><a href="https://www.alphaxiv.org/abs/2612.abc-vojta-announced-results">alphaXiv: abc and Vojta conjectures, announced results and Lean statements</a> &middot; summary by the site, 8 December 2026, no research paper</li>
+    <li><a href="https://www.alphaxiv.org/abs/2612.exotic-four-spheres-khovanov-homology">alphaXiv: Exotic four-spheres detected by Khovanov homology</a> &middot; page of the preprint with an overview that an AI wrote, 5 December 2026</li>
+    <li><a href="https://www.math.uni-bonn.de/people/scholze/WhyABCisStillaConjecture.pdf">Peter Scholze, Jakob Stix: Why abc is still a conjecture</a> &middot; report by two mathematicians, 2018</li>
+    <li><a href="https://doi.org/10.4171/PRIMS/57-1-1">Shinichi Mochizuki: Inter-universal Teichmüller Theory I</a> &middot; journal paper, March 2021, used only for the date of publication</li>
+    <li><a href="https://arxiv.org/abs/1907.12194">Morrison, Walker, Wedrich: Invariants of 4-manifolds from Khovanov-Rozansky link homology</a> &middot; reviewed paper, posted in 2019, abstract only</li>
+    <li><a href="https://arxiv.org/abs/2402.10452">Ren, Willis: Khovanov homology and exotic 4-manifolds</a> &middot; preprint, February 2024, abstract only</li>
+    <li><a href="https://arxiv.org/abs/math/9908171">Mikhail Khovanov: A categorification of the Jones polynomial</a> &middot; reviewed paper, posted in August 1999, abstract only</li>
+    <li><a href="https://www.nature.com/articles/d41586-026-03994-0">Nature: OpenAI claims another maths breakthrough as Poincaré conjecture falls to AI</a> &middot; reporting, 5 December 2026, read up to the table</li>
+    <li><a href="https://www.derstandard.at/story/3000000353128/anthropic-mathematiker-will-nun-auch-die-legendaere-abc-vermutung-geloest-haben">Der Standard: Anthropic-Mathematiker will nun auch die legendäre abc-Vermutung gelöst haben</a> &middot; reporting in German, 8 December 2026</li>
+    <li><a href="https://www.quantamagazine.org/titans-of-mathematics-clash-over-epic-proof-of-abc-conjecture-20180920/">Quanta Magazine: Titans of Mathematics Clash Over Epic Proof of ABC Conjecture</a> &middot; reporting, 20 September 2018</li>
+    <li><a href="https://math.columbia.edu/~woit/wordpress/?p=16037">Peter Woit: The Singularity</a> &middot; blog post with comments by mathematicians, 8 December 2026</li>
+  </ul>
+</section>
+
+<p class="page-note">This page simplifies. It states the abc conjecture for whole numbers only, and the announcement is about wider number systems too. It explains &ldquo;smooth&rdquo; with a curve in the plane, and a real exotic sphere has no picture. It gives the proof for the sphere as three steps and leaves out almost all of its 177 pages. It does not explain seven of the eight entries of the announcement. An AI model of Anthropic wrote this page, and one of the two claims comes from a mathematician at Anthropic who worked with models of the same family. No person has checked the page. Status of the facts: 9 December 2026.</p>
+
+<section>
+  <span class="num">11</span>
+  <h2>Test yourself</h2>
+  <div class="study">
+    <details class="q" id="q-hit">
+      <summary>Why is 3 + 125 = 128 a hit in the sense of the abc conjecture, and 5 + 7 = 12 not?</summary>
+      <p>The radical is the product of the different primes in the three numbers. For 3 + 125 = 128 these are 2, 3 and 5, so the radical is 30, and the sum 128 is larger. For 5 + 7 = 12 the primes are 2, 3, 5 and 7, the radical is 210, and the sum 12 is smaller.</p>
+    </details>
+    <details class="q" id="q-sorry">
+      <summary>The archive for the abc announcement holds 41 Lean files that end with <span class="mono">sorry</span>. What do these files establish, and what not?</summary>
+      <p>They fix the exact statements, so the claim cannot shift later, and everybody can test whether a file states the theorem that its name promises. They prove nothing: <span class="mono">sorry</span> is a placeholder for a missing proof, and Lean accepts it with a warning.</p>
+    </details>
+    <details class="q" id="q-invariant">
+      <summary>How can an invariant prove that no smooth map exists between two spaces, although nobody can try all maps?</summary>
+      <p>An invariant is a value that is the same for all equivalent objects. If two spaces give different values, no equivalence can exist, so no smooth map with a smooth reverse joins them. Equal values prove nothing, as the figure-eight knot shows: it is not three-colourable, the same as a plain ring, and it is still knotted.</p>
+    </details>
+    <details class="q" id="q-scope">
+      <summary>Which part of OpenAI&rsquo;s claims about four-dimensional spheres does its Lean proof cover?</summary>
+      <p>One statement: a four-dimensional space exists that is a sphere under stretching and has no smooth map to the ordinary sphere. The argument with Khovanov homology and the infinitely many spheres are not in Lean, and OpenAI writes that the formal proof differs from the arguments of the manuscripts.</p>
+    </details>
+    <details class="q" id="q-source">
+      <summary>Check one fact at its source: open the <a href="https://github.com/openai/math/blob/main/history.md">history of the repository of OpenAI</a> and find the entry of 4 December 2026. How many manuscripts does it list, and which two approaches does it name?</summary>
+      <p>Six manuscripts. The entry says that they give two approaches to exotic four-spheres, one with Khovanov homology and one with nonabelian monopoles, which is the count from gauge theory of section 05.</p>
+    </details>
+    <div class="ask" id="a-bound" data-right="2">
+      <p>What does the abc conjecture say about the sums a + b = c with a quality above 1.2?</p>
+      <ol>
+        <li>No such sum exists.</li>
+        <li>Only a finite number of them exist.</li>
+        <li>Infinitely many exist, and they get rarer.</li>
+      </ol>
+      <p class="why">The second answer is right. Above every bound higher than 1, the conjecture allows only a finite number of sums. Sums above 1.2 do exist: the chart of section 02 counts 17 of them up to 5,000. Infinitely many sums exist only above the bound 1 itself.</p>
+    </div>
+    <div class="ask" id="a-false" data-right="3">
+      <p>One of these statements is false. Which one?</p>
+      <ol>
+        <li>Infinitely many coprime sums a + b = c have a sum larger than the radical.</li>
+        <li>In dimensions 1, 2 and 3, a sphere under stretching is also a sphere without kinks.</li>
+        <li>A proof checker has accepted the Khovanov argument of OpenAI&rsquo;s lead manuscript.</li>
+      </ol>
+      <p class="why">The third statement is false. The Lean proof covers only the statement that one exotic four-dimensional sphere exists, and it uses a count from gauge theory. The Khovanov argument exists as a manuscript of 177 pages that no expert has confirmed.</p>
+    </div>
+    <div class="debate">
+      <p>A position to argue against: <q>In one week of December 2026, AI solved both the abc conjecture and the Poincaré conjecture.</q></p>
+    </div>
+  </div>
+</section>
+
+</main>
+<!-- learn:footer -->
+<script>
+(function(){
+'use strict';
+var L=window.Learn,mk=L.mk;
+function $(id){return document.getElementById(id);}
+
+/* ---------- figure 1: every abc hit with c <= 5000 ----------
+   Rule of the count: all pairs a < b of positive whole numbers with gcd(a,b) = 1 and c = a + b <= N.
+   The number of pairs for one c is phi(c)/2 for c >= 3. A hit has rad(a)*rad(b)*rad(c) < c. */
+var N=5000,HITS=[],TRIPLES=0;
+(function(){
+  var rad=[],phi=[],i,p,m,c,a,b,r;
+  for(i=0;i<=N;i++){rad.push(1);phi.push(i);}
+  for(p=2;p<=N;p++)if(rad[p]===1)for(m=p;m<=N;m+=p){rad[m]*=p;phi[m]-=phi[m]/p;}
+  function gcd(x,y){while(y){var t=x%y;x=y;y=t;}return x;}
+  for(c=3;c<=N;c++){
+    TRIPLES+=phi[c]/2;
+    for(a=1;2*a<c;a++){
+      b=c-a;r=rad[a]*rad[b]*rad[c];
+      if(r<c&&gcd(a,b)===1)HITS.push({a:a,b:b,c:c,q:Math.log(c)/Math.log(r)});
+    }
+  }
+  HITS.sort(function(u,v){return v.q-u.q;});
+})();
+function sum(h){return L.fmt(h.a)+' + '+L.fmt(h.b)+' = '+L.fmt(h.c);}
+var qS=$('qS');
+function drawAbc(){
+  var bound=+qS.value;
+  $('qOut').textContent='above '+L.sgn(bound,2);
+  var svg=$('cAbc'),h=270,w=L.frame(svg,h),m={l:34,r:14,t:24,b:26};
+  var X0=Math.log(7)/Math.LN10,X1=Math.log(N)/Math.LN10,Y0=1,Y1=1.6;
+  function sx(c){return m.l+(Math.log(c)/Math.LN10-X0)/(X1-X0)*(w-m.l-m.r);}
+  function sy(q){return h-m.b-(q-Y0)/(Y1-Y0)*(h-m.t-m.b);}
+  var g=mk('g',{'class':'ax'},svg);
+  [1,1.1,1.2,1.3,1.4,1.5,1.6].forEach(function(q){mk('line',{x1:m.l,x2:w-m.r,y1:sy(q),y2:sy(q)},g);mk('text',{x:m.l-6,y:sy(q)+4,'text-anchor':'end'},g).textContent=L.sgn(q,1);});
+  [10,100,1000].forEach(function(c){mk('text',{x:sx(c),y:h-7,'text-anchor':'middle'},g).textContent=(c===10?'c = ':'')+L.fmt(c);});
+  mk('text',{x:w-m.r,y:h-7,'text-anchor':'end'},g).textContent=L.fmt(N);
+  var above=0;
+  HITS.forEach(function(t){
+    var hot=t.q>bound+1e-9;
+    if(hot){above++;mk('circle',{cx:sx(t.c),cy:sy(t.q),r:6.5,'class':'d-ring'},svg);}
+    mk('circle',{cx:sx(t.c),cy:sy(t.q),r:3,'class':hot?'d-c3':'d-c1'},svg);
+  });
+  mk('line',{x1:m.l,x2:w-m.r,y1:sy(bound),y2:sy(bound),'class':'l-cut'},svg);
+  L.label(svg,m.l,13,'quality');
+  /* names of the three best hits, on the side that has room */
+  HITS.slice(0,3).forEach(function(t){
+    var right=sx(t.c)<m.l+110;
+    L.label(svg,sx(t.c)+(right?11:-11),sy(t.q)+4,sum(t),'t-ink halo',right?'start':'end');
+  });
+  $('rAll').textContent=L.fmt(TRIPLES);
+  $('rHits').textContent=L.fmt(HITS.length);
+  $('rAbove').textContent=L.fmt(above);
+  $('rBest').textContent=sum(HITS[0]);
+}
+qS.addEventListener('input',drawAbc);
+
+/* ---------- figure 2: the radial map from the circle to x^p + y^p = 1, and to the square as the limit ---------- */
+var rS=$('rS'),PS=[0,16,8,6,4,2];
+function radius(p,th){
+  var cx=Math.abs(Math.cos(th)),cy=Math.abs(Math.sin(th));
+  if(!p)return 1/Math.max(cx,cy);
+  return Math.pow(Math.pow(cx,p)+Math.pow(cy,p),-1/p);
+}
+function drawKink(){
+  var p=PS[+rS.value],name=p===0?'square':p===2?'circle':'curve with p = '+L.fmt(p);
+  $('rOut').textContent=name;
+  var svg=$('cKink'),h=270,w=L.frame(svg,h),cx=w/2,cy=h/2,R=h/2-22;
+  var i,th,r,d='';
+  for(i=0;i<24;i++){
+    th=2*Math.PI*(i+.5)/24;r=radius(p,th);
+    mk('line',{x1:cx+R*Math.cos(th),y1:cy-R*Math.sin(th),x2:cx+R*r*Math.cos(th),y2:cy-R*r*Math.sin(th),'class':'l-ray'},svg);
+  }
+  mk('circle',{cx:cx,cy:cy,r:R,'class':'l-ref'},svg);
+  for(i=0;i<=360;i++){
+    th=2*Math.PI*i/360;r=radius(p,th);
+    d+=(i?'L':'M')+(cx+R*r*Math.cos(th)).toFixed(1)+' '+(cy-R*r*Math.sin(th)).toFixed(1);
+  }
+  mk('path',{d:d+'Z','class':'l-c1'},svg);
+  for(i=0;i<24;i++){
+    th=2*Math.PI*(i+.5)/24;r=radius(p,th);
+    mk('circle',{cx:cx+R*r*Math.cos(th),cy:cy-R*r*Math.sin(th),r:2.4,'class':'d-c1'},svg);
+  }
+  if(!p){
+    [[1,1],[-1,1],[-1,-1],[1,-1]].forEach(function(c){mk('circle',{cx:cx+R*c[0],cy:cy-R*c[1],r:8,'class':'d-ring'},svg);});
+    L.label(svg,cx+R+14,cy-R+4,'kink','t-c3');
+  }
+  $('rShape').textContent=name;
+  $('rKinks').textContent=p?'0':'4';
+  $('rMap').textContent=p?'tears nothing, smooth':'tears nothing, not smooth';
+}
+rS.addEventListener('input',drawKink);
+
+/* ---------- figure 3: three-colourings of a knot diagram ----------
+   The diagram comes from a curve in space. A crossing is a point where the projection meets itself,
+   and the strand with the smaller z is the lower one. An arc runs from one lower passage to the next. */
+var KNOTS=[
+  {f:function(t){return [Math.sin(t)+2*Math.sin(2*t),Math.cos(t)-2*Math.cos(2*t),-Math.sin(3*t)];},col:[0,1,2]},
+  {f:function(t){var r=2+Math.cos(2*t);return [r*Math.cos(3*t),r*Math.sin(3*t),Math.sin(4*t)];},col:[0,1,2,0]}
+];
+var KM=720;
+KNOTS.forEach(function(k){
+  var P=[],X=[],i,j;
+  for(i=0;i<KM;i++)P.push(k.f(2*Math.PI*i/KM));
+  for(i=0;i<KM;i++)for(j=i+2;j<KM;j++){
+    if(i===0&&j===KM-1)continue;
+    var a=P[i],b=P[(i+1)%KM],c=P[j],d=P[(j+1)%KM];
+    var den=(b[0]-a[0])*(d[1]-c[1])-(b[1]-a[1])*(d[0]-c[0]);
+    if(Math.abs(den)<1e-12)continue;
+    var s=((c[0]-a[0])*(d[1]-c[1])-(c[1]-a[1])*(d[0]-c[0]))/den;
+    var u=((c[0]-a[0])*(b[1]-a[1])-(c[1]-a[1])*(b[0]-a[0]))/den;
+    if(s<0||s>=1||u<0||u>=1)continue;
+    var zi=a[2]+s*(b[2]-a[2]),zj=c[2]+u*(d[2]-c[2]);
+    X.push({under:zi<zj?i+s:j+u,over:zi<zj?j+u:i+s,x:a[0]+s*(b[0]-a[0]),y:a[1]+s*(b[1]-a[1])});
+  }
+  X.sort(function(p,q){return p.under-q.under;});
+  var n=X.length;
+  function arcOf(t){for(var q=0;q<n;q++){var lo=X[q].under,hi=X[(q+1)%n].under;if(q<n-1?(t>lo&&t<hi):(t>lo||t<hi))return q;}return 0;}
+  X.forEach(function(x,q){x.arcs=[arcOf(x.over),(q+n-1)%n,q];});
+  k.P=P;k.X=X;k.n=n;
+  /* all colourings: how many keep the rule at every crossing and use more than one colour */
+  var tot=Math.pow(3,n),multi=0;
+  for(var v=0;v<tot;v++){
+    var col=[],r=v;
+    for(i=0;i<n;i++){col.push(r%3);r=Math.floor(r/3);}
+    if(bad(k,col).length===0&&col.some(function(e){return e!==col[0];}))multi++;
+  }
+  k.tot=tot;k.multi=multi;
+});
+function bad(k,col){
+  return k.X.filter(function(x){var a=col[x.arcs[0]],b=col[x.arcs[1]],c=col[x.arcs[2]];return !((a===b&&b===c)||(a!==b&&b!==c&&a!==c));});
+}
+var knotNo=0,knotSeg=$('knotSeg');
+[].forEach.call(knotSeg.querySelectorAll('button'),function(b){b.addEventListener('click',function(){knotNo=+b.getAttribute('data-v');L.press(knotSeg,b);drawKnot();});});
+function drawKnot(focusArc){
+  var k=KNOTS[knotNo],svg=$('cKnot'),h=300,w=L.frame(svg,h),sc=(h-36)/6.1,cx=w/2,cy=h/2+(knotNo===0?-0.47*sc:0);
+  function px(i){var p=k.P[((i%KM)+KM)%KM];return (cx+sc*p[0]).toFixed(1)+' '+(cy-sc*p[1]).toFixed(1);}
+  /* an arc stops 9 px before the crossing at which it passes below */
+  function far(i,x){var p=k.P[((i%KM)+KM)%KM],dx=sc*(p[0]-x.x),dy=sc*(p[1]-x.y);return dx*dx+dy*dy>81;}
+  function span(q){
+    var a=k.X[q],b=k.X[(q+1)%k.n],lo=Math.ceil(a.under),hi=Math.floor(b.under);
+    if(hi<lo)hi+=KM;
+    while(!far(lo,a))lo++;
+    while(!far(hi,b))hi--;
+    return [lo,hi];
+  }
+  var q;
+  for(q=0;q<k.n;q++){
+    var sp=span(q),d='',i;
+    for(i=sp[0];i<=sp[1];i++)d+=(i>sp[0]?'L':'M')+px(i);
+    mk('path',{d:d,'class':'k'+k.col[q]},svg);
+  }
+  bad(k,k.col).forEach(function(x){mk('circle',{cx:cx+sc*x.x,cy:cy-sc*x.y,r:15,'class':'k-bad'},svg);});
+  for(q=0;q<k.n;q++){
+    var sp2=span(q),lo2=sp2[0],hi2=sp2[1];
+    var d2='',j,mid=k.P[Math.round((lo2+hi2)/2)%KM];
+    for(j=lo2;j<=hi2;j++)d2+=(j>lo2?'L':'M')+px(j);
+    mk('circle',{cx:cx+sc*mid[0],cy:cy-sc*mid[1],r:10,'class':'k-disc'},svg);
+    var t=mk('text',{x:cx+sc*mid[0],y:cy-sc*mid[1]+4,'text-anchor':'middle','class':'k-num halo'},svg);
+    t.textContent=String(k.col[q]+1);
+    var hit=mk('path',{d:d2,'class':'k-hit',tabindex:'0',role:'button','aria-label':'Arc '+(q+1)+' has colour '+(k.col[q]+1)+'. Press to change it.'},svg);
+    (function(q,hit){
+      function next(){k.col[q]=(k.col[q]+1)%3;drawKnot(q);}
+      hit.addEventListener('click',next);
+      hit.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();next();}});
+      if(focusArc===q)hit.focus();
+    })(q,hit);
+  }
+  var nb=bad(k,k.col).length,used=k.col.filter(function(c,i){return k.col.indexOf(c)===i;}).length;
+  $('rOk').textContent=L.fmt(k.n-nb)+' of '+L.fmt(k.n);
+  $('rCols').textContent=L.fmt(used);
+  $('rVerdict').textContent=nb?'breaks the rule':used>1?'valid':'one colour only';
+  $('rCount').textContent=L.fmt(k.multi)+' of '+L.fmt(k.tot);
+}
+
+L.onChange(function(){drawAbc();drawKink();drawKnot();});
+})();
+</script>
+</body>
+</html>
