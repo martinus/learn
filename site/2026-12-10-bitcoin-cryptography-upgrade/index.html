@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bitcoin's cryptography upgrade: the plan and the dispute</title>
+<script type="application/json" id="explainer-meta">
+{
+ "title": {"en": "Bitcoin's cryptography upgrade: the plan and the dispute"},
+ "summary": {"en": "Ten Bitcoin developers propose a new address type: a large signature built from a hash function as the permanent lock, and a bigger elliptic curve for daily use that a built-in rule can switch off. The page explains the design, sorts the objections of the first three days, and shows the steps to a change of the network."},
+ "published": "2026-12-10",
+ "updated": "2026-12-10",
+ "languages": ["en"],
+ "tags": ["technology", "software"],
+ "model": "Claude Fable 5.2"
+}
+</script>
+<!-- learn:head -->
+<style>
+/* Styles that only this explainer uses. Shared parts are in assets/theme.css. */
+.fig-seg{flex-wrap:wrap;border-radius:14px;align-self:flex-start}
+.fig-seg button{padding:.62rem .8rem;font-size:.86rem}
+.bx{fill:var(--surface);stroke:var(--ink);stroke-width:1.5}
+.bx-d{fill:var(--surface);stroke:var(--c3);stroke-width:1.5;stroke-dasharray:5 4}
+.bx-now{fill:var(--c3);stroke:var(--c3);stroke-width:1.5}
+.bx-used{fill:var(--tint);stroke:var(--muted);stroke-width:1.2}
+.ring{fill:none;stroke:var(--c1);stroke-width:2.4}
+.nd{fill:var(--ink)}
+.bar-a{fill:var(--c1)}
+.bar-b{fill:var(--c3)}
+.bar-0{fill:var(--muted)}
+.lbl-i{fill:var(--ink);font:500 11px var(--font-ui)}
+.lbl-on{fill:var(--surface);font:600 11px var(--font-ui)}
+.sw.dash{border-top-style:dashed;border-color:var(--c3)}
+#paths b{font-weight:600}
+#paths .u{color:var(--muted)}
+table.alt{font-size:.84rem}
+table.alt th,table.alt td{padding-left:.3rem;padding-right:.3rem}
+table.alt td small{display:block;color:var(--muted);font-size:.84rem;line-height:1.35}
+</style>
+</head>
+<body>
+<!-- learn:header -->
+<main class="explainer">
+
+<header>
+  <span class="eyebrow">Bitcoin &middot; status of 10 December 2026</span>
+  <h1>Bitcoin&rsquo;s cryptography upgrade: the plan and the dispute</h1>
+  <!-- learn:byline -->
+  <p class="lead">A Bitcoin signature has 64 bytes, and it rests on one <a class="term" href="#t-curve">elliptic curve</a> named secp256k1. Since early December 2026, two AI companies and the US government say that weaknesses exist in some cryptography in wide use, and reports point to elliptic curves. On 7 December, ten Bitcoin developers answered with a design for a replacement. Its core is <a class="term" href="#t-shrincs">SHRINCS</a>, a signature that is built from a hash function alone, and such a signature has up to 5,777 bytes. To keep daily payments small, the design also adds a larger elliptic curve, P-521, together with a rule named <a class="term" href="#t-tripwire">Tripwire</a> that can switch this curve off for everyone. So a plan to leave one curve brings in another curve. More than 150 replies arrived in under three days, and most of them argue about that part. This page explains the design, sorts the objections, and shows the steps from a forum post to a change of the network.</p>
+
+  <div class="status">
+    <b>Status: a design on a forum, with no draft proposal and no date</b>
+    <span>On 10 December 2026 at 14:40 UTC, the design is a forum post that its authors have changed once. The formal proposals with code do not exist yet, and the authors aim at the end of January 2027 for them. No attack on Bitcoin&rsquo;s curve is public. Nobody can move coins to the new address type today, because the network does not know it.</span>
+  </div>
+  <details class="changes">
+    <summary><span>What changed on this page</span></summary>
+    <ol>
+      <li><time>10 Dec 2026</time><span>First version.</span></li>
+    </ol>
+  </details>
+
+  <div class="short">
+    <div><h3>The design</h3><span>A new address type locks a coin to a tree of small programs. Every tree gets a branch with the hash-based signature SHRINCS as the permanent lock. It may also get branches with the larger curve P-521 for cheap daily use.</span></div>
+    <div><h3>The switch</h3><span>The branches with the curve carry the Tripwire. A public proof that P-521 is broken disables them for everyone at once. So every wallet must keep a SHRINCS branch ready.</span></div>
+    <div><h3>The dispute</h3><span>Almost nobody in the thread objects to the tree or to SHRINCS. The objections go against the Tripwire, against a design without Bitcoin&rsquo;s own curve as a lock of its own, and against the choice of P-521.</span></div>
+  </div>
+</header>
+
+<section>
+  <span class="num">01</span>
+  <h2>What is on the table on 10 December</h2>
+  <p>Each line gives one claim and the kind of evidence behind it.</p>
+  <ul class="checks">
+    <li><span class="pill done">Published</span>
+        <span><span><strong>The design.</strong> Antoine Poinsot posted it on the developer forum <a href="https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338">Delving Bitcoin</a> on 7 December at 22:53 UTC, in the name of ten developers.</span><span class="d">The post describes the design at a high level. It announces draft <a class="term" href="#t-bip">BIPs</a> with code and contains none.</span></span></li>
+    <li><span class="pill done">Published</span>
+        <span><span><strong>The signature scheme.</strong> SHRINCS has a <a href="https://github.com/SHRINCS/shrincs-bip/blob/f6ec72bce4835a4b881a759c464c34c1aeb6d7a8/SHRINCS.md">draft specification</a> of its own, with reference code.</span><span class="d">The specification calls its security proof work in progress.</span></span></li>
+    <li><span class="pill done">Official</span>
+        <span><span><strong>The reason.</strong> On 5 December, Anthropic and OpenAI <a href="https://www.anthropic.com/news/joint-statement-cryptography">stated</a> that their researchers &ldquo;found weaknesses in some of the cryptography that protects the internet&rdquo;.</span><span class="d">They write that the weaknesses are in the mathematics, that the <a class="term" href="#t-pqc">post-quantum</a> standards are not affected, and that the public faces no immediate threat. The statement names no algorithm, and the methods stay unpublished.</span></span></li>
+    <li><span class="pill rep">Reported</span>
+        <span><span>The weakness lies in elliptic curve cryptography. The New York Times reported this on 7 December from unnamed people.</span><span class="d">One of its sources said that only a weaker form seemed to be exposed. No report names a curve. This page read the report only through the news site <a href="https://unchainedcrypto.com/anthropic-and-openais-encryption-finding-involves-elliptic-curves-new-york-times-reports/">Unchained</a> .</span></span></li>
+    <li><span class="pill no">Rumour</span>
+        <span><span>A new attack lowers the <a class="term" href="#t-level">security level</a> of a curve with keys of n bits from n/2 bits to n/3 bits. Bitcoin&rsquo;s curve would fall from 128 bits to 85.</span><span class="d">The mathematician <a href="https://www.johndcook.com/blog/2026/12/05/dlp-attack/">John D. Cook</a> wrote the rumour down on 5 December. No source confirms it.</span></span></li>
+    <li><span class="pill no">Missing</span>
+        <span><span>The draft proposals for the new address type, reviewed code, a plan for the activation, and every date after January 2027.</span><span class="d">On 10 December, the repository of the BIPs holds no pull request for this design.</span></span></li>
+    <li><span class="pill prog">Disputed</span>
+        <span><span>Three parts of the design: the Tripwire, the role of Bitcoin&rsquo;s own curve, and the choice of P-521.</span><span class="d">Section 07 gives the positions.</span></span></li>
+  </ul>
+  <p>The developers design against a threat that they cannot inspect. Their first statement of 3 December said that they know of no concrete attack and have no non-public information. The page <a href="../2026-11-28-ai-encryption-rumour/">Did AI break encryption?</a> follows that story up to 4 December. This page takes the threat as given and looks at the answer.</p>
+</section>
+
+<section>
+  <span class="num">02</span>
+  <h2>From the warning to the design</h2>
+  <p>The design did not start in December. Two of its parts are older, and the warning turned a slow discussion into a plan with a deadline. Times are in UTC.</p>
+  <ol class="steps">
+    <li><time>25 Jun</time><span>Pieter Wuille proposes the Tripwire on the <a href="https://gnusha.org/pi/bitcoindev/yHRpA2LEJ2AugT4W2KiWO3ggSims4GuHBkr6rWtE-e1uVC2wh3ZqD4bUDyxXq1iEuPrezhZZeqDoG7uBLNvjbW0sk_UTorI1Pkz6LcKhXRA=@wuille.net/">mailing list</a> of the Bitcoin developers, for a future address type that resists quantum computers. The mail credits Tadge Dryja with the idea of the trigger.</span></li>
+    <li><time>2 Dec</time><span>The US government refers in an announcement to discoveries of AI companies, and its intelligence service NSA publishes an advisory to move to post-quantum cryptography.</span></li>
+    <li><time>3 Dec, 21:33</time><span>Nine developers <a href="https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166">state</a> that post-quantum signatures are their top priority. They intend to draft proposals by the end of January 2027.</span></li>
+    <li><time>5 Dec</time><span>Anthropic and OpenAI publish the joint statement of section 01.</span></li>
+    <li><time>6 Dec, 01:05</time><span>Olaoluwa Osuntokun <a href="https://gnusha.org/pi/bitcoindev/CAO3Pvs_sXvnAVzVbzUmhFggqbYe6jcc571g=YVacoKiDxAqPXQ@mail.gmail.com/">proposes</a> on the mailing list to pair a post-quantum signature with a larger curve, and presents a 384-bit curve from the family of secp256k1.</span></li>
+    <li><time>6 Dec, 22:28</time><span>Wuille argues on the forum for two separate kinds of script, one for curves and one for post-quantum signatures.</span></li>
+    <li><time>7 Dec, 22:53</time><span>Poinsot posts the design. On the same day, the Bitcoin Security Consortium pledges its support for the work of the developers. Its members include BlackRock, Fidelity Digital Assets, Coinbase and Strategy, as <a href="https://www.theblock.co/news/ecosystems/2026-12-08-bitcoin-developers-post-quantum-upgrade-proposal-451186">The Block</a> reports.</span></li>
+    <li><time>9 Dec, 03:41</time><span>After the first comments, Poinsot adds options that combine Bitcoin&rsquo;s own curve with the new schemes.</span></li>
+    <li><time>10 Dec, 13:35</time><span>Wuille defends the planned end of the curve in a <a href="https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485">post of its own</a> .</span></li>
+    <li><time>10 Dec, 14:35</time><span>The thread has 156 posts from 77 participants.</span></li>
+  </ol>
+</section>
+
+<section>
+  <span class="num">03</span>
+  <h2>What locks a coin, and what changes</h2>
+  <p>Bitcoin has no accounts. It has <a class="term" href="#t-output">outputs</a>: each output holds an amount and a small program, the script, that says who may spend it. In the common case the script names a public key, and a spend must carry a signature that this key verifies. Nothing else guards the coin. Whoever can compute the private key from the public key can sign, and the network cannot tell a thief from the owner.</p>
+  <p>An address type is a template for such a script. The newest one in use, <a class="term" href="#t-taproot">Taproot</a>, has been active since November 2021. A Taproot output contains a public key in the clear. It can also commit to a Merkle tree of alternative scripts behind that key. Older address types publish only a hash of the key, and the key appears on the chain with the first spend.</p>
+  <p>The design removes the key from the output. The new output contains only the root of a Merkle tree of scripts. The developers call this &ldquo;pay to Merkle root&rdquo;, <a class="term" href="#t-p2mr">P2MR</a>, and an older draft, BIP-360, already proposes such an output. To spend, the owner reveals one leaf of the tree, the hashes that connect it to the root, and the signatures that the leaf asks for. The other leaves stay secret.</p>
+  <p>Each leaf carries a version number, and the version tells a node, a computer that checks every transaction of the network, which rules it must apply to the script. Here the design adds its main idea: two leaf versions for two families of cryptography. In a <a class="term" href="#t-pqc">PQC leaf</a>, every signature check uses SHRINCS, alone or combined with curves. PQC stands for post-quantum cryptography: schemes that should also resist a large quantum computer. In an <a class="term" href="#t-ecc">ECC leaf</a>, every check uses elliptic curve cryptography only. A wallet may build a tree with any number of leaves of both kinds. The authors expect at least one PQC leaf in every tree, as the emergency exit.</p>
+
+  <figure>
+    <div class="fig-title">One output, a tree of scripts, two kinds of leaf</div>
+    <div class="legend">
+      <span><i class="sw ink"></i><span>PQC leaf: SHRINCS, permanent</span></span>
+      <span><i class="sw dash"></i><span>ECC leaf: curve, can be disabled</span></span>
+    </div>
+    <svg class="chart" id="cTree" role="img" aria-label="Diagram. An output holds a version and a Merkle root. The root leads to a tree with three leaves. One leaf with a solid outline holds a SHRINCS script. Two leaves with a dashed outline hold scripts with the curve P-521, one of them combined with secp256k1."></svg>
+    <figcaption>An example with three leaves. The output on the chain shows only the root. A spend reveals one leaf and the hashes on its way to the root. Drawn by this page after the diagram in the design post of 7 December 2026, in its version of 9 December.</figcaption>
+  </figure>
+
+  <p>A change of this kind is a <a class="term" href="#t-softfork">soft fork</a>: it only tightens the rules. A node that does not know the new address type accepts every spend from it. An upgraded node checks the tree and the signatures. Old and new nodes stay on one chain as long as most of the mining power enforces the new rules. Section 08 comes back to this.</p>
+  <p>The two kinds of leaf rest on two very different signatures. The next section takes the unfamiliar one.</p>
+</section>
+
+<section>
+  <span class="num">04</span>
+  <h2>A signature from a hash function alone</h2>
+  <p>Start with one bit. Alice picks two random secrets, one for the bit 0 and one for the bit 1, and publishes the hash of each. To sign a bit, she reveals the secret that belongs to it. Anyone can hash the revealed value and compare it with the published hash. To forge the other bit, an attacker must find an input for a known hash, and a cryptographic hash function is built to prevent exactly that. For a message of 256 bits, Alice needs 256 such pairs. The result is a one-time signature. A second message would reveal more secrets, and after a few messages an attacker could mix the revealed secrets into a forgery.</p>
+  <p>No elliptic curve and no problem from number theory appears in this scheme. Its security is the security of the hash function. SHRINCS uses SHA-256, the function that already links the blocks and the transactions of Bitcoin. The one-time scheme inside SHRINCS is a compact relative of the one above: it signs several bits with one chain of hashes, which shortens the signature.</p>
+  <p>A key that signs once is of little use, so the next step is again a Merkle tree. Its leaves are many one-time public keys, and its root is the public key that goes into the script. A signature then consists of one one-time signature and the hashes that connect its leaf to the root. The signer must remember which one-time keys are spent. This memory is the <a class="term" href="#t-state">state</a>, and a scheme that needs it is called stateful.</p>
+  <p>SHRINCS lets the signer choose the shape of this tree. The shape in the figure is lopsided on purpose. The first one-time key hangs directly under the root, so the first signature needs one connecting hash, and it has 548 bytes. Each later signature needs one hash more and grows by 16 or 17 bytes. The specification gives the reason for this shape: a key in Bitcoin typically signs only a few times.</p>
+
+  <figure>
+    <div class="fig-title">The lopsided tree of one-time keys</div>
+    <div class="ctl">
+      <label for="sigN"><span>State: this is signature number</span> <output id="sigNOut">3</output></label>
+      <input type="range" id="sigN" min="1" max="6" step="1" value="3">
+    </div>
+    <div class="legend">
+      <span><i class="sw c3"></i><span>one-time key that signs now</span></span>
+      <span><i class="sw"></i><span>hash that travels with the signature</span></span>
+      <span><span>&times; = key is spent</span></span>
+    </div>
+    <svg class="chart" id="cKeys" role="img" aria-label="Diagram of a lopsided Merkle tree. A chain of inner nodes runs from the root down to the right. One one-time key hangs from each inner node. The slider chooses the key that signs. The keys before it carry a cross, and the hashes that the signature must carry are circled."></svg>
+    <div class="stats">
+      <div><small>Keys spent before</small><b id="rKey">2</b></div>
+      <div><small>Connecting hashes</small><b id="rHashes">3</b></div>
+      <div><small>Size of this signature</small><b id="rSize">about 580 bytes</b></div>
+      <div><small>Stateless signature, always</small><b>5,777 bytes</b></div>
+    </div>
+    <figcaption>The figure shows the first six of up to 256 one-time keys. Each step to the right adds one hash to the signature. The sizes follow the rule of the draft specification of SHRINCS (version of the design post): 548 bytes for the first signature, 16 or 17 bytes more for each later one. This page computes with 16 and rounds to ten.</figcaption>
+  </figure>
+
+  <p>The slider in the figure is the state, and here lies the weakness. A wallet that is restored from its backup words starts again at the left end. It would sign with a one-time key that is already spent. The specification therefore forbids the compact path whenever the state is not certain, and it names the restore from a static backup as such a case.</p>
+  <p>For this case SHRINCS contains a second, stateless signature. It replaces the counter by a structure so large that the signer can derive a position from the message and stays safe without any memory. This part follows <a class="term" href="#t-slh">SLH-DSA</a>, a standard that the US standards body NIST published in 2024, with other parameters. A key may sign <span class="nw"><math><msup><mn>2</mn><mn>40</mn></msup></math> times</span> instead of <span class="nw"><math><msup><mn>2</mn><mn>64</mn></msup></math> times,</span> and the signature shrinks from 7,856 to 5,777 bytes. One public key of 48 bytes covers both paths, and a verifier accepts a signature from either.</p>
+  <p>SHRINCS is young. Jonas Nick, one of the ten authors, writes in the thread that the stateless half is the standard with a few changed constants, and that the stateful half differs from an older, well-studied tree scheme only in the free shape of the tree. The security proof is a draft by Mikhail Kudinov. Two versions of it exist in the formal languages of proof checkers, and Nick regards both as proof sketches until more people have reviewed them. A group of specialists for this review is being assembled.</p>
+  <p>The smallest SHRINCS signature is nearly nine times as large as the signature of today, and the stateless one is ninety times as large. This cost is the reason for the second kind of leaf.</p>
+</section>
+
+<section>
+  <span class="num">05</span>
+  <h2>Why the design keeps an elliptic curve</h2>
+  <p>Block space is the scarce good of Bitcoin. A block holds 1 million virtual bytes, <a class="term" href="#t-vb">vB</a> for short, and signature data counts with a quarter of its real size. The figure shows what a simple payment would need on each path.</p>
+
+  <figure>
+    <div class="fig-title">One simple payment on each path</div>
+    <div class="ctl">
+      <span>Show</span>
+      <div class="seg fig-seg" role="group" aria-label="Choose the unit of the bars" id="costView">
+        <button type="button" aria-pressed="true">Size of a payment</button>
+        <button type="button" aria-pressed="false">Payments in a block</button>
+      </div>
+    </div>
+    <svg class="chart" id="cCost" role="img" aria-label="Bar chart with five rows: a Taproot payment of today, a payment with P-521, with P-521 and secp256k1, with the compact SHRINCS signature and with the stateless SHRINCS signature. The bars show the size in virtual bytes or the number of such payments that fit into one block."></svg>
+    <div class="stats">
+      <div><small>Taproot today</small><b id="rC0">154 vB</b></div>
+      <div><small>P-521 leaf</small><b id="rC1">197 vB</b></div>
+      <div><small>SHRINCS, first compact signature</small><b id="rC3">297 vB</b></div>
+      <div><small>SHRINCS, stateless</small><b id="rC4">1,604 vB</b></div>
+    </div>
+    <figcaption>A payment with one input and two outputs. The stateless path needs about ten times the space of a Taproot payment of today, and the P-521 leaf about 1.3 times. Computed on this page from the signature sizes, for a tree with two leaves. The design does not fix the format of P-521 keys and signatures yet. The page assumes 67 and 132 bytes, as a commenter in the thread does. An estimate in the thread of 8 December gives about 290 and about 1,600 vB for the two SHRINCS rows.</figcaption>
+  </figure>
+
+  <p>Size is one of three costs. The second cost concerns addresses. With elliptic curves, a wallet can hand out one extended public key, an <a class="term" href="#t-xpub">xpub</a>, and a server or a business partner computes every future receive address from it, without any secret. Wallets with several owners rest on this. SHRINCS has nothing of this kind, so a wallet needs the secret keys to make a new address. The third cost concerns groups of signers. Several signers can merge their curve signatures into one signature of normal size, and hash-based signatures cannot do that.</p>
+  <p>The compact path adds a cost of its own. Ava Chow notes in the thread that a normal software wallet cannot detect that it was restored from a backup, so it would have to sign stateless every time. In Chow&rsquo;s view, the small signatures then serve mainly the operators of special signing hardware, and people who hold their own keys pay ten times more.</p>
+  <p>So the authors keep a curve for daily use, and they choose a much larger one. <a class="term" href="#t-p521">P-521</a> is a curve of 521 bits that NIST standardized in 2000. The authors want a standardized curve because it eases the move, and Tim Ruffing, one of them, adds that many trustworthy implementations exist.</p>
+  <p>The size answers an attack whose cost grows with the size of the curve. Under the rumoured rule of section 01, a curve of 521 bits would keep about 174 bits, far above the 128 bits that Bitcoin&rsquo;s curve promised. This page computed the number, and nobody outside the two companies knows the real attack.</p>
+  <p>A curve from NIST is a hard sell in Bitcoin, because the NSA supplied its parameters in the 1990s without an explanation. The authors point to a finding that <a href="https://www.anthropic.com/research/ecdsa-curve-origins">Anthropic published</a> in October 2026. The unexplained start values of these curves are outputs of a plain random number generator of the C library, started from the clock. Anthropic concludes that a planted weakness is much less plausible. It also writes that it could not explain one further parameter of P-521, the base point.</p>
+  <p>A larger curve does not help against a large quantum computer, which would break curves of every size. For the authors, P-521 is therefore a tool with an end, and SHRINCS is, in their words, &ldquo;a permanent foundation&rdquo;. The design needs a way to end the use of the curve. This way is its most disputed part.</p>
+</section>
+
+<section>
+  <span class="num">06</span>
+  <h2>Hybrids, two leaf kinds and the Tripwire</h2>
+  <p>Both kinds of leaf allow a <a class="term" href="#t-hybrid">hybrid</a>. A hybrid key is several public keys in a row, and a spend must carry a valid signature for each of them. A thief must break every part, so a hybrid is as strong as its strongest part. The PQC leaf offers SHRINCS alone, SHRINCS with P-521, and SHRINCS with P-521 and secp256k1. The ECC leaf offers P-521 alone, and P-521 with secp256k1. The authors do not add the hybrid to the PQC leaf out of doubt in the mathematics of SHRINCS. They add it against faults in new wallet code, above all in the handling of the state.</p>
+  <p>The split into two leaf versions comes from a <a href="https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288">post of Wuille</a> of 6 December. Suppose one script could mix both families, and a later rule disables every curve check. A script that asks for a curve signature and for a SHRINCS signature would then fail for ever, although its owner wanted more safety and not less. With separate versions the rule is simple. One whole kind of leaf stops, and the other kind is untouched.</p>
+
+  <figure>
+    <div class="fig-title">Which spending path holds in which case</div>
+    <div class="ctl">
+      <span>Assume that</span>
+      <div class="seg fig-seg" role="group" aria-label="Choose what fails" id="scen">
+        <button type="button" aria-pressed="false">nothing breaks</button>
+        <button type="button" aria-pressed="true">256-bit curves fall</button>
+        <button type="button" aria-pressed="false">all curves fall</button>
+        <button type="button" aria-pressed="false">a SHRINCS wallet has a bug</button>
+      </div>
+    </div>
+    <ul class="checks" id="paths"></ul>
+    <div class="stats">
+      <div><small>New paths that hold</small><b id="rHold">5 of 5</b></div>
+      <div><small>Taproot output of today</small><b id="rOld">can be robbed</b></div>
+      <div><small>ECC leaves</small><b id="rEcc">in use</b></div>
+      <div><small>Way out for the owner</small><b id="rExit">any leaf</b></div>
+    </div>
+    <figcaption>In the start position, an attack breaks secp256k1 and leaves P-521 standing. This is the case that the design is built for: every new path holds, because none relies on secp256k1 alone. Each button is an assumption, and none of them is a published attack. The rows follow from the rule that every signature of a hybrid must verify. This page derived them from the design post, and no source gives this table.</figcaption>
+  </figure>
+
+  <p>The Tripwire is the off-switch, written into the rules from the first day. The rules fix one public key on P-521. It is derived from public data in a way that leaves nobody with a private key for it, and cryptographers call such a key a <a class="term" href="#t-nums">NUMS point</a>, for &ldquo;nothing up my sleeve&rdquo;. A valid signature for this key in a block proves that someone can compute private keys on P-521. In Wuille&rsquo;s description of June 2026, the curve checks stop with the next block. Only the ECC leaves of the new address type stop. The address types of today have no Tripwire.</p>
+  <p>The Tripwire is not an alarm. A thief who can break the curve will take coins and leave the wire alone, and the authors say so. Wuille writes of the Tripwire that &ldquo;its goal isn&rsquo;t even to be triggered&rdquo;. Its job is to fix an expectation: every user of an ECC leaf knows from the start that this leaf can die on any day. In the argument of the authors, two things follow. Wallets get a reason to build and test the SHRINCS exit now. And a later soft fork that disables P-521 by decision takes nothing from anyone, because the rules themselves gave the warning.</p>
+  <p>On 10 December, Wuille added the wider reason. The value of every coin depends on trust in all cryptography that large amounts rest on. A move of the whole network to new cryptography is slow and painful, so it should happen once. With a curve that can be switched off, the only assumption that stays for the long term is the hash function. A switch by choice would not reach this, Wuille writes, because many wallets would not choose it.</p>
+  <p>The authors draw one line. The design says nothing about coins in the address types of today. Whether such coins should be frozen one day is, for them, an unrelated question, and the group takes no position on it.</p>
+</section>
+
+<section>
+  <span class="num">07</span>
+  <h2>What the thread disputes</h2>
+  <p>Seventy-seven people wrote in the thread up to 10 December. Almost nobody attacks the tree of scripts, and few attack SHRINCS as the long-term lock. One participant, darioAnongba, summed up the third day in this way: broad agreement on these two parts, no agreement on a design without plain secp256k1, and more rejections than approvals for the Tripwire. Another participant answered that the design of a protocol is not a vote. This page read all posts and did not count them. Four disputes stand out.</p>
+  <p><strong>Bitcoin&rsquo;s own curve.</strong> The first version left secp256k1 out. James O&rsquo;Beirne objected within ninety minutes, and many followed. Their reasons: no attack on the curve is public, every wallet and device supports it, and people who distrust two new schemes at once will not move at all. The authors hold against this that a path which may need to be disabled soon after its start causes confusion and errors. Matt Corallo, one of the authors, added a technical worry. The best attack on a related problem has one expensive preparation step, and after it each single key is cheap. If the unknown attack has this form, Corallo writes, a hash in front of the key does not save the coin. The reason, as this page reads it: the spend shows the key, and the thief then needs only a moment. A count by the user shridlock fits this worry, and nobody has reviewed it: between January and December 2026, about two thirds of the signatures from the two common older address types came from keys that an earlier transaction had already shown. On 9 December the authors gave way in part. secp256k1 is back, and only inside hybrids with P-521. A leaf with secp256k1 and SHRINCS alone, which several people ask for, is still not possible.</p>
+  <p><strong>The mandatory Tripwire.</strong> Opponents see a switch in foreign hands. Brandon Black writes that someone with large resources could raise the spending cost of small holders for ever, about tenfold. For Black, a mandatory Tripwire is a reason not to move to the new address type at all. O&rsquo;Beirne and others argue that a curve can be too weak for a fortune and still strong enough for a small coin, because the attack costs more than the coin holds. The user zipadoodlez states a principle: no rule should make a spend invalid that was valid when its output was created. A third group fears a silent loss. A wallet can use its curve leaf for years while its SHRINCS leaf is faulty, and nobody notices until the day the curve leaves stop. Supporters answer that this is the point of the wire: wallet makers must test the exit from the first day. Middle positions turn the wire into a choice, with a third leaf version that has none, or with an instruction that a script may include. Wuille&rsquo;s post of 10 December rejects exactly this.</p>
+  <p><strong>The choice of the curve.</strong> There are three camps. The authors want P-521 for its standard and its implementations. A second camp wants a new curve of 384 or 512 bits from the family of secp256k1, which allows the same fast arithmetic and is not a curve of NIST. Osuntokun published such candidates and still argues for P-521 in the thread, because existing signing hardware supports it. The third camp wants <a class="term" href="#t-decaf">Decaf448</a>, which was designed outside NIST. Ruffing answers that the group considered it, and that P-521 has more ready implementations and a larger margin. Speed belongs to this dispute. The user roconnor estimates that the check of a P-521 signature costs a node about four times as much for each byte as the check of today. A first measurement by Gregory Sanders, marked as very early in the post, gave 3.6 times.</p>
+  <p><strong>How much to decide now.</strong> Robin Linus asks for a proof of the break before any rule changes: a zero-knowledge proof, which shows that a claim is true and reveals nothing of the method. The user pyth warns that a wrong fix can do more harm than the problem. The user conduition answers that the way out must be in place before an attack becomes public, and that an early warning is luck. Between these, Jesse Posner and others propose a small first step: the tree of scripts with SHRINCS only, and every disputed part later. The reply in the thread is that most payments would then stay on the old curve, because SHRINCS alone is too expensive for daily use.</p>
+
+  <div class="scroll-x"><table class="alt">
+    <thead><tr><th>Design</th><th>Larger curve</th><th>secp256k1 alone</th><th>Tripwire</th></tr></thead>
+    <tbody>
+      <tr><td>The authors, 9 Dec<small>tree, SHRINCS, hybrids</small></td><td>P-521</td><td>no</td><td>mandatory</td></tr>
+      <tr><td>Posner, joostjager<small>tree and SHRINCS first, the rest later</small></td><td>later</td><td>no</td><td>none</td></tr>
+      <tr><td>darioAnongba, zipadoodlez<small>tree, SHRINCS, today&rsquo;s curve</small></td><td>optional or later</td><td>yes</td><td>none</td></tr>
+      <tr><td>erickcestari<small>one instruction for each scheme, free mixing</small></td><td>P-521</td><td>yes</td><td>by choice</td></tr>
+      <tr><td>Maxim Orlovsky<small>one leaf version, no switch</small></td><td>Decaf448</td><td>yes</td><td>none</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">The table shows five of the designs in the thread and in one neighbouring forum post, each in the words of this page. All five keep the tree of scripts and SHRINCS.</p>
+  <p>Nothing in the thread settles these disputes. The authors changed the design once and defend the rest. The next question is how any version could become a rule.</p>
+</section>
+
+<section>
+  <span class="num">08</span>
+  <h2>How the change would reach the network</h2>
+  <p>Bitcoin has no owner who can ship an update. The steps below follow the statement of the nine developers of 3 December and the path of the last large rule change.</p>
+  <ul class="checks">
+    <li><span class="pill done">Done</span>
+        <span><span><strong>1. A design for discussion.</strong> The post of 7 December, changed on 9 December.</span></span></li>
+    <li><span class="pill prog">Planned</span>
+        <span><span><strong>2. Draft BIPs with code,</strong> by the end of January 2027.</span><span class="d">The statement names three parts: a post-quantum signature scheme, its integration into the script language, and at least one new output type.</span></span></li>
+    <li><span class="pill no">Open</span>
+        <span><span><strong>3. Public review.</strong> Other people check the specifications, the proof of SHRINCS and the code, and they try the rules on test networks.</span><span class="d">A test network of this kind, <a href="https://shrincsnet.com/">SHRINCSnet</a> , already runs a prototype of the design. Its page says that nobody has reviewed the code.</span></span></li>
+    <li><span class="pill no">Open</span>
+        <span><span><strong>4. Activation as a soft fork.</strong> A release of the node software contains the new rules, and they bind from an agreed point on.</span><span class="d">The design names no method and no date. For Taproot, miners signalled readiness in their blocks, and the rules bound after 90% of the blocks of one period carried the signal.</span></span></li>
+    <li><span class="pill no">Open</span>
+        <span><span><strong>5. Wallets, signing devices and exchanges</strong> add the new address type.</span></span></li>
+    <li><span class="pill no">Open</span>
+        <span><span><strong>6. Every holder moves the coins,</strong> with one transaction for each owner&rsquo;s outputs.</span><span class="d">Coins that nobody moves stay under the old signatures.</span></span></li>
+  </ul>
+  <p>Taproot shows the usual pace of steps 2 to 4. Its proposal went to the mailing list in May 2019, and its rules became active on 14 November 2021. That is two and a half years. The authors write of a short timeline and give no number.</p>
+  <p>The last step has a physical limit. Each move is a transaction, and all moves compete for the same block space. The figure computes how long the move of every output takes.</p>
+
+  <figure>
+    <div class="fig-title">Time to move every output to the new address type</div>
+    <div class="ctl">
+      <label for="share"><span>Share of the block space that the move gets</span> <output id="shareOut">50%</output></label>
+      <input type="range" id="share" min="10" max="100" step="5" value="50">
+    </div>
+    <div class="legend">
+      <span><i class="sw"></i><span>80 vB for each output</span></span>
+      <span><i class="sw c2"></i><span>134 vB for each output</span></span>
+    </div>
+    <svg class="chart" id="cMove" role="img" aria-label="Line chart. The horizontal axis is the share of the block space that the move gets, from 10 to 100 percent. The vertical axis is the time in months. Two falling curves show the time for 80 and for 134 virtual bytes for each output."></svg>
+    <div class="stats">
+      <div><small>All 163 million outputs</small><b id="rAll">6 to 10 months</b></div>
+      <div><small>Only half of the outputs</small><b id="rHalf">3 to 5 months</b></div>
+    </div>
+    <figcaption>In the start position, half of every block serves the move, and it takes 6 to 10 months. With completely full blocks it takes 3 to 5 months. Computed on this page: 162.7 million unspent outputs (blockchain.com, 9 December 2026), 1 million vB in a block, 144 blocks in a day. The range of 80 to 134 vB for each output is the estimate of a commenter in the thread.</figcaption>
+  </figure>
+
+  <p>The estimate comes from the user zkchesterton, who names the risk behind it: each move shows an old public key while it waits for its block, during months in which attacks may improve. Ethan Heilman replies that about half of all outputs hold less than 1,000 satoshi, which is a hundred-thousandth of a bitcoin, and will hardly move.</p>
+  <p>Two later decisions stay open by design: when the curve leaves stop, and what happens to coins that never move. The developers wrote on 3 December that the adoption depends on the users of Bitcoin, as for every proposal.</p>
+</section>
+
+<section>
+  <span class="num">09</span>
+  <h2>What this means in practice</h2>
+  <ul class="plain">
+    <li><strong>For a holder, there is nothing to do with this design today.</strong> The address type does not exist on the network, so no wallet can move coins to it. This page infers this from the state of the design.</li>
+    <li><strong>A fresh address for each receipt stays the cheap precaution.</strong> With the common address types, the public key stays behind a hash until the first spend. BIP-360 calls the attack on a resting key a long exposure attack. The hash does not protect a payment while it waits for its block.</li>
+    <li><strong>Expect the design to change.</strong> It changed once in its first two days, and the formal drafts are seven weeks away by the plan of the authors.</li>
+    <li><strong>For engineers outside Bitcoin, the design shows a pattern.</strong> Give a version to every unit that binds data to an algorithm, and plan the removal of an algorithm on the day you introduce it. This is a reading of this page.</li>
+  </ul>
+  <p>The puzzle of the opening has this answer. The second curve is in the plan to be used and then removed. The dispute is whether the removal must be part of the rules from the first day, or a choice of each owner.</p>
+</section>
+
+<section>
+  <span class="num">10</span>
+  <h2>Terms</h2>
+  <dl class="gloss">
+    <div id="t-bip"><dt>BIP (Bitcoin Improvement Proposal)</dt><dd>A numbered design document that proposes a change to Bitcoin. A draft is a proposal for discussion. It changes the network only after users and miners run software that implements it. <a href="https://github.com/bitcoin/bips">github.com/bitcoin/bips</a></dd></div>
+    <div id="t-decaf"><dt>Decaf448</dt><dd>A group for signatures that is built on a curve of 448 bits named Curve448. NIST did not design this curve. The Decaf encoding hides a property of the curve that would disturb protocols with several signers.</dd></div>
+    <div id="t-ecc"><dt>ECC leaf</dt><dd>A leaf of the script tree in which every signature check uses elliptic curve cryptography (ECC): P-521, or P-521 together with secp256k1. The Tripwire or a later soft fork can disable all ECC leaves.</dd></div>
+    <div id="t-curve"><dt>Elliptic curve</dt><dd>A set of points with an addition rule. A private key is a number, and the public key is a start point added to itself that many times. Computing the number back from the point is believed to be hard. Bitcoin uses the 256-bit curve secp256k1. <a href="https://en.wikipedia.org/wiki/Elliptic-curve_cryptography">Wikipedia: Elliptic-curve cryptography</a></dd></div>
+    <div id="t-hybrid"><dt>Hybrid</dt><dd>A combination of two or three signature schemes in one key. A spend needs a valid signature from each scheme, so a thief must break all of them.</dd></div>
+    <div id="t-nums"><dt>NUMS point (&ldquo;nothing up my sleeve&rdquo;)</dt><dd>A point on a curve that is derived from public data, for example from a hash, so that nobody can know a private key for it. A signature for such a point proves that the curve is broken.</dd></div>
+    <div id="t-output"><dt>Output</dt><dd>The unit of ownership in Bitcoin: an amount and a script that states the condition for spending it. A transaction spends earlier outputs and creates new ones. Developers call an unspent output a UTXO.</dd></div>
+    <div id="t-p2mr"><dt>P2MR (pay to Merkle root)</dt><dd>An output type that contains only the root of a Merkle tree of scripts and no public key. The draft BIP-360 proposes it. <a href="https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki">BIP-360</a></dd></div>
+    <div id="t-p521"><dt>P-521</dt><dd>An elliptic curve with keys of 521 bits, standardized by the US standards body NIST in 2000. It is the largest of the NIST curves over a prime field.</dd></div>
+    <div id="t-pqc"><dt>Post-quantum cryptography (PQC), PQC leaf</dt><dd>Post-quantum cryptography is the name for schemes that run on normal computers and should resist attacks by quantum computers. A PQC leaf is a leaf of the script tree in which every signature check uses SHRINCS, alone or in a hybrid with curves.</dd></div>
+    <div id="t-level"><dt>Security level</dt><dd>The base-2 logarithm of the number of steps that the best known attack needs. A level of 128 bits means about <math><msup><mn>2</mn><mn>128</mn></msup></math> steps. For an elliptic curve with keys of n bits, the best public attack gives a level of n/2 bits.</dd></div>
+    <div id="t-shrincs"><dt>SHRINCS</dt><dd>A draft signature scheme for Bitcoin that rests only on the hash function SHA-256. It has a compact path that needs a counter, with signatures from 548 bytes, and a path without a counter, with signatures of 5,777 bytes. <a href="https://github.com/SHRINCS/shrincs-bip/blob/f6ec72bce4835a4b881a759c464c34c1aeb6d7a8/SHRINCS.md">Draft specification</a></dd></div>
+    <div id="t-slh"><dt>SLH-DSA</dt><dd>A signature scheme that uses only hash functions and needs no counter. NIST standardized it in 2024 as FIPS 205. Its smallest variant has signatures of 7,856 bytes. <a href="https://csrc.nist.gov/pubs/fips/205/final">NIST: FIPS 205</a></dd></div>
+    <div id="t-softfork"><dt>Soft fork</dt><dd>A change of Bitcoin&rsquo;s rules that makes them stricter. Old software still accepts the new blocks, so the network stays together if most of the mining power enforces the change.</dd></div>
+    <div id="t-state"><dt>State, stateful, stateless</dt><dd>A stateful signature scheme has one-time keys, and the signer must store which of them are spent. A stateless scheme needs no such memory and pays for it with larger signatures.</dd></div>
+    <div id="t-taproot"><dt>Taproot</dt><dd>The address type that Bitcoin activated in November 2021. Its output contains a public key and can commit to a tree of scripts as alternatives. <a href="https://github.com/bitcoin/bips/blob/master/bip-0341.mediawiki">BIP-341</a></dd></div>
+    <div id="t-tripwire"><dt>Tripwire</dt><dd>A proposed rule: when a block contains a valid signature for a fixed key that nobody can own, the curve of this key counts as broken, and nodes reject all further spends through ECC leaves of the new address type.</dd></div>
+    <div id="t-vb"><dt>vB (virtual byte)</dt><dd>The unit of block space. A block holds 1 million vB. A byte of signature data counts as a quarter of a vB, and every other byte of a transaction as one vB.</dd></div>
+    <div id="t-xpub"><dt>xpub (extended public key)</dt><dd>A public value from which software can compute all future public keys of a wallet, without any private key. It works because of the arithmetic of elliptic curves, and BIP-32 defines it.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <span class="num">11</span>
+  <h2>How sure is this?</h2>
+  <ul class="checks">
+    <li><span class="pill done">Sourced</span>
+        <span><span>Read in full on 10 December: the design post with its 155 replies, Wuille&rsquo;s posts of 6 and 10 December (each first post), Wuille&rsquo;s mail of 25 June, the statement of the nine developers, Osuntokun&rsquo;s mail, the joint statement of Anthropic and OpenAI, and Anthropic&rsquo;s post on the curve parameters. Read in part: the draft specification of SHRINCS (abstract, overview, parameters, the tree shapes, the rules for the state), BIP-360 (header, abstract, motivation) and BIP-341 (header and deployment).</span><span class="d">Only from reporting: the article of the New York Times (through Unchained) and the pledge of the Bitcoin Security Consortium (through The Block). The events of 2 December come from the joint statement of the two companies and from the page of this site on the rumour, and this page did not open the government texts again. What a person argues in the thread is sourced. Whether the argument is right is not.</span></span></li>
+    <li><span class="pill rep">Inferred</span>
+        <span><span>The sizes of the payments in section 05, and the 174 bits for P-521 under the rumoured rule. The table of section 06: which path holds in which case. The months in section 08, computed from the count of outputs and a commenter&rsquo;s range. That the ten authors are the nine signers of 3 December and one more: the post gives first names only. That no wallet can move coins to the new address type today. The selection of four disputes and of five designs out of 156 posts is a judgement of this page.</span><span class="d">From the model&rsquo;s own knowledge, without a source: how a one-time signature from hashes works, how the stateless structure avoids a counter, what an output, a script, a soft fork, an xpub and a virtual byte are, that a quantum computer breaks curves of every size, that curve signatures of several signers can merge into one, what Decaf448 is, the sizes of today&rsquo;s signatures and transactions, and that SLH-DSA dates from 2024.</span></span></li>
+    <li><span class="pill prog">Uncertain</span>
+        <span><span>What the two companies found, which curves it concerns and what an attack costs. Whether a larger curve is safe from it. Which version of the design, if any, will become a draft BIP, and whether the network will adopt it. Whether SHRINCS survives its review: the proof is a draft.</span><span class="d">Numbers from single forum posts that nobody has reviewed: the count of reused keys by shridlock, the two estimates of the checking cost of P-521, and the range of 80 to 134 vB for a moved output. The thread grows by the hour, and this page covers it up to post 156.</span></span></li>
+  </ul>
+</section>
+
+<section>
+  <span class="num">12</span>
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338">Antoine Poinsot for ten developers: Design for a Bitcoin cryptography upgrade</a> &middot; forum post of 7 December 2026 in its version of 9 December, with 155 replies up to 10 December 2026, 14:35 UTC</li>
+    <li><a href="https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485">Pieter Wuille: The need for an expectation of ECC disabling in new output types</a> &middot; forum post, 10 December 2026</li>
+    <li><a href="https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288">Pieter Wuille: Separate leaf types for ECC and PQC scripts</a> &middot; forum post, 6 December 2026</li>
+    <li><a href="https://gnusha.org/pi/bitcoindev/yHRpA2LEJ2AugT4W2KiWO3ggSims4GuHBkr6rWtE-e1uVC2wh3ZqD4bUDyxXq1iEuPrezhZZeqDoG7uBLNvjbW0sk_UTorI1Pkz6LcKhXRA=@wuille.net/">Pieter Wuille: Giving teeth to expected EC disabling</a> &middot; mail to the Bitcoin developer mailing list, 25 June 2026</li>
+    <li><a href="https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166">Pieter Wuille and eight co-signers: Joint statement on post-quantum signature prioritization</a> &middot; statement on the forum, 3 December 2026</li>
+    <li><a href="https://github.com/SHRINCS/shrincs-bip/blob/f6ec72bce4835a4b881a759c464c34c1aeb6d7a8/SHRINCS.md">SHRINCS: draft specification</a> &middot; draft, the version that the design post links, read in part</li>
+    <li><a href="https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki">BIP-360: Pay-to-Merkle-Root (P2MR)</a> &middot; draft proposal, version 0.13.0, read on 10 December 2026</li>
+    <li><a href="https://github.com/bitcoin/bips/blob/master/bip-0341.mediawiki">BIP-341: Taproot</a> &middot; deployed proposal, header and section on the deployment</li>
+    <li><a href="https://github.com/bitcoin/bips/pulls">Bitcoin BIPs repository: pull requests</a> &middot; list of the 31 pull requests opened since 1 December 2026, read on 10 December through the search interface of GitHub</li>
+    <li><a href="https://gnusha.org/pi/bitcoindev/CAO3Pvs_sXvnAVzVbzUmhFggqbYe6jcc571g=YVacoKiDxAqPXQ@mail.gmail.com/">Olaoluwa Osuntokun: Keeping the Hybrid Dream Alive w/ a Bigger Curve for Bitcoin</a> &middot; mail to the Bitcoin developer mailing list, 6 December 2026 (UTC)</li>
+    <li><a href="https://www.anthropic.com/news/joint-statement-cryptography">Anthropic and OpenAI: Joint statement on recent advances in cryptography</a> &middot; company statement, 5 December 2026</li>
+    <li><a href="https://www.anthropic.com/research/ecdsa-curve-origins">Anthropic: Claude reveals ECDSA curve origins</a> &middot; company research post, 16 October 2026</li>
+    <li><a href="https://shrincsnet.com/">SHRINCSnet: Bitcoin Post-Quantum Signet Test Network</a> &middot; page of the operators of a test network, read on 10 December 2026</li>
+    <li><a href="https://www.blockchain.com/explorer/charts/utxo-count">blockchain.com: Number of unspent transaction outputs</a> &middot; network data, value of 9 December 2026, read through the chart interface</li>
+    <li><a href="https://mempool.space/block/0000000000000000000687bca986194dc2c1f949318629b44bb54ec0a94d8244">mempool.space: block 709,632</a> &middot; network data, block of 14 November 2021</li>
+    <li><a href="https://unchainedcrypto.com/anthropic-and-openais-encryption-finding-involves-elliptic-curves-new-york-times-reports/">Unchained: Anthropic and OpenAI&rsquo;s Encryption Finding Involves Elliptic Curves, New York Times Reports</a> &middot; reporting on an article of the New York Times, 8 December 2026</li>
+    <li><a href="https://www.theblock.co/news/ecosystems/2026-12-08-bitcoin-developers-post-quantum-upgrade-proposal-451186">The Block: Bitcoin developers detail post-quantum upgrade as industry giants pledge support for security efforts</a> &middot; reporting, 8 December 2026</li>
+    <li><a href="https://www.johndcook.com/blog/2026/12/05/dlp-attack/">John D. Cook: Cryptography rumors are getting more specific</a> &middot; blog post about a rumour, 5 December 2026</li>
+  </ul>
+</section>
+
+<p class="page-note">This page simplifies in four places. The one-time signature of section 04 is the simplest scheme of its kind, and SHRINCS uses a compact relative. The stateless path is described by its idea only. The sizes in section 05 assume formats that the design has not fixed. The table of section 07 reduces long posts to four columns. The page describes a discussion in progress and gives no advice on holding or selling bitcoin. Status of the facts: 10 December 2026, 14:40 UTC.</p>
+
+<section>
+  <span class="num">13</span>
+  <h2>Test yourself</h2>
+  <div class="study">
+    <details class="q" id="q-one-time">
+      <summary>Why can a key of a hash-based one-time signature sign only one message, and how does SHRINCS still sign many messages with one public key?</summary>
+      <p>Each signature reveals some of the secrets behind the published hashes. A second message reveals more of them, and an attacker can mix revealed secrets into a forgery. SHRINCS puts many one-time keys into a Merkle tree and uses the root as the public key. A signature is one one-time signature and the hashes that connect its key to the root.</p>
+    </details>
+    <details class="q" id="q-two-leaves">
+      <summary>Why does the design put curve signatures and SHRINCS signatures into two separate kinds of leaf, and not into one script language that can mix them?</summary>
+      <p>The curve checks may be disabled later. A script that mixes both families and asks for a curve signature and a SHRINCS signature would then fail for ever, although its owner wanted more safety. With two leaf versions, one whole kind of leaf stops and the other is untouched.</p>
+    </details>
+    <details class="q" id="q-tripwire">
+      <summary>The authors expect that nobody will ever trip the Tripwire. What is it for?</summary>
+      <p>It fixes an expectation in the rules: an ECC leaf can stop on any day. In the argument of the authors, wallets then have a reason to build and test the SHRINCS exit from the start, and a later soft fork that disables P-521 takes nothing from anyone, because the rules gave the warning.</p>
+    </details>
+    <details class="q" id="q-move">
+      <summary>Why would the move of all coins to the new address type take months, even after the new rules are active?</summary>
+      <p>Each owner must move the coins with a transaction, and all moves compete for the block space of 1 million vB in a block. This page computes 3 to 5 months of completely full blocks for all 163 million outputs, and 6 to 10 months if the move gets half of each block.</p>
+    </details>
+    <details class="q" id="q-source">
+      <summary>Check three numbers at their source: open the <a href="https://github.com/SHRINCS/shrincs-bip/blob/f6ec72bce4835a4b881a759c464c34c1aeb6d7a8/SHRINCS.md">draft specification of SHRINCS</a> and find the table of sizes in the section &ldquo;Overview&rdquo;. How large are the public key and the two kinds of signature?</summary>
+      <p>The public key has 48 bytes. A stateful signature has 548 to 4,619 bytes, and a stateless signature has 5,777 bytes.</p>
+    </details>
+    <div class="ask" id="a-restore" data-right="3">
+      <p>A wallet with a SHRINCS key is restored from its backup words. Which signatures may it make with this key afterwards?</p>
+      <ol>
+        <li>Compact signatures, starting again with the first one-time key.</li>
+        <li>No signatures at all, because the key is used up.</li>
+        <li>Only stateless signatures of 5,777 bytes.</li>
+      </ol>
+      <p class="why">Only stateless signatures. After a restore the wallet does not know which one-time keys are spent, and the specification of SHRINCS forbids the compact path whenever the state is not certain.</p>
+    </div>
+    <div class="ask" id="a-secp" data-right="1">
+      <p>After the change of 9 December, where can Bitcoin&rsquo;s own curve secp256k1 appear in the new address type?</p>
+      <ol>
+        <li>Only in hybrids that also contain P-521.</li>
+        <li>Alone in an ECC leaf, as today.</li>
+        <li>Together with SHRINCS and without P-521.</li>
+      </ol>
+      <p class="why">Only in hybrids with P-521: P-521 with secp256k1 in the ECC leaf, and SHRINCS with P-521 and secp256k1 in the PQC leaf. A leaf with secp256k1 alone, or with secp256k1 and SHRINCS only, is not possible in the design of 9 December.</p>
+    </div>
+    <div class="ask" id="a-false" data-right="2">
+      <p>One of these statements is false. Which one?</p>
+      <ol>
+        <li>A hybrid of SHRINCS and P-521 stays safe when one of the two schemes is broken.</li>
+        <li>When the Tripwire trips, spends from the address types of today stop too.</li>
+        <li>On 10 December 2026 the design had no draft BIP and no date for its activation.</li>
+      </ol>
+      <p class="why">The second statement is false. The Tripwire disables only the ECC leaves of the new address type. The address types of today have no Tripwire, and the authors take no position on freezing old coins.</p>
+    </div>
+    <div class="debate">
+      <p>A position to argue against: <q>Bitcoin&rsquo;s developers have decided to replace its signatures, because AI broke the elliptic curve of Bitcoin.</q></p>
+    </div>
+  </div>
+</section>
+
+</main>
+<!-- learn:footer -->
+<script>
+(function(){
+'use strict';
+var L=window.Learn;
+function $(id){return document.getElementById(id);}
+
+/* Figure of section 03: the output, the tree and its three leaves. No control. */
+function drawTree(){
+  var svg=$('cTree'),w=L.frame(svg,214),cx=w/2;
+  var lw=Math.min(118,(w-28)/3),gap=(w-3*lw)/4;
+  function leafX(i){return gap+i*(lw+gap);}
+  var yL=132,hL=30,yN=84,yR=40;
+  var c0=leafX(0)+lw/2,c1=leafX(1)+lw/2,c2=leafX(2)+lw/2,nx=(c0+c1)/2;
+  L.mk('path',{d:'M'+cx+' '+yR+'V58H'+nx+'V'+yN+'M'+cx+' 58H'+c2+'V'+yL+'M'+nx+' '+yN+'V108H'+c0+'V'+yL+'M'+nx+' 108H'+c1+'V'+yL,'class':'l-base',fill:'none'},svg);
+  var rw=Math.min(210,w-40);
+  L.mk('rect',{x:cx-rw/2,y:10,width:rw,height:30,rx:6,'class':'bx'},svg);
+  L.mk('line',{x1:cx-rw/2+rw*0.38,x2:cx-rw/2+rw*0.38,y1:10,y2:40,'class':'l-base'},svg);
+  L.label(svg,cx-rw/2+rw*0.19,29,'version','lbl-i','middle');
+  L.label(svg,cx-rw/2+rw*0.69,29,'Merkle root','lbl-i','middle');
+  L.mk('circle',{cx:nx,cy:yN,r:4,'class':'nd'},svg);
+  var names=['SHRINCS','P-521','P-521 +'],kinds=['PQC leaf','ECC leaf','ECC leaf'];
+  for(var i=0;i<3;i++){
+    L.mk('rect',{x:leafX(i),y:yL,width:lw,height:hL,rx:6,'class':i?'bx-d':'bx'},svg);
+    L.label(svg,leafX(i)+lw/2,yL+19,kinds[i],'lbl-i','middle');
+    L.label(svg,leafX(i)+lw/2,yL+hL+16,names[i],'lbl','middle');
+  }
+  L.label(svg,c2,yL+hL+30,'secp256k1','lbl','middle');
+}
+
+/* Figure of section 04: lopsided tree of one-time keys.
+   Leaf k (k = 1..6) hangs from inner node k-1 of the spine, so it lies at depth k
+   and its signature carries k hashes: the next inner node and the leaves 1..k-1.
+   Size rule from the SHRINCS draft (commit f6ec72b): 548 bytes at depth 1,
+   "16 or 17 bytes" more for each later signature. The page uses 16 and rounds to ten:
+   the largest stateful signature of the draft, 4619 bytes at depth 255, gives 16.0 as the mean step. */
+var sigN=$('sigN');
+function sigSize(n){return n===1?548:Math.round((548+16*(n-1))/10)*10;}
+function drawKeys(){
+  var n=+sigN.value;
+  $('sigNOut').textContent=L.fmt(n);
+  var svg=$('cKeys'),w=L.frame(svg,272);
+  var sx=Math.min(84,(w-52)/6.2),dy=34,x0=26+sx*0.5,y0=24,bw=26,bh=20;
+  function nx(k){return x0+k*sx;}
+  function ny(k){return y0+k*dy;}
+  var k;
+  for(k=0;k<6;k++){
+    L.mk('line',{x1:nx(k),y1:ny(k),x2:nx(k)-sx*0.5,y2:ny(k+1)-bh/2,'class':'l-base'},svg);
+    L.mk('line',{x1:nx(k),y1:ny(k),x2:nx(k+1),y2:ny(k+1),'class':'l-base','stroke-dasharray':k===5?'3 4':null},svg);
+  }
+  for(k=0;k<6;k++){L.mk('circle',{cx:nx(k),cy:ny(k),r:4,'class':'nd'},svg);}
+  L.label(svg,nx(0)+9,ny(0)-5,'root, part of the public key');
+  L.label(svg,nx(6)+2,ny(6)+22,'more keys','lbl','end');
+  for(k=1;k<=6;k++){
+    var lx=nx(k-1)-sx*0.5,ly=ny(k);
+    var cls=k<n?'bx-used':(k===n?'bx-now':'bx');
+    L.mk('rect',{x:lx-bw/2,y:ly-bh/2,width:bw,height:bh,rx:4,'class':cls},svg);
+    if(k>=n){L.label(svg,lx,ly+4,String(k),k===n?'lbl-on':'lbl-i','middle');}
+    if(k<n){
+      L.mk('path',{d:'M'+(lx-5)+' '+(ly-5)+'l10 10M'+(lx-5)+' '+(ly+5)+'l10 -10','class':'l-ink',fill:'none'},svg);
+      L.mk('rect',{x:lx-bw/2-4,y:ly-bh/2-4,width:bw+8,height:bh+8,rx:7,'class':'ring'},svg);
+    }
+  }
+  L.mk('circle',{cx:nx(n),cy:ny(n),r:9,'class':'ring'},svg);
+  $('rKey').textContent=L.fmt(n-1);
+  $('rHashes').textContent=L.fmt(n);
+  $('rSize').textContent=(n===1?'':'about ')+L.fmt(sigSize(n))+' bytes';
+}
+sigN.addEventListener('input',drawKeys);
+
+/* Figure of section 05: size of a payment with 1 input and 2 outputs, computed here.
+   Rule: 137.5 vB without witness (10.5 overhead, 41 input, 2 x 43 outputs to a 32-byte program).
+   Witness of a Taproot key spend: 1 + 1 + 64 bytes.
+   Witness of a leaf spend: 1 (count) + length prefix + signature + 1 + script + 1 + control block.
+   Script = 1 + public key + 1 (one signature check). Control block = 33 bytes (tree with two leaves).
+   Length prefix: 1 byte up to 252 bytes, else 3. A witness byte is a quarter of a vB.
+   Assumed sizes: P-521 key 67 and signature 132 bytes (as the commenter leoxbt assumes),
+   secp256k1 key 32 and signature 64, SHRINCS key 48, signature 548 (first compact) or 5777 (stateless). */
+function leafVb(key,sig){var wit=1+(sig>252?3:1)+sig+1+(key+2)+1+33;return 137.5+wit/4;}
+var COST=[
+  {name:'Taproot payment of today (secp256k1)',vb:137.5+66/4,cls:'bar-0',out:'rC0'},
+  {name:'ECC leaf: P-521',vb:leafVb(67,132),cls:'bar-b',out:'rC1'},
+  {name:'ECC leaf: P-521 + secp256k1',vb:leafVb(99,196),cls:'bar-b'},
+  {name:'PQC leaf: SHRINCS, first compact signature',vb:leafVb(48,548),cls:'bar-a',out:'rC3'},
+  {name:'PQC leaf: SHRINCS, stateless',vb:leafVb(48,5777),cls:'bar-a',out:'rC4'}
+];
+var costView=$('costView'),costMode=0;
+function costVal(c){return costMode?Math.round(1e6/c.vb/10)*10:Math.round(c.vb);}
+function drawCost(){
+  var svg=$('cCost'),w=L.frame(svg,COST.length*40+6);
+  var max=0,i;
+  for(i=0;i<COST.length;i++){max=Math.max(max,costVal(COST[i]));}
+  var room=w-76;
+  for(i=0;i<COST.length;i++){
+    var c=COST[i],v=costVal(c),y=i*40+14,bwid=Math.max(2,v/max*room);
+    L.label(svg,0,y,c.name,'lbl-i');
+    L.mk('rect',{x:0,y:y+6,width:bwid,height:13,rx:2,'class':c.cls},svg);
+    L.label(svg,bwid+6,y+17,L.fmt(v)+(costMode?'':' vB'),'lbl-i');
+    if(c.out){$(c.out).textContent=L.fmt(v)+(costMode?' in a block':' vB');}
+  }
+}
+Array.prototype.forEach.call(costView.querySelectorAll('button'),function(b,i){
+  b.addEventListener('click',function(){costMode=i;L.press(costView,b);drawCost();});
+});
+
+/* Figure of section 06: which path holds. Derived by this page from the rule
+   that every signature of a hybrid must verify. Scenario index:
+   0 nothing breaks, 1 only 256-bit curves fall, 2 all curves fall, 3 a wallet bug leaks a SHRINCS key
+   (for example, one one-time key signs two messages).
+   State per row: h = holds, x = a thief can sign, d = thief can sign until the leaf is disabled. */
+var PATHS=[
+  {name:'ECC leaf: P-521',st:'hhdh',note:['its curve holds','P-521 holds','a thief can sign until the Tripwire or a soft fork disables the leaf','it has no SHRINCS part']},
+  {name:'ECC leaf: P-521 + secp256k1',st:'hhdh',note:['both curves hold','secp256k1 falls, P-521 holds','a thief can sign until the Tripwire or a soft fork disables the leaf','it has no SHRINCS part']},
+  {name:'PQC leaf: SHRINCS',st:'hhhx',note:['SHRINCS holds','it has no curve part','it has no curve part','the leaked key is its only lock']},
+  {name:'PQC leaf: SHRINCS + P-521',st:'hhhh',note:['both parts hold','both parts hold','P-521 falls, SHRINCS holds','the SHRINCS key leaks, P-521 holds']},
+  {name:'PQC leaf: SHRINCS + P-521 + secp256k1',st:'hhhh',note:['all three parts hold','secp256k1 falls, the other two hold','both curves fall, SHRINCS holds','the SHRINCS key leaks, the curves hold']}
+];
+var PILL={h:['done','Holds'],x:['no','Broken'],d:['prog','Stops']};
+var SUM=[
+  {old:'holds',ecc:'in use',exit:'any leaf'},
+  {old:'can be robbed',ecc:'in use',exit:'any leaf'},
+  {old:'can be robbed',ecc:'disabled',exit:'PQC leaf only'},
+  {old:'holds',ecc:'in use',exit:'ECC or hybrid leaf'}
+];
+var scen=$('scen'),scenNo=1;
+function drawPaths(){
+  var html='',hold=0;
+  PATHS.forEach(function(p){
+    var s=p.st.charAt(scenNo);if(s==='h'){hold++;}
+    html+='<li><span class="pill '+PILL[s][0]+'">'+PILL[s][1]+'</span><span><span><b>'+p.name+'</b></span><span class="d">'+p.note[scenNo]+'</span></span></li>';
+  });
+  $('paths').innerHTML=html;
+  $('rHold').textContent=L.fmt(hold)+' of '+L.fmt(PATHS.length);
+  $('rOld').textContent=SUM[scenNo].old;
+  $('rEcc').textContent=SUM[scenNo].ecc;
+  $('rExit').textContent=SUM[scenNo].exit;
+}
+Array.prototype.forEach.call(scen.querySelectorAll('button'),function(b,i){
+  b.addEventListener('click',function(){scenNo=i;L.press(scen,b);drawPaths();});
+});
+
+/* Figure of section 08: months to move every output.
+   months = outputs x vB for each output / (share x 1,000,000 vB x 144 blocks x 30.44 days).
+   Outputs: 162,652,733 (blockchain.com chart "utxo-count", value of 9 December 2026).
+   80 and 134 vB for each output: range of the commenter zkchesterton, thread post 50, 8 December 2026. */
+var UTXO=162652733,PER_MONTH=1e6*144*30.44;
+function months(vb,share,part){return UTXO*part*vb/(share/100*PER_MONTH);}
+var share=$('share');
+function drawMove(){
+  var s=+share.value;
+  $('shareOut').textContent=L.fmt(s)+'%';
+  var svg=$('cMove');
+  var p=L.plot(svg,{h:230,x0:10,x1:100,y0:0,y1:60});
+  function curve(vb){var d='',x;for(x=10;x<=100;x+=1){d+=(x>10?'L':'M')+p.sx(x).toFixed(1)+' '+p.sy(Math.min(60,months(vb,x,1))).toFixed(1);}return d;}
+  var band=curve(134),x;
+  for(x=100;x>=10;x-=1){band+='L'+p.sx(x).toFixed(1)+' '+p.sy(months(80,x,1)).toFixed(1);}
+  L.mk('path',{d:band+'Z','class':'f-band'},svg);
+  L.mk('path',{d:curve(80),'class':'l-c1'},svg);
+  L.mk('path',{d:curve(134),'class':'l-c2'},svg);
+  L.mk('line',{x1:p.sx(s),x2:p.sx(s),y1:p.sy(0),y2:p.sy(Math.min(60,months(134,s,1))),'class':'l-base'},svg);
+  L.mk('circle',{cx:p.sx(s),cy:p.sy(Math.min(60,months(80,s,1))),r:4,'class':'d-c3'},svg);
+  L.mk('circle',{cx:p.sx(s),cy:p.sy(Math.min(60,months(134,s,1))),r:4,'class':'d-c3'},svg);
+  L.label(svg,p.w-p.m.r,p.m.t+10,'\u2191 months \u00b7 \u2192 % of the block space','lbl','end');
+  function range(part){return L.fmt(months(80,s,part))+' to '+L.fmt(months(134,s,part))+' months';}
+  $('rAll').textContent=range(1);
+  $('rHalf').textContent=range(0.5);
+}
+share.addEventListener('input',drawMove);
+
+function draw(){drawTree();drawKeys();drawCost();drawPaths();drawMove();}
+L.onChange(draw);
+})();
+</script>
+</body>
+</html>
