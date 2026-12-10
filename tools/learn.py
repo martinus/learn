@@ -778,7 +778,8 @@ def button_count(text, ident):
 def cmd_shots(slug, settings=()):
     """settings: one or more of "id:value,id:value". Then the pictures show these controls in the given positions,
     only for the sections that contain one of them, and the pictures at rest stay in the folder. The pictures of the
-    first position end with -set1, those of the second with -set2."""
+    first position end with -set1, those of the second with -set2. A run at rest also takes the home page, because
+    the card of a page shows its cover, and no picture of the page itself does."""
     chrome = find_chrome()
     if not chrome:
         print("Chrome or Chromium is necessary for pictures, but it was not found. Set the variable CHROME to its path.", file=sys.stderr)
@@ -793,7 +794,7 @@ def cmd_shots(slug, settings=()):
     # With a slug, only the folder of this page is replaced, so the pictures of a second page stay for review.
     before = {}
     if not settings:
-        for folder in ([SHOTS / it.slug for it in items] if slug else [SHOTS]):
+        for folder in ([SHOTS / it.slug for it in items] + [SHOTS / "home"] if slug else [SHOTS]):
             if not folder.exists():
                 continue
             for old in folder.rglob("*.png"):
@@ -831,8 +832,8 @@ def cmd_shots(slug, settings=()):
                 for part in parts:
                     jobs.append((built, "only=%s&theme=%s&lang=%s%s" % (part, theme, lang, extra), width,
                                  folder / ("%d-%s-%s-%s%s.png" % (width, theme, lang, part, mark))))
-    if not slug:
-        (SHOTS / "home").mkdir(parents=True)
+    if not settings:
+        (SHOTS / "home").mkdir(parents=True, exist_ok=True)
         for width, theme, lang in VARIANTS:
             jobs.append((OUT / "index.html", "theme=%s&lang=%s" % (theme, lang), width,
                          SHOTS / "home" / ("%d-%s-%s.png" % (width, theme, lang))))
@@ -841,7 +842,8 @@ def cmd_shots(slug, settings=()):
     failed = [str(job[3].relative_to(ROOT)) for job, ok in zip(jobs, done) if not ok]
     for f in failed:
         print("ERROR  no picture: " + f, file=sys.stderr)
-    print("Wrote %d picture(s) into %s/. One file for each section: width, colour mode, language, section." % (len(jobs) - len(failed), SHOTS.relative_to(ROOT)))
+    print("Wrote %d picture(s) into %s/. One file for each section: width, colour mode, language, section.%s"
+          % (len(jobs) - len(failed), SHOTS.relative_to(ROOT), "" if settings else " The folder home/ holds the home page with the cover of each page."))
     report_changed_pictures(before, [job[3] for job, ok in zip(jobs, done) if ok])
     for n, setting in enumerate(settings, 1):
         print("The pictures that end with -set%d show the controls at: %s" % (n, setting))
