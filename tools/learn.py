@@ -1096,7 +1096,7 @@ def cmd_texts(slug):
     src = (folder / "index.html").read_text(encoding="utf-8")
     dm = re.search(r'<script type="application/json" id="i18n-de">(.*?)</script>', src, re.S)
     if not dm:
-        return print_plain_text(src) or print_length(src)
+        return print_plain_text(src) or print_length(src, slug)
     de = json.loads(dm.group(1))
     seen = set()
     for m in re.finditer(r'<(\w+)\b[^>]*\bdata-i18n="([^"]+)"[^>]*>(.*?)</\1>', src, re.S):
@@ -1108,14 +1108,14 @@ def cmd_texts(slug):
                                               " ".join(strip_tags(str(de.get(key, "(missing)"))).split())))
     for m in re.finditer(r'aria-label="([^"]*)"[^>]*data-i18n-aria="([^"]+)"', src):
         print("[%s] (label for screen readers)\n  EN: %s\n  DE: %s\n" % (m.group(2), html.unescape(m.group(1)), de.get(m.group(2), "(missing)")))
-    return print_length(src)
+    return print_length(src, slug)
 
 
-def print_length(src):
-    """Print the number of English words from the title to the section "Terms", for the pull request.
+def count_words(src):
+    """The number of English words from the title to the section "Terms", in total and for each part.
     Captions and tables count. Code and the labels of charts for screen readers do not."""
     out = io.StringIO()
-    with contextlib.redirect_stdout(out):
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
         print_plain_text(re.sub(r"<pre\b[^>]*>.*?</pre>", " ", src, flags=re.S | re.I))
     words = 0
     parts = [["top", 0]]
@@ -1128,9 +1128,35 @@ def print_length(src):
         if not line.startswith("(label for screen readers)"):
             words += len(line.split())
             parts[-1][1] += len(line.split())
+    return words, parts
+
+
+def published_source(slug):
+    """The page as it is on main, or None for a new page and outside a git checkout."""
+    for ref in ("origin/main", "main"):
+        try:
+            run = subprocess.run(["git", "show", "%s:site/%s/index.html" % (ref, slug)], cwd=ROOT, stdout=subprocess.PIPE,
+                                 stderr=subprocess.DEVNULL, timeout=30, check=False)
+        except (OSError, subprocess.TimeoutExpired):
+            return None
+        if run.returncode == 0:
+            return run.stdout.decode("utf-8", "replace")
+    return None
+
+
+def print_length(src, slug=None):
+    """Print the number of English words from the title to the section "Terms", for the pull request."""
+    words, parts = count_words(src)
     print('\n%s words from the title to the section "Terms", without code. A rough guide is 1,500 to 3,000. It is no limit (writing.md, "Page structure").' % f"{words:,}")
     # One section that is far longer than the others holds two questions, or a part that can go.
     print("Words in each part: " + ", ".join("%s %s" % (name, f"{n:,}") for name, n in parts) + ".")
+    # An update that only adds makes a page long without a decision: one added 1,300 words to a page of 5,000.
+    old = published_source(slug) if slug else None
+    if old and old != src:
+        old_words, old_parts = count_words(old)
+        if (old_words, old_parts) != (words, parts):
+            print("The version on main has %s words: %s. Where a part grew, shorten what the new text replaces."
+                  % (f"{old_words:,}", ", ".join("%s %s" % (name, f"{n:,}") for name, n in old_parts)))
     print_density(src)
     print_questions(src)
     return 0
