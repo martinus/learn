@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A plate with a fork and a knife, and a path of footsteps that leads away from it">
+<defs>
+  <radialGradient id="dx-bg" cx="35%" cy="55%" r="75%">
+    <stop offset="0" style="stop-color:var(--c1);stop-opacity:.22"/>
+    <stop offset="1" style="stop-color:var(--c2);stop-opacity:.05"/>
+  </radialGradient>
+  <linearGradient id="dx-path" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" style="stop-color:var(--c1)"/>
+    <stop offset=".55" style="stop-color:var(--c2)"/>
+    <stop offset="1" style="stop-color:var(--c3)"/>
+  </linearGradient>
+  <filter id="dx-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<rect x="-60" y="-40" width="440" height="260" fill="url(#dx-bg)"/>
+<g transform="translate(160 90) scale(0.86) translate(-165 -95)">
+
+<!-- plate -->
+<circle cx="98" cy="96" r="52" style="fill:var(--surface);stroke:var(--c1);stroke-width:2.5"/>
+<circle cx="98" cy="96" r="35" style="fill:none;stroke:var(--c1);stroke-width:1.2;opacity:.55"/>
+<!-- food on the plate: three parts -->
+<path d="M98 96 L98 66 A30 30 0 0 1 124 111 Z" style="fill:var(--c4);opacity:.75"/>
+<path d="M98 96 L124 111 A30 30 0 0 1 72 111 Z" style="fill:var(--c1);opacity:.7"/>
+<path d="M98 96 L72 111 A30 30 0 0 1 98 66 Z" style="fill:var(--c2);opacity:.6"/>
+<!-- fork -->
+<g style="fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round">
+  <path d="M26 52 V78 M33 52 V78 M40 52 V78"/>
+  <path d="M26 78 Q33 90 40 78"/>
+  <path d="M33 86 V142"/>
+</g>
+<!-- knife -->
+<path d="M166 52 Q177 70 170 98 L166 98 Z" style="fill:var(--ink)"/>
+<path d="M168 98 V142" style="fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round"/>
+
+<!-- path of steps -->
+<path d="M186 140 C 214 136, 226 112, 248 104 S 290 78, 304 44" filter="url(#dx-blur)" style="fill:none;stroke:var(--c3);stroke-width:7;opacity:.35"/>
+<path d="M186 140 C 214 136, 226 112, 248 104 S 290 78, 304 44" style="fill:none;stroke:url(#dx-path);stroke-width:2;stroke-dasharray:1 7;stroke-linecap:round"/>
+<g style="fill:var(--c3)">
+  <ellipse cx="200" cy="130" rx="6.5" ry="3.6" transform="rotate(-24 200 130)"/>
+  <ellipse cx="216" cy="134" rx="6.5" ry="3.6" transform="rotate(-34 216 134)" style="opacity:.8"/>
+  <ellipse cx="232" cy="106" rx="6.5" ry="3.6" transform="rotate(-30 232 106)"/>
+  <ellipse cx="249" cy="112" rx="6.5" ry="3.6" transform="rotate(-24 249 112)" style="opacity:.8"/>
+  <ellipse cx="268" cy="84" rx="6.5" ry="3.6" transform="rotate(-42 268 84)"/>
+  <ellipse cx="285" cy="88" rx="6.5" ry="3.6" transform="rotate(-52 285 88)" style="opacity:.8"/>
+  <ellipse cx="292" cy="56" rx="6.5" ry="3.6" transform="rotate(-64 292 56)"/>
+</g>
+</g>
+</svg>
