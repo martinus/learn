@@ -20,6 +20,8 @@
                                           explainer with the sentence where it first occurs
   python3 tools/learn.py try SLUG         use every slider and button of one explainer once (needs Chrome)
                                           and answer every question once. Report script errors and a page wider than a phone
+  python3 tools/learn.py links SLUG       request every link of one explainer to another site and print the answer
+                                          (needs the network). For a DOI, also print the title that Crossref has for it
 
 An explainer is a folder site/YYYY-MM-DD-slug/ with index.html and cover.svg.
 The build puts the shared head, site bar, byline and footer into each page
@@ -47,8 +49,11 @@ import shutil
 import struct
 import subprocess
 import sys
+import time
 import tempfile
+import urllib.error
 import urllib.parse
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -1289,6 +1294,68 @@ def cmd_terms(slug):
     return 0
 
 
+def fetch(url, read=False):
+    """Request one address. Return the status code (or the text of the error) and, with read, the body."""
+    req = urllib.request.Request(url, headers={"User-Agent": "learn.py link check (Python urllib)"})
+    try:
+        with urllib.request.urlopen(req, timeout=40) as answer:
+            return answer.status, answer.read() if read else b""
+    except urllib.error.HTTPError as e:
+        return e.code, b""
+    except (OSError, ValueError) as e:
+        return type(e).__name__, b""
+
+
+def crossref(doi):
+    """The title, the journal and the date that Crossref has for a DOI, or a sentence that says why there is none."""
+    address = "https://api.crossref.org/works/" + urllib.parse.quote(doi, safe="/")
+    status, body = fetch(address, read=True)
+    for pause in (2, 6):  # Crossref answers 429 to many requests in a short time
+        if status != 429:
+            break
+        time.sleep(pause)
+        status, body = fetch(address, read=True)
+    if status == 404:
+        return "Crossref does not know this DOI. Look for a typing error, or for another registry (arXiv, Zenodo)."
+    if status != 200:
+        return "Crossref answered %s." % status
+    work = json.loads(body.decode("utf-8")).get("message", {})
+    date = "-".join("%02d" % n for n in ((work.get("published") or {}).get("date-parts") or [[]])[0])
+    parts = [" ".join((work.get("title") or ["(no title)"])[0].split())] + (work.get("container-title") or [])[:1] + ([date] if date else [])
+    return "Crossref: " + " | ".join(html.unescape(strip_tags(part)) for part in parts)
+
+
+def cmd_links(slug):
+    """Request every link of one explainer to another site and print the answer, with the text of the link on the page.
+    For a DOI, also print what Crossref has for it: a DOI with a typing error answers 404, and a wrong DOI that
+    exists shows another title than the text of the link. This is no part of check, because check must work without the network."""
+    page = SITE / slug / "index.html"
+    if not page.is_file():
+        print("No explainer with the name %s." % slug, file=sys.stderr)
+        return 1
+    links = {}
+    for m in re.finditer(r'<a\b[^>]*\bhref="(https?://[^"]+)"[^>]*>(.*?)</a>', page.read_text(encoding="utf-8"), re.S):
+        links.setdefault(html.unescape(m.group(1)), " ".join(html.unescape(strip_tags(m.group(2))).split()))
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+        codes = list(pool.map(lambda url: fetch(url)[0], links))
+    # Crossref gets one request after the other, because it limits the requests of one client.
+    dois = [re.match(r"https?://(?:dx\.)?doi\.org/(10\..+)", url) for url in links]
+    answers = [(code, crossref(urllib.parse.unquote(doi.group(1))) if doi else None) for code, doi in zip(codes, dois)]
+    good = refused = 0
+    for (url, text), (status, record) in zip(links.items(), answers):
+        known = record is not None and record.startswith("Crossref: ")
+        good += status == 200 and (record is None or known)
+        refused += status == 403 and known
+        print("%-4s %s\n     page: %s" % (status, url, text if len(text) <= 110 else text[:107] + "..."))
+        if record:
+            print("     " + record)
+    print("\n%d links: %d answer 200, %d answer 403 with a DOI that Crossref knows (the server refuses automatic access), "
+          "%d need a look. For each DOI, compare the title of Crossref with the text of the link."
+          % (len(links), good, refused, len(links) - good - refused))
+    return 0
+
+
 def cmd_new(slug):
     m = SLUG_RE.match(slug)
     if not m:
@@ -1323,6 +1390,8 @@ def main(argv):
         return cmd_terms(argv[2])
     if cmd == "try" and len(argv) == 3:
         return cmd_try(argv[2])
+    if cmd == "links" and len(argv) == 3:
+        return cmd_links(argv[2])
     print(__doc__)
     return 2
 

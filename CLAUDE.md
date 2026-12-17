@@ -18,6 +18,7 @@ python3 tools/learn.py shots slug "id:value" "id:value"   # more screenshots, on
 python3 tools/learn.py try slug         # use every slider and button once, report script errors (needs Chrome)
 python3 tools/learn.py texts slug       # page text as plain lines, its word count, the paragraphs with many numbers or formulas, and the questions in the text
 python3 tools/learn.py terms slug       # each abbreviation and symbol with the sentence of its first use
+python3 tools/learn.py links slug       # the answer of every link to another site, and for a DOI the title that Crossref has
 python3 tools/learn.py serve            # build into _site/, then http://localhost:8000
 python3 tools/learn.py new YYYY-MM-DD-slug
 ```
