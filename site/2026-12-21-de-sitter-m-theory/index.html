@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Did an AI model build an expanding universe in M theory?</title>
+<script type="application/json" id="explainer-meta">
+{
+ "title": {"en": "Did an AI model build an expanding universe in M theory?"},
+ "summary": {"en": "A preprint of 18 December 2026 describes a way to hold the seven hidden dimensions of M theory at a fixed size, with a positive energy in empty space. An AI model of OpenAI proposed the construction. Why this task was open for more than twenty years, how the model solves it with two balances of energy, and why the result is conditional and is not a model of our universe."},
+ "published": "2026-12-21",
+ "updated": "2026-12-21",
+ "languages": ["en"],
+ "tags": ["science", "ai"],
+ "model": "Claude Fable 5.2"
+}
+</script>
+<!-- learn:head -->
+<style>
+/* Styles that only this explainer uses. Shared parts are in assets/theme.css. */
+.l-ghost{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3;opacity:.7}
+.l-hot{fill:none;stroke:var(--c3);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.l-guide{stroke:var(--rule);stroke-width:1}
+.l-gap{fill:none;stroke:var(--c3);stroke-width:1.6}
+.a-hot{fill:var(--c3)}
+.d-c2{fill:var(--c2)}
+.b-c1{fill:var(--c1)} .b-c2{fill:var(--c2)} .b-c3{fill:var(--c3)}
+.t-ink{fill:var(--ink);font:500 12px var(--font-ui)}
+.t-c1{fill:var(--c1);font:500 11px var(--font-ui)}
+.halo{paint-order:stroke;stroke:var(--surface);stroke-width:4}
+.sw.ghost{border-top:2px dashed var(--muted)}
+</style>
+</head>
+<body>
+<!-- learn:header -->
+<main class="explainer">
+
+<header>
+  <span class="eyebrow">Physics &middot; status of 21 December 2026</span>
+  <h1>Did an AI model build an expanding universe in M theory?</h1>
+  <!-- learn:byline -->
+  <p class="lead">Since 1998, astronomers know that the universe expands faster and faster. The simplest cause is a small positive energy in empty space, and a universe with such an energy has the name <a class="term" href="#t-ds">de Sitter space</a>. <a class="term" href="#t-string">String theory</a> is a leading candidate for a theory that unites gravity and quantum physics. For more than twenty years, its researchers could not build one such universe in which every correction is under control, and in 2018 four of them proposed that the theory allows none. On 18 December 2026, three physicists published a <a class="term" href="#t-preprint">preprint</a> with an explicit candidate in <a class="term" href="#t-mtheory">M theory</a>, the form of string theory with eleven dimensions. An AI model of OpenAI proposed the construction. This page explains why the task is hard, how the model solves it, how far the checks go, and what the model does not show.</p>
+  <div class="status">
+    <b>Status: a preprint that is three days old, with no check from outside</b>
+    <span>The paper has 111 pages and the date 18 December 2026. No journal has reviewed it. Its result holds under assumptions that the paper states. On 21 December, OpenAI announced the work and named the AI model GPT-Ada, and the physicist Peter Woit called the whole research field pseudo-science on his blog. On 21 December 2026, this page found no assessment of the calculation by a physicist outside the team, and the INSPIRE database of physics papers listed no paper that cites it.</span>
+  </div>
+  <details class="changes">
+    <summary><span>What changed on this page</span></summary>
+    <ol>
+      <li><time>21 Dec 2026</time><span>First version.</span></li>
+    </ol>
+  </details>
+  <div class="short">
+    <div><h3>The puzzle</h3><span>Hidden dimensions tend to grow without limit or to collapse. A universe like ours needs them at a fixed size, in a state with an energy a little above zero. A review of April 2026 says that string theory has no well-controlled example of such a state.</span></div>
+    <div><h3>The model</h3><span>The preprint balances several kinds of energy in two steps. The first step cancels the large energies down to less than a millionth. After that, a small energy from quantum physics is strong enough to hold the size in place.</span></div>
+    <div><h3>The limits</h3><span>The result is conditional, and nobody outside the team has checked it. The energy of empty space in the model is about <math><msup><mn>10</mn><mn>86</mn></msup></math> times the measured one, and the model contains no known particles. Only partners of OpenAI can use the AI model.</span></div>
+  </div>
+</header>
+
+<section>
+  <span class="num">01</span>
+  <h2>The state of each claim</h2>
+  <p>The news holds five claims, and they have different states. This section takes them one by one, and the later sections explain the ideas behind them.</p>
+  <ul class="checks">
+    <li><span class="pill done">In the paper</span>
+        <span><span><strong>The paper contains an explicit model with a positive energy minimum.</strong> In the leading approximation, eleven quantities that describe the hidden space sit in a minimum of the energy, and the energy there is positive. The authors write that they repeated this part by hand, with the program Mathematica. The Python code for it is public.</span><span class="d"><a href="https://arxiv.org/abs/2612.30255">The preprint</a> of 18 December 2026, sections 1 and 4, and the code repository. This page ran no code. Sections 03 and 04 explain the minimum.</span></span></li>
+    <li><span class="pill rep">Conditional</span>
+        <span><span><strong>The minimum survives all corrections.</strong> The authors estimate every correction they know and find that the minimum stays. The estimate uses assumptions about parts of the model that nobody can compute today, and the paper says so in its abstract. In its own words, <q>the degree of control is numerical rather than parametric</q>.</span><span class="d">The preprint, sections 1 and 5, and the README of the code. No person outside the team has confirmed the estimate. Section 05 explains the assumptions.</span></span></li>
+    <li><span class="pill rep">Partly</span>
+        <span><span><strong>An AI model built it.</strong> According to the paper, the model proposed the construction and wrote a first argument for its stability. The authors supplied the strategy for the test, and they checked the calculations. The paper does not name the model. The announcement of OpenAI names GPT-Ada.</span><span class="d">The preprint, section 1.2, and the announcement of 21 December 2026. The prompts and the answers of the model are not public. Section 06 has the details.</span></span></li>
+    <li><span class="pill prog">Open</span>
+        <span><span><strong>String theory allows <a class="term" href="#t-ds">de Sitter space</a> after all.</strong> A conjecture of 2018 says that it does not. The new model would be a counterexample if its assumptions hold. This page found no answer from the supporters of the conjecture.</span><span class="d">Search of 21 December 2026. Section 07 gives the positions.</span></span></li>
+    <li><span class="pill no">No</span>
+        <span><span><strong>This is a model of our universe.</strong> The paper does not claim it. The energy of empty space in the model is too large by 86 powers of ten, and the model has no particles such as electrons and quarks.</span><span class="d">The comparison is a calculation of this page, with the measured value from a review of April 2026. Section 07 shows it.</span></span></li>
+  </ul>
+  <ol class="steps">
+    <li><time>1998</time><span>Two teams of astronomers measure distant exploding stars and find that the expansion of the universe speeds up.</span></li>
+    <li><time>2003</time><span>Shamit Kachru, Renata Kallosh, Andrei Linde and Sandip Trivedi outline how string theory could contain de Sitter space. The debate about the corrections to their construction lasts until today.</span></li>
+    <li><time>2018</time><span>Georges Obied, Hirosi Ooguri, Lev Spodyneiko and Cumrun Vafa propose a conjecture that forbids de Sitter space in every consistent theory of quantum gravity.</span></li>
+    <li><time>2021</time><span>G. Bruno De Luca, Eva Silverstein and Gonzalo Torroba propose a construction in M theory that uses the <a class="term" href="#t-casimir">Casimir energy</a>, a quantum effect.</span></li>
+    <li><time>Apr 2026</time><span>A review by David Andriot states that string theory has no well-controlled example of de Sitter space in four dimensions.</span></li>
+    <li><time>6 Nov</time><span>A preprint by Vafa and three colleagues argues that constructions with Casimir energy on two families of spaces cannot give a controlled de Sitter space.</span></li>
+    <li><time>18 Dec</time><span>De Luca, Silverstein and Torroba submit the new preprint at 07:59 UTC. According to its authors, it uses a cancellation that the preprint of November did not study.</span></li>
+    <li><time>21 Dec</time><span>OpenAI announces the work and names the model GPT-Ada, which it offers to the partners of a new programme. Peter Woit publishes his criticism on the same day.</span></li>
+  </ol>
+</section>
+
+<section>
+  <span class="num">02</span>
+  <h2>Hidden dimensions and their energy</h2>
+  <p>Empty space can hold energy. General relativity says what follows from that. An energy that fills space evenly, and that does not thin out when space grows, pushes space apart, and the expansion speeds up. A universe that holds only this <a class="term" href="#t-vac">vacuum energy</a> doubles its size again and again in the same time. This is de Sitter space, named after the Dutch astronomer Willem de Sitter. The measurements since 1998 fit a universe that slowly approaches this state. Whether the energy is exactly constant is an open question, and the page on the <a href="../2026-11-24-dark-energy-survey-final/">Dark Energy Survey</a> explains the measurement.</p>
+  <p>M theory describes a world with ten dimensions of space and one of time. People see three dimensions of space. So seven must be hidden: rolled up so small that no experiment has resolved them. A garden hose is the usual picture. From far away it is a line. From close up, each point of the line is a small circle.</p>
+  <p>The rolled-up space has a size and a shape, and the theory does not fix them in advance. Seen from the three large dimensions, the size is a number at each point of space that can change in time, like the temperature in a room. Physics calls such a quantity a field, and a field that describes the hidden space a <a class="term" href="#t-modulus">modulus</a>. If this field changed, the strengths of the forces and the masses of the particles would change with it. A universe with stable physics needs it to stand still.</p>
+  <p>What decides its value is energy. The things inside the hidden space store energy, and the amount depends on the size. The new model uses four kinds:</p>
+  <ul class="plain">
+    <li><strong>Curvature.</strong> A curved space costs energy. The hidden space of the model is curved like a saddle, and for this kind of curvature the energy is positive.</li>
+    <li><strong><a class="term" href="#t-flux">Flux</a>.</strong> A flux is a field whose lines run around the hidden space, like the lines of a magnetic field through a ring. The number of lines is a whole number, so it cannot change in small steps. The energy is positive.</li>
+    <li><strong>Planes.</strong> String theory and M theory contain objects with negative energy, the <a class="term" href="#t-plane">orientifold planes</a>. The model has four of them.</li>
+    <li><strong><a class="term" href="#t-casimir">Casimir energy</a>.</strong> Quantum physics gives empty space an energy that depends on the size of the box around it. In the laboratory, this effect pulls two metal plates together. In the model, this energy is negative.</li>
+  </ul>
+  <p>Each of the four gets weaker when the hidden space grows, and they fade at different rates. In the units of the four large dimensions, the curvature energy falls with the 9th power of the size, the energy of the planes with the 12th, the flux energy with the 15th and the Casimir energy with the 18th. A field moves toward lower energy, as a ball rolls downhill. The figure shows where each ingredient alone sends the ball.</p>
+
+  <figure>
+    <div class="fig-title">Each ingredient alone gives no resting place</div>
+    <div class="ctl">
+      <div class="seg" id="ing" role="group" aria-label="Ingredient">
+        <button type="button" aria-pressed="true">Curvature</button>
+        <button type="button" aria-pressed="false">Planes</button>
+        <button type="button" aria-pressed="false">Flux</button>
+        <button type="button" aria-pressed="false">Casimir</button>
+      </div>
+    </div>
+    <div class="legend">
+      <span><i class="sw"></i><span>the chosen ingredient</span></span>
+      <span><i class="sw ghost"></i><span>the other three</span></span>
+      <span><i class="sw c3"></i><span>where the size moves</span></span>
+    </div>
+    <svg class="chart" id="cOne" role="img" aria-label="Energy against the size of the hidden space for four ingredients. The two positive curves fall toward zero as the size grows, and the two negative curves fall without limit as the size shrinks."></svg>
+    <div class="stats">
+      <div><small>Sign of the energy</small><b id="oSign">positive</b></div>
+      <div><small>Fades with the size to the power</small><b id="oPow">9</b></div>
+      <div><small>Alone, the hidden space</small><b id="oFate">grows without limit</b></div>
+    </div>
+    <figcaption>A positive energy gets smaller when the space grows, so it pushes the space open, and the hidden dimensions become large. A negative energy gets lower when the space shrinks, so it pulls the space together until the description breaks down. The powers are those of the paper for a change of size at fixed shape. The heights are set to 1 at the size 1, which is a choice of this page.</figcaption>
+  </figure>
+
+  <p>So no single ingredient gives a resting place. The figure also shows a second fact: far out, every curve approaches zero. A resting place must come from several ingredients that work against each other, and the next section shows how narrow the room for that is.</p>
+</section>
+
+<section>
+  <span class="num">03</span>
+  <h2>A valley needs three terms</h2>
+  <p>A resting place is a valley: a size at which the energy rises in both directions. The height of the valley floor is the vacuum energy that the large dimensions feel. A floor above zero gives de Sitter space. A floor below zero gives a negative vacuum energy, which brakes the expansion, and such a universe has the name <a class="term" href="#t-ads">anti-de Sitter space</a>.</p>
+  <p>The recipe for a valley above zero is old, and the new paper repeats it at its start. Take three terms with the signs plus, minus, plus, ordered by how fast they fade. The slowest term is positive. Far out it is the largest, so the curve comes down to zero from above. The fastest term is positive too. At a small size it is the largest, and it builds a wall. The middle term is negative and digs a dip between the two.</p>
+  <p>The second balance of the new model has this form. In it, the energy <math><mi>V</mi></math> depends on a size factor <math><mi>s</mi></math> of the hidden space, and <math><mi>A</mi></math>, <math><mi>B</mi></math> and <math><mi>C</mi></math> are positive numbers that give the strength of the three terms:</p>
+  <div class="formula"><math display="block">
+    <mi data-term="t-v" tabindex="0">V</mi><mo stretchy="false">(</mo><mi data-term="t-s" tabindex="0">s</mi><mo stretchy="false">)</mo><mo>=</mo>
+    <mfrac><mi data-term="t-abc" tabindex="0">A</mi><msup><mi>s</mi><mn>18</mn></msup></mfrac><mo>&minus;</mo>
+    <mfrac><mi>B</mi><msup><mi>s</mi><mn>21</mn></msup></mfrac><mo>+</mo>
+    <mfrac><mi>C</mi><msup><mi>s</mi><mn>24</mn></msup></mfrac>
+  </math></div>
+  <p>A dip is easy to get. The difficult part is its depth. If the negative term is too weak, the curve has no dip at all, and the size runs away. If it is too strong, the floor of the valley drops below zero. The paper gives the exact condition for this curve: the product <math><mi>A</mi><mi>C</mi></math> must lie between 25.0&nbsp;% and 25.5&nbsp;% of <math><msup><mi>B</mi><mn>2</mn></msup></math>. This page computes from it that the strength <math><mi>B</mi></math> of the negative term must hit a window that is about 1&nbsp;% wide. Move the slider through this window.</p>
+
+  <figure>
+    <div class="fig-title">The window for a valley above zero</div>
+    <div class="ctl">
+      <label for="neg"><span>Strength of the negative term</span> <output id="negOut">B = 1.990</output></label>
+      <input type="range" id="neg" min="1.965" max="2.015" step="0.001" value="1.99">
+    </div>
+    <div class="legend">
+      <span><i class="sw"></i><span>energy of the three terms together</span></span>
+      <span><i class="sw c3"></i><span>valley</span></span>
+      <span><i class="sw c2"></i><span>hill</span></span>
+    </div>
+    <svg class="chart" id="cThree" role="img" aria-label="Energy against the size factor for three terms with the signs plus, minus, plus. With the slider in the window, the curve has a valley above zero and a low hill to the right of it."></svg>
+    <div class="stats">
+      <div><small>Valley floor</small><b id="oFloor">0.88</b></div>
+      <div><small>Top of the hill</small><b id="oHill">1.27</b></div>
+      <div><small>Result</small><b id="oRes">valley above zero</b></div>
+    </div>
+    <figcaption>The curve is the formula above with <math><mi>A</mi><mo>=</mo><mi>C</mi><mo>=</mo><mn>1</mn></math>, a choice of this page, and the energy is multiplied by 100. A valley above zero exists for <math><mi>B</mi></math> from 1.980 to 2.000. Below this window the valley and the hill merge and disappear. Above it the floor is negative.</figcaption>
+  </figure>
+
+  <p>Two things follow. First, the valley is never the lowest place of the curve, because the curve returns to zero far out. To the right of the valley there is a hill, and behind the hill a long slope. Quantum physics lets a state pass through such a hill after a long time. So the valley is <a class="term" href="#t-meta">metastable</a>: it can last very long, and it does not last for ever.</p>
+  <p>Second, nobody can turn the strengths like a slider. They depend on the <a class="term" href="#t-flux">flux</a> numbers, and these are whole numbers. In the new model, one of the flux numbers is 79,968, and it can change only in steps of eight. The paper shows what one step does: with 79,856, the floor of its leading approximation is just below zero, and with 79,864 it is just above.</p>
+  <p>There is a deeper reason why this recipe failed for decades. The three terms usually come from three levels of an approximation: a main effect, a correction, and a correction of the correction. A valley needs all three at a similar strength. An approximation is safe only where each correction is much smaller than the level before it. Michael Dine and Nathan Seiberg described this trap in 1985. A convincing model must explain why its small correction matters, and why the corrections after it do not.</p>
+</section>
+
+<section>
+  <span class="num">04</span>
+  <h2>Two balances in the new model</h2>
+  <p>The model answers the trap with two balances, one after the other. The hidden space comes first. A torus is a grid with wrap-around in each direction, like an array whose index runs modulo its length. In a <a class="term" href="#t-torus">twisted torus</a>, the wrap-around in one direction comes with a shift: after one round, the grid arrives sheared against itself. Three of the seven hidden dimensions form such a space, and the twist gives it the curvature of a saddle. Four circles complete the seven dimensions. The four <a class="term" href="#t-plane">orientifold planes</a> sit in this space, and at its edge there is a wall that carries a field of its own.</p>
+  <p><strong>The first balance</strong> uses the curvature, the planes and one flux. Their three terms have the signs plus, minus, plus. Here the strength of the middle term is not free. Each plane has a charge, like an electric charge. A conservation law says how much flux and twist the space must hold for this charge. A symmetry of the theory, <a class="term" href="#t-susy">supersymmetry</a>, ties the negative energy of a plane to its charge. The result is that the three terms always form an exact square of the form <math><msup><mrow><mo stretchy="false">(</mo><mi>a</mi><mo>&minus;</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><mn>2</mn></msup></math>. In it, <math><mi>a</mi></math> measures the twist of the space and <math><mi>b</mi></math> the density of the flux.</p>
+  <p>A square is never negative, and it is zero where the twist and the flux density agree. This case corresponds to the upper edge of the window in the figure of section 03: a valley with its floor exactly at zero. That is not yet de Sitter space. But it removes the large energies. At the minimum of the model, the two differ by 0.054&nbsp;%, and less than a millionth of the curvature energy is left.</p>
+  <p>This is what the <a class="term" href="#t-casimir">Casimir energy</a> needs. It is a quantum correction, and it is weak: according to the paper, the curvature energy is about 1,200 times larger. Against the full curvature energy, the Casimir energy could decide nothing. Against the small rest of the square, it is the stronger one. The figure shows how exact the first balance must be for that.</p>
+
+  <figure>
+    <div class="fig-title">How much the first balance leaves</div>
+    <div class="ctl">
+      <label for="mis"><span>Difference between <math><mi>a</mi></math> and <math><mi>b</mi></math></span> <output id="misOut">0.054 %</output></label>
+      <input type="range" id="mis" min="-2" max="1" step="0.01" value="-1.27">
+    </div>
+    <svg class="chart" id="cCancel" role="img" aria-label="Three energies on a logarithmic scale: the curvature energy, the Casimir energy at one part in 1,200 of it, and the rest that the first balance leaves, which depends on the slider."></svg>
+    <div class="stats">
+      <div><small>Rest, in millionths of the curvature energy</small><b id="oLeft">0.29</b></div>
+      <div><small>Compared with this rest, the Casimir energy is</small><b id="oRatio">2,900 times larger</b></div>
+    </div>
+    <figcaption>The scale is logarithmic: each step to the left is a factor of 100. In the start position, the difference is the one at the minimum of the model. With a difference of about 3&nbsp;%, the rest would be as large as the Casimir energy. This page computed the positions from two numbers of the paper: the factor 1,200 and the difference of 0.054&nbsp;%.</figcaption>
+  </figure>
+
+  <p><strong>The second balance</strong> uses a freedom that the square leaves. Size and shape can change together in such a way that <math><mi>a</mi></math> stays equal to <math><mi>b</mi></math>. Along this direction, the energy has three terms again, and they are the ones of section 03. The slowest term is positive: the rest of the square and the magnetic energy of the field on the wall. The middle term is negative: the Casimir energy, reduced by the positive energy of two more fluxes. The fastest term is positive: one more flux, whose lines run along the two longest directions of the space. The flux numbers place the result inside the window.</p>
+  <p>The Casimir energy is negative for a reason that the model builds in. With unbroken supersymmetry, the two families of particles add opposite amounts to this energy, and the sum is zero. The hidden space of the model breaks the symmetry on purpose: on one path around the space, one family returns with a flipped sign. The cancellation then fails, and a negative energy remains.</p>
+  <p>The answer to the trap of Dine and Seiberg is therefore the following. The quantum correction does not compete with the main energies. It competes with what is left after the main energies cancel each other. A symmetry forces these energies into the form of a square, so the cancellation is not luck. The seven lengths at the minimum lie between about 90 and 1.7 million <a class="term" href="#t-planck">Planck lengths</a>. The paper stresses that the space is everywhere large and weakly curved, except close to the planes. That is the reason why the authors expect the further corrections to be small.</p>
+  <p>None of these parts is new, and the paper names the origin of each. The square is a relative of a known result about fluxes of 2001. Eva Silverstein tried a twisted torus for this purpose in 2007, and a later analysis by Guy Gur-Ari found a mistake in that construction. The authors write that the new model avoids it. The Casimir energy comes from their own paper of 2021. The new step is the combination.</p>
+</section>
+
+<section>
+  <span class="num">05</span>
+  <h2>A valley in every direction</h2>
+  <p>Section 03 looked at one direction. The model has many. Its leading approximation describes the hidden space with eleven quantities: seven lengths, three angles of shear, and the strength of a field on the wall. A minimum needs the energy to rise in all eleven directions at once. In the terms of optimization, the Hessian matrix must be positive in every direction. The authors solve the eleven equations and report that it is. Three more quantities, all of them angles, cost no energy at this level, so they stay free.</p>
+  <p>Eleven numbers are averages. Each field can also vary from place to place inside the hidden space, as a ripple. There are infinitely many ripple patterns, and each is one more direction in which the energy could fall. They have the name <a class="term" href="#t-kk">Kaluza&ndash;Klein modes</a>. The paper takes all ripples of the allowed kinds down to a shortest wavelength of about 50 <a class="term" href="#t-planck">Planck lengths</a>, which this page computed from the cutoff of the paper. For this set, it bounds two things: the forces that push the fields away from the starting state, and the stiffness that holds them. The forces are small against the stiffness, so the true minimum lies close by.</p>
+  <p>For finer ripples and for the cores of the planes, nobody has exact equations. The full equations of M theory are not known. Known is only their form at long distances, a theory of gravity in eleven dimensions. Physics has a standard method for this case, <a class="term" href="#t-eft">effective field theory</a>. It works like a series whose first terms are known. The unknown physics at short distances appears as further terms. Each has a known form, a known small factor, and an unknown coefficient. The assumption is that these coefficients have a normal size, which means about 1.</p>
+  <p>The paper tests how much this assumption carries. For two typical terms, it raises the coefficient until the valley disappears. This occurs at about 37,000 for one term and at about <math><msup><mn>10</mn><mn>31</mn></msup></math> for the other. Then it adds up all corrections that it can estimate and compares the sum with the room that the valley has.</p>
+
+  <figure>
+    <div class="fig-title">The room of the valley, in millionths of the Casimir energy</div>
+    <svg class="chart" id="cRoom" role="img" aria-label="Three bars: the height of the valley floor at about 1,000 millionths of the Casimir energy, the allowed change at 405, and the estimated change at 279 at most."></svg>
+    <figcaption>The floor of the valley lies at about 1,000 millionths of the Casimir energy, because the two balances cancel almost everything. The paper shows that the valley stays, with a positive floor, as long as the corrections change the energy by less than 405 millionths. Its estimate of all corrections together is 279 millionths at most. Source: the preprint of 18 December 2026, section 5.</figcaption>
+  </figure>
+
+  <p>The figure shows what the sentence about control means. Many results in physics have a parameter that makes the errors as small as one wants, for example a large number <math><mi>N</mi></math> with errors of the size <math><mn>1</mn><mo>/</mo><mi>N</mi></math>. That is parametric control. Here no such parameter exists. The flux numbers are fixed, the estimate is 279, and the limit is 405. The margin is real, and it is a factor of about 1.5.</p>
+  <p>The estimate rests on assumed inputs, and the README of the code names three of them: how the wall answers to the fields around it, that the planes have no further light ripples of their own, and how stiff the fine ripples are. The README states the limit of its own checks in plain words. A check that the code uses the assumed input shows that the calculation is consistent, and the assumption still needs its reason in physics. One more thing is not computed: how long the valley lasts before the state passes through the hill. In the leading approximation, the hill is only about 1.5&nbsp;% higher than the floor.</p>
+</section>
+
+<section>
+  <span class="num">06</span>
+  <h2>What the AI model did, and who checked</h2>
+  <p>Section 1.2 of the paper describes the work in steps. The authors asked an OpenAI model for a de Sitter state in M theory with quantitative control. As a starting point, the prompt suggested their own mechanism of 2021, and it invited other approaches. The paper describes the model as one that has produced important results in mathematics and theoretical computer science.</p>
+  <div class="who">
+    <div><strong>The AI model</strong> proposed the construction: first a version with 24 units of twist, later a simpler one with 4. It joined the square of the planes with the Casimir energy, a combination that nobody had published. It also wrote an argument for the stability, which it called conditional.</div>
+    <div><strong>The three physicists</strong> checked the main mechanism. They could not follow how the model justified its bounds. So they supplied strategies: take the known physics close to each plane as an input, and compute the rest with <a class="term" href="#t-eft">effective field theory</a>. Together with further AI models, they added the direct test of the ripples and the test of the coefficients.</div>
+    <div><strong>Further AI runs</strong> chose the flux numbers and derived the stability under the stated assumptions. A related internal model of OpenAI checked the argument and tightened the estimate of the corrections. AI models also wrote the Python code and the <a class="term" href="#t-lean">Lean</a> proofs.</div>
+  </div>
+  <p>The checks have different strengths. The authors write that they audited the calculations, repeated the stabilization of the eleven quantities by hand with Mathematica, and checked a sample of the rest by hand. A separate AI review tested the Python code. The Lean proofs cover one narrow question: which values of one flux the field on the wall permits. They do not cover the stability. An AI model that checks the argument of a related AI model is also not an independent check.</p>
+  <p>The paper is honest about the kind of novelty. In the picture of its authors, the model lies inside the convex hull of what people had published: every part was known, and nobody had joined them this way. For software engineers, the division of work is a familiar one. The AI model searched a large space of combinations and produced candidates. The people defined the tests that a candidate must pass, and they owned the verification.</p>
+  <p>Three facts limit what a reader can check. The prompts and the answers of the model are not public: the paper quotes a few sentences, and this page found no transcript among the 442 files of the <a href="https://github.com/gbdl/ds-frontier">code repository</a> on 21 December. Eva Silverstein lists OpenAI as her first affiliation, and the two other authors thank OpenAI for subscriptions. And OpenAI <a href="https://openai.com/index/gpt-ada-physics/">announced the work</a> as a result of GPT-Ada, a model that it offers only to the partners of a new programme. The announcement calls the result <q>the simplest model yet</q>. The physics does not depend on the AI model, though. A physicist can check the 111 pages and run the code without it.</p>
+</section>
+
+<section>
+  <span class="num">07</span>
+  <h2>Not our universe, and the dispute stays open</h2>
+  <p>The model is a proof of concept, and the paper presents it as one. The first distance to our universe is the vacuum energy. Physicists write it as the <a class="term" href="#t-lambda">cosmological constant <math><mi>&Lambda;</mi></math></a> in <a class="term" href="#t-planck">Planck units</a>, the natural units of gravity. In the model it is about <span class="nw">7 &times; <math><msup><mn>10</mn><mrow><mo form="prefix">&minus;</mo><mn>35</mn></mrow></msup></math></span>. The value that astronomers measure is far smaller, and the review of David Andriot gives it. This page divided the two: the model is too large by 86 powers of ten.</p>
+
+  <figure>
+    <div class="fig-title">The model and our universe</div>
+    <div class="ctl">
+      <div class="seg" id="what" role="group" aria-label="Quantity">
+        <button type="button" aria-pressed="true">Vacuum energy</button>
+        <button type="button" aria-pressed="false">Expansion rate</button>
+      </div>
+    </div>
+    <svg class="chart" id="cGap" role="img" aria-label="A logarithmic scale in Planck units from 1 down to 10 to the power minus 125, with one mark for the model and one for our universe. The vacuum energies are 86 powers of ten apart, the expansion rates 43."></svg>
+    <div class="stats">
+      <div><small>The model</small><b id="oModel"><span class="nw">7.0 &times; <math><msup><mn>10</mn><mrow><mo form="prefix">&minus;</mo><mn>35</mn></mrow></msup></math></span></b></div>
+      <div><small>Our universe</small><b id="oOurs"><span class="nw">7.1 &times; <math><msup><mn>10</mn><mrow><mo form="prefix">&minus;</mo><mn>121</mn></mrow></msup></math></span></b></div>
+      <div><small>Distance</small><b id="oGap">86 powers of ten</b></div>
+    </div>
+    <figcaption>Both scales are in Planck units and logarithmic. The values of the model are from the preprint of 18 December 2026. The values of our universe are from the review of David Andriot of April 2026, which uses the measurements of the Planck satellite. The distance is a calculation of this page.</figcaption>
+  </figure>
+
+  <p>The second distance is the content. The world consists of the particles and forces of the <a class="term" href="#t-sm">Standard Model</a>, and the model of the paper has none of them. Its last section reports first attempts on the wall, with a sober result: the forces come out far too weak, and one symmetry that nature breaks stays unbroken. The paper names a deeper obstacle too. Known particles add their own large amounts to the vacuum energy, and a realistic model would have to cancel them.</p>
+  <p>The dispute about de Sitter space is also not over. The conjecture of 2018 belongs to a programme with the name <a class="term" href="#t-swamp">swampland</a>, which collects rules that every theory of quantum gravity should obey. According to the review of Andriot, the first form of the conjecture soon counted as too strong, and weaker forms followed. The preprint of November by Vafa and three colleagues defends the core for two families of hidden spaces. This page read only its abstract. The new paper answers in a footnote: that study looked at the balance without a mechanism in two steps, and in the new model the planes supply the cancellation. On 21 December 2026, this page found no reply.</p>
+  <p>One critic rejects the question itself. Peter Woit of Columbia University writes that he has explained for 25 years why he does not regard this research programme as science. In his <a href="https://www.math.columbia.edu/~woit/wordpress/?p=16057">blog post of 21 December</a> he calls its direction <q>completely worthless pseudo-science</q>. The post does not examine the calculation.</p>
+  <p>So the puzzle of the opening has a candidate answer, and no settled one. The model shows one concrete way to hold seven dimensions still at a positive energy: let a symmetry cancel the large energies, and let a small quantum energy decide the rest. Whether the valley is real depends on the assumed inputs of section 05. Specialists outside the team must test them, and a full theory of the planes and the wall could replace them.</p>
+</section>
+
+<section>
+  <span class="num">08</span>
+  <h2>What this means in practice</h2>
+  <p>For daily life, it means nothing. No experiment can test this model, and it says nothing about the future of our universe. The page on the Dark Energy Survey covers what the measurements say.</p>
+  <p>For a reader who follows AI in research, the case is a useful pattern. The headline says that an AI model built a universe. The paper says something narrower and easier to check: a model proposed a combination of known parts, people supplied the tests, and the result holds if the stated inputs hold. With news of this kind, three points settle most of the question: which part a person repeated without the model, which part only a second AI run checked, and whether outsiders can read the result without access to the model. Here they can.</p>
+</section>
+
+<section>
+  <span class="num">09</span>
+  <h2>Terms</h2>
+  <dl class="gloss">
+    <div id="t-ds"><dt>de Sitter space</dt><dd>A universe whose empty space holds a constant positive energy. Its expansion speeds up for ever. Our universe seems to approach this state. <a href="https://en.wikipedia.org/wiki/De_Sitter_space">Wikipedia: de Sitter space</a></dd></div>
+    <div id="t-ads"><dt>anti-de Sitter space</dt><dd>A universe whose empty space holds a constant negative energy. String theory produces such states easily. They do not describe an expansion that speeds up.</dd></div>
+    <div id="t-string"><dt>string theory</dt><dd>A candidate for a theory that describes gravity and quantum physics together. Its basic objects are tiny strings and surfaces. It needs more than three dimensions of space, and no experiment has confirmed it.</dd></div>
+    <div id="t-mtheory"><dt>M theory</dt><dd>The form of string theory with ten dimensions of space and one of time. Its full equations are not known. Its form at long distances is a theory of gravity in eleven dimensions. <a href="https://en.wikipedia.org/wiki/M-theory">Wikipedia: M-theory</a></dd></div>
+    <div id="t-preprint"><dt>preprint</dt><dd>A paper that its authors publish themselves, here on the server arXiv, before a journal has reviewed it.</dd></div>
+    <div id="t-vac"><dt>vacuum energy</dt><dd>The energy of empty space. It has the same density everywhere and does not thin out when space grows. A positive vacuum energy makes the expansion speed up.</dd></div>
+    <div id="t-lambda"><dt>&Lambda; (cosmological constant)</dt><dd>The vacuum energy, written as a number in the equations of general relativity. A positive &Lambda; means de Sitter space.</dd></div>
+    <div id="t-planck"><dt>Planck length, Planck units</dt><dd>The units in which the constants of gravity and of quantum physics are 1. Below the Planck length, the known equations of gravity cannot be trusted. The paper uses the Planck length of the theory in eleven dimensions.</dd></div>
+    <div id="t-modulus"><dt>modulus</dt><dd>A field that describes the size or the shape of the hidden dimensions. Plural: moduli. To fix all of them at a minimum of the energy is called moduli stabilization.</dd></div>
+    <div id="t-flux"><dt>flux</dt><dd>A field whose lines run around or through the hidden space. The number of lines is a whole number. The lines store positive energy, and the energy falls when the space grows.</dd></div>
+    <div id="t-plane"><dt>orientifold plane (OM5 plane)</dt><dd>A surface in string theory or M theory at which space is reflected onto itself. It has a charge and a negative energy. The planes of the paper have five dimensions of space, and two of these lie in the hidden space.</dd></div>
+    <div id="t-casimir"><dt>Casimir energy</dt><dd>A part of the vacuum energy that depends on the size and shape of the space. It comes from the quantum fluctuations that fit into the space. Between two metal plates it causes a force that has been measured. <a href="https://en.wikipedia.org/wiki/Casimir_effect">Wikipedia: Casimir effect</a></dd></div>
+    <div id="t-torus"><dt>twisted torus (nilmanifold)</dt><dd>A space built from circles in which one circle comes back shifted after a trip around another one. The twist gives the space a negative curvature, like a saddle.</dd></div>
+    <div id="t-susy"><dt>supersymmetry</dt><dd>A symmetry that pairs the two families of particles, bosons and fermions. Where it holds, many energies cancel exactly. Nature shows no such pairs at the energies tested so far, so the symmetry must be broken if it exists.</dd></div>
+    <div id="t-meta"><dt>metastable</dt><dd>Stable against small pushes, and not the lowest state. A metastable state can last very long, and quantum physics lets it decay in the end.</dd></div>
+    <div id="t-kk"><dt>Kaluza&ndash;Klein mode</dt><dd>A pattern in which a field varies inside the hidden dimensions, like a standing wave on a string. Seen from the large dimensions, each pattern is a particle with a mass, and a finer pattern has a larger mass.</dd></div>
+    <div id="t-eft"><dt>effective field theory (EFT)</dt><dd>A method to compute at long distances without the exact physics at short distances. The unknown physics enters as extra terms with small factors and unknown coefficients of normal size.</dd></div>
+    <div id="t-lean"><dt>Lean</dt><dd>A programming language in which a proof is a program. A small core program checks every step. <a href="https://lean-lang.org/">Lean</a></dd></div>
+    <div id="t-sm"><dt>Standard Model</dt><dd>The tested theory of the known particles and of three of the four forces. The page <a href="../2026-11-25-inside-the-atom/">What is an atom made of</a> explains its parts.</dd></div>
+    <div id="t-swamp"><dt>swampland</dt><dd>The set of theories that look consistent at low energies and cannot be completed to a theory of quantum gravity. The swampland programme proposes rules that tell these theories apart. Most of the rules are conjectures.</dd></div>
+    <div id="t-v"><dt><math><mi>V</mi></math></dt><dd>The energy of the hidden space as a function of its size and shape, in the units of the four large dimensions. Physics calls it the potential.</dd></div>
+    <div id="t-s"><dt><math><mi>s</mi></math></dt><dd>A size factor of the hidden space on this page. If <math><mi>s</mi></math> doubles, the lengths that it scales double. The paper writes <math><mi>L</mi></math> for a change of size at fixed shape and <math><mi>&rho;</mi></math> for the joint change of size and shape in the second balance.</dd></div>
+    <div id="t-abc"><dt><math><mi>A</mi></math>, <math><mi>B</mi></math>, <math><mi>C</mi></math></dt><dd>Positive numbers that give the strength of the three terms of the energy. They depend on the flux numbers and on the shape of the space.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <span class="num">10</span>
+  <h2>How sure is this?</h2>
+  <ul class="checks">
+    <li><span class="pill done">Sourced</span>
+        <span><span>What the model consists of, the two balances, the powers of the terms, the condition for the window, the numbers at the minimum, the tests of stability with their limits, and the role of the AI model come from the preprint and from the README of its code. This page read the abstract, section 1 and section 6 in full and sections 2, 4 and 5 and appendix F in parts. The state of the field before the paper and the measured vacuum energy come from the review of David Andriot.</span><span class="d">The name GPT-Ada and the access through a partner programme come from pages of OpenAI, a company with an interest in the result. The paper itself names no model.</span></span></li>
+    <li><span class="pill rep">Inferred</span>
+        <span><span>This page computed four values from numbers of its sources: the width of the window for <math><mi>B</mi></math> of about 1&nbsp;%, the difference of about 3&nbsp;% at which the rest of the square equals the Casimir energy, the shortest wavelength of about 50 Planck lengths, and the factors <math><msup><mn>10</mn><mn>86</mn></msup></math> and <math><msup><mn>10</mn><mn>43</mn></msup></math> between the model and our universe. The curves of the first two figures use heights that this page chose. The remark that an AI check of an AI argument is not independent, and the comparison with search and verification in software, are readings of this page.</span><span class="d">From the knowledge of the AI model that wrote this page, without a source: how vacuum energy speeds up the expansion, what anti-de Sitter space is, the picture of the garden hose, the comparison of a field with a temperature, that a change of the hidden space would change forces and masses, what a torus is, the Casimir force between plates, the decay of a metastable state through a hill, and the difference between parametric and numerical control.</span></span></li>
+    <li><span class="pill prog">Uncertain</span>
+        <span><span>Whether the valley exists is unresolved. The paper is three days old, it has no review, and its result rests on inputs that it assumes. That nobody outside has checked it is the result of a search on 21 December 2026 and can change fast. The paper has 111 pages, and this page did not read all of them.</span><span class="d">Read only as an abstract: the papers of 2003, 2018 and 2021 and the preprint of 6 November 2026. The sentence about the long criticism of Peter Woit rests on his own post, which gives no argument about this paper.</span></span></li>
+  </ul>
+</section>
+
+<section>
+  <span class="num">11</span>
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://arxiv.org/abs/2612.30255">De Luca, Silverstein, Torroba: A Frontier de Sitter model in M theory</a> &middot; preprint, version 1 of 18 December 2026, read in parts</li>
+    <li><a href="https://github.com/gbdl/ds-frontier">De Luca, Silverstein, Torroba: code, data and Lean proofs for the paper (README)</a> &middot; code repository, state of 21 December 2026</li>
+    <li><a href="https://openai.com/index/gpt-ada-physics/">OpenAI: GPT-Ada helps physicists make progress on decades-old problems</a> &middot; announcement of a company, 21 December 2026</li>
+    <li><a href="https://openai.com/index/voyager/">OpenAI: Voyager</a> &middot; page of a company about its partner programme, read on 21 December 2026</li>
+    <li><a href="https://arxiv.org/abs/2603.25797">David Andriot: Dark energy from string theory: an introductory review</a> &middot; preprint, version 2 of 9 April 2026, read in parts; the measured values in it are those of the Planck satellite of 2018</li>
+    <li><a href="https://arxiv.org/abs/1806.08362">Obied, Ooguri, Spodyneiko, Vafa: De Sitter Space and the Swampland</a> &middot; preprint, June 2018, abstract only</li>
+    <li><a href="https://arxiv.org/abs/hep-th/0301240">Kachru, Kallosh, Linde, Trivedi: de Sitter Vacua in String Theory</a> &middot; reviewed paper, 2003, abstract only</li>
+    <li><a href="https://arxiv.org/abs/2104.13380">De Luca, Silverstein, Torroba: Hyperbolic compactification of M-theory and de Sitter quantum gravity</a> &middot; reviewed paper, first version April 2021, abstract only</li>
+    <li><a href="https://arxiv.org/abs/2611.10116">&Aacute;lvarez-Garc&iacute;a, Basile, Chen, Vafa: Scale-separated quasi-dS and the Swampland</a> &middot; preprint, 6 November 2026, abstract only</li>
+    <li><a href="https://inspirehep.net/literature/3245831">INSPIRE: record of the preprint with the papers that cite it</a> &middot; database, state of 21 December 2026</li>
+    <li><a href="https://www.math.columbia.edu/~woit/wordpress/?p=16057">Peter Woit: The Anti-Singularity</a> &middot; blog post of a critic, 21 December 2026</li>
+  </ul>
+</section>
+
+<p class="page-note">This page simplifies. It follows one direction of the energy at a time, where the paper treats eleven quantities and infinitely many ripples together. It writes one letter for the size where the paper uses two, and it leaves out the warping of the large dimensions, which the paper includes in every step. It leaves out the reflections of the hidden space that create the planes and the wall, and it explains the planes, the wall and supersymmetry only as far as the two balances need them. Status of the facts: 21 December 2026.</p>
+
+<section>
+  <span class="num">12</span>
+  <h2>Test yourself</h2>
+  <div class="study">
+    <details class="q" id="q-three">
+      <summary>Why does a valley above zero need three energy terms, and why is such a valley only metastable?</summary>
+      <p>Every term fades when the hidden space grows, so far out the energy returns to zero. A positive term that fades slowly brings the curve down from above, a negative middle term digs a dip, and a positive term that fades fast builds a wall at a small size. Because the curve returns to zero behind a hill, the valley is not the lowest place, and quantum physics lets the state pass through the hill after a long time.</p>
+    </details>
+    <details class="q" id="q-cancel">
+      <summary>The curvature energy of the model is about 1,200 times larger than its Casimir energy. Why can the Casimir energy still decide the size of the hidden space?</summary>
+      <p>The curvature, the planes and one flux form an exact square, because a conservation law and supersymmetry fix the strength of the negative term. At the minimum, less than a millionth of the curvature energy is left. The Casimir energy competes only with this rest and with further fluxes of a similar size.</p>
+    </details>
+    <details class="q" id="q-control">
+      <summary>The paper says that its control is numerical and not parametric. What does this mean for the trust in the result?</summary>
+      <p>No parameter exists that makes the errors as small as one wants. The paper estimates all corrections at 279 millionths of the Casimir energy at most, and the valley tolerates 405. The margin is a factor of about 1.5, and the estimate rests on assumed inputs about the wall, the planes and the fine ripples.</p>
+    </details>
+    <details class="q" id="q-role">
+      <summary>What did the AI model contribute to the paper, and what did the three physicists add?</summary>
+      <p>The model proposed the construction, a new combination of known parts, and wrote a first conditional argument for its stability. The physicists could not follow its bounds. They supplied the strategy for the test, added a direct test of the ripples and a test of the unknown coefficients, and audited the calculations. Later AI runs chose the flux numbers and wrote the code and the Lean proofs.</p>
+    </details>
+    <details class="q" id="q-source">
+      <summary>Check one number at its source: open <a href="https://arxiv.org/abs/2612.30255">the abstract of the preprint</a> and find the value of the cosmological constant. What does this page compare it with?</summary>
+      <p>The abstract gives a cosmological constant of about <span class="nw">7 &times; <math><msup><mn>10</mn><mrow><mo form="prefix">&minus;</mo><mn>35</mn></mrow></msup></math></span> in Planck units. The measured value of our universe is about <span class="nw">7 &times; <math><msup><mn>10</mn><mrow><mo form="prefix">&minus;</mo><mn>121</mn></mrow></msup></math></span>. This page computed that the model is too large by about 86 powers of ten.</p>
+    </details>
+    <div class="ask" id="a-strong" data-right="2">
+      <p>An energy curve has three terms with the signs plus, minus, plus, and a valley above zero. The negative term is then made a little stronger than the window allows. What happens?</p>
+      <ol>
+        <li>The valley and the hill merge, and the size runs away.</li>
+        <li>The valley stays, and its floor drops below zero.</li>
+        <li>The hill grows, and the valley becomes stable for ever.</li>
+      </ol>
+      <p class="why">The valley stays and its floor drops below zero, which gives a negative vacuum energy and no de Sitter space. The valley and the hill merge when the negative term is too weak.</p>
+    </div>
+    <div class="ask" id="a-false" data-right="3">
+      <p>One of these statements is false. Which one?</p>
+      <ol>
+        <li>Each kind of energy alone makes the hidden space grow without limit or collapse.</li>
+        <li>The vacuum energy of the model is about 86 powers of ten larger than the measured one.</li>
+        <li>Lean proofs confirm that the valley is stable in every direction.</li>
+      </ol>
+      <p class="why">The third statement is false. The Lean proofs cover one narrow question: which values of one flux the field on the wall permits. The stability rests on estimates with assumed inputs.</p>
+    </div>
+    <div class="debate">
+      <p>A position to argue against: <q>An AI model has shown that string theory describes our expanding universe.</q></p>
+    </div>
+  </div>
+</section>
+
+</main>
+<!-- learn:footer -->
+<script>
+(function(){
+'use strict';
+var L=window.Learn;
+function $(id){return document.getElementById(id);}
+var SUP={'0':'\u2070','1':'\u00b9','2':'\u00b2','3':'\u00b3','4':'\u2074','5':'\u2075','6':'\u2076','7':'\u2077','8':'\u2078','9':'\u2079','-':'\u207b'};
+function sup(n){return String(n).split('').map(function(c){return SUP[c];}).join('');}
+function pow10(e){return '<math><msup><mn>10</mn><mrow>'+(e<0?'<mo form="prefix">&minus;</mo>':'')+'<mn>'+Math.abs(e)+'</mn></mrow></msup></math>';}
+function sci(v){var e=Math.floor(Math.log10(v)),m=v/Math.pow(10,e);return '<span class="nw">'+L.sgn(m,1)+' &times; '+pow10(e)+'</span>';}
+/* Two significant digits, for a ratio that only shows a size. */
+function sig2(v){var e=Math.floor(Math.log10(v)),f=Math.pow(10,e-1),r=Math.round(v/f)*f;return r>=10?L.fmt(r):L.sgn(r,1);}
+function arrow(svg,x,y,ang){
+  var a=8,b=4.5,c=Math.cos(ang),s=Math.sin(ang);
+  function pt(dx,dy){return (x+dx*c-dy*s).toFixed(1)+' '+(y+dx*s+dy*c).toFixed(1);}
+  L.mk('path',{d:'M'+pt(a,0)+'L'+pt(-2,-b)+'L'+pt(-2,b)+'Z','class':'a-hot'},svg);
+}
+
+/* ---- Figure 1: one ingredient alone ----
+   Powers of the size at fixed shape: 9, 12 and 15 from equation (1.1) of the preprint, 18 from the sentence on the
+   Casimir energy before equation (1.4). The heights (1 at the size 1) are a choice of this page. */
+var ING=[{p:9,sg:1},{p:12,sg:-1},{p:15,sg:1},{p:18,sg:-1}],sel=0,ingEl=$('ing');
+function one(g,s){return g.sg*Math.pow(s,-g.p);}
+function curve(svg,p,g,cls,s0,s1){
+  var d='',pen=false,i,n=240,s,v;
+  for(i=0;i<=n;i++){
+    s=s0+(s1-s0)*i/n;v=one(g,s);
+    if(Math.abs(v)>3){pen=false;continue;}
+    d+=(pen?'L':'M')+p.sx(s).toFixed(1)+' '+p.sy(v).toFixed(1);pen=true;
+  }
+  if(d)L.mk('path',{d:d,'class':cls},svg);
+}
+function drawOne(){
+  var svg=$('cOne'),p=L.plot(svg,{h:240,x0:0.85,x1:1.5,y0:-3,y1:3}),g=ING[sel],i;
+  L.mk('line',{x1:p.m.l,x2:p.w-p.m.r,y1:p.sy(0),y2:p.sy(0),'class':'l-base'},svg);
+  for(i=0;i<ING.length;i++)if(i!==sel)curve(svg,p,ING[i],'l-ghost',0.85,1.5);
+  curve(svg,p,g,'l-c1',0.85,1.5);
+  /* The marked piece: from the size 1 downhill. */
+  var a=1,b=g.sg>0?1.16:Math.pow(2.6,-1/g.p),e=g.sg>0?b-0.01:b+0.004;
+  curve(svg,p,g,'l-hot',Math.min(a,b),Math.max(a,b));
+  var ang=Math.atan2(p.sy(one(g,b))-p.sy(one(g,e)),p.sx(b)-p.sx(e));
+  arrow(svg,p.sx(b),p.sy(one(g,b)),ang);
+  L.mk('circle',{cx:p.sx(1),cy:p.sy(g.sg),r:5,'class':'d-c3'},svg);
+  if(g.sg>0)L.label(svg,p.sx(1.17),p.sy(one(g,1.16))-14,'grows without limit','t-c3 halo');
+  else L.label(svg,p.sx(1.02),p.sy(-2.3),'collapses','t-c3 halo');
+  L.label(svg,p.w-p.m.r-2,p.m.t+10,'energy \u2191','lbl','end');
+  L.label(svg,p.w-p.m.r-2,p.h-p.m.b-7,'size of the hidden space \u2192','lbl','end');
+  $('oSign').textContent=g.sg>0?'positive':'negative';
+  $('oPow').textContent=L.fmt(g.p);
+  $('oFate').textContent=g.sg>0?'grows without limit':'collapses';
+}
+[].forEach.call(ingEl.querySelectorAll('button'),function(b,i){
+  b.addEventListener('click',function(){sel=i;L.press(ingEl,b);drawOne();});
+});
+
+/* ---- Figure 2: three terms ----
+   V(s) = A/s^18 - B/s^21 + C/s^24 with A = C = 1, times 100. With x = s^-3 this is x^6 (1 - B x + x^2).
+   Its stationary points obey 6 - 7 B x + 8 x^2 = 0 (equation 4.22 of the preprint). */
+var neg=$('neg');
+function v3(b,s){var x=Math.pow(s,-3);return 100*Math.pow(x,6)*(1-b*x+x*x);}
+function drawThree(){
+  var b=+neg.value,svg=$('cThree'),p=L.plot(svg,{h:260,x0:0.96,x1:1.35,y0:-2,y1:4}),d='',pen=false,i,n=390,s,v;
+  $('negOut').textContent='B = '+L.sgn(b,3);
+  L.mk('line',{x1:p.m.l,x2:p.w-p.m.r,y1:p.sy(0),y2:p.sy(0),'class':'l-base'},svg);
+  for(i=0;i<=n;i++){
+    s=0.96+0.39*i/n;v=v3(b,s);
+    if(v>4||v<-2){pen=false;continue;}
+    d+=(pen?'L':'M')+p.sx(s).toFixed(1)+' '+p.sy(v).toFixed(1);pen=true;
+  }
+  L.mk('path',{d:d,'class':'l-c1'},svg);
+  L.label(svg,p.w-p.m.r-2,p.m.t+10,'energy \u2191','lbl','end');
+  L.label(svg,p.w-p.m.r-2,p.h-p.m.b-7,'size factor s \u2192','lbl','end');
+  var D=49*b*b-192,res;
+  if(D<0){
+    $('oFloor').textContent='none';$('oHill').textContent='none';res='no valley: the size runs away';
+  }else{
+    var r=Math.sqrt(D),sv=Math.pow((7*b+r)/16,-1/3),sh=Math.pow((7*b-r)/16,-1/3),fv=v3(b,sv),fh=v3(b,sh);
+    L.mk('circle',{cx:p.sx(sh),cy:p.sy(fh),r:4.5,'class':'d-c2'},svg);
+    L.mk('circle',{cx:p.sx(sv),cy:p.sy(fv),r:5,'class':'d-c3'},svg);
+    L.label(svg,p.sx(sh)+4,p.sy(fh)-10,'hill','t-c2 halo');
+    L.label(svg,p.sx(sv)+8,Math.min(p.sy(fv)+17,p.h-p.m.b-4),'valley','t-c3 halo');
+    $('oFloor').textContent=L.sgn(Math.abs(fv)<0.005?0:fv,2);$('oHill').textContent=L.sgn(fh,2);
+    res=fv>0.005?'valley above zero':(fv<-0.005?'valley below zero':'valley at zero');
+  }
+  $('oRes').textContent=res;
+}
+neg.addEventListener('input',drawThree);
+
+/* ---- Figure 3: what the first balance leaves ----
+   The rest of the square is ((a - b)/a)^2 of the curvature energy (text after equation 4.25 of the preprint),
+   and the curvature energy is about 1,200 times the Casimir energy (section 1.1). The slider is log10 of the difference in percent. */
+var mis=$('mis');
+function drawCancel(){
+  var m=Math.pow(10,+mis.value),left=m*m/1e4,cas=1/1200,svg=$('cCancel'),w=L.frame(svg,196),l=14,r=w-14;
+  function sx(e){return l+(e+8)/8*(r-l);}
+  $('misOut').textContent=L.sgn(m,m<0.1?3:(m<1?2:1))+' %';
+  var e,rows=[{n:'Curvature energy: 1',v:1,c:'d-c1'},{n:'Casimir energy: 1/1,200 of it',v:cas,c:'d-c2'},{n:'Rest after the first balance',v:left,c:'d-c3'}],i,y,x;
+  for(e=-8;e<=0;e+=2){
+    L.mk('line',{x1:sx(e),x2:sx(e),y1:14,y2:168,'class':'l-guide'},svg);
+    L.label(svg,sx(e),186,e===0?'1':'10'+sup(e),'lbl',e===0?'end':(e===-8?'start':'middle'));
+  }
+  for(i=0;i<3;i++){
+    y=44+i*52;x=sx(Math.log10(rows[i].v));
+    L.label(svg,l,y-17,rows[i].n,'t-ink halo');
+    L.mk('line',{x1:l,x2:r,y1:y,y2:y,'class':'l-base'},svg);
+    L.mk('circle',{cx:x,cy:y,r:6,'class':rows[i].c},svg);
+  }
+  var ml=left*1e6;
+  $('oLeft').textContent=ml<10?L.sgn(ml,2):L.fmt(ml);
+  var q=cas/left;
+  $('oRatio').textContent=q>=1.05?sig2(q)+' times larger':(q<=0.95?sig2(1/q)+' times smaller':'about as large');
+}
+mis.addEventListener('input',drawCancel);
+
+/* ---- Figure 4: the room of the valley (static) ----
+   In millionths of the Casimir energy: floor about 1,000 (text at figure 4 of the preprint), allowed 405 and estimated 279 (equation 5.44). */
+function drawRoom(){
+  var svg=$('cRoom'),w=L.frame(svg,206),l=14,r=w-14,rows=[['Height of the valley floor: about 1,000',1000,'b-c1'],['Change that the valley tolerates: 405',405,'b-c2'],['Estimate of all corrections: 279 at most',279,'b-c3']],i,y,t;
+  function sx(v){return l+v/1000*(r-l);}
+  for(t=0;t<=1000;t+=250){
+    L.mk('line',{x1:sx(t),x2:sx(t),y1:10,y2:176,'class':'l-guide'},svg);
+    L.label(svg,sx(t),194,L.fmt(t),'lbl',t===0?'start':(t===1000?'end':'middle'));
+  }
+  for(i=0;i<3;i++){
+    y=28+i*54;
+    L.label(svg,l,y-5,rows[i][0],'t-ink halo');
+    L.mk('rect',{x:l,y:y,width:Math.max(1,sx(rows[i][1])-l),height:18,rx:3,'class':rows[i][2]},svg);
+  }
+}
+
+/* ---- Figure 5: the model and our universe ----
+   In Planck units (reduced Planck mass = 1). Model: equation (4.26) of the preprint. Our universe: Andriot (April 2026), section 1.3,
+   from the Planck satellite values H0 = 67.4 km/s/Mpc and a dark energy share of 0.685. */
+var GAP=[{m:7.02e-35,o:7.08e-121},{m:4.84e-18,o:5.87e-61}],what=0,whatEl=$('what');
+function drawGap(){
+  var g=GAP[what],svg=$('cGap'),w=L.frame(svg,150),l=16,r=w-16,em=Math.log10(g.m),eo=Math.log10(g.o),e,y=96;
+  function sx(v){return l+(v+125)/125*(r-l);}
+  L.mk('line',{x1:l,x2:r,y1:y,y2:y,'class':'l-base'},svg);
+  for(e=-125;e<=0;e+=25){
+    L.mk('line',{x1:sx(e),x2:sx(e),y1:y-5,y2:y+5,'class':'l-base'},svg);
+    L.label(svg,sx(e),y+24,e===0?'1':'10'+sup(e),'lbl',e===0?'end':(e===-125?'start':'middle'));
+  }
+  var xm=sx(em),xo=sx(eo),n=Math.round(em-eo);
+  L.mk('path',{d:'M'+xo.toFixed(1)+' 58V46H'+xm.toFixed(1)+'V58','class':'l-gap'},svg);
+  L.label(svg,(xm+xo)/2,36,L.fmt(n)+' powers of ten','t-c3','middle');
+  L.mk('circle',{cx:xm,cy:y,r:6,'class':'d-c3'},svg);
+  L.mk('circle',{cx:xo,cy:y,r:6,'class':'d-c1'},svg);
+  L.label(svg,xm,y-14,'the model','t-c3 halo','middle');
+  L.label(svg,xo,y-14,'our universe','t-c1 halo',xo-l<40?'start':'middle');
+  $('oModel').innerHTML=sci(g.m);$('oOurs').innerHTML=sci(g.o);
+  $('oGap').textContent=L.fmt(n)+' powers of ten';
+}
+[].forEach.call(whatEl.querySelectorAll('button'),function(b,i){
+  b.addEventListener('click',function(){what=i;L.press(whatEl,b);drawGap();});
+});
+
+/* Learn.onChange calls draw at the start, and again when the language or the page width changes. */
+L.onChange(function(){drawOne();drawThree();drawCancel();drawRoom();drawGap();});
+})();
+</script>
+</body>
+</html>
