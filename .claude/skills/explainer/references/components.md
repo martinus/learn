@@ -424,5 +424,6 @@ URL settings for screenshots. They apply to one page view and are not stored. Co
 - Colours only from theme variables, also in gradients: `<stop style="stop-color:var(--c1);stop-opacity:.2"/>`. Then dark mode works without a second file.
 - Depth: gradient strokes across `--c1`, `--c2` and `--c3`, and a glow from a wide, blurred copy of the main line (`<feGaussianBlur stdDeviation="3"/>`) under the sharp line.
 - Every `id` starts with a prefix of two letters for the page, for example `rz` for Riemann. The home page inlines all covers into one document, and two equal ids take each other's gradients.
+- A filled area under a curve closes outside the view, at x below −60 or above 380. A fill that closes inside the view has a straight edge that nothing in the picture explains.
 - Compute a mathematical curve with a short script and paste the path. Keep the file under about 25 kB: round to one decimal and leave out points.
 - Check at card size at 390 px, in both modes, and in `share.png`. `shots <slug>` also writes the home page into `_shots/home/`, with the card of the newest page at the top.
