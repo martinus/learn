@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Why does a heart attack take decades to build?</title>
+<script type="application/json" id="explainer-meta">
+{
+ "title": {"en": "Why does a heart attack take decades to build?"},
+ "summary": {"en": "A heart attack takes minutes, and its cause grows for decades inside the wall of an artery. The page explains the mechanism, how genes and trials showed that LDL particles cause it, and what blood pressure, cholesterol and the European risk score tell a person of 45."},
+ "published": "2026-12-29",
+ "updated": "2026-12-29",
+ "languages": ["en"],
+ "tags": ["science"],
+ "model": "Claude Fable 5.2"
+}
+</script>
+<!-- learn:head -->
+<style>
+/* Styles that only this explainer uses. Shared parts are in assets/theme.css. */
+.ha-halo{paint-order:stroke;stroke:var(--surface);stroke-width:4;stroke-linejoin:round}
+.ha-ink{fill:var(--ink);font:500 12px var(--font-ui)}
+/* figure 1: cut through an artery */
+.ha-wall{fill:var(--tint);stroke:var(--muted);stroke-width:1}
+.ha-lin{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ha-core{fill:var(--c3);opacity:.28}
+.ha-ldl{fill:var(--c3)}
+.ha-clot{fill:var(--c2);opacity:.82}
+.ha-flow{fill:none;stroke:var(--c1);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ha-k{width:11px;height:11px;border-radius:50%;display:inline-block;background:var(--c3)}
+.ha-k.core{width:18px;border-radius:4px;opacity:.4}
+.ha-k.clot{width:18px;border-radius:4px;background:var(--c2)}
+.ha-seg{flex-wrap:wrap;border-radius:14px;align-self:flex-start}
+/* figure 2: the level in the blood */
+.ha-tank{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
+.ha-liq{fill:var(--c3);opacity:.22}
+.ha-liv{fill:var(--tint);stroke:var(--muted);stroke-width:1}
+.ha-rcp{fill:none;stroke:var(--c1);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* charts */
+.ha-thr{stroke:var(--muted);stroke-width:1;stroke-dasharray:2 4;fill:none}
+.ha-ref{stroke:var(--c3);stroke-width:1.4;stroke-dasharray:5 4;fill:none}
+.ha-d2{fill:var(--c2)}
+.ha-s3{grid-template-columns:repeat(3,1fr)}
+@media (max-width:520px){.ha-s3{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<!-- learn:header -->
+<main class="explainer">
+
+<header>
+  <span class="eyebrow">Medicine</span>
+  <h1>Why does a heart attack take decades to build?</h1>
+  <!-- learn:byline -->
+  <p class="lead">In 1953, a medical journal published the autopsy results of 300 American soldiers who had died in the Korean War. The men were 22 years old on average. In 77&nbsp;% of them, the arteries of the heart already showed damage that the eye could see. A heart attack takes minutes, and its cause grows for decades without a symptom. This page explains how the damage builds, how researchers found its cause, and what the values of a health check say about it.</p>
+  <div class="short">
+    <div><h3>The process</h3><span>Particles that carry cholesterol get stuck inside the walls of arteries, from youth on, and the deposit grows for decades. A heart attack comes when one deposit tears and a blood clot closes the artery.</span></div>
+    <div><h3>The cause</h3><span>The particles are called LDL. People whose genes keep LDL low from birth have far fewer heart attacks, and drugs that lower LDL prevent heart attacks in trials. The harm depends on the level and on the number of years.</span></div>
+    <div><h3>The numbers</h3><span>LDL cholesterol, blood pressure and smoking speed the process up, and all three can be changed. The usual risk score looks only ten years ahead. At 45 it shows little of the damage that builds for later.</span></div>
+  </div>
+</header>
+
+<section>
+  <span class="num">01</span>
+  <h2>The damage starts decades early</h2>
+  <p>The report of 1953 is known by the name of its first author, Enos. An editorial in the journal JAMA of 2012 repeats its numbers. Three of four soldiers had visible disease of the <a class="term" href="#t-coronary">coronary arteries</a>, the vessels that feed the heart muscle. In about one of seven, one of these arteries was at least half closed. The men were otherwise healthy, and the damage had been silent, says the editorial.</p>
+  <p>Later counts were lower. A report on soldiers killed in Vietnam found such damage in a little under half of them. A study of American service members who died between 2001 and 2011 found it in fewer than one of ten. The editorial warns that the three counts cannot be compared directly, and that the new study cannot show the causes of the decline. It holds prevention to be the likely cause: fewer people smoke, more people with high blood pressure are treated, and fewer people have high cholesterol. One statement holds for all three counts: the process can be under way before the age of 30.</p>
+  <p>The disease is <a class="term" href="#t-athero">atherosclerosis</a>. An artery is a tube with a wall of several layers, and a single layer of cells, the <a class="term" href="#t-endo">endothelium</a>, lines its inside. In atherosclerosis, fatty material collects inside the wall, under this lining. The deposit is called a <a class="term" href="#t-plaque">plaque</a>. It is not a crust on the inner surface, as lime is in a water pipe.</p>
+  <p>A plaque grows for decades, and for most of that time it causes no symptom. The plaques that tear are often large and still do not narrow the channel much, says a consensus paper of the <a href="https://eas-society.org/">European Atherosclerosis Society</a> from 2020. So a person with such plaques can feel healthy.</p>
+  <p>The end is fast. A thin cap of tissue separates the soft core of the plaque from the blood. When the cap tears, the blood touches the core and forms a <a class="term" href="#t-clot">clot</a> within minutes. The clot can close the artery. The heart muscle behind it gets no oxygen and begins to die. This is a <a class="term" href="#t-infarct">heart attack</a>. A clot that closes an artery of the brain causes the most common kind of <a class="term" href="#t-stroke">stroke</a>. In some cases the clot forms on a plaque that has lost its lining and has not torn.</p>
+
+  <figure>
+    <div class="fig-title">From a healthy wall to a closed artery</div>
+    <div class="ctl">
+      <div class="seg ha-seg" id="stage" role="group" aria-label="Select the stage of the plaque">
+        <button type="button" aria-pressed="false">Healthy wall</button>
+        <button type="button" aria-pressed="false">First deposit</button>
+        <button type="button" aria-pressed="true">Plaque</button>
+        <button type="button" aria-pressed="false">Cap tears</button>
+      </div>
+    </div>
+    <div class="legend">
+      <span><i class="ha-k"></i><span>LDL particle, not to scale</span></span>
+      <span><i class="ha-k core"></i><span>core of the plaque</span></span>
+      <span><i class="ha-k clot"></i><span>blood clot</span></span>
+    </div>
+    <svg class="chart" id="cArt" role="img" aria-label="Cut along an artery in four stages. In the healthy wall, a few particles sit under the lining. In the second stage, a flat deposit has formed inside the lower wall. In the third stage, the deposit is a large plaque with a soft core under a thin cap, and the channel for the blood is still wide. In the fourth stage, the cap is torn and a blood clot closes the channel."></svg>
+    <div class="stats">
+      <div><small>Channel for the blood</small><b id="rCh">still wide</b></div>
+      <div><small>Symptoms</small><b id="rSy">often none</b></div>
+    </div>
+    <figcaption>A schematic drawing by this page, after the description in the consensus paper of 2020. The plaque grows inside the wall, and the wall gives way outward, so the channel stays wide for a long time. The last stage takes minutes. The stages before it take decades.</figcaption>
+  </figure>
+
+  <p>For an engineer, this is a slow resource leak that ends in a crash. The crash is sudden, and its cause is old. The comparison stops at the restart: the other plaques are still there after a heart attack. In Austria, diseases of the heart and the vessels caused 33&nbsp;% of all deaths in 2025, and cancer caused 25&nbsp;%, says <a href="https://www.statistik.at/statistiken/bevoelkerung-und-soziales/bevoelkerung/gestorbene/todesursachen">Statistik Austria</a> in its report on the causes of death.</p>
+  <p>Two things are open at this point: what the fatty material is, and why it stays in the wall.</p>
+</section>
+
+<section>
+  <span class="num">02</span>
+  <h2>What gets stuck in the wall</h2>
+  <p>The material is mostly <a class="term" href="#t-chol">cholesterol</a>. Every cell needs this fat-like substance for its membrane, and the body makes its own, mainly in the liver. Fat does not dissolve in water, and blood is mostly water. So the body packs cholesterol and fat into small particles with a shell that contains protein. These particles are the <a class="term" href="#t-lipo">lipoproteins</a>, and the blood carries them to the cells.</p>
+  <p>The particle that matters most here is <a class="term" href="#t-ldl">LDL</a>, the low-density lipoprotein. Among the particles that can harm an artery, it is the most abundant, and it delivers most of the cholesterol to the wall. A lab report gives &ldquo;LDL cholesterol&rdquo;: the mass of cholesterol inside all LDL particles in a tenth of a litre of blood, in <a class="term" href="#t-mgdl">mg/dL</a>. The value stands for the number of particles.</p>
+  <p>The mechanism starts with size. Particles of up to about 70 nanometres pass through the lining of an artery, in both directions, and LDL is smaller than that. Most particles leave the wall again. Some stick to the fibres of the wall and stay. The more particles the blood carries, the more enter and the more stay. At the LDL cholesterol of a newborn, 20 to 40&nbsp;mg/dL, few stay. Above that, the chance rises with the level.</p>
+  <p>A particle that stays changes chemically. Immune cells called <a class="term" href="#t-macro">macrophages</a> move in and eat the changed particles. They cannot break the cholesterol down, so they fill with droplets of it and die. Their remains and the cholesterol form the soft core of the plaque. The wall covers the core with a cap of fibrous tissue. Enzymes from the immune cells wear this cap down, and a thin cap over a large core is the kind that tears.</p>
+  <p>The level of LDL in the blood has its own mechanism. It was found in families in which heart attacks came at 40, or even in childhood. Michael Brown and Joseph Goldstein grew cells of such patients in a dish. Normal cells carry a protein on their surface that catches LDL particles and pulls them into the cell: the <a class="term" href="#t-rec">LDL receptor</a>. Cells of the most severe patients had no working receptors. Cells of the milder patients had half the normal number. The two researchers received the <a href="https://www.nobelprize.org/prizes/medicine/1985/summary/">Nobel Prize of 1985</a> for this work.</p>
+  <p>The liver releases the particles into the blood, and receptors take them back out, most of them on liver cells. The level in the blood settles where both rates are equal, like the length of a queue with a fixed arrival rate. Fewer receptors serve the queue more slowly, and the queue gets longer. The inherited condition is <a class="term" href="#t-fh">familial hypercholesterolaemia</a>. One broken copy of the receptor gene gives two to three times the normal cholesterol level, and about one person in 300 carries such a copy. With two broken copies, the disease of the arteries appears in childhood or youth.</p>
+  <p>A cell also regulates its receptors. A cell that has enough cholesterol inside makes fewer of them. This feedback loop later became the handle for the most used drugs against heart attacks.</p>
+
+  <figure>
+    <div class="fig-title">Receptors set the LDL level</div>
+    <div class="ctl">
+      <label for="rec"><span>Working LDL receptors</span> <output id="recOut">100 % of normal</output></label>
+      <input type="range" id="rec" min="50" max="200" step="5" value="100">
+    </div>
+    <svg class="chart" id="cTank" role="img" aria-label="A diagram with three parts. On the left, the liver releases particles into the blood. In the middle, a tank stands for the blood, and its filling height is the LDL level. On the right, receptors on liver cells take the particles out again. With fewer receptors the tank is fuller, with more receptors it is emptier."></svg>
+    <div class="stats ha-s3">
+      <div><small>Receptors</small><b id="rRec">100 %</b></div>
+      <div><small>LDL level in the blood</small><b id="rLev">100 %</b></div>
+      <div><small>Particles removed per day</small><b>same as released</b></div>
+    </div>
+    <figcaption>The simplest model, computed on this page: the liver releases a fixed number of particles, and each receptor removes a fixed share of what the blood holds. The level then moves until removal equals release. Half the receptors double the level, which is the lower end of what the inherited condition shows. Twice the receptors halve it.</figcaption>
+  </figure>
+
+  <p>This shows that LDL is in the plaque, and what sets its level. It does not show that LDL is the cause. A substance can be present at a place of damage and still be a bystander.</p>
+</section>
+
+<section>
+  <span class="num">03</span>
+  <h2>How they know that LDL is the cause</h2>
+  <p>The first hint is old. In 1913, the Russian pathologist Nikolai Anitschkow fed pure cholesterol to rabbits, and their main artery developed severe atherosclerosis. Most researchers of the time rejected the finding or did not follow it up. Decades later, the Framingham Heart Study in the United States observed people over many years. Those with higher cholesterol at the start had more heart attacks afterwards.</p>
+  <p>That is a correlation, and an engineer knows its weakness. People with high cholesterol can differ in other ways too, such as weight, diet, smoking or income. Two tests separate a cause from a companion. The first is an experiment: lower the LDL of a random half of a group, and count the heart attacks in both halves. The second became possible when genes could be read.</p>
+  <p>The experiment needed a drug, and the drug came from a mould. Akira Endo, a researcher at the company Sankyo in Tokyo, had an idea about fungi. Some of them might defend themselves against other microbes with a substance that blocks an enzyme of cholesterol production. From 1971 on, his team tested the culture liquids of thousands of fungi. In the summer of 1972, a blue-green mould from a rice sample of a grain shop in Kyoto gave a strong result. The substance, compactin, was the first <a class="term" href="#t-statin">statin</a>.</p>
+  <p>The project nearly ended there. In 1974, compactin did not lower the cholesterol of rats. Endo writes in <a href="https://doi.org/10.2183/pjab.86.484">his history of the discovery</a> that two years of work and over 6,000 tests seemed to have led nowhere. In 1976, a colleague who kept laying hens for research agreed to test the substance on them. After one month, the cholesterol of the hens had fallen by half.</p>
+  <p>A statin blocks one enzyme that liver cells need to make their own cholesterol. The cell registers a shortage and answers through the feedback loop of section 02: it builds more LDL receptors and pulls more particles out of the blood. A trial with about 4,400 heart patients in Scandinavia reported its result in 1994. After about five years, 12&nbsp;% of the group on a <a class="term" href="#t-placebo">placebo</a> had died and 8&nbsp;% of the group on the statin.</p>
+  <p>Since then, a collaboration with its centre in Oxford has pooled the large statin trials. Its analysis of 2010 covered about 170,000 participants. For each 39&nbsp;mg/dL of lower LDL cholesterol, they had about a fifth fewer heart attacks, strokes and operations on blocked arteries. The studies count in another unit, and 39&nbsp;mg/dL are one step of it.</p>
+  <p>The second test uses a lottery that nature runs. At conception, each person receives a random draw of gene variants from the parents. A variant that changes the LDL level is assigned like the drug in a trial: by chance, before any habit forms, and for life. Researchers compare the carriers of a variant with everyone else. The method is called <a class="term" href="#t-mr">Mendelian randomization</a>.</p>
+  <p>The clearest case is a protein with the name <a class="term" href="#t-pcsk9">PCSK9</a>, which destroys LDL receptors. Some people inherit a broken gene for it. They keep more receptors, and their LDL is lower from birth. In 2006, a team in Dallas looked for such people in a long American heart study. About one in forty of the Black participants carried a broken copy. Their LDL cholesterol was 28&nbsp;% lower, and over 15 years they had 88&nbsp;% fewer cases of coronary heart disease. Among the white participants, a milder variant went with 15&nbsp;% lower LDL and 47&nbsp;% fewer cases. The first group had few carriers, so the 88&nbsp;% is a rough value.</p>
+  <p>In 2017, a panel of the European Atherosclerosis Society went through the whole record, with over two million participants. Inherited high LDL brings early disease. Inherited low LDL protects. Drugs that lower LDL prevent heart attacks in trials, in proportion to the LDL that they remove. The conclusion is in the title of the paper: LDL causes the disease.</p>
+  <p>The same paper points to something strange. Per unit of LDL, a lower level from genes goes with up to three times the benefit of a statin that a person starts later in life. The panel fitted one formula to both kinds of evidence, and the figure shows it.</p>
+
+  <figure>
+    <div class="fig-title">The benefit of lower LDL grows with the years</div>
+    <div class="ctl">
+      <label for="low"><span>LDL cholesterol is lower by</span> <output id="lowOut">39 mg/dL</output></label>
+      <input type="range" id="low" min="10" max="80" step="1" value="39">
+    </div>
+    <div class="legend">
+      <span><i class="sw"></i><span>fewer heart attacks and strokes, compared with the higher level</span></span>
+    </div>
+    <svg class="chart" id="cDose" role="img" aria-label="A curve over the number of years with lower LDL, from 5 to 40 years. It shows by how many percent the risk of a heart attack or stroke is lower. The curve rises with the years: for 39 mg/dL less LDL, from 22 percent after 5 years to 54 percent after 40 years."></svg>
+    <div class="stats ha-s3">
+      <div><small>After 5 years</small><b id="rD5">22 %</b></div>
+      <div><small>After 20 years</small><b id="rD20">38 %</b></div>
+      <div><small>After 40 years</small><b id="rD40">54 %</b></div>
+    </div>
+    <figcaption>Computed on this page with the formula of the consensus paper of 2017. The left end comes from the statin trials, which ran for about 5 years. The right end comes from studies of gene variants, which act for life. The years between are an interpolation by the panel, and no single study measured them.</figcaption>
+  </figure>
+
+  <p>The curve rises with the years. The next section says why time counts so much.</p>
+</section>
+
+<section>
+  <span class="num">04</span>
+  <h2>The dose is level times years</h2>
+  <p>A plaque is a deposit, and every year adds to it. The harm therefore follows the LDL level multiplied by the time. In the terms of an engineer, the wall integrates the level over the years. The gene carriers of section 03 had a lower level from birth, so their integral was smaller at every age. A trial lowers the level for five years, late in life, in arteries that already hold plaques.</p>
+  <p>The European panel gives numbers for this. Five years of treatment lower the risk by 20 to 25&nbsp;% for each 39&nbsp;mg/dL. Forty years at the lower level are expected to lower it by 50 to 55&nbsp;%. An American study of 2020 supports the picture with measurements, and this page read only its abstract. The study followed about 5,000 people from young adulthood. The area under the curve of their LDL against age predicted the events of the heart and the vessels after the age of 40. The same area, collected earlier in life, went with a larger rise in risk.</p>
+  <p>Two things follow. The first is about timing. The same reduction removes more area when it starts earlier. The figure shows the arithmetic for one example.</p>
+
+  <figure>
+    <div class="fig-title">What an earlier start changes</div>
+    <div class="ctl">
+      <label for="start"><span>Age at which LDL is lowered</span> <output id="startOut">45 years</output></label>
+      <input type="range" id="start" min="20" max="60" step="1" value="45">
+    </div>
+    <div class="legend">
+      <span><i class="sw c2"></i><span>LDL stays at 150 mg/dL</span></span>
+      <span><i class="sw"></i><span>LDL is lowered to 100 mg/dL at the chosen age</span></span>
+      <span><i class="sw c3"></i><span>total that the first line has at 60</span></span>
+    </div>
+    <svg class="chart" id="cArea" role="img" aria-label="Two lines over the age from 0 to 80. Each shows the sum of LDL level times years. The first line rises evenly. The second line rises more slowly from the chosen age on. A horizontal line marks the total that the first line reaches at 60, and the second line reaches this total years later."></svg>
+    <div class="stats ha-s3">
+      <div><small>Unchanged: total at age 60</small><b>9,000</b></div>
+      <div><small>Lowered: the same total at age</small><b id="rAge">67.5</b></div>
+      <div><small>Delay</small><b id="rDel">7.5 years</b></div>
+    </div>
+    <figcaption>Arithmetic of this page with example values, in mg/dL times years. It shows how the sum grows. It does not predict an event for a person, because plaques also depend on pressure, smoking and genes. The Austrian lipid consensus of 2026 draws the same kind of picture for people with inherited high LDL.</figcaption>
+  </figure>
+
+  <p>The second thing is about a single lab value. It says little without its history. A level that has been high since youth has added far more to the sum than the same level reached a year ago. No source states it in these words. It follows from the sum.</p>
+  <p>One inherited particle deserves its own paragraph: <a class="term" href="#t-lpa">lipoprotein(a)</a>, written Lp(a). It is a relative of LDL with one extra protein, and it also enters the artery wall. Genes set more than 90&nbsp;% of its level, and diet and exercise hardly move it, says a consensus paper of 2022. About one person in five has a level that clearly raises the risk, say the coordinators of the Austrian lipid consensus. Because the level changes so little, the consensus paper recommends to measure it at least once in adult life. The European guideline update of 2025 says the same.</p>
+  <p>LDL is one load on the wall. A second load is mechanical.</p>
+</section>
+
+<section>
+  <span class="num">05</span>
+  <h2>Blood pressure, the second load</h2>
+  <p>The heart pumps in beats, so the pressure in the arteries swings. A reading such as 130 over 85 gives the peak at a beat, the <a class="term" href="#t-sys">systolic</a> pressure, and the low between two beats. The unit is <a class="term" href="#t-mmhg">mmHg</a>, millimetres of mercury, from the mercury column of the first gauges. 120&nbsp;mmHg are about 0.16&nbsp;bar. That is little for a pipe. It is much for living tissue that takes the load about 100,000 times a day.</p>
+  <p>Higher pressure strains the wall with every beat. The lining suffers small injuries, and more particles get into the wall. The wall grows thicker and stiffer, and small vessels in the brain can burst.</p>
+  <p>The size of the effect comes from an analysis of 2002 that pooled the data of one million adults. This page read its abstract. Between the ages of 40 and 69, each 20&nbsp;mmHg of higher usual systolic pressure went with twice the death rate from coronary heart disease, and with more than twice the death rate from stroke. The relation held down to 115&nbsp;mmHg. The authors found no threshold above that value.</p>
+
+  <figure>
+    <div class="fig-title">Each 20 mmHg double the death rate</div>
+    <div class="ctl">
+      <label for="sys"><span>Usual systolic pressure</span> <output id="sysOut">135 mmHg</output></label>
+      <input type="range" id="sys" min="115" max="175" step="1" value="135">
+    </div>
+    <div class="legend">
+      <span><i class="sw"></i><span>death rate from coronary heart disease at ages 40 to 69, as a multiple of the rate at 115 mmHg</span></span>
+    </div>
+    <svg class="chart" id="cBP" role="img" aria-label="A curve over the usual systolic blood pressure from 115 to 175 mmHg. It shows the death rate from coronary heart disease as a multiple of the rate at 115 mmHg. The curve doubles with each 20 mmHg, from 1 at 115 to 8 at 175. Two vertical lines at 120 and 140 mark the categories elevated and hypertension."></svg>
+    <div class="stats">
+      <div><small>Death rate against 115 mmHg</small><b id="rBP">2.0 times</b></div>
+      <div><small>Category of the guideline</small><b id="rCat">elevated</b></div>
+    </div>
+    <figcaption>Computed on this page from the rule in the abstract of the pooled analysis of 2002: twice the rate for each 20 mmHg, down to 115 mmHg. The dotted lines are the limits of the European guideline of 2024 for a measurement in a practice. The curve compares groups of people. It does not give the risk of one person.</figcaption>
+  </figure>
+
+  <p>The guidelines followed the curve. The <a class="term" href="#t-esc">ESC</a>, the European Society of Cardiology, still defines <a class="term" href="#t-hyper">hypertension</a> as 140 over 90 or more. In 2024 it added a category below that: readings from 120 over 70 are now called &ldquo;elevated&rdquo;. A chair of the guideline group explained in the <a href="https://www.escardio.org/news/press/press-releases/New-ESC-Hypertension-Guidelines-recommend-intensified-BP-targets-and-introduce-a-novel-elevated-blood-pressure-category-to-better-identify-people-at-risk-for-heart-attack-and-stroke/">press release of the society</a> that blood pressure does not become high overnight. In most cases it rises in a steady slope. For most people who take drugs against high pressure, the target is now a systolic value of 120 to 129.</p>
+  <p>The measurement has a problem that an engineer will recognise. Blood pressure changes from minute to minute, with movement, stress, coffee and the presence of a doctor. One reading is one sample of a noisy signal. The pooled analysis works with the &ldquo;usual&rdquo; pressure, the mean over a long time, and corrects for the noise of single readings. The practical answer is to average. The guideline of 2024 recommends measurements outside the practice more strongly than before: at home with a validated device, or with a recorder worn for a day.</p>
+  <p>High pressure causes no pain. The World Health Organization estimates that 1.4 billion adults had hypertension in 2024, and that almost half of them did not know it. In Austria, hypertension was the most frequent accompanying disease on the death certificates of 2025. Doctors named it for a quarter of the dead.</p>
+  <p>Level, years, pressure and smoking all count. A doctor needs one number that combines them.</p>
+</section>
+
+<section>
+  <span class="num">06</span>
+  <h2>One score for the next ten years</h2>
+  <p>In Europe, that number is <a class="term" href="#t-score2">SCORE2</a>. Researchers built it in 2021 from long-term studies in 13 countries with about 680,000 people. It takes the age, the sex, smoking, the systolic pressure and two cholesterol values: the total cholesterol and the cholesterol in HDL, a lipoprotein that does not harm the artery wall. It returns the probability of a first heart attack or stroke, fatal or not, within ten years. The model sorts countries into four groups by their death rates. Austria is in the second lowest group, called &ldquo;moderate&rdquo;.</p>
+  <p>The model is a regression, and its core fits in one line. Each input is compared with a reference value and multiplied by a weight. The sum of these products, <math><mi>x</mi></math>, goes into an exponent:</p>
+  <div class="formula"><math display="block">
+    <mtext>risk</mtext><mo>=</mo><mn>1</mn><mo>&minus;</mo>
+    <msup><msub><mi data-term="t-s0" tabindex="0">S</mi><mn>0</mn></msub><mrow><mi>exp</mi><mo stretchy="false">(</mo><mi data-term="t-x" tabindex="0">x</mi><mo stretchy="false">)</mo></mrow></msup>
+  </math></div>
+  <p>Here <math><msub><mi>S</mi><mn>0</mn></msub></math> is the share of the reference group that has no event in ten years, 96&nbsp;% for men. A second step shifts the result to the country group. The weights say what counts. For a man of 60, five more years of age raise <math><mi>x</mi></math> more than 20&nbsp;mmHg of pressure do, and smoking counts about as much as eight years of age.</p>
+  <p>Guidelines sort the result into four categories, and each category has a target for LDL cholesterol. The higher the risk, the lower the target.</p>
+  <div class="scroll-x"><table>
+    <thead><tr><th>Category</th><th>Risk in ten years</th><th>Target for LDL cholesterol</th></tr></thead>
+    <tbody>
+      <tr><td>Low</td><td>under 2&nbsp;%</td><td>under 116&nbsp;mg/dL</td></tr>
+      <tr><td>Moderate</td><td>2 to under 10&nbsp;%</td><td>under 100&nbsp;mg/dL</td></tr>
+      <tr><td>High</td><td>10 to under 20&nbsp;%</td><td>under 70&nbsp;mg/dL</td></tr>
+      <tr><td>Very high</td><td>20&nbsp;% or more</td><td>under 55&nbsp;mg/dL</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">Risk limits: update of the European lipid guideline of 2025, as the ESC summarises it. Targets: Austrian lipid consensus of 2026. For high and very high risk, the target also asks for a reduction by at least half.</p>
+  <p>The chart works with the difference of the two cholesterol values, the <a class="term" href="#t-nonhdl">non-HDL cholesterol</a>. It is the cholesterol in all particles that can harm the wall.</p>
+
+  <figure>
+    <div class="fig-title">The same values at 45 and at 65</div>
+    <div class="ctl">
+      <label for="sbp"><span>Systolic pressure</span> <output id="sbpOut">130 mmHg</output></label>
+      <input type="range" id="sbp" min="100" max="180" step="5" value="130">
+      <label for="nhdl"><span>Non-HDL cholesterol</span> <output id="nhdlOut">150 mg/dL</output></label>
+      <input type="range" id="nhdl" min="100" max="250" step="10" value="150">
+    </div>
+    <div class="legend">
+      <span><i class="sw"></i><span>man, does not smoke</span></span>
+      <span><i class="sw c2"></i><span>man, smokes</span></span>
+    </div>
+    <svg class="chart" id="cScore" role="img" aria-label="Two curves over the age from 40 to 69 for a man in Austria: the risk of a first heart attack or stroke within ten years according to SCORE2, for a man who does not smoke and for a smoker with the same pressure and cholesterol. Both curves rise steeply with age. Dotted lines mark the category limits at 2, 10 and 20 percent."></svg>
+    <div class="stats">
+      <div><small>Man of 45, does not smoke</small><b id="rM45">2.6 %</b></div>
+      <div><small>Man of 65, does not smoke</small><b id="rM65">8.6 %</b></div>
+      <div><small>Man of 45, smokes</small><b id="rS45">5.0 %</b></div>
+      <div><small>Woman of 45, does not smoke</small><b id="rF45">1.4 %</b></div>
+    </div>
+    <figcaption>Computed on this page with the published SCORE2 model for the country group of Austria. Non-HDL cholesterol is the total cholesterol minus the HDL cholesterol, and the page sets HDL to 50 mg/dL for all cases. The dotted lines are the category limits of the guideline update of 2025. This is a teaching chart. A doctor uses the official calculator and knows the person.</figcaption>
+  </figure>
+
+  <p>The chart shows what dominates the score: age. In the start position, a man of 45 who does not smoke is just above the limit to &ldquo;moderate&rdquo;. With the same values at 65, his score is more than three times as high. With clearly raised values, a pressure of 150&nbsp;mmHg and a non-HDL cholesterol of 190&nbsp;mg/dL, the man of 45 still has only about 4&nbsp;%. All these values are computed on this page.</p>
+  <p>Here the two halves of this page meet, and they do not fit well. The score looks ten years ahead, and in that time few people of 45 have a heart attack. The plaques behind a later heart attack grow in exactly these years. The <a href="https://doi.org/10.1007/s00508-026-02760-6">Austrian lipid consensus</a> of 2026 names the trap. The score often gives very low percentages for younger people, and a small value is then misread as a low risk for the whole life. The consensus adds that newer models estimate the risk over 30 years or over the rest of life.</p>
+  <p>The score has more limits. It describes the average of a large group with the same values, and it knows nothing else about a person. Family history and Lp(a) are not inputs. The guideline lets a doctor move a person up a category for such reasons, for example for an Lp(a) above 50&nbsp;mg/dL. The score is made for people without diabetes and without a known disease of the arteries, who take no drug that lowers LDL.</p>
+</section>
+
+<section>
+  <span class="num">07</span>
+  <h2>What this means in practice</h2>
+  <p>This page explains a mechanism. It cannot judge the values of a person, and a decision about a drug belongs in a talk with a doctor. Within that limit, the mechanism says which numbers are worth knowing.</p>
+  <ul class="plain">
+    <li><strong>Blood pressure.</strong> The mean of several readings at rest says more than one reading in a practice. Under 120 over 70 is &ldquo;non-elevated&rdquo; for the ESC, and 140 over 90 or more is hypertension.</li>
+    <li><strong>LDL cholesterol.</strong> The value is on the lab report of a health check, and its target depends on the risk category. The Austrian consensus says that the blood sample does not need an empty stomach.</li>
+    <li><strong>Lp(a).</strong> At least once as an adult. In August 2026 it was not part of the Austrian health check, and its addition was under negotiation, as the coordinators of the consensus told the news agency Austria Presse Agentur.</li>
+    <li><strong>Blood sugar.</strong> Diabetes raises the risk, and SCORE2 has a separate version for it.</li>
+    <li><strong>Smoking.</strong> The dashed line in the chart of section 06 shows its weight.</li>
+  </ul>
+  <p>In Austria, every resident from the age of 18 can have the <a href="https://www.gesundheit.gv.at/leben/gesundheitsvorsorge/vorsorgeuntersuchung/was-wird-gemacht.html">Vorsorgeuntersuchung</a> once a year at no charge. It includes the blood pressure, the blood sugar and the blood fats with LDL cholesterol. The Austrian consensus recommends a first measurement of the blood fats at 18 to 20 at the latest. With normal values, it recommends a repeat every ten years before the age of 40 and every five years after it.</p>
+  <p>The numbers respond to different things. Genes set 40 to 70&nbsp;% of the LDL level in the average population, says the consensus. A change of diet lowers LDL by less than 10&nbsp;% when the diet was already balanced, and by up to 30&nbsp;% when it was rich in saturated and trans fats. So a high LDL is often not the result of a bad habit, and a good habit is often not enough to reach a target. At its highest dose, a statin lowers LDL by 30 to 55&nbsp;%, depending on the drug, says the consensus. For blood pressure, the World Health Organization names the habits that raise it: much salt, little movement, alcohol, tobacco and overweight.</p>
+  <p>The cost of a statin in side effects is measured better than for most drugs, because the trials were blind. In the pooled trials, 27.1&nbsp;% of the people on a statin reported muscle pain or weakness, and 26.6&nbsp;% of the people on a placebo did. The Oxford collaboration concludes that the statin did not cause more than 90&nbsp;% of these complaints. Its analysis of February 2026 tested 66 further side effects from the package leaflets and confirmed four. The largest was a change of liver values in about one more person in 1,000 per year. A small rise in diabetes was known before.</p>
+  <p>The soldiers of 1953 could not know what grew in their arteries. Today the main causes can be measured in any practice, decades before the first symptom. The record since then is good: the counts in young soldiers fell, and in Austria the death rate from diseases of the heart and the vessels fell clearly between 2015 and 2025, says Statistik Austria.</p>
+  <p>Three things are open. Nobody has shown the causes of the decline in the young soldiers. A risk estimate for the whole life is not yet part of the European guidelines. And for Lp(a), a large trial of a drug that lowers it failed. In November 2026, the <a href="https://newsroom.heart.org/news/lp-a-horizon-trial-lp-a-fell-by-78-but-cardiovascular-outcomes-unexpectedly-neutral">American Heart Association</a> reported the result. The drug pelacarsen lowered Lp(a) by 78&nbsp;% in more than 8,300 adults who already had a disease of the heart or the vessels. They had as many heart attacks and strokes as the group on a placebo. Whether an earlier start or another drug helps is not known. The release says that three more trials with other drugs are under way. The sum over the years may be the reason, and this is a guess of this page.</p>
+</section>
+
+<section>
+  <span class="num">08</span>
+  <h2>Terms</h2>
+  <dl class="gloss">
+    <div id="t-athero"><dt>Atherosclerosis</dt><dd>The disease in which fatty deposits grow inside the walls of arteries over decades. It is the cause behind most heart attacks and many strokes. <a href="https://en.wikipedia.org/wiki/Atherosclerosis">Wikipedia: Atherosclerosis</a></dd></div>
+    <div id="t-chol"><dt>Cholesterol</dt><dd>A fat-like substance that every cell needs for its membrane. The body makes its own, mainly in the liver, and takes up some from food. In the blood it travels inside lipoproteins.</dd></div>
+    <div id="t-clot"><dt>Clot (thrombus)</dt><dd>Blood that has become solid. A clot seals a wound. Inside an artery it can stop the flow.</dd></div>
+    <div id="t-coronary"><dt>Coronary arteries</dt><dd>The arteries on the surface of the heart that supply the heart muscle with blood. Coronary heart disease is atherosclerosis in these arteries.</dd></div>
+    <div id="t-endo"><dt>Endothelium</dt><dd>The single layer of cells that lines the inside of every blood vessel.</dd></div>
+    <div id="t-esc"><dt>ESC (European Society of Cardiology)</dt><dd>The association of European heart doctors. Its guidelines are the reference for treatment in Europe. <a href="https://www.escardio.org/Guidelines">ESC: Clinical Practice Guidelines</a></dd></div>
+    <div id="t-fh"><dt>Familial hypercholesterolaemia</dt><dd>An inherited condition with too few working LDL receptors. The LDL level is high from birth, and heart attacks come early without treatment.</dd></div>
+    <div id="t-infarct"><dt>Heart attack (myocardial infarction)</dt><dd>The death of a part of the heart muscle because a coronary artery is closed, in most cases by a clot on a plaque.</dd></div>
+    <div id="t-hyper"><dt>Hypertension</dt><dd>Blood pressure that stays high: 140 over 90 mmHg or more in a practice, in the European guideline of 2024.</dd></div>
+    <div id="t-ldl"><dt>LDL (low-density lipoprotein)</dt><dd>The lipoprotein that carries most of the cholesterol in the blood. &ldquo;LDL cholesterol&rdquo; on a lab report is the cholesterol inside all LDL particles.</dd></div>
+    <div id="t-rec"><dt>LDL receptor</dt><dd>A protein on the surface of cells, mostly liver cells, that catches LDL particles and pulls them into the cell. The number of receptors sets the LDL level in the blood.</dd></div>
+    <div id="t-lpa"><dt>Lipoprotein(a), Lp(a)</dt><dd>A particle like LDL with one extra protein. Its level is inherited and changes little during life. A high level raises the risk of heart attack and stroke. <a href="https://en.wikipedia.org/wiki/Lipoprotein(a)">Wikipedia: Lipoprotein(a)</a></dd></div>
+    <div id="t-lipo"><dt>Lipoprotein</dt><dd>A particle of fat and cholesterol with a shell that contains protein. It carries fat through the blood, which is mostly water.</dd></div>
+    <div id="t-macro"><dt>Macrophage</dt><dd>An immune cell that eats foreign material, dead cells and changed particles.</dd></div>
+    <div id="t-mr"><dt>Mendelian randomization</dt><dd>A method that uses inherited gene variants as a natural trial. The variants are assigned by chance at conception, so a difference in disease between carriers and others points to a cause. <a href="https://en.wikipedia.org/wiki/Mendelian_randomization">Wikipedia: Mendelian randomization</a></dd></div>
+    <div id="t-mgdl"><dt>mg/dL</dt><dd>Milligrams in a tenth of a litre of blood, the unit for cholesterol on Austrian lab reports. Many studies use mmol/L. For cholesterol, 1 mmol/L is 39 mg/dL.</dd></div>
+    <div id="t-mmhg"><dt>mmHg</dt><dd>Millimetres of mercury, the unit of blood pressure. 100 mmHg are 0.133 bar.</dd></div>
+    <div id="t-nonhdl"><dt>Non-HDL cholesterol</dt><dd>The total cholesterol minus the HDL cholesterol. HDL is a lipoprotein that does not harm the artery wall, so the rest is the cholesterol in all particles that can.</dd></div>
+    <div id="t-pcsk9"><dt>PCSK9</dt><dd>A protein that marks LDL receptors for destruction. Less PCSK9 means more receptors and lower LDL. The name is the short form of a long enzyme name.</dd></div>
+    <div id="t-placebo"><dt>Placebo</dt><dd>A pill without an active substance. In a blind trial, nobody knows who gets the drug and who gets the placebo until the end.</dd></div>
+    <div id="t-plaque"><dt>Plaque</dt><dd>A deposit inside the wall of an artery, with a soft core of cholesterol and dead cells under a cap of fibrous tissue.</dd></div>
+    <div id="t-s0"><dt><math><msub><mi>S</mi><mn>0</mn></msub></math></dt><dd>In the SCORE2 formula: the share of people with the reference values who have no heart attack or stroke within ten years. It is 0.9605 for men and 0.9776 for women.</dd></div>
+    <div id="t-score2"><dt>SCORE2</dt><dd>The risk model of the European guidelines for people from 40 to 69. It estimates the probability of a first heart attack or stroke within ten years. <a href="https://www.escardio.org/Education/Practice-Tools/CVD-prevention-toolbox/SCORE-Risk-Charts">ESC: SCORE2 risk charts</a></dd></div>
+    <div id="t-statin"><dt>Statin</dt><dd>A drug that blocks an enzyme of cholesterol production in the liver. The liver cells then build more LDL receptors, and the LDL level in the blood falls.</dd></div>
+    <div id="t-stroke"><dt>Stroke</dt><dd>Damage to a part of the brain because an artery is closed or has burst.</dd></div>
+    <div id="t-sys"><dt>Systolic pressure</dt><dd>The first and higher number of a blood pressure reading: the peak pressure when the heart beats. The second number is the diastolic pressure between two beats.</dd></div>
+    <div id="t-x"><dt><math><mi>x</mi></math></dt><dd>In the SCORE2 formula: the sum over all inputs of weight times distance from the reference value. The reference person is 60 years old, does not smoke and has a systolic pressure of 120 mmHg.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <span class="num">09</span>
+  <h2>How sure is this?</h2>
+  <ul class="checks">
+    <li><span class="pill done">Sourced</span>
+        <span><span>The mechanism of the plaque, the role of the LDL receptor, the evidence from genes and trials, the effect of time, the numbers on blood pressure and on side effects of statins, the guideline limits and the Austrian data come from the sources below.</span><span class="d">Reports and not the papers themselves are the source for four things: the numbers of the autopsy report of 1953 (an editorial in JAMA of 2012), the limits and targets of the two European guidelines (texts of the ESC and the Austrian consensus), the trial of the Lp(a) drug (a release of the American Heart Association), and the statements of the coordinators of the Austrian consensus (a report of the Austria Presse Agentur).</span></span></li>
+    <li><span class="pill rep">Inferred</span>
+        <span><span>All values in the six figures are computed on this page. The figure in section 02 uses a model of this page. The figure in section 04 is arithmetic with example values. The SCORE2 chart uses weights from the open R package RiskScorescvd, and they reproduce the four example values in the abstract of the paper. The page did not compare other values with the official calculator.</span><span class="d">The statements that one lab value says little without its history, and that the sum over the years may explain the failed Lp(a) trial, are conclusions of this page. From the knowledge of the model, without a source: what cholesterol and lipoproteins are, how a clot stops the flow, that cells cannot break cholesterol down, how high pressure strains the wall, why blood pressure readings vary, and the conversion of units.</span></span></li>
+    <li><span class="pill prog">Uncertain</span>
+        <span><span>The 88&nbsp;% from the gene study of 2006 rests on few carriers. The curve in section 03 is a formula of a panel between two kinds of studies. The causes of the lower counts in young soldiers are not shown, and the editorial names prevention only as the likely cause. What a lower Lp(a) does for people without disease is open.</span><span class="d">Read only as an abstract: the pooled analysis of blood pressure of 2002, the gene study of 2006, the Scandinavian trial of 1994, the study of the LDL area of 2020, the analysis of side effects of 2026, the soldier study of 2012 and the SCORE2 paper. The two European guidelines themselves were not read.</span></span></li>
+  </ul>
+</section>
+
+<section>
+  <span class="num">10</span>
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://www.statistik.at/fileadmin/announcement/2026/07/20260715Todesursachen2025.pdf">Statistik Austria: Herz-Kreislauf-Erkrankungen und Krebs waren 2025 die h&auml;ufigsten Todesursachen</a> &middot; official data for 2025, press release of 15 July 2026, corrected on 22 July 2026, in German</li>
+    <li><a href="https://doi.org/10.1093/eurheartj/ehx144">Ference and colleagues: Low-density lipoproteins cause atherosclerotic cardiovascular disease. 1. Evidence from genetic, epidemiologic, and clinical studies</a> &middot; reviewed consensus statement of the European Atherosclerosis Society, European Heart Journal, 2017</li>
+    <li><a href="https://doi.org/10.1093/eurheartj/ehz962">Bor&eacute;n and colleagues: Low-density lipoproteins cause atherosclerotic cardiovascular disease: pathophysiological, genetic, and therapeutic insights</a> &middot; reviewed consensus statement of the European Atherosclerosis Society, European Heart Journal, 2020</li>
+    <li><a href="https://doi.org/10.1093/eurheartj/ehac361">Kronenberg and colleagues: Lipoprotein(a) in atherosclerotic cardiovascular disease and aortic stenosis</a> &middot; reviewed consensus statement of the European Atherosclerosis Society, European Heart Journal, 2022</li>
+    <li><a href="https://doi.org/10.1007/s00508-026-02760-6">Kronenberg, H&ouml;llerl, Brath, Rega-Kaun and colleagues: &Ouml;sterreichischer Lipidkonsensus 2026</a> &middot; reviewed consensus of 15 Austrian medical societies, Wiener klinische Wochenschrift, 16 July 2026, in German</li>
+    <li><a href="https://doi.org/10.1016/S0140-6736(10)61350-5">Cholesterol Treatment Trialists&rsquo; Collaboration: Efficacy and safety of more intensive lowering of LDL cholesterol</a> &middot; reviewed paper, The Lancet, 2010</li>
+    <li><a href="https://doi.org/10.1016/S0140-6736(22)01545-8">Cholesterol Treatment Trialists&rsquo; Collaboration: Effect of statin therapy on muscle symptoms</a> &middot; reviewed paper, The Lancet, 2022</li>
+    <li><a href="https://doi.org/10.1016/S0140-6736(25)01578-8">Cholesterol Treatment Trialists&rsquo; Collaboration: Assessment of adverse effects attributed to statin therapy in product labels</a> &middot; reviewed paper, The Lancet, February 2026, abstract only</li>
+    <li><a href="https://doi.org/10.2183/pjab.86.484">Endo: A historical perspective on the discovery of statins</a> &middot; reviewed paper by the discoverer, Proceedings of the Japan Academy, 2010</li>
+    <li><a href="https://www.nobelprize.org/prizes/medicine/1985/press-release/">Nobel Assembly: press release on the Nobel Prize in Physiology or Medicine 1985</a> &middot; statement of the prize committee, 1985</li>
+    <li><a href="https://doi.org/10.1056/NEJMoa054013">Cohen and colleagues: Sequence variations in PCSK9, low LDL, and protection against coronary heart disease</a> &middot; reviewed paper, New England Journal of Medicine, 2006, abstract only</li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/12493255/">Prospective Studies Collaboration (Lewington and colleagues): Age-specific relevance of usual blood pressure to vascular mortality</a> &middot; reviewed paper, The Lancet, 2002, abstract only</li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/7968073/">Scandinavian Simvastatin Survival Study Group: Randomised trial of cholesterol lowering in 4444 patients with coronary heart disease</a> &middot; reviewed paper, The Lancet, 1994, abstract only</li>
+    <li><a href="https://doi.org/10.1016/j.jacc.2020.07.059">Domanski and colleagues: Time course of LDL cholesterol exposure and cardiovascular disease event risk</a> &middot; reviewed paper, Journal of the American College of Cardiology, 2020, abstract only</li>
+    <li><a href="https://doi.org/10.1093/eurheartj/ehab309">SCORE2 working group: SCORE2 risk prediction algorithms</a> &middot; reviewed paper, European Heart Journal, 2021, abstract only</li>
+    <li><a href="https://cran.r-project.org/package=RiskScorescvd">RiskScorescvd: R package with the SCORE2 model</a> &middot; source code, version 0.4.0, source of the weights in the chart of section 06</li>
+    <li><a href="https://doi.org/10.1001/jama.2012.70830">Webber and colleagues: Prevalence of and risk factors for autopsy-determined atherosclerosis among US service members, 2001&ndash;2011</a> &middot; reviewed paper, JAMA, 2012, abstract only</li>
+    <li><a href="https://doi.org/10.1001/jama.2012.164971">Levy: Combating the epidemic of heart disease</a> &middot; editorial, JAMA, 2012, reports the numbers of the autopsy studies of 1953 and 1971</li>
+    <li><a href="https://www.escardio.org/news/press/press-releases/New-ESC-Hypertension-Guidelines-recommend-intensified-BP-targets-and-introduce-a-novel-elevated-blood-pressure-category-to-better-identify-people-at-risk-for-heart-attack-and-stroke/">European Society of Cardiology: New ESC hypertension guidelines recommend intensified BP targets</a> &middot; press release, 30 August 2024</li>
+    <li><a href="https://doi.org/10.15420/ecr.2024.56">Muiesan: Arterial hypertension: reconciling European Society of Hypertension and European Society of Cardiology guidelines</a> &middot; reviewed paper, European Cardiology Review, March 2025, reports the categories of the guideline of 2024</li>
+    <li><a href="https://www.escardio.org/communities/councils/cardiology-practice/education/cardiopractice/what-is-new-in-the-2025-focused-update-of-the-2019-esc-eas-guidelines-for-the-m/">European Society of Cardiology: What is new in the 2025 focused update of the guidelines for the management of dyslipidaemias</a> &middot; summary by the society, 2 December 2025</li>
+    <li><a href="https://www.who.int/news-room/fact-sheets/detail/hypertension">World Health Organization: Hypertension</a> &middot; fact sheet, 25 September 2025, estimates for 2024</li>
+    <li><a href="https://www.gesundheit.gv.at/leben/gesundheitsvorsorge/vorsorgeuntersuchung/was-wird-gemacht.html">Gesundheit.gv.at: Vorsorgeuntersuchung, was wird gemacht?</a> &middot; public health portal of Austria, status of 27 January 2026, in German</li>
+    <li><a href="https://www.gesundheit.gv.at/labor/laborbefund/vorsorgeuntersuchung.html">Gesundheit.gv.at: Laborwerte bei der Vorsorgeuntersuchung</a> &middot; public health portal of Austria, status of 30 April 2026, in German</li>
+    <li><a href="https://newsroom.heart.org/news/lp-a-horizon-trial-lp-a-fell-by-78-but-cardiovascular-outcomes-unexpectedly-neutral">American Heart Association: Lp(a) HORIZON trial: Lp(a) fell by 78%, but cardiovascular outcomes unexpectedly neutral</a> &middot; news release, 7 November 2026</li>
+    <li><a href="https://www.tt.com/artikel/30940272/neue-praeventionsempfehlungen-fuer-herz-kreislauf-krankheiten">Tiroler Tageszeitung: report of the Austria Presse Agentur on the Austrian lipid consensus</a> &middot; reporting, 16 August 2026, in German</li>
+  </ul>
+</section>
+
+<p class="page-note">This page simplifies. It follows LDL and blood pressure and treats smoking, diabetes, weight, inflammation and other blood fats only in passing. It describes the heart, and most of it also holds for the stroke from a closed artery. It gives no medical advice and cannot judge the values of a person. Status of the facts: 29 December 2026.</p>
+
+<section>
+  <span class="num">11</span>
+  <h2>Test yourself</h2>
+  <div class="study">
+    <details class="q" id="q-silent">
+      <summary>Why can a person have a heart attack without any warning sign in the years before?</summary>
+      <p>The plaque grows inside the wall of the artery, and the plaques that tear often do not narrow the channel much. The heart attack comes when the cap of one plaque tears and a clot closes the artery within minutes.</p>
+    </details>
+    <details class="q" id="q-statin">
+      <summary>A statin acts inside liver cells. How does it lower the LDL level in the blood?</summary>
+      <p>It blocks an enzyme that the cell needs to make cholesterol. The cell registers a shortage and builds more LDL receptors. The receptors pull more LDL particles out of the blood.</p>
+    </details>
+    <details class="q" id="q-genes">
+      <summary>Why does a broken PCSK9 gene count as evidence that LDL causes heart disease, and not only as a correlation?</summary>
+      <p>Gene variants are assigned by chance at conception, before any habit forms, like the drug in a randomised trial. Carriers of the broken gene have lower LDL for life, and in the study of 2006 they had far less coronary heart disease.</p>
+    </details>
+    <details class="q" id="q-score">
+      <summary>A man of 45 gets a SCORE2 value of 4&nbsp;%. Why does this say little about his risk over the rest of his life?</summary>
+      <p>The score looks only ten years ahead, and age dominates it. The same pressure and cholesterol give a much higher value at 65, and the plaques grow in the years between. The Austrian lipid consensus warns that a low value is misread as a low risk for life.</p>
+    </details>
+    <details class="q" id="q-source">
+      <summary>Check one number at its source: open the <a href="https://pubmed.ncbi.nlm.nih.gov/12493255/">abstract of the pooled analysis of blood pressure of 2002</a> and find the difference in usual systolic pressure that goes with a twofold difference in the death rate from heart disease at ages 40 to 69.</summary>
+      <p>20 mmHg. The abstract adds that the difference in the death rate from stroke is more than twofold.</p>
+    </details>
+    <div class="ask" id="a-years" data-right="2">
+      <p>LDL cholesterol is lower by 39 mg/dL. What does the European panel of 2017 expect for the risk of a heart attack or stroke?</p>
+      <ol>
+        <li>About 22 % lower after 5 years, and about the same after 40 years.</li>
+        <li>About 22 % lower after 5 years, and 50 to 55 % lower after 40 years.</li>
+        <li>About 54 % lower after 5 years, and about the same after 40 years.</li>
+      </ol>
+      <p class="why">The second answer is right. Five years lower the risk by 20 to 25 %, and forty years at the lower level are expected to lower it by 50 to 55 %, because the harm follows the level multiplied by the years.</p>
+    </div>
+    <div class="ask" id="a-false" data-right="3">
+      <p>One of these statements is false. Which one?</p>
+      <ol>
+        <li>The plaques that tear often did not narrow the artery much.</li>
+        <li>Between 40 and 69, each 20 mmHg of higher usual systolic pressure goes with twice the death rate from heart disease.</li>
+        <li>A change of diet brings a high LDL level down by half in most people.</li>
+      </ol>
+      <p class="why">The third statement is false. The Austrian lipid consensus says that a change of diet lowers LDL by less than 10 % when the diet was already balanced, and by up to 30 % when it was very rich in saturated and trans fats. Genes set 40 to 70 % of the level.</p>
+    </div>
+    <div class="debate">
+      <p>A position to argue against: <q>A low ten-year risk score at 45 shows that blood pressure and cholesterol can wait until 60.</q></p>
+    </div>
+  </div>
+</section>
+
+</main>
+<!-- learn:footer -->
+<script>
+(function(){
+'use strict';
+var L=window.Learn;
+function $(id){return document.getElementById(id);}
+function pct(v,d){return L.sgn(v,d||0)+' %';}
+function rnd(seed){var s=seed;return function(){s=(s*1103515245+12345)%2147483648;return s/2147483648;};}
+function arrow(svg,x0,x1,y){
+  L.mk('path',{d:'M'+x0.toFixed(1)+' '+y+'H'+x1.toFixed(1)+'M'+(x1-6).toFixed(1)+' '+(y-4)+'L'+x1.toFixed(1)+' '+y+'L'+(x1-6).toFixed(1)+' '+(y+4),'class':'ha-flow'},svg);
+}
+
+/* ---------- figure 1: four stages of a plaque, a schematic drawing ---------- */
+var stageGroup=$('stage'),stage=2;
+function drawArtery(){
+  var svg=$('cArt'),w=L.frame(svg,224);
+  var k=0.55+0.45*Math.min(1,w/560);
+  var yT0=30,yT1=48,yB0=148,yB1=174,mid=(yT1+yB0)/2;
+  var cx=w*0.58;
+  var a=[0,44,96,96][stage]*k,hIn=[0,4,38,38][stage],hOut=[0,3,13,13][stage];
+  function top(x){ /* inner edge of the lower wall, with the bulge of the plaque */
+    if(a===0||Math.abs(x-cx)>=a)return yB0;
+    var t=(x-(cx-a))/(2*a);return yB0-4*hIn*t*(1-t);
+  }
+  /* walls */
+  L.mk('rect',{x:0,y:yT0,width:w,height:yT1-yT0,'class':'ha-wall'},svg);
+  var d='M0 '+yB0+'H'+w+'V'+yB1;
+  if(a>0)d+='H'+(cx+a*1.2).toFixed(1)+'Q'+cx.toFixed(1)+' '+(yB1+2*hOut)+' '+(cx-a*1.2).toFixed(1)+' '+yB1;
+  d+='H0Z';
+  L.mk('path',{d:d,'class':'ha-wall'},svg);
+  /* core of the plaque */
+  var i,x,t,pts=[];
+  if(a>0){
+    var hb=hOut+9,up='',dn='';
+    for(i=0;i<=40;i++){t=i/40;x=cx-a+2*a*t;up+=(i?'L':'M')+x.toFixed(1)+' '+(top(x)+(stage>1?3:1)).toFixed(1);}
+    for(i=40;i>=0;i--){t=i/40;x=cx-a+2*a*t;dn+='L'+x.toFixed(1)+' '+(yB0+4*hb*t*(1-t)).toFixed(1);}
+    L.mk('path',{d:up+dn+'Z','class':'ha-core'},svg);
+  }
+  /* lining, with a gap where the cap is torn */
+  var seg='M0 '+yB0,open=true;
+  for(i=0;i<=80;i++){
+    x=w*i/80;t=a>0?(x-(cx-a))/(2*a):-1;
+    if(stage===3&&t>0.43&&t<0.57){open=false;continue;}
+    seg+=(open?'L':'M')+x.toFixed(1)+' '+top(x).toFixed(1);open=true;
+  }
+  L.mk('path',{d:seg,'class':'ha-lin'},svg);
+  L.mk('path',{d:'M0 '+yT1+'H'+w,'class':'ha-lin'},svg);
+  /* clot */
+  if(stage===3){
+    var yA=yB0-hIn;
+    L.mk('path',{d:'M'+(cx-13)+' '+(yA+3)+'C'+(cx-48)+' '+(yA-12)+' '+(cx-46)+' '+(yT1+18)+' '+(cx-28)+' '+(yT1+1)+'H'+(cx+31)+'C'+(cx+52)+' '+(yT1+22)+' '+(cx+46)+' '+(yA-8)+' '+(cx+13)+' '+(yA+3)+'Z','class':'ha-clot'},svg);
+  }
+  /* particles in the blood */
+  var r=rnd(11),px,py;
+  for(i=0;i<22;i++){
+    px=8+r()*(w-16);py=yT1+9+r()*(yB0-yT1-18);
+    if(py>top(px)-8)continue;
+    if(stage===3&&Math.abs(px-cx)<56)continue;
+    if(px<100&&Math.abs(py-mid)<24)continue; /* room for the arrows and the label */
+    L.mk('circle',{cx:px.toFixed(1),cy:py.toFixed(1),r:2.6,'class':'ha-ldl'},svg);
+  }
+  /* particles in the wall */
+  var r2=rnd(5),n=[3,7,17,17][stage],f;
+  for(i=0;i<n;i++){
+    if(stage===0){px=cx-70+i*58;py=yB0+7+r2()*8;}
+    else{
+      px=cx+(2*r2()-1)*a*0.72;f=1-Math.pow((px-cx)/a,2);
+      py=yB0-hIn*f*0.75+r2()*(hIn*0.75+(hOut+9)*0.7)*f;
+    }
+    L.mk('circle',{cx:px.toFixed(1),cy:py.toFixed(1),r:2.6,'class':'ha-ldl'},svg);
+  }
+  /* flow and labels */
+  arrow(svg,10,44,mid-15);arrow(svg,10,44,mid+15);
+  L.label(svg,52,mid+4,'blood','lbl ha-halo');
+  if(stage<3){arrow(svg,w-44,w-10,mid-15);if(stage<2)arrow(svg,w-44,w-10,mid+15);}
+  else L.label(svg,w-8,mid-11,'no flow','lbl ha-halo','end');
+  L.label(svg,6,yT0-8,'wall of the artery');
+  if(stage===1)L.label(svg,cx,yB1+hOut+20,'first deposit under the lining','lbl','middle');
+  if(stage>=2){
+    L.label(svg,cx,yB1+hOut+22,'plaque with a soft core','lbl','middle');
+    L.label(svg,cx-a*0.62,top(cx-a*0.62)-9,stage===3?'torn cap':'cap','ha-ink ha-halo','end');
+  }
+  if(stage===3)L.label(svg,cx+56,yT1+28,'clot','t-c2 ha-halo');
+  $('rCh').textContent=['wide','wide','still wide','closed'][stage];
+  $('rSy').textContent=['none','none','often none','heart attack'][stage];
+}
+[].forEach.call(stageGroup.querySelectorAll('button'),function(b,i){
+  b.addEventListener('click',function(){stage=i;L.press(stageGroup,b);drawArtery();});
+});
+
+/* ---------- figure 2: a steady state. Release is fixed, removal = receptors x level. ---------- */
+var rec=$('rec');
+function drawTank(){
+  var rc=+rec.value,level=100*100/rc;
+  $('recOut').textContent=pct(rc)+' of normal';
+  $('rRec').textContent=pct(rc);
+  $('rLev').textContent=pct(level);
+  var svg=$('cTank'),w=L.frame(svg,200);
+  var bw=Math.max(54,w*0.2),tx0=w*0.5-Math.min(60,w*0.15),tx1=w*0.5+Math.min(60,w*0.15),ty0=30,ty1=176,H=ty1-ty0;
+  /* the liver releases */
+  L.mk('rect',{x:4,y:72,width:bw,height:62,rx:8,'class':'ha-liv'},svg);
+  L.label(svg,4+bw/2,100,'liver','ha-ink','middle');
+  L.label(svg,4+bw/2,116,'releases','lbl','middle');
+  arrow(svg,4+bw+6,tx0-7,103);
+  /* the blood */
+  var fh=H*Math.min(level,200)/200;
+  L.mk('rect',{x:tx0,y:ty1-fh,width:tx1-tx0,height:fh,'class':'ha-liq'},svg);
+  var r=rnd(3),n=Math.round(level/100*16),i,px,py;
+  for(i=0;i<n;i++){
+    px=tx0+6+r()*(tx1-tx0-12);py=ty1-5-r()*(fh-10);
+    L.mk('circle',{cx:px.toFixed(1),cy:py.toFixed(1),r:2.6,'class':'ha-ldl'},svg);
+  }
+  L.mk('path',{d:'M'+tx0+' '+ty0+'V'+ty1+'H'+tx1+'V'+ty0,'class':'ha-tank'},svg);
+  L.mk('path',{d:'M'+(tx0-5)+' '+(ty1-H/2)+'H'+(tx1+5),'class':'ha-thr'},svg);
+  L.label(svg,(tx0+tx1)/2,ty0-10,'blood','ha-ink','middle');
+  L.label(svg,(tx0+tx1)/2,ty1-H/2-5,'normal level','lbl ha-halo','middle');
+  /* receptors on the liver remove */
+  var bx=w-4-bw;
+  arrow(svg,tx1+7,bx-20,103);
+  L.mk('rect',{x:bx,y:36,width:bw,height:134,rx:8,'class':'ha-liv'},svg);
+  L.label(svg,bx+bw/2+4,100,'liver','ha-ink','middle');
+  L.label(svg,bx+bw/2+4,116,'removes','lbl','middle');
+  var m=Math.round(rc/100*6),y;
+  for(i=0;i<m;i++){
+    y=44+(i+0.5)*118/m;
+    L.mk('path',{d:'M'+bx+' '+y.toFixed(1)+'h-7m-5 -4l5 4l-5 4','class':'ha-rcp'},svg);
+  }
+  L.label(svg,w-4,24,'LDL receptors','lbl','end');
+}
+rec.addEventListener('input',drawTank);
+
+/* ---------- figure 3: formula of the consensus paper of 2017 (Ference and colleagues, table 2):
+   proportional risk reduction per mmol/L after t years = 1 - exp(-0.249 + (t - 5) * (-0.0152)).
+   For another reduction, the exponent is multiplied by the reduction in mmol/L (log-linear relation).
+   1 mmol/L = 39 mg/dL, as in the Austrian lipid consensus. ---------- */
+var low=$('low');
+function drawDose(){
+  var mg=+low.value,dl=mg/39;
+  function f(t){return 100*(1-Math.exp(dl*(-0.249-0.0152*(t-5))));}
+  $('lowOut').textContent=L.fmt(mg)+' mg/dL';
+  $('rD5').textContent=pct(f(5));$('rD20').textContent=pct(f(20));$('rD40').textContent=pct(f(40));
+  var svg=$('cDose'),p=L.plot(svg,{h:230,x0:0,x1:40,y0:0,y1:100});
+  var d='',t;
+  for(t=5;t<=40;t+=0.5)d+=(t>5?'L':'M')+p.sx(t).toFixed(1)+' '+p.sy(f(t)).toFixed(1);
+  L.mk('path',{d:d,'class':'l-c1'},svg);
+  L.mk('circle',{cx:p.sx(5),cy:p.sy(f(5)),r:4.5,'class':'d-c1'},svg);
+  L.mk('circle',{cx:p.sx(40),cy:p.sy(f(40)),r:4.5,'class':'d-c1'},svg);
+  L.label(svg,p.sx(5)-4,p.sy(f(5))+(f(5)<12?-12:17),'statin trials, 5 years','lbl ha-halo');
+  L.label(svg,p.sx(40)-2,p.sy(f(40))-12,'gene variants, for life','lbl ha-halo','end');
+  L.label(svg,p.m.l+4,p.m.t+9,'fewer events, %');
+  L.label(svg,p.w-p.m.r,p.h-p.m.b-6,'years with lower LDL','lbl','end');
+}
+low.addEventListener('input',drawDose);
+
+/* ---------- figure 4: sum of level x years, example values 150 and 100 mg/dL ---------- */
+var start=$('start');
+function drawArea(){
+  var A=+start.value,B=90-A/2; /* 150*A + 100*(B-A) = 9000 */
+  $('startOut').textContent=A+' years';
+  $('rAge').textContent=L.sgn(B,1);
+  $('rDel').textContent=L.sgn(B-60,1)+' years';
+  var svg=$('cArea'),p=L.plot(svg,{h:240,x0:0,x1:80,y0:0,y1:12000});
+  L.mk('path',{d:'M'+p.sx(0)+' '+p.sy(9000)+'H'+p.sx(80),'class':'ha-ref'},svg);
+  L.mk('path',{d:'M'+p.sx(0)+' '+p.sy(0)+'L'+p.sx(80)+' '+p.sy(12000),'class':'l-c2'},svg);
+  L.mk('path',{d:'M'+p.sx(0)+' '+p.sy(0)+'L'+p.sx(A).toFixed(1)+' '+p.sy(150*A).toFixed(1)+'L'+p.sx(80)+' '+p.sy(150*A+100*(80-A)).toFixed(1),'class':'l-c1'},svg);
+  L.mk('circle',{cx:p.sx(60),cy:p.sy(9000),r:4.5,'class':'ha-d2'},svg);
+  L.mk('circle',{cx:p.sx(B).toFixed(1),cy:p.sy(9000),r:4.5,'class':'d-c1'},svg);
+  L.label(svg,p.m.l+4,p.m.t+9,'LDL level times years');
+  L.label(svg,p.w-p.m.r,p.h-p.m.b-6,'age','lbl','end');
+}
+start.addEventListener('input',drawArea);
+
+/* ---------- figure 5: rule from the abstract of Lewington and colleagues 2002:
+   ages 40 to 69, twofold death rate from coronary heart disease for each 20 mmHg, down to 115 mmHg ---------- */
+var sys=$('sys');
+function drawBP(){
+  var s=+sys.value;
+  function f(x){return Math.pow(2,(x-115)/20);}
+  $('sysOut').textContent=L.fmt(s)+' mmHg';
+  $('rBP').textContent=L.sgn(f(s),1)+' times';
+  $('rCat').textContent=s<120?'non-elevated':s<140?'elevated':'hypertension';
+  var svg=$('cBP'),p=L.plot(svg,{h:230,x0:110,x1:180,y0:0,y1:10});
+  [120,140].forEach(function(v){L.mk('path',{d:'M'+p.sx(v).toFixed(1)+' '+p.m.t+'V'+(p.h-p.m.b),'class':'ha-thr'},svg);});
+  L.label(svg,p.sx(130),p.m.t+9,'elevated','lbl','middle');
+  L.label(svg,p.sx(140)+6,p.m.t+9,'hypertension');
+  var d='',x;
+  for(x=115;x<=175;x++)d+=(x>115?'L':'M')+p.sx(x).toFixed(1)+' '+p.sy(f(x)).toFixed(1);
+  L.mk('path',{d:d,'class':'l-c1'},svg);
+  L.mk('circle',{cx:p.sx(s).toFixed(1),cy:p.sy(f(s)).toFixed(1),r:5,'class':'d-c3'},svg);
+  L.label(svg,p.w-p.m.r,p.h-p.m.b-6,'systolic pressure, mmHg','lbl','end');
+}
+sys.addEventListener('input',drawBP);
+
+/* ---------- figure 6: SCORE2 for ages 40 to 69, country group "moderate" (Austria).
+   Weights and rescaling values as in the R package RiskScorescvd 0.4.0 (function SCORE2).
+   Check: a smoker of 50 with 140 mmHg, total cholesterol 5.5 and HDL 1.3 mmol/L gives 5.9 % (men)
+   and 4.2 % (women) in the group "low", and 14.0 % and 13.7 % in the group "very high",
+   as the abstract of the SCORE2 paper says. HDL is fixed at 1.3 mmol/L (50 mg/dL), so its terms are zero. ---------- */
+var W={m:{age:0.3742,smk:0.6012,sbp:0.2777,tc:0.1458,smkA:-0.0755,sbpA:-0.0255,tcA:-0.0281,s0:0.9605,sc1:-0.1565,sc2:0.8009},
+       f:{age:0.4648,smk:0.7744,sbp:0.3131,tc:0.1002,smkA:-0.1088,sbpA:-0.0277,tcA:-0.0226,s0:0.9776,sc1:-0.3143,sc2:0.7701}};
+function score2(sex,age,smk,sbpv,nonhdl){
+  var c=W[sex],a=(age-60)/5,b=(sbpv-120)/20,t=nonhdl/38.67+1.3-6;
+  var x=c.age*a+c.smk*smk+c.sbp*b+c.tc*t+c.smkA*a*smk+c.sbpA*a*b+c.tcA*a*t;
+  var r=1-Math.pow(c.s0,Math.exp(x));
+  return 100*(1-Math.exp(-Math.exp(c.sc1+c.sc2*Math.log(-Math.log(1-r)))));
+}
+var sbp=$('sbp'),nhdl=$('nhdl');
+function drawScore(){
+  var s=+sbp.value,c=+nhdl.value;
+  $('sbpOut').textContent=L.fmt(s)+' mmHg';
+  $('nhdlOut').textContent=L.fmt(c)+' mg/dL';
+  $('rM45').textContent=pct(score2('m',45,0,s,c),1);
+  $('rM65').textContent=pct(score2('m',65,0,s,c),1);
+  $('rS45').textContent=pct(score2('m',45,1,s,c),1);
+  $('rF45').textContent=pct(score2('f',45,0,s,c),1);
+  var svg=$('cScore'),p=L.plot(svg,{h:250,x0:40,x1:69,y0:0,y1:30});
+  [[2,'moderate from 2 %'],[10,'high from 10 %'],[20,'very high from 20 %']].forEach(function(v){
+    L.mk('path',{d:'M'+p.m.l+' '+p.sy(v[0]).toFixed(1)+'H'+(p.w-p.m.r),'class':'ha-thr'},svg);
+  });
+  [0,1].forEach(function(smk){
+    var d='',a;
+    for(a=40;a<=69;a++)d+=(a>40?'L':'M')+p.sx(a).toFixed(1)+' '+p.sy(Math.min(30,score2('m',a,smk,s,c))).toFixed(1);
+    L.mk('path',{d:d,'class':smk?'l-c2':'l-c1'},svg);
+  });
+  L.label(svg,p.m.l+4,p.sy(20)-5,'very high from 20 %','lbl ha-halo');
+  L.label(svg,p.m.l+4,p.sy(10)-5,'high from 10 %','lbl ha-halo');
+  L.label(svg,p.w-p.m.r,p.sy(2)-5,'moderate from 2 %','lbl ha-halo','end');
+  L.label(svg,p.m.l+4,p.m.t+9,'risk in ten years, %');
+  L.label(svg,p.w-p.m.r,p.h-6,'age','lbl','end');
+}
+sbp.addEventListener('input',drawScore);
+nhdl.addEventListener('input',drawScore);
+
+function drawAll(){drawArtery();drawTank();drawDose();drawArea();drawBP();drawScore();}
+L.onChange(drawAll);
+})();
+</script>
+</body>
+</html>
