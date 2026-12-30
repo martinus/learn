@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What would the anonymous Langlands proof change?</title>
+<script type="application/json" id="explainer-meta">
+{
+ "title": {"en": "What would the anonymous Langlands proof change?"},
+ "summary": {"en": "In late December 2026, an account without a name published 18 million lines of computer proof for a central part of the Langlands programme and for the Grand Riemann Hypothesis. Five of eight machine checks have passed, and no person has confirmed that the statements are the famous conjectures. What the claim says, shown with two small equations, what the checks cover, and what would follow if it holds."},
+ "published": "2026-12-30",
+ "updated": "2026-12-30",
+ "languages": ["en"],
+ "tags": ["mathematics", "ai"],
+ "model": "Claude Fable 5.2"
+}
+</script>
+<!-- learn:head -->
+<style>
+/* Styles that only this explainer uses. Shared parts are in assets/theme.css. */
+.d-yes{fill:var(--c1)}
+.d-no{fill:none;stroke:var(--muted);stroke-width:1.3}
+.t-on{fill:var(--surface);font:600 11px var(--font-ui)}
+.t-off{fill:var(--ink);font:500 11px var(--font-ui)}
+.t-ink{fill:var(--ink);font:600 12px var(--font-ui)}
+.halo{paint-order:stroke;stroke:var(--surface);stroke-width:4}
+.l-tick{fill:none;stroke:var(--rule);stroke-width:1}
+.l-axis{fill:none;stroke:var(--muted);stroke-width:1}
+.b-root{fill:var(--c1)}
+.b-sel{fill:var(--c3)}
+.d-ring{fill:none;stroke:var(--ink);stroke-width:1.6}
+.d-root{fill:var(--c3)}
+.sw.disc{width:14px;height:14px;border:0;border-radius:50%;background:var(--c1)}
+.sw.ring{width:14px;height:14px;border:1.3px solid var(--muted);border-radius:50%;background:transparent}
+.sw.bar{width:10px;height:14px;border:0;background:var(--c1)}
+.sw.oring{width:12px;height:12px;border:1.6px solid var(--ink);border-radius:50%;background:transparent}
+.sq-big{fill:var(--tint);stroke:var(--c1);stroke-width:1.6}
+.sq-small{fill:var(--tint);stroke:var(--c3);stroke-width:1.6}
+.sq-on{fill:var(--band)}
+.sq-hot{fill:var(--c3)}
+.l-link{fill:none;stroke:var(--muted);stroke-width:1.3;stroke-dasharray:3 3}
+.l-link.on{stroke:var(--ink);stroke-width:2.2;stroke-dasharray:none}
+.verdict{font-family:var(--font-ui);font-size:.92rem;line-height:1.45;background:var(--tint);border-radius:10px;padding:.7rem .85rem;margin:0}
+.verdict b{display:block;margin-bottom:.2rem}
+.world dl{margin:.4rem 0 0}
+.world dd{margin:0 0 .5rem}
+table.claims{border-collapse:collapse;width:100%;font-family:var(--font-ui);font-size:.92rem}
+table.claims th,table.claims td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--rule);vertical-align:top}
+table.claims th{color:var(--muted);font-weight:600}
+table.claims small{display:block;color:var(--muted);margin-top:.15rem}
+</style>
+</head>
+<body>
+<!-- learn:header -->
+<main class="explainer">
+
+<header>
+  <span class="eyebrow">Mathematics &middot; status of 30 December 2026</span>
+  <h1>What would the anonymous Langlands proof change?</h1>
+  <!-- learn:byline -->
+  <p class="lead">In the last days of December 2026, 18 million lines of computer proof appeared on GitHub. The account has no name, and a note of three lines says what the files prove: a central part of the <a class="term" href="#t-langlands">Langlands programme</a>. This is a web of <a class="term" href="#t-conjecture">conjectures</a> from the 1960s, which says that the solutions of whole-number equations follow hidden patterns, and that functions of high symmetry hold these patterns. Five of eight machine checks have passed, and no check has rejected anything. And still nobody can say today whether the theorems in the files are the ones that mathematicians mean. This page shows the conjecture with two small equations, explains what the checks cover, and says what would follow if the claim holds.</p>
+  <div class="status">
+    <b>Status: five of eight machine checks passed, none failed, no review by people</b>
+    <span>The page of Andrew Sutherland at the Massachusetts Institute of Technology (MIT), last updated on 29 December 2026 at 15:31 UTC, reports five passed checks. One check still runs, and two gave no verdict, because the proof data of 99.7 GB are too large for one checking program. All checks compare the proofs with a file of statements that the anonymous author wrote. On 30 December at 08:06 UTC, this page found no report that an expert has confirmed the meaning of these statements, and no public word from the author.</span>
+  </div>
+  <div class="short">
+    <div><h3>The claim</h3><span>An anonymous author claims a machine-checked proof that every pattern in the solutions of whole-number equations, of every size, is held by exactly one function of high symmetry. The same files claim that all functions of this family obey the Riemann Hypothesis.</span></div>
+    <div><h3>The check</h3><span>Independent programs confirm that the 18 million lines prove the statements of one file of 37,779 lines, which the author wrote. Whether this file states the conjectures of the textbooks is a question for people, and nobody has answered it yet.</span></div>
+    <div><h3>The effect</h3><span>If the statements are right, a method that so far worked for single families of equations works for all of them. Mathematics would still not be complete: the claim covers one part of one programme, and a proof that nobody understands is a first step.</span></div>
+  </div>
+</header>
+
+<section>
+  <span class="num">01</span>
+  <h2>The state of each claim</h2>
+  <p>The news consists of one repository, <a href="https://github.com/constantterm/gln">constantterm/gln</a> on GitHub, and one page of checks. The repository holds 129,496 files in the language of <a class="term" href="#t-lean">Lean</a>, a program that accepts a proof only if every step follows from the steps before it. The three lines of its note are two dates, the word &ldquo;anonymous&rdquo;, and a list of results. The list below takes the claims one by one.</p>
+  <ul class="checks">
+    <li><span class="pill done">Passed</span>
+        <span><span>Every step of the proofs is valid, and the proofs use only the three standard <a class="term" href="#t-axiom">axioms</a> of Lean.</span><span class="d">Three checking programs replayed all 2,314,919 definitions and theorems. One of them also confirmed, in a second run, that each of the 3,858 theorems of the author&rsquo;s statement file is matched by a proved theorem with the same statement. The fifth passed check is the export of the statement file. Sutherland&rsquo;s page, 29 December, 15:31 UTC.</span></span></li>
+    <li><span class="pill prog">Running</span>
+        <span><span>Lean&rsquo;s own comparison tool agrees.</span><span class="d">This tool, <span class="mono">comparator</span>, started on 28 December at 19:22 UTC and still ran at 15:25 UTC on the next day. The author supplied the configuration file for this tool.</span></span></li>
+    <li><span class="pill no">No verdict</span>
+        <span><span>One more checking program agrees.</span><span class="d">It ran out of room in two checks, after it had accepted the first 69&nbsp;% of the definitions and theorems. Sutherland calls this a size limit of the program and not a verdict on the proofs.</span></span></li>
+    <li><span class="pill prog">Open</span>
+        <span><span>The statements mean what their names say: Langlands reciprocity, the Ramanujan conjecture, the Grand Riemann Hypothesis.</span><span class="d">The checks do not answer this, as Sutherland&rsquo;s page says itself. In the forum of the Lean community, the first summary of the statements came from an AI assistant. Section 05.</span></span></li>
+    <li><span class="pill rep">Reported</span>
+        <span><span>The files contain a definition of <a class="term" href="#t-shtuka">shtukas</a> for whole numbers.</span><span class="d">One of the 29 main theorems is named <span class="mono">shtukas_definition</span>. An announcement of 7 December named such a definition as the key to a proof of the abc conjecture and did not show it, as <a href="../2026-12-09-abc-and-exotic-spheres/#s05">another page of this site</a> explains. Nobody has confirmed that this is the same definition.</span></span></li>
+    <li><span class="pill no">Not known</span>
+        <span><span>Who wrote the proofs, and with which tools.</span><span class="d">Scientific American writes that the author used AI, and that proofs of this size came so far only from internal models of OpenAI or Anthropic. A forum post reports that about 4,400 files match an earlier release of the Anthropic mathematician Levent Alpöge exactly, once the names are replaced. That release is public, so this page infers that the match does not show who uploaded the files. This page found no statement from Alpöge or from Anthropic.</span></span></li>
+  </ul>
+  <ol class="steps">
+    <li><time>25 Dec 1966</time><span>The first date in the note of the repository. Scientific American writes that Robert Langlands formed the basis of his programme in the Christmas break of 1966.</span></li>
+    <li><time>25 Dec 2026</time><span>The second date in the note. On the same day, the mathematical physicist John Baez proposes a successor to the prize problem of the Riemann Hypothesis: Langlands reciprocity together with the Grand Riemann Hypothesis.</span></li>
+    <li><time>28 Dec</time><span>Between 19:19 and 21:01 UTC, four checks pass. One checking program stops twice at 19:29 UTC, because the data are too large for it.</span></li>
+    <li><time>29 Dec</time><span>At 08:55 UTC, the mathematician Chris Birkbeck posts the repository in the forum of the Lean community. This page found no earlier public mention. At 15:15 UTC, Scientific American reports. At 15:27 UTC, a fifth check passes.</span></li>
+  </ol>
+  <p>So the programs found no fault, and the open question is what the proved statements say. To judge that, one must know what Langlands conjectured. The oldest case of it needs only remainders.</p>
+</section>
+
+<section>
+  <span class="num">02</span>
+  <h2>A rule hidden in remainders</h2>
+  <p>Take the equation <math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></math>&nbsp;= 0. No whole number solves it. A weaker task has answers: for a prime <math><mi>p</mi></math>, find a whole number <math><mi>x</mi></math> for which <math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></math> is divisible by <math><mi>p</mi></math>. For 5 there is one, because 2&nbsp;&middot;&nbsp;2&nbsp;+&nbsp;1 is 5. For 7 there is none: the squares leave only the remainders 0, 1, 2 and 4 when divided by 7, and the equation needs the remainder 6.</p>
+  <p>Go through the primes in this way, and the answers look random: yes for 2, 5, 13, 17 and 29, no for 3, 7, 11, 19 and 23. Then sort the primes by their remainder when divided by 4. Every prime with the remainder 1 is a yes. Every prime with the remainder 3 is a no. The figure shows this sorting for the primes below 100.</p>
+
+  <figure>
+    <div class="fig-title">The primes that divide a value of the polynomial</div>
+    <div class="ctl">
+      <div class="seg" id="poly" role="group" aria-label="Choose the polynomial">
+        <button type="button" aria-pressed="true"><math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></math></button>
+        <button type="button" aria-pressed="false"><math><msup><mi>x</mi><mn>2</mn></msup><mo>&minus;</mo><mi>x</mi><mo>&minus;</mo><mn>1</mn></math></button>
+        <button type="button" aria-pressed="false"><math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>x</mi><mo>+</mo><mn>1</mn></math></button>
+        <button type="button" aria-pressed="false"><math><msup><mi>x</mi><mn>2</mn></msup><mo>&minus;</mo><mn>2</mn></math></button>
+      </div>
+    </div>
+    <div class="legend">
+      <span><i class="sw disc"></i><span>the prime divides a value</span></span>
+      <span><i class="sw ring"></i><span>it divides none</span></span>
+    </div>
+    <svg class="chart" id="cA" role="img" aria-label="The 25 primes below 100, first in order of size and then sorted by their remainder for a fixed divisor. In the sorted view, each row consists only of primes that divide a value of the chosen polynomial, or only of primes that divide none."></svg>
+    <div class="stats">
+      <div><small>Sorted by the remainder when divided by</small><b id="aMod">4</b></div>
+      <div><small>Remainders with a solution</small><b id="aYes">1, 2</b></div>
+      <div><small>Primes with a solution</small><b id="aCount">12 of 25</b></div>
+    </div>
+    <figcaption>Each polynomial has its own divisor, and after the sorting no row is mixed. The page script tests every remainder <math><mi>x</mi></math> for every prime. A row with one prime holds the prime that divides the divisor.</figcaption>
+  </figure>
+
+  <p>This is strange. The task is about the squares among the remainders of <math><mi>p</mi></math>, and every prime has its own list of squares. The answer depends only on where <math><mi>p</mi></math> stands in a pattern that repeats after four steps. Carl Friedrich Gauss proved the general rule around 1800: for every equation of degree two, the answer depends only on the remainder of <math><mi>p</mi></math> for one fixed divisor. The rule is called <a class="term" href="#t-reciprocity">quadratic reciprocity</a>, and every rule of this kind is called a reciprocity law. The mathematician Henri Darmon uses the second polynomial of the figure in his <a href="https://www.math.mcgill.ca/darmon/pub/Articles/Tributes/1.Wiles-Abel/notices.pdf">tour of the Langlands programme</a> for general readers.</p>
+  <p>A reciprocity law replaces an endless series of separate searches by one small table. It also shows that the primes carry a structure that the equation alone does not show. An equation of degree three should have such a table too, and for most of them none exists.</p>
+</section>
+
+<section>
+  <span class="num">03</span>
+  <h2>When no period fits</h2>
+  <p>The equation <math><msup><mi>x</mi><mn>3</mn></msup><mo>&minus;</mo><mi>x</mi><mo>&minus;</mo><mn>1</mn></math>&nbsp;= 0 has no whole-number solution either. Count for each prime <math><mi>p</mi></math> the remainders <math><mi>x</mi></math> that solve it, and call the count <a class="term" href="#t-np"><math><msub><mi>N</mi><mi>p</mi></msub></math></a>. It is 0, 1 or 3, with one exception: for 23 it is 2. No fixed divisor sorts the three cases, however large it is.</p>
+  <p>Erich Hecke found the rule in the first half of the 20th century, and it has a different form. Start with <a class="term" href="#t-q"><math><mi>q</mi></math></a>, a plain variable. Multiply it by 1&nbsp;&minus;&nbsp;<math><msup><mi>q</mi><mi>k</mi></msup></math> for every whole number <math><mi>k</mi></math> from 1 on, and by 1&nbsp;&minus;&nbsp;<math><msup><mi>q</mi><mrow><mn>23</mn><mi>k</mi></mrow></msup></math> for every <math><mi>k</mi></math> as well. This is the product:</p>
+  <div class="formula"><math display="block">
+    <mi data-term="t-q" tabindex="0">q</mi>
+    <munder><mo>&prod;</mo><mrow><mi>k</mi><mo>&ge;</mo><mn>1</mn></mrow></munder>
+    <mo stretchy="false">(</mo><mn>1</mn><mo>&minus;</mo><msup><mi>q</mi><mi>k</mi></msup><mo stretchy="false">)</mo>
+    <mo stretchy="false">(</mo><mn>1</mn><mo>&minus;</mo><msup><mi>q</mi><mrow><mn>23</mn><mi>k</mi></mrow></msup><mo stretchy="false">)</mo>
+  </math></div>
+  <p>Multiplied out and sorted by the powers of <math><mi>q</mi></math>, it starts with these terms:</p>
+  <div class="formula"><math display="block">
+    <mi data-term="t-q" tabindex="0">q</mi><mo>&minus;</mo><msup><mi>q</mi><mn>2</mn></msup><mo>&minus;</mo><msup><mi>q</mi><mn>3</mn></msup><mo>+</mo><msup><mi>q</mi><mn>6</mn></msup><mo>+</mo><msup><mi>q</mi><mn>8</mn></msup><mo>&minus;</mo><msup><mi>q</mi><mn>13</mn></msup><mo>&minus;</mo><mo>&hellip;</mo>
+  </math></div>
+  <p>Call the number in front of <math><msup><mi>q</mi><mi>p</mi></msup></math> the coefficient <a class="term" href="#t-ap"><math><msub><mi>a</mi><mi>p</mi></msub></math></a>. Then the count of solutions for the prime <math><mi>p</mi></math> is this coefficient plus one:</p>
+  <div class="formula"><math display="block">
+    <msub><mi data-term="t-np" tabindex="0">N</mi><mi>p</mi></msub><mo>=</mo><msub><mi data-term="t-ap" tabindex="0">a</mi><mi>p</mi></msub><mo>+</mo><mn>1</mn>
+  </math></div>
+  <p>The product knows nothing of the equation. It contains the number 23, and it is built without a single division with remainder. The sum still gives the count for every prime. The figure computes both sides.</p>
+
+  <figure>
+    <div class="fig-title">Two ways to the same count</div>
+    <div class="ctl">
+      <label for="pIdx"><span>Prime <math><mi>p</mi></math></span> <output id="pOut">p = 59</output></label>
+      <input type="range" id="pIdx" min="0" max="25" step="1" value="16">
+    </div>
+    <div class="legend">
+      <span><i class="sw bar"></i><span>solutions, counted</span></span>
+      <span><i class="sw oring"></i><span>coefficient plus one</span></span>
+    </div>
+    <svg class="chart" id="cB" role="img" aria-label="Above, the remainders from 0 to p minus 1 as a row of marks, with the solutions of x cubed minus x minus 1 marked. Below, for each of the 26 primes up to 101, a bar for the counted solutions and a ring for the coefficient of the product plus one. Bar and ring agree for every prime."></svg>
+    <div class="stats">
+      <div><small>Solutions <math><mi>x</mi></math></small><b id="bRoots">4, 13, 42</b></div>
+      <div><small>Counted: <math><msub><mi>N</mi><mi>p</mi></msub></math></small><b id="bN">3</b></div>
+      <div><small>Coefficient <math><msub><mi>a</mi><mi>p</mi></msub></math></small><b id="bA">2</b></div>
+      <div><small><math><msub><mi>a</mi><mi>p</mi></msub><mo>+</mo><mn>1</mn></math></small><b id="bA1">3</b></div>
+    </div>
+    <figcaption>The ring sits on the end of the bar for every prime up to 101. The page script counts the solutions by trying every remainder, and it multiplies out the product up to the power 110. In the start position, 59 is the first prime with three solutions.</figcaption>
+  </figure>
+
+  <p>The same test in C++, for a reader who wants to run it:</p>
+<pre class="code" data-lang="cpp"><code>// C++17: both sides of the rule
+#include &lt;cstdio&gt;
+#include &lt;vector&gt;
+int main() {
+  const int N = 110;
+  std::vector&lt;long&gt; a(N + 1, 0);
+  a[1] = 1;               // start: q
+  // multiply by (1 - q^k)
+  auto mul = [&amp;](int k) {
+    for (int i = N; i &gt;= k; --i)
+      a[i] -= a[i - k];
+  };
+  for (int k = 1; k &lt;= N; ++k) {
+    mul(k);
+    if (23 * k &lt;= N) mul(23 * k);
+  }
+  for (int p : {2, 5, 23, 59, 101}) {
+    int n = 0;  // count N_p
+    for (long x = 0; x &lt; p; ++x) {
+      long v = x*x*x - x - 1;
+      if (v % p == 0) ++n;
+    }
+    std::printf("%d: %d, %ld\n",
+                p, n, a[p] + 1);
+  }
+}
+</code></pre>
+  <p>The reason for the name &ldquo;symmetry&rdquo; is this. Read <math><mi>q</mi></math> as a function of a complex number, and the sum becomes a function on half of the complex plane. This function returns to itself, up to a simple factor, under an infinite family of substitutions. Each substitution is given by a 2&nbsp;&times;&nbsp;2 matrix of whole numbers. A function with this property is a <a class="term" href="#t-modular">modular form</a>. The periodic rule of section 02 is the smallest case of such a symmetry: there the pattern returns to itself after a shift by 4.</p>
+  <p>The symmetry is so strict that it leaves little freedom. A few coefficients fix the whole function, as three points fix a parabola. So the endless list of counts is compressed into a small amount of data, and the tools of analysis apply to it.</p>
+  <p>In 1995, Andrew Wiles proved such a match for a large class of equations with two unknowns, the <a class="term" href="#t-elliptic">elliptic curves</a>. <a class="term" href="#t-fermat">Fermat&rsquo;s Last Theorem</a> followed, because a counterexample to it would give an elliptic curve that matches no modular form. One proof of one match settled a problem that was 350 years old. This raises the question how far the matching goes.</p>
+</section>
+
+<section>
+  <span class="num">04</span>
+  <h2>What Langlands proposed</h2>
+  <p>Robert Langlands proposed in the 1960s that the matching has no end. His version needs a wider view of both sides.</p>
+  <p><strong>The number side.</strong> In section 02, each prime carries one bit: solvable or not. In section 03, the count for each prime comes from a 2&nbsp;&times;&nbsp;2 matrix that the theory attaches to the prime, and the coefficient <math><msub><mi>a</mi><mi>p</mi></msub></math> is the sum of its diagonal. More complicated equations, in more unknowns, attach larger matrices to each prime. Such a family of matrices of size <a class="term" href="#t-n"><math><mi>n</mi></math></a> is a <a class="term" href="#t-galois">Galois representation</a>. It is what an equation leaves behind when one looks at it prime by prime.</p>
+  <p><strong>The symmetry side.</strong> Modular forms return to themselves under substitutions made of 2&nbsp;&times;&nbsp;2 matrices. Functions with the same kind of symmetry exist for matrices of every size <math><mi>n</mi></math>. They are called <a class="term" href="#t-automorphic">automorphic forms</a> for the group <a class="term" href="#t-gln"><math><msub><mi>GL</mi><mi>n</mi></msub></math></a>, the invertible matrices of size <math><mi>n</mi></math>.</p>
+  <p><strong>Reciprocity.</strong> Every Galois representation of size <math><mi>n</mi></math> that comes from equations matches exactly one automorphic form for <math><msub><mi>GL</mi><mi>n</mi></msub></math>, and both give the same list of numbers for the primes. This statement, for every <math><mi>n</mi></math>, is Langlands reciprocity for <math><msub><mi>GL</mi><mi>n</mi></msub></math>. The words &ldquo;over number fields&rdquo; in the claim widen it once more: the numbers may come from a <a class="term" href="#t-numberfield">number field</a>, for example all numbers of the form <span class="nw">a + b&radic;2</span> with fractions a and b.</p>
+
+  <figure>
+    <div class="fig-title">The same statement at three sizes</div>
+    <div class="ctl">
+      <div class="seg" id="size" role="group" aria-label="Choose the size of the matrices">
+        <button type="button" aria-pressed="false"><math><mi>n</mi><mo>=</mo><mn>1</mn></math></button>
+        <button type="button" aria-pressed="true"><math><mi>n</mi><mo>=</mo><mn>2</mn></math></button>
+        <button type="button" aria-pressed="false">every&nbsp;<math><mi>n</mi></math></button>
+      </div>
+    </div>
+    <div class="worlds">
+      <div class="world a">
+        <span class="tag">Number side</span>
+        <h3 id="cNumH">A count for each prime</h3>
+        <dl><dt>Example</dt><dd id="cNumE">the number of solutions of the cubic equation of section 03</dd><dt>Data for a prime</dt><dd id="cNumD">a 2 &times; 2 matrix</dd></dl>
+      </div>
+      <div class="world b">
+        <span class="tag">Symmetry side</span>
+        <h3 id="cSymH">A modular form</h3>
+        <dl><dt>Example</dt><dd id="cSymE">the product of section 03</dd><dt>Returns to itself under</dt><dd id="cSymD">substitutions from 2 &times; 2 matrices</dd></dl>
+      </div>
+    </div>
+    <p class="verdict" id="cState"><b>State</b><span>In 2017: proved for single families, which are the equations of degree three and four in one unknown and the elliptic curves over the fractions. Open in general.</span></p>
+    <figcaption>The last button is what the upload claims. The state for each size comes from Darmon&rsquo;s article of 2017. This page did not follow the progress on special cases since then.</figcaption>
+  </figure>
+
+  <p><strong>Why the match is worth so much.</strong> From the list of numbers of either side, one builds a function of a complex variable <a class="term" href="#t-s"><math><mi>s</mi></math></a>, the <a class="term" href="#t-lfunction">L-function</a>:</p>
+  <div class="formula"><math display="block">
+    <mi>L</mi><mo stretchy="false">(</mo><mi data-term="t-s" tabindex="0">s</mi><mo stretchy="false">)</mo><mo>=</mo>
+    <munder><mo>&sum;</mo><mrow><mi>k</mi><mo>&ge;</mo><mn>1</mn></mrow></munder>
+    <mfrac><msub><mi>a</mi><mi>k</mi></msub><msup><mi>k</mi><mi>s</mi></msup></mfrac>
+  </math></div>
+  <p>With all coefficients equal to 1, this is the zeta function of Bernhard Riemann, which <a href="../2026-11-21-riemann-hypothesis-claim/#s02">another page of this site</a> explains. The sum makes sense only for a part of the plane. On the symmetry side, the symmetry extends the function to the whole plane and gives it a mirror axis. On the number side, nobody knows a direct way to do this. Reciprocity carries the property across: the questions live on the number side, and the tools live on the symmetry side.</p>
+  <p><strong>The second half of the claim.</strong> The Riemann Hypothesis says that the zeros of the zeta function that matter lie on one vertical line. The zeros control how far the primes stray from their average spacing. The <a class="term" href="#t-grh">Grand Riemann Hypothesis</a> says the same for the L-function of every automorphic form. With reciprocity, it then holds for every L-function from equations too, and it limits how far their counts stray from the average. Baez put the two together on 25 December because the second cannot even be stated for all equations before the first is known.</p>
+  <p>So the claim has a clear shape: a dictionary for every size, and the sharpest known statement about every function in it. The proof comes as 18 million lines that no person has read, so it matters what exactly the machine has checked.</p>
+</section>
+
+<section>
+  <span class="num">05</span>
+  <h2>What the programs checked</h2>
+  <p>For a software engineer, the setup has a familiar form: a specification and an implementation. The specification is one file, <span class="mono">Challenge.lean</span>, with 37,779 lines. It imports only <a class="term" href="#t-mathlib">Mathlib</a>, the public library of mathematics for Lean, and it defines every further notion that its statements use. At the end stand 29 theorems, each with the word <a class="term" href="#t-sorry">sorry</a> in the place of its proof. <a href="../2026-12-09-abc-and-exotic-spheres/#s03">The page on the abc conjecture</a> shows what such a file looks like.</p>
+  <p>The implementation is the library: 18,164,373 lines. Sutherland built it on a machine with its network cut and exported every definition and theorem that the challenge depends on, Mathlib included. A second machine, which never received the sources, checked this export. The check has two parts.</p>
+  <ul class="plain">
+    <li><strong>Each step is valid.</strong> A <a class="term" href="#t-kernel">kernel</a> is a small program that replays every step of a proof against the rules of the logic. Sutherland runs five of them, and this page infers the reason: a bug in one kernel then does not decide. Three finished and accepted everything.</li>
+    <li><strong>The proofs fit the specification.</strong> A comparison tool confirms that each theorem of the library has exactly the wording of the challenge file, and that it uses no axiom beyond the three standard ones. One such tool passed. Another one, <span class="mono">comparator</span>, still ran at the last update.</li>
+  </ul>
+  <p>The export has 99.7 GB. The check machine has 1.5 TB of memory, and one kernel alone used more than 130 GB.</p>
+
+  <figure>
+    <div class="fig-title">Three claims, and who can test them</div>
+    <div class="ctl">
+      <div class="seg" id="quest" role="group" aria-label="Choose the claim">
+        <button type="button" aria-pressed="false">Steps valid</button>
+        <button type="button" aria-pressed="false">Fits the file</button>
+        <button type="button" aria-pressed="true">Right file</button>
+      </div>
+    </div>
+    <svg class="chart" id="cD" role="img" aria-label="Two squares drawn to scale by their number of lines. The large square is the library of proofs with 18,164,373 lines. The small square is the statement file with 37,779 lines, 481 times smaller. The chosen claim highlights the part that it concerns."></svg>
+    <p class="verdict" id="dState"><b>Claim 3: the statement file says what Langlands meant</b><span>Open. No program can test this. People must read the 37,779 lines of definitions and compare them with the literature.</span></p>
+    <figcaption>The areas are to scale: the proofs have 481 times as many lines as the statements. The machine checks cover the large square and its link to the small one. The open claim sits in the small square.</figcaption>
+  </figure>
+
+  <p>If the remaining checks pass, an error can hide in three places only: in all kernels at once, in the three axioms, or in the statement file. The first two are small and widely studied. This is an inference of this page from how the checks work. The third place is new, long, and written by the same anonymous author. A definition in it can differ from the textbook in a way that makes a theorem easy or empty. In the same forum thread, the number theorist Kevin Buzzard gives an example from another project: a formal statement of a Langlands conjecture that he calls &ldquo;completely vacuous&rdquo;. It does not define its main objects and takes them as an input, so an empty input already decides the statement.</p>
+  <p>One clause has a fixed meaning. One of the 29 theorems includes the classical Riemann Hypothesis in the wording of Mathlib, which the community wrote and not the author. This page read that line in the file. For the other clauses, the comparison with the literature has just begun.</p>
+</section>
+
+<section>
+  <span class="num">06</span>
+  <h2>What would follow</h2>
+  <p>Assume that the checks pass and that experts confirm the statements. The table lists what the note of the repository names, in plain words.</p>
+  <div class="scroll-x"><table class="claims">
+    <thead><tr><th>Named in the note</th><th>What it would give</th></tr></thead>
+    <tbody>
+      <tr><td>Langlands reciprocity for <math><msub><mi>GL</mi><mi>n</mi></msub></math> over number fields</td><td>The dictionary of section 04 for every size.<small>Before: a conjecture, proved for special cases.</small></td></tr>
+      <tr><td>Riemann and automorphy for motives</td><td>Every L-function that comes from equations extends to the whole plane, has its mirror axis, and has its zeros on one line.<small>Before: open for most equations.</small></td></tr>
+      <tr><td>Grand Riemann</td><td>The zeros of every L-function of the family lie on the line. The classical Riemann Hypothesis is the smallest case.<small>Before: machine proofs for the first cases, claimed in November and December 2026.</small></td></tr>
+      <tr><td>Ramanujan, Selberg</td><td>Sharp limits for the size of the numbers that an automorphic form carries.<small>Before: proved in special cases.</small></td></tr>
+    </tbody>
+  </table></div>
+  <p>The first row is the one that changes daily work in number theory. Hector Pasten, a mathematician in Chile, told Scientific American what it would give: number theorists could study many of their objects on the symmetry side, &ldquo;a really invaluable tool that previously we could only dream of&rdquo;. Wiles needed a new method for one family of equations. A theorem for every size would give the same step for all families at once.</p>
+  <p>Baez lists what the two halves imply together. Every curve over the fractions would be matched in the way in which elliptic curves already are. Several older conjectures would follow, among them one of Emil Artin on a family of L-functions. And many theorems of number theory have the form &ldquo;if the Riemann Hypothesis for this family holds, then &hellip;&rdquo;. The model wrote the last sentence from its own knowledge, and it found no count of these theorems.</p>
+  <p>The next step has a pattern from the last weeks. The first machine proof of the Riemann Hypothesis had 17 million lines, and five days later <a href="../2026-11-27-riemann-proof-shortened/">a rewrite had 113,000</a>. Luke Sernau rewrote a release of 14.6 million lines from December in 559,000 lines, and Sutherland checked both versions. This page infers from the two cases that the length of the first version says little about the length of the argument.</p>
+</section>
+
+<section>
+  <span class="num">07</span>
+  <h2>What a clean check leaves open</h2>
+  <p>Headlines of the week ask whether AI has solved the grand unified theory of mathematics. Four things stand against a yes, also if every check passes.</p>
+  <p><strong>It is one part of the programme.</strong> Buzzard&rsquo;s first reaction in the forum begins with the words &ldquo;Only GL_n&rdquo;. The full conjectures concern a long list of matrix groups, of which <math><msub><mi>GL</mi><mi>n</mi></msub></math> is the first family. They also contain a second half, <a class="term" href="#t-functoriality">functoriality</a>, which links the symmetry sides of different groups. The upload claims this half only between groups of the kind <math><msub><mi>GL</mi><mi>n</mi></msub></math>. Buzzard adds that he expects the general case to be a matter of time.</p>
+  <p><strong>Nobody understands the proof.</strong> The library has no paper and no explanation. Sutherland notes that the sources contain a single comment line. Baez answered on his blog on 29 December that the upload only begins the process he asks for: papers that referees have accepted, experts who understand the argument, and texts that explain it to other mathematicians. He wrote that &ldquo;Lean-verified proofs that no humans can understand&rdquo; do not count as a solution, though they can be a step towards one.</p>
+  <p><strong>The idea is not named.</strong> A proof of this reach should rest on a new idea, and the files do not say which one. The one known hint is the theorem on shtukas. On the polynomial side of number theory, shtukas carried the proof of reciprocity, and for whole numbers a definition was a research aim. If the files contain one, it is the main result for mathematicians, more than any theorem in the list. This is an inference of this page from the earlier discussion, and nobody has confirmed it.</p>
+  <p><strong>Mathematics has no last theorem.</strong> The Langlands programme is called a grand unified theory because it joins number theory with the theory of symmetric functions. It is a set of conjectures in these fields. Other famous problems do not follow from it, for example <a href="../2026-11-29-ai-fleet-p-vs-np/">P versus NP</a>. And each proved conjecture of this kind opens the next one, as the step from <math><msub><mi>GL</mi><mi>n</mi></msub></math> to the other groups shows.</p>
+</section>
+
+<section>
+  <span class="num">08</span>
+  <h2>What this means in practice</h2>
+  <p>For daily software work, nothing changes. The claim contains proofs and no algorithm. The cryptography in use rests on computations that nobody can do fast, such as splitting a large number into its prime factors. A reciprocity law or a statement about zeros does not make these computations fast. This is an inference of this page, and no source in the list says it. Whether AI results endanger encryption is a separate story, which <a href="../2026-11-28-ai-encryption-rumour/">another page of this site</a> follows with the status of 4 December.</p>
+  <p>The method is the part that reaches software. An implementation of 18 million lines appeared, and machines verified it against a specification within days. The human work shrank to the review of the specification, and that work is still 37,779 lines in a field with few experts. The same division will appear where software is verified against a formal specification: the proof becomes cheap, and the correct specification becomes the scarce part.</p>
+  <p>Four events will change the state of this page: the result of the running check, a report of experts who compared the definitions of the challenge file with the literature, a text or a name from the author, and a shorter version that people can read. Sutherland&rsquo;s home page lists twelve verifications of Lean proofs since 20 November, counted by this page. So the opening has its answer. Nobody can say yet what was proved, because the checking of steps now takes days, and the reading of statements still takes people.</p>
+</section>
+
+<section>
+  <span class="num">09</span>
+  <h2>Terms</h2>
+  <dl class="gloss">
+    <div id="t-langlands"><dt>Langlands programme</dt><dd>A set of conjectures that Robert Langlands proposed in the 1960s. They link the solutions of equations in whole numbers with functions of high symmetry. <a href="https://en.wikipedia.org/wiki/Langlands_program">Wikipedia: Langlands program</a></dd></div>
+    <div id="t-conjecture"><dt>Conjecture</dt><dd>A statement that mathematicians believe to be true and that nobody has proved.</dd></div>
+    <div id="t-reciprocity"><dt>Reciprocity law</dt><dd>A rule that predicts, for every prime, how an equation behaves modulo this prime. Quadratic reciprocity is the rule for equations of degree two: the answer depends only on the remainder of the prime for one fixed divisor.</dd></div>
+    <div id="t-np"><dt><math><msub><mi>N</mi><mi>p</mi></msub></math> (count of solutions)</dt><dd>The number of remainders <math><mi>x</mi></math> from 0 to <math><mi>p</mi><mo>&minus;</mo><mn>1</mn></math> for which the value of the polynomial is divisible by the prime <math><mi>p</mi></math>.</dd></div>
+    <div id="t-q"><dt><math><mi>q</mi></math></dt><dd>The variable of the product and of the sum in section 03. Read as a function of a complex number, the sum becomes a modular form.</dd></div>
+    <div id="t-ap"><dt><math><msub><mi>a</mi><mi>p</mi></msub></math> (coefficient)</dt><dd>The number in front of the power of <math><mi>q</mi></math> with the exponent <math><mi>p</mi></math>, after the product is multiplied out.</dd></div>
+    <div id="t-modular"><dt>Modular form</dt><dd>A function on the upper half of the complex plane that returns to itself, up to a simple factor, under substitutions given by 2 &times; 2 matrices of whole numbers. <a href="https://en.wikipedia.org/wiki/Modular_form">Wikipedia: Modular form</a></dd></div>
+    <div id="t-elliptic"><dt>Elliptic curve</dt><dd>An equation with two unknowns of the form: a square on one side, a polynomial of degree three on the other.</dd></div>
+    <div id="t-fermat"><dt>Fermat&rsquo;s Last Theorem</dt><dd>No whole numbers above zero solve the equation in which two powers with the same exponent above 2 add up to a third. Pierre de Fermat stated it in the 17th century, and Andrew Wiles proved it in 1995.</dd></div>
+    <div id="t-n"><dt><math><mi>n</mi></math> (size)</dt><dd>The number of rows and columns of the matrices on both sides of the dictionary.</dd></div>
+    <div id="t-galois"><dt>Galois representation</dt><dd>A rule that attaches a matrix of a fixed size to each prime, and that records how the solutions of equations behave modulo this prime.</dd></div>
+    <div id="t-automorphic"><dt>Automorphic form</dt><dd>The general form of a modular form: a function with the same kind of symmetry, for matrices of any size.</dd></div>
+    <div id="t-gln"><dt><math><msub><mi>GL</mi><mi>n</mi></msub></math> (general linear group)</dt><dd>All invertible matrices with <math><mi>n</mi></math> rows and columns.</dd></div>
+    <div id="t-numberfield"><dt>Number field</dt><dd>The fractions together with finitely many roots of polynomials, and all sums and products of them.</dd></div>
+    <div id="t-s"><dt><math><mi>s</mi></math></dt><dd>The complex variable of an L-function.</dd></div>
+    <div id="t-lfunction"><dt>L-function</dt><dd>A function of a complex variable that is built from a list of numbers, one for each prime. The zeta function of Riemann is the simplest one.</dd></div>
+    <div id="t-grh"><dt>Grand Riemann Hypothesis</dt><dd>The statement that the zeros of the L-function of every automorphic form lie on one vertical line of the complex plane, apart from known exceptions. The Riemann Hypothesis is the case of the zeta function.</dd></div>
+    <div id="t-lean"><dt>Lean</dt><dd>A programming language and a proof checker. A proof in Lean is a program, and the checker accepts it only if every step is valid. <a href="https://lean-lang.org/">lean-lang.org</a></dd></div>
+    <div id="t-mathlib"><dt>Mathlib</dt><dd>The public library of mathematics for Lean, written and reviewed by a community of volunteers.</dd></div>
+    <div id="t-kernel"><dt>Kernel</dt><dd>The small core of a proof checker. It replays every step of a proof against the rules of the logic.</dd></div>
+    <div id="t-axiom"><dt>Axiom</dt><dd>A statement that a proof may use without proof. Lean has three standard ones, and a proof that needs a further one is not accepted in these checks.</dd></div>
+    <div id="t-sorry"><dt>sorry</dt><dd>A keyword of Lean that stands in the place of a missing proof. A statement file uses it to give the wording of a theorem without the proof.</dd></div>
+    <div id="t-shtuka"><dt>Shtuka</dt><dd>An object that Vladimir Drinfeld defined in the 1970s for the polynomial side of number theory. It carried the proof of Langlands reciprocity there.</dd></div>
+    <div id="t-functoriality"><dt>Functoriality</dt><dd>The conjecture that a map between two matrix groups carries the automorphic forms of one group to those of the other.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <span class="num">10</span>
+  <h2>How sure is this?</h2>
+  <ul class="checks">
+    <li><span class="pill done">Sourced</span>
+        <span><span>The state of the checks, the sizes and the list of theorems come from Sutherland&rsquo;s page, in its version of 29 December 2026, 15:31 UTC. The note of the repository and the challenge file were read in full or in the parts that the page quotes. The reactions come from the public forum of the Lean community and from the blog of John Baez, each in the words of its author. The rule for the cubic equation comes from Darmon&rsquo;s article and from the sequence database OEIS.</span><span class="d">The origin of the dates, the use of AI and the quote of Hector Pasten rest on the report of Scientific American.</span></span></li>
+    <li><span class="pill rep">Inferred</span>
+        <span><span>Four inferences: the match of files does not show who uploaded them. An error can only hide in the kernels, the axioms or the statement file. A shtuka definition would be the main result. The claim does not endanger cryptography. The page computed the two figures of sections 02 and 03 itself, up to the prime 101, and it counted the twelve verifications.</span><span class="d">From the knowledge of the model, without a source: the proof of Gauss around 1800, that no fixed divisor sorts the cubic equation, the description of Galois representations and automorphic forms, the plain meanings in the table of section 06, the age of Fermat&rsquo;s problem, the history of shtukas, and that many theorems assume a Riemann Hypothesis.</span></span></li>
+    <li><span class="pill prog">Uncertain</span>
+        <span><span>Whether the statements are the conjectures of the literature is open. One check still runs. The author and the tools are not known. The sentences that this page found no review, no statement and no earlier mention rest on searches of 30 December 2026 and can be out of date within hours.</span><span class="d">An AI model of Anthropic wrote this page. Reports name a mathematician of Anthropic as the possible author of the proofs, and Sutherland ran his checks with a tool of Anthropic. No source of this page comes from Anthropic. The paper of Jean-Pierre Serre in the source list did not open, because the server refuses automatic access.</span></span></li>
+  </ul>
+</section>
+
+<section>
+  <span class="num">11</span>
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://math.mit.edu/~drew/gln/">Andrew V. Sutherland: Verification files for Lean proofs of Langlands reciprocity for GL_n and related results</a> &middot; record of an independent check, last updated 29 December 2026, 15:31 UTC</li>
+    <li><a href="https://github.com/constantterm/gln">constantterm/gln: repository of the proofs</a> &middot; primary source, note read on 30 December 2026</li>
+    <li><a href="https://math.mit.edu/~drew/gln/challenge/Challenge.lean">Challenge.lean: the statement file of the author</a> &middot; primary source, copy on Sutherland&rsquo;s page, 37,779 lines</li>
+    <li><a href="https://math.mit.edu/~drew/">Andrew V. Sutherland: home page with the list of verifications</a> &middot; primary source, read on 30 December 2026</li>
+    <li><a href="https://math.mit.edu/~drew/abc-lean/">Andrew V. Sutherland: Verification files for shorter Lean proofs by Sernau</a> &middot; record of an independent check, 20 December 2026</li>
+    <li><a href="https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Langlands.20for.20GLn.20over.20number.20fields.20.2B.20other.20results.20by.20anon/near/656078996">Lean community forum: Langlands for GLn over number fields + other results by anon</a> &middot; forum thread with posts of Chris Birkbeck, Kevin Buzzard, Jack McCarthy and others, 29 and 30 December 2026</li>
+    <li><a href="https://johncarlosbaez.wordpress.com/2026/12/25/post-millennium-problem-1/">John Baez: Post-Millennium Problem 1</a> &middot; blog post of a mathematical physicist, 25 December 2026, with his comments of 29 December</li>
+    <li><a href="https://www.math.mcgill.ca/darmon/pub/Articles/Tributes/1.Wiles-Abel/notices.pdf">Henri Darmon: Andrew Wiles&rsquo;s Marvelous Proof</a> &middot; article in the Notices of the American Mathematical Society, March 2017</li>
+    <li><a href="https://oeis.org/A030199">OEIS: sequence A030199</a> &middot; reference database, the coefficients of the product and their link to the cubic equation, read on 30 December 2026</li>
+    <li><a href="https://doi.org/10.1090/S0273-0979-03-00992-3">Jean-Pierre Serre: On a theorem of Jordan</a> &middot; reviewed paper, 2003, not opened, cited by the OEIS for the cubic equation</li>
+    <li><a href="https://arxiv.org/abs/2109.14145">Frank Calegari: Reciprocity in the Langlands program since Fermat&rsquo;s Last Theorem</a> &middot; survey, preprint, September 2021, introduction read</li>
+    <li><a href="https://www.scientificamerican.com/article/was-maths-grand-unified-theory-just-solved-by-ai/">Scientific American: Math&rsquo;s &lsquo;grand unified theory&rsquo; may be partly solved thanks to AI</a> &middot; reporting, 29 December 2026</li>
+  </ul>
+</section>
+
+<p class="page-note">This page simplifies. A Galois representation attaches a class of matrices to almost every prime, with number systems that the page leaves out, and the exact conjecture has conditions on both sides. The page does not explain the other theorems of the upload, among them results on abelian varieties and on a conjecture of Grothendieck. It ran no check and no part of the library itself. Status of the facts: 30 December 2026, 08:06 UTC.</p>
+
+<section>
+  <span class="num">12</span>
+  <h2>Test yourself</h2>
+  <div class="study">
+    <details class="q" id="q-reciprocity">
+      <summary>What does a reciprocity law do, in the example of the polynomial x&sup2;&nbsp;+&nbsp;1 from section 02?</summary>
+      <p>It predicts for every prime whether the prime divides a value of the polynomial, without a search. For x&sup2;&nbsp;+&nbsp;1 the answer depends only on the remainder of the prime when divided by 4: remainder 1 means yes, remainder 3 means no.</p>
+    </details>
+    <details class="q" id="q-match">
+      <summary>For the equation x&sup3;&nbsp;&minus;&nbsp;x&nbsp;&minus;&nbsp;1&nbsp;=&nbsp;0, no fixed divisor sorts the primes. What takes the place of the periodic rule?</summary>
+      <p>A function of high symmetry, a modular form. Multiply out the product of section 03: the coefficient of the power with the exponent p, plus one, is the number of solutions modulo p. The page computed this for all primes up to 101.</p>
+    </details>
+    <details class="q" id="q-transfer">
+      <summary>Why is a proved match between the number side and the symmetry side worth so much to number theorists?</summary>
+      <p>The questions live on the number side, and the tools live on the symmetry side. The symmetry extends the L-function to the whole plane and gives it a mirror axis, and the match carries these properties over to the L-function of the equation. Wiles proved one such match, and Fermat&rsquo;s Last Theorem followed.</p>
+    </details>
+    <details class="q" id="q-spec">
+      <summary>All machine checks of the upload can pass, and the claim can still be wrong. How?</summary>
+      <p>The checks confirm that the 18 million lines prove the statements of the challenge file, which the anonymous author wrote. They do not test whether its 37,779 lines of definitions say what the literature means. A definition can differ in a way that makes a theorem easy or empty.</p>
+    </details>
+    <details class="q" id="q-source">
+      <summary>Check one number at its source: open <a href="https://math.mit.edu/~drew/gln/">Sutherland&rsquo;s page of checks</a> and find how many checks have passed and how many theorems the challenge names.</summary>
+      <p>On 29 December 2026 at 15:31 UTC, the page showed 5 of 8 checks passed and 3,858 theorems in the challenge. The first number can be higher when you look.</p>
+    </details>
+    <div class="ask" id="a-kernel" data-right="3">
+      <p>Three kernels have accepted every step of the 18 million lines. What does this show?</p>
+      <ol>
+        <li>That Langlands reciprocity for all matrix sizes is proved.</li>
+        <li>That experts have read and understood the proof.</li>
+        <li>That the proofs are valid derivations of the statements in the author&rsquo;s file.</li>
+        <li>That the author used an AI model of Anthropic.</li>
+      </ol>
+      <p class="why">The third answer is right. A kernel checks steps. It says nothing about the meaning of the statements, about understanding, or about the author.</p>
+    </div>
+    <div class="ask" id="a-false" data-right="1">
+      <p>One of these statements is false. Which one?</p>
+      <ol>
+        <li>If the upload holds, the whole Langlands programme is proved.</li>
+        <li>The statement file is about 481 times shorter than the library of proofs.</li>
+        <li>For the cubic equation of section 03, the prime 59 is the first with three solutions.</li>
+      </ol>
+      <p class="why">The first statement is false. The upload claims reciprocity for one family of groups, the invertible matrices of every size. The programme covers further groups and a second half, functoriality, in general.</p>
+    </div>
+    <div class="debate">
+      <p>A position to argue against: <q>An anonymous upload has solved the grand unified theory of mathematics, and MIT has confirmed it.</q></p>
+    </div>
+  </div>
+</section>
+
+</main>
+<!-- learn:footer -->
+<script>
+(function(){
+'use strict';
+var L=window.Learn;
+function $(id){return document.getElementById(id);}
+function width(svg){return Math.max(260,svg.getBoundingClientRect().width||640);}
+
+/* All primes up to 101. Figure A uses those below 100, figure B all 26. */
+var PRIMES=[];
+(function(){for(var n=2;n<=101;n++){var ok=true;for(var d=2;d*d<=n;d++)if(n%d===0){ok=false;break;}if(ok)PRIMES.push(n);}})();
+
+/* ---------- Figure A: quadratic polynomials ---------- */
+/* m is the divisor of the reciprocity law: 4 for x^2+1, 5 for x^2-x-1, 3 for x^2+x+1, 8 for x^2-2. */
+var POLY=[
+  {f:function(x){return x*x+1;},m:4},
+  {f:function(x){return x*x-x-1;},m:5},
+  {f:function(x){return x*x+x+1;},m:3},
+  {f:function(x){return x*x-2;},m:8}
+];
+var polyNo=0;
+function solvable(f,p){for(var x=0;x<p;x++){if(((f(x)%p)+p)%p===0)return true;}return false;}
+function disc(svg,x,y,p,yes){
+  L.mk('circle',{cx:x,cy:y,r:11,'class':yes?'d-yes':'d-no'},svg);
+  L.label(svg,x,y+4,String(p),yes?'t-on':'t-off','middle');
+}
+function drawA(){
+  var P=POLY[polyNo],svg=$('cA'),w=width(svg),pad=6,cell=30;
+  var ps=PRIMES.filter(function(p){return p<100;});
+  var yes={},count=0;
+  ps.forEach(function(p){yes[p]=solvable(P.f,p);if(yes[p])count++;});
+  var per=Math.max(6,Math.floor((w-2*pad)/cell));
+  var rowsTop=Math.ceil(ps.length/per);
+  /* classes of remainders that occur */
+  var cls={},keys=[];
+  ps.forEach(function(p){var r=p%P.m;if(!cls[r]){cls[r]=[];keys.push(r);}cls[r].push(p);});
+  keys.sort(function(a,b){return a-b;});
+  var left=96,perB=Math.max(4,Math.floor((w-left-pad)/cell));
+  var lines=0;keys.forEach(function(r){lines+=Math.ceil(cls[r].length/perB);});
+  var yTop=30,yMid=yTop+rowsTop*cell+26,h=yMid+16+lines*cell+keys.length*4+4;
+  L.frame(svg,h);
+  L.label(svg,pad,14,'in order of size');
+  ps.forEach(function(p,i){disc(svg,pad+cell/2+(i%per)*cell,yTop+cell/2-4+Math.floor(i/per)*cell,p,yes[p]);});
+  L.label(svg,pad,yMid,'sorted by the remainder for the divisor '+P.m);
+  var y=yMid+12,good=[];
+  keys.forEach(function(r){
+    var list=cls[r],n=Math.ceil(list.length/perB);
+    L.label(svg,pad,y+cell/2+4,'remainder '+r,'t-ink');
+    list.forEach(function(p,i){disc(svg,left+cell/2+(i%perB)*cell,y+cell/2+Math.floor(i/perB)*cell,p,yes[p]);});
+    if(yes[list[0]])good.push(r);
+    y+=n*cell+4;
+  });
+  $('aMod').textContent=L.fmt(P.m);
+  $('aYes').textContent=good.join(', ');
+  $('aCount').textContent=L.fmt(count)+' of '+L.fmt(ps.length);
+}
+[].forEach.call($('poly').querySelectorAll('button'),function(b,i){
+  b.addEventListener('click',function(){polyNo=i;L.press($('poly'),b);drawA();});
+});
+
+/* ---------- Figure B: x^3 - x - 1 and the product ---------- */
+/* COEF[n]: coefficient of q^n in q * prod_{k>=1} (1-q^k)(1-q^(23k)), multiplied out up to q^110. */
+var NMAX=110,COEF=[];
+(function(){
+  for(var i=0;i<=NMAX;i++)COEF.push(0);
+  COEF[1]=1;
+  function mul(k){for(var i=NMAX;i>=k;i--)COEF[i]-=COEF[i-k];}
+  for(var k=1;k<=NMAX;k++){mul(k);if(23*k<=NMAX)mul(23*k);}
+})();
+function roots(p){var r=[];for(var x=0;x<p;x++){if((((x*x*x-x-1)%p)+p)%p===0)r.push(x);}return r;}
+var pIdx=$('pIdx');
+function drawB(){
+  var sel=+pIdx.value,p=PRIMES[sel],rs=roots(p),svg=$('cB'),w=width(svg),pad=10;
+  var per=w<480?13:26,rows=Math.ceil(PRIMES.length/per),rowH=74;
+  var yStrip=34,yBars=yStrip+60,h=yBars+rows*rowH+6;
+  L.frame(svg,h);
+  /* strip of the remainders 0 .. p-1 */
+  L.label(svg,pad,14,'remainders x from 0 to '+(p-1)+', solutions marked');
+  var x0=pad+4,x1=w-pad-4,step=p>1?(x1-x0)/(p-1):0;
+  L.mk('line',{x1:x0,x2:x1,y1:yStrip,y2:yStrip,'class':'l-axis'},svg);
+  for(var x=0;x<p;x++)L.mk('line',{x1:x0+x*step,x2:x0+x*step,y1:yStrip-4,y2:yStrip+4,'class':'l-tick'},svg);
+  var lastX=-999,lastRow=1;
+  rs.forEach(function(x){
+    var cx=x0+x*step;
+    L.mk('circle',{cx:cx,cy:yStrip,r:5.5,'class':'d-root'},svg);
+    /* two rows of labels, so that the labels of close solutions do not touch */
+    var row=(cx-lastX<64)?1-lastRow:0;
+    var anchor=cx<w*0.2?'start':(cx>w*0.8?'end':'middle');
+    L.label(svg,cx,yStrip+21+row*15,'x = '+x,'t-ink',anchor);
+    lastX=cx;lastRow=row;
+  });
+  /* overview: all primes */
+  var cw=(w-2*pad)/per,unit=13;
+  PRIMES.forEach(function(q,i){
+    var col=i%per,row=Math.floor(i/per),cx=pad+cw*(col+0.5),base=yBars+row*rowH+48;
+    var n=roots(q).length,a1=COEF[q]+1,bw=Math.min(12,cw*0.45);
+    L.mk('line',{x1:cx-cw*0.4,x2:cx+cw*0.4,y1:base,y2:base,'class':'l-tick'},svg);
+    if(n>0)L.mk('rect',{x:cx-bw/2,y:base-n*unit,width:bw,height:n*unit,'class':i===sel?'b-sel':'b-root'},svg);
+    L.mk('circle',{cx:cx,cy:base-a1*unit,r:4.2,'class':'d-ring'},svg);
+    L.label(svg,cx,base+15,String(q),i===sel?'t-ink':'lbl','middle');
+  });
+  $('pOut').textContent='p = '+L.fmt(p);
+  $('bRoots').textContent=rs.length?rs.join(', '):'none';
+  $('bN').textContent=L.fmt(rs.length);
+  $('bA').textContent=L.sgn(COEF[p],0);
+  $('bA1').textContent=L.fmt(COEF[p]+1);
+}
+pIdx.addEventListener('input',drawB);
+
+/* ---------- Figure C: the statement at three sizes ---------- */
+var MN='<math><mi>n</mi></math>',MX='<math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></math>';
+var SIZES=[
+  {numH:'One bit for each prime',numE:'whether the prime divides a value of '+MX,numD:'one number, a matrix of size 1',
+   symH:'A periodic pattern',symE:'the remainder of the prime when divided by 4',symD:'a shift by the divisor',
+   state:'Proved in the first half of the 20th century, for every number field.'},
+  {numH:'A count for each prime',numE:'the number of solutions of the cubic equation of section 03',numD:'a 2 \u00d7 2 matrix',
+   symH:'A modular form',symE:'the product of section 03',symD:'substitutions from 2 \u00d7 2 matrices',
+   state:'In 2017: proved for single families, which are the equations of degree three and four in one unknown and the elliptic curves over the fractions. Open in general.'},
+  {numH:'A Galois representation',numE:'what a system of equations in many unknowns leaves behind at each prime',numD:'a matrix of size '+MN,
+   symH:'An automorphic form',symE:'a function for the group of invertible matrices of size '+MN,symD:'substitutions from matrices of size '+MN,
+   state:'In 2017: a conjecture, with proofs for special cases. The upload claims it for every size and every number field.'}
+];
+var sizeNo=1;
+function drawC(){
+  var s=SIZES[sizeNo];
+  $('cNumH').textContent=s.numH;$('cNumE').innerHTML=s.numE;$('cNumD').innerHTML=s.numD;
+  $('cSymH').textContent=s.symH;$('cSymE').innerHTML=s.symE;$('cSymD').innerHTML=s.symD;
+  $('cState').lastElementChild.textContent=s.state;
+}
+[].forEach.call($('size').querySelectorAll('button'),function(b,i){
+  b.addEventListener('click',function(){sizeNo=i;L.press($('size'),b);drawC();});
+});
+
+/* ---------- Figure D: sizes to scale ---------- */
+/* Lines: Sutherland's page, 29 December 2026. */
+var LIB=18164373,SPEC=37779;
+var QUEST=[
+  {t:'Claim 1: every step is valid',a:'Confirmed by three kernels. A fourth kernel checked 69 % and then ran out of room. A fifth one still ran on 29 December.',hot:'big'},
+  {t:'Claim 2: the proofs prove the statement file',a:'Confirmed by one comparison tool. A second one still ran on 29 December, and a third one ran out of room.',hot:'link'},
+  {t:'Claim 3: the statement file says what Langlands meant',a:'Open. No program can test this. People must read the 37,779 lines of definitions and compare them with the literature.',hot:'small'}
+];
+var questNo=2;
+function drawD(){
+  var Q=QUEST[questNo],svg=$('cD'),w=width(svg);
+  var side=Math.min(190,w*0.5),small=side/Math.sqrt(LIB/SPEC),h=34+side+12;
+  L.frame(svg,h);
+  var gap=Math.min(170,w*0.25),by=34,sx=Math.max(48,(w-small-gap-side)/2),bx=sx+small+gap,sy=by+side/2-small/2;
+  L.mk('line',{x1:sx+small,y1:sy+small/2,x2:bx,y2:by+side/2,'class':'l-link'+(Q.hot==='link'?' on':'')},svg);
+  L.mk('rect',{x:bx,y:by,width:side,height:side,'class':'sq-big'+(Q.hot==='big'?' sq-on':'')},svg);
+  L.mk('rect',{x:sx,y:sy,width:small,height:small,'class':'sq-small'+(Q.hot==='small'?' sq-hot':'')},svg);
+  L.label(svg,bx+side,by-10,'library of proofs','t-ink','end');
+  L.label(svg,bx+side/2,by+side/2+4,L.fmt(LIB)+' lines','t-ink','middle');
+  L.label(svg,sx+small/2,sy-24,'statement file','t-ink','middle');
+  L.label(svg,sx+small/2,sy-9,L.fmt(SPEC)+' lines','lbl','middle');
+  $('dState').firstElementChild.textContent=Q.t;
+  $('dState').lastElementChild.textContent=Q.a;
+}
+[].forEach.call($('quest').querySelectorAll('button'),function(b,i){
+  b.addEventListener('click',function(){questNo=i;L.press($('quest'),b);drawD();});
+});
+
+L.onChange(function(){drawA();drawB();drawC();drawD();});
+})();
+</script>
+</body>
+</html>
