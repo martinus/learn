@@ -6,7 +6,7 @@
 <script type="application/json" id="explainer-meta">
 {
  "title": {"en": "What would the anonymous Langlands proof change?"},
- "summary": {"en": "In late December 2026, an account without a name published 18 million lines of computer proof for a central part of the Langlands programme and for the Grand Riemann Hypothesis. Five of eight machine checks have passed, and no person has confirmed that the statements are the famous conjectures. What the claim says, shown with two small equations, what the checks cover, and what would follow if it holds."},
+ "summary": {"en": "In late December 2026, an account without a name published 18 million lines of computer proof for a central part of the Langlands programme and for the Grand Riemann Hypothesis. Six of eight machine checks have passed and two gave no verdict, and no person has confirmed that the statements are the famous conjectures. What the claim says, shown with two small equations, what the checks cover, and what would follow if it holds."},
  "published": "2026-12-30",
  "updated": "2026-12-30",
  "languages": ["en"],
@@ -57,11 +57,18 @@ table.claims small{display:block;color:var(--muted);margin-top:.15rem}
   <span class="eyebrow">Mathematics &middot; status of 30 December 2026</span>
   <h1>What would the anonymous Langlands proof change?</h1>
   <!-- learn:byline -->
-  <p class="lead">In the last days of December 2026, 18 million lines of computer proof appeared on GitHub. The account has no name, and a note of three lines says what the files prove: a central part of the <a class="term" href="#t-langlands">Langlands programme</a>. This is a web of <a class="term" href="#t-conjecture">conjectures</a> from the 1960s, which says that the solutions of whole-number equations follow hidden patterns, and that functions of high symmetry hold these patterns. Five of eight machine checks have passed, and no check has rejected anything. And still nobody can say today whether the theorems in the files are the ones that mathematicians mean. This page shows the conjecture with two small equations, explains what the checks cover, and says what would follow if the claim holds.</p>
+  <p class="lead">In the last days of December 2026, 18 million lines of computer proof appeared on GitHub. The account has no name, and a note of three lines says what the files prove: a central part of the <a class="term" href="#t-langlands">Langlands programme</a>. This is a web of <a class="term" href="#t-conjecture">conjectures</a> from the 1960s, which says that the solutions of whole-number equations follow hidden patterns, and that functions of high symmetry hold these patterns. Six of eight machine checks have passed, and no check has rejected anything. And still nobody can say today whether the theorems in the files are the ones that mathematicians mean. This page shows the conjecture with two small equations, explains what the checks cover, and says what would follow if the claim holds.</p>
   <div class="status">
-    <b>Status: five of eight machine checks passed, none failed, no review by people</b>
-    <span>The page of Andrew Sutherland at the Massachusetts Institute of Technology (MIT), last updated on 29 December 2026 at 15:31 UTC, reports five passed checks. One check still runs, and two gave no verdict, because the proof data of 99.7 GB are too large for one checking program. All checks compare the proofs with a file of statements that the anonymous author wrote. On 30 December at 08:06 UTC, this page found no report that an expert has confirmed the meaning of these statements, and no public word from the author.</span>
+    <b>Status: six of eight machine checks passed, none failed, no review by people</b>
+    <span>The page of Andrew Sutherland at the Massachusetts Institute of Technology (MIT), last updated on 30 December 2026 at 15:40 UTC, reports six passed checks. No check runs any more. Two gave no verdict, because the proof data of 99.7 GB are too large for one checking program. All checks compare the proofs with a file of statements that the anonymous author wrote. On 30 December at 19:30 UTC, this page found no report that an expert has confirmed the meaning of these statements, and no public word from the author.</span>
   </div>
+  <details class="changes">
+    <summary><span>What changed on this page</span></summary>
+    <ol>
+      <li><time>30 Dec 2026</time><span>Evening: the last running check has passed. Six of eight checks have passed, and two gave no verdict. The status, the claims, the timeline, section 05 and two questions follow. Section 07 has one new sentence of John Baez.</span></li>
+      <li><time>30 Dec 2026</time><span>First version.</span></li>
+    </ol>
+  </details>
   <div class="short">
     <div><h3>The claim</h3><span>An anonymous author claims a machine-checked proof that every pattern in the solutions of whole-number equations, of every size, is held by exactly one function of high symmetry. The same files claim that all functions of this family obey the Riemann Hypothesis.</span></div>
     <div><h3>The check</h3><span>Independent programs confirm that the 18 million lines prove the statements of one file of 37,779 lines, which the author wrote. Whether this file states the conjectures of the textbooks is a question for people, and nobody has answered it yet.</span></div>
@@ -75,11 +82,11 @@ table.claims small{display:block;color:var(--muted);margin-top:.15rem}
   <p>The news consists of one repository, <a href="https://github.com/constantterm/gln">constantterm/gln</a> on GitHub, and one page of checks. The repository holds 129,496 files in the language of <a class="term" href="#t-lean">Lean</a>, a program that accepts a proof only if every step follows from the steps before it. The three lines of its note are two dates, the word &ldquo;anonymous&rdquo;, and a list of results. The list below takes the claims one by one.</p>
   <ul class="checks">
     <li><span class="pill done">Passed</span>
-        <span><span>Every step of the proofs is valid, and the proofs use only the three standard <a class="term" href="#t-axiom">axioms</a> of Lean.</span><span class="d">Three checking programs replayed all 2,314,919 definitions and theorems. One of them also confirmed, in a second run, that each of the 3,858 theorems of the author&rsquo;s statement file is matched by a proved theorem with the same statement. The fifth passed check is the export of the statement file. Sutherland&rsquo;s page, 29 December, 15:31 UTC.</span></span></li>
-    <li><span class="pill prog">Running</span>
-        <span><span>Lean&rsquo;s own comparison tool agrees.</span><span class="d">This tool, <span class="mono">comparator</span>, started on 28 December at 19:22 UTC and still ran at 15:25 UTC on the next day. The author supplied the configuration file for this tool.</span></span></li>
+        <span><span>Every step of the proofs is valid, and the proofs use only the three standard <a class="term" href="#t-axiom">axioms</a> of Lean.</span><span class="d">Three checking programs replayed all 2,314,919 definitions and theorems. One of them also confirmed, in a second run, that each of the 3,858 theorems of the author&rsquo;s statement file is matched by a proved theorem with the same statement. One more passed check is the export of the statement file. Sutherland&rsquo;s page, 30 December, 15:40 UTC.</span></span></li>
+    <li><span class="pill done">Passed</span>
+        <span><span>Lean&rsquo;s own comparison tool agrees.</span><span class="d">This tool, <span class="mono">comparator</span>, passed on 30 December at 13:01 UTC: each theorem has the statement of the author&rsquo;s file and uses only the three axioms, and Lean&rsquo;s own kernel accepts the proofs. It passed in its second run, which section 05 explains. The author supplied the configuration file for this tool.</span></span></li>
     <li><span class="pill no">No verdict</span>
-        <span><span>One more checking program agrees.</span><span class="d">It ran out of room in two checks, after it had accepted the first 69&nbsp;% of the definitions and theorems. Sutherland calls this a size limit of the program and not a verdict on the proofs.</span></span></li>
+        <span><span>One more checking program agrees.</span><span class="d">It ran out of room in two checks, after it had accepted the first 72&nbsp;% of the definitions and theorems. Sutherland calls this a size limit of the program and not a verdict on the proofs.</span></span></li>
     <li><span class="pill prog">Open</span>
         <span><span>The statements mean what their names say: Langlands reciprocity, the Ramanujan conjecture, the Grand Riemann Hypothesis.</span><span class="d">The checks do not answer this, as Sutherland&rsquo;s page says itself. In the forum of the Lean community, the first summary of the statements came from an AI assistant. Section 05.</span></span></li>
     <li><span class="pill rep">Reported</span>
@@ -92,6 +99,7 @@ table.claims small{display:block;color:var(--muted);margin-top:.15rem}
     <li><time>25 Dec 2026</time><span>The second date in the note. On the same day, the mathematical physicist John Baez proposes a successor to the prize problem of the Riemann Hypothesis: Langlands reciprocity together with the Grand Riemann Hypothesis.</span></li>
     <li><time>28 Dec</time><span>Between 19:19 and 21:01 UTC, four checks pass. One checking program stops twice at 19:29 UTC, because the data are too large for it.</span></li>
     <li><time>29 Dec</time><span>At 08:55 UTC, the mathematician Chris Birkbeck posts the repository in the forum of the Lean community. This page found no earlier public mention. At 15:15 UTC, Scientific American reports. At 15:27 UTC, a fifth check passes.</span></li>
+    <li><time>30 Dec</time><span>At 13:01 UTC, the long comparison check passes in its second run. It is the sixth passed check, and no check runs any more.</span></li>
   </ol>
   <p>So the programs found no fault, and the open question is what the proved statements say. To judge that, one must know what Langlands conjectured. The oldest case of it needs only remainders.</p>
 </section>
@@ -253,10 +261,10 @@ int main() {
   <p>For a software engineer, the setup has a familiar form: a specification and an implementation. The specification is one file, <span class="mono">Challenge.lean</span>, with 37,779 lines. It imports only <a class="term" href="#t-mathlib">Mathlib</a>, the public library of mathematics for Lean, and it defines every further notion that its statements use. At the end stand 29 theorems, each with the word <a class="term" href="#t-sorry">sorry</a> in the place of its proof. <a href="../2026-12-09-abc-and-exotic-spheres/#s03">The page on the abc conjecture</a> shows what such a file looks like.</p>
   <p>The implementation is the library: 18,164,373 lines. Sutherland built it on a machine with its network cut and exported every definition and theorem that the challenge depends on, Mathlib included. A second machine, which never received the sources, checked this export. The check has two parts.</p>
   <ul class="plain">
-    <li><strong>Each step is valid.</strong> A <a class="term" href="#t-kernel">kernel</a> is a small program that replays every step of a proof against the rules of the logic. Sutherland runs five of them, and this page infers the reason: a bug in one kernel then does not decide. Three finished and accepted everything.</li>
-    <li><strong>The proofs fit the specification.</strong> A comparison tool confirms that each theorem of the library has exactly the wording of the challenge file, and that it uses no axiom beyond the three standard ones. One such tool passed. Another one, <span class="mono">comparator</span>, still ran at the last update.</li>
+    <li><strong>Each step is valid.</strong> A <a class="term" href="#t-kernel">kernel</a> is a small program that replays every step of a proof against the rules of the logic. Sutherland ran five of them, and this page infers the reason: a bug in one kernel then does not decide. Four accepted everything. The fifth ran out of room after 72&nbsp;% of the definitions and theorems.</li>
+    <li><strong>The proofs fit the specification.</strong> A comparison tool confirms that each theorem of the library has exactly the wording of the challenge file, and that it uses no axiom beyond the three standard ones. Two such tools passed. One of them is <span class="mono">comparator</span>, the tool of the Lean project.</li>
   </ul>
-  <p>The export has 99.7 GB. The check machine has 1.5 TB of memory, and one kernel alone used more than 130 GB.</p>
+  <p>The export has 99.7 GB, and Lean&rsquo;s kernel alone uses more than 100 GB of memory for it. With its default settings, the kernel inside <span class="mono">comparator</span> gave no verdict in 42 hours. With one setting that lets the memory allocator collect freed memory less often, the same check ended after about 18 hours.</p>
 
   <figure>
     <div class="fig-title">Three claims, and who can test them</div>
@@ -272,7 +280,7 @@ int main() {
     <figcaption>The areas are to scale: the proofs have 481 times as many lines as the statements. The machine checks cover the large square and its link to the small one. The open claim sits in the small square.</figcaption>
   </figure>
 
-  <p>If the remaining checks pass, an error can hide in three places only: in all kernels at once, in the three axioms, or in the statement file. The first two are small and widely studied. This is an inference of this page from how the checks work. The third place is new, long, and written by the same anonymous author. A definition in it can differ from the textbook in a way that makes a theorem easy or empty. In the same forum thread, the number theorist Kevin Buzzard gives an example from another project: a formal statement of a Langlands conjecture that he calls &ldquo;completely vacuous&rdquo;. It does not define its main objects and takes them as an input, so an empty input already decides the statement.</p>
+  <p>After these checks, an error can hide in three places only: in all four kernels at once, in the three axioms, or in the statement file. The first two are small and widely studied. This is an inference of this page from how the checks work. The third place is new, long, and written by the same anonymous author. A definition in it can differ from the textbook in a way that makes a theorem easy or empty. In the same forum thread, the number theorist Kevin Buzzard gives an example from another project: a formal statement of a Langlands conjecture that he calls &ldquo;completely vacuous&rdquo;. It does not define its main objects and takes them as an input, so an empty input already decides the statement.</p>
   <p>One clause has a fixed meaning. One of the 29 theorems includes the classical Riemann Hypothesis in the wording of Mathlib, which the community wrote and not the author. This page read that line in the file. For the other clauses, the comparison with the literature has just begun.</p>
 </section>
 
@@ -299,7 +307,7 @@ int main() {
   <h2>What a clean check leaves open</h2>
   <p>Headlines of the week ask whether AI has solved the grand unified theory of mathematics. Four things stand against a yes, also if every check passes.</p>
   <p><strong>It is one part of the programme.</strong> Buzzard&rsquo;s first reaction in the forum begins with the words &ldquo;Only GL_n&rdquo;. The full conjectures concern a long list of matrix groups, of which <math><msub><mi>GL</mi><mi>n</mi></msub></math> is the first family. They also contain a second half, <a class="term" href="#t-functoriality">functoriality</a>, which links the symmetry sides of different groups. The upload claims this half only between groups of the kind <math><msub><mi>GL</mi><mi>n</mi></msub></math>. Buzzard adds that he expects the general case to be a matter of time.</p>
-  <p><strong>Nobody understands the proof.</strong> The library has no paper and no explanation. Sutherland notes that the sources contain a single comment line. Baez answered on his blog on 29 December that the upload only begins the process he asks for: papers that referees have accepted, experts who understand the argument, and texts that explain it to other mathematicians. He wrote that &ldquo;Lean-verified proofs that no humans can understand&rdquo; do not count as a solution, though they can be a step towards one.</p>
+  <p><strong>Nobody understands the proof.</strong> The library has no paper and no explanation. Sutherland notes that the sources contain a single comment line. Baez answered on his blog on 29 December that the upload only begins the process he asks for: papers that referees have accepted, experts who understand the argument, and texts that explain it to other mathematicians. He wrote that &ldquo;Lean-verified proofs that no humans can understand&rdquo; do not count as a solution, though they can be a step towards one. On 30 December he added that a Lean check tests correctness more strictly than human review does, and that correctness is only the minimum for good mathematics.</p>
   <p><strong>The idea is not named.</strong> A proof of this reach should rest on a new idea, and the files do not say which one. The one known hint is the theorem on shtukas. On the polynomial side of number theory, shtukas carried the proof of reciprocity, and for whole numbers a definition was a research aim. If the files contain one, it is the main result for mathematicians, more than any theorem in the list. This is an inference of this page from the earlier discussion, and nobody has confirmed it.</p>
   <p><strong>Mathematics has no last theorem.</strong> The Langlands programme is called a grand unified theory because it joins number theory with the theory of symmetric functions. It is a set of conjectures in these fields. Other famous problems do not follow from it, for example <a href="../2026-11-29-ai-fleet-p-vs-np/">P versus NP</a>. And each proved conjecture of this kind opens the next one, as the step from <math><msub><mi>GL</mi><mi>n</mi></msub></math> to the other groups shows.</p>
 </section>
@@ -309,7 +317,7 @@ int main() {
   <h2>What this means in practice</h2>
   <p>For daily software work, nothing changes. The claim contains proofs and no algorithm. The cryptography in use rests on computations that nobody can do fast, such as splitting a large number into its prime factors. A reciprocity law or a statement about zeros does not make these computations fast. This is an inference of this page, and no source in the list says it. Whether AI results endanger encryption is a separate story, which <a href="../2026-11-28-ai-encryption-rumour/">another page of this site</a> follows with the status of 4 December.</p>
   <p>The method is the part that reaches software. An implementation of 18 million lines appeared, and machines verified it against a specification within days. The human work shrank to the review of the specification, and that work is still 37,779 lines in a field with few experts. The same division will appear where software is verified against a formal specification: the proof becomes cheap, and the correct specification becomes the scarce part.</p>
-  <p>Four events will change the state of this page: the result of the running check, a report of experts who compared the definitions of the challenge file with the literature, a text or a name from the author, and a shorter version that people can read. Sutherland&rsquo;s home page lists twelve verifications of Lean proofs since 20 November, counted by this page. So the opening has its answer. Nobody can say yet what was proved, because the checking of steps now takes days, and the reading of statements still takes people.</p>
+  <p>Three events will change the state of this page: a report of experts who compared the definitions of the challenge file with the literature, a text or a name from the author, and a shorter version that people can read. Sutherland&rsquo;s home page lists twelve verifications of Lean proofs since 20 November, counted by this page. So the opening has its answer. Nobody can say yet what was proved, because the checking of steps now takes days, and the reading of statements still takes people.</p>
 </section>
 
 <section>
@@ -348,11 +356,11 @@ int main() {
   <h2>How sure is this?</h2>
   <ul class="checks">
     <li><span class="pill done">Sourced</span>
-        <span><span>The state of the checks, the sizes and the list of theorems come from Sutherland&rsquo;s page, in its version of 29 December 2026, 15:31 UTC. The note of the repository and the challenge file were read in full or in the parts that the page quotes. The reactions come from the public forum of the Lean community and from the blog of John Baez, each in the words of its author. The rule for the cubic equation comes from Darmon&rsquo;s article and from the sequence database OEIS.</span><span class="d">The origin of the dates, the use of AI and the quote of Hector Pasten rest on the report of Scientific American.</span></span></li>
+        <span><span>The state of the checks, the sizes and the list of theorems come from Sutherland&rsquo;s page, in its version of 30 December 2026, 15:40 UTC. The note of the repository and the challenge file were read in full or in the parts that the page quotes. The reactions come from the public forum of the Lean community and from the blog of John Baez, each in the words of its author. The rule for the cubic equation comes from Darmon&rsquo;s article and from the sequence database OEIS.</span><span class="d">The origin of the dates, the use of AI and the quote of Hector Pasten rest on the report of Scientific American.</span></span></li>
     <li><span class="pill rep">Inferred</span>
         <span><span>Four inferences: the match of files does not show who uploaded them. An error can only hide in the kernels, the axioms or the statement file. A shtuka definition would be the main result. The claim does not endanger cryptography. The page computed the two figures of sections 02 and 03 itself, up to the prime 101, and it counted the twelve verifications.</span><span class="d">From the knowledge of the model, without a source: the proof of Gauss around 1800, that no fixed divisor sorts the cubic equation, the description of Galois representations and automorphic forms, the plain meanings in the table of section 06, the age of Fermat&rsquo;s problem, the history of shtukas, and that many theorems assume a Riemann Hypothesis.</span></span></li>
     <li><span class="pill prog">Uncertain</span>
-        <span><span>Whether the statements are the conjectures of the literature is open. One check still runs. The author and the tools are not known. The sentences that this page found no review, no statement and no earlier mention rest on searches of 30 December 2026 and can be out of date within hours.</span><span class="d">An AI model of Anthropic wrote this page. Reports name a mathematician of Anthropic as the possible author of the proofs, and Sutherland ran his checks with a tool of Anthropic. No source of this page comes from Anthropic. The paper of Jean-Pierre Serre in the source list did not open, because the server refuses automatic access.</span></span></li>
+        <span><span>Whether the statements are the conjectures of the literature is open. The author and the tools are not known. The sentences that this page found no review, no statement and no earlier mention rest on searches of 30 December 2026 and can be out of date within hours.</span><span class="d">An AI model of Anthropic wrote this page. Reports name a mathematician of Anthropic as the possible author of the proofs, and Sutherland ran his checks with a tool of Anthropic. No source of this page comes from Anthropic. The paper of Jean-Pierre Serre in the source list did not open, because the server refuses automatic access.</span></span></li>
   </ul>
 </section>
 
@@ -360,13 +368,13 @@ int main() {
   <span class="num">11</span>
   <h2>Sources</h2>
   <ul class="sources">
-    <li><a href="https://math.mit.edu/~drew/gln/">Andrew V. Sutherland: Verification files for Lean proofs of Langlands reciprocity for GL_n and related results</a> &middot; record of an independent check, last updated 29 December 2026, 15:31 UTC</li>
+    <li><a href="https://math.mit.edu/~drew/gln/">Andrew V. Sutherland: Verification files for Lean proofs of Langlands reciprocity for GL_n and related results</a> &middot; record of an independent check, last updated 30 December 2026, 15:40 UTC</li>
     <li><a href="https://github.com/constantterm/gln">constantterm/gln: repository of the proofs</a> &middot; primary source, note read on 30 December 2026</li>
     <li><a href="https://math.mit.edu/~drew/gln/challenge/Challenge.lean">Challenge.lean: the statement file of the author</a> &middot; primary source, copy on Sutherland&rsquo;s page, 37,779 lines</li>
     <li><a href="https://math.mit.edu/~drew/">Andrew V. Sutherland: home page with the list of verifications</a> &middot; primary source, read on 30 December 2026</li>
     <li><a href="https://math.mit.edu/~drew/abc-lean/">Andrew V. Sutherland: Verification files for shorter Lean proofs by Sernau</a> &middot; record of an independent check, 20 December 2026</li>
     <li><a href="https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Langlands.20for.20GLn.20over.20number.20fields.20.2B.20other.20results.20by.20anon/near/656078996">Lean community forum: Langlands for GLn over number fields + other results by anon</a> &middot; forum thread with posts of Chris Birkbeck, Kevin Buzzard, Jack McCarthy and others, 29 and 30 December 2026</li>
-    <li><a href="https://johncarlosbaez.wordpress.com/2026/12/25/post-millennium-problem-1/">John Baez: Post-Millennium Problem 1</a> &middot; blog post of a mathematical physicist, 25 December 2026, with his comments of 29 December</li>
+    <li><a href="https://johncarlosbaez.wordpress.com/2026/12/25/post-millennium-problem-1/">John Baez: Post-Millennium Problem 1</a> &middot; blog post of a mathematical physicist, 25 December 2026, with his comments of 29 and 30 December</li>
     <li><a href="https://www.math.mcgill.ca/darmon/pub/Articles/Tributes/1.Wiles-Abel/notices.pdf">Henri Darmon: Andrew Wiles&rsquo;s Marvelous Proof</a> &middot; article in the Notices of the American Mathematical Society, March 2017</li>
     <li><a href="https://oeis.org/A030199">OEIS: sequence A030199</a> &middot; reference database, the coefficients of the product and their link to the cubic equation, read on 30 December 2026</li>
     <li><a href="https://doi.org/10.1090/S0273-0979-03-00992-3">Jean-Pierre Serre: On a theorem of Jordan</a> &middot; reviewed paper, 2003, not opened, cited by the OEIS for the cubic equation</li>
@@ -375,7 +383,7 @@ int main() {
   </ul>
 </section>
 
-<p class="page-note">This page simplifies. A Galois representation attaches a class of matrices to almost every prime, with number systems that the page leaves out, and the exact conjecture has conditions on both sides. The page does not explain the other theorems of the upload, among them results on abelian varieties and on a conjecture of Grothendieck. It ran no check and no part of the library itself. Status of the facts: 30 December 2026, 08:06 UTC.</p>
+<p class="page-note">This page simplifies. A Galois representation attaches a class of matrices to almost every prime, with number systems that the page leaves out, and the exact conjecture has conditions on both sides. The page does not explain the other theorems of the upload, among them results on abelian varieties and on a conjecture of Grothendieck. It ran no check and no part of the library itself. Status of the facts: 30 December 2026, 19:30 UTC.</p>
 
 <section>
   <span class="num">12</span>
@@ -399,10 +407,10 @@ int main() {
     </details>
     <details class="q" id="q-source">
       <summary>Check one number at its source: open <a href="https://math.mit.edu/~drew/gln/">Sutherland&rsquo;s page of checks</a> and find how many checks have passed and how many theorems the challenge names.</summary>
-      <p>On 29 December 2026 at 15:31 UTC, the page showed 5 of 8 checks passed and 3,858 theorems in the challenge. The first number can be higher when you look.</p>
+      <p>On 30 December 2026 at 15:40 UTC, the page showed 6 of 8 checks passed and 3,858 theorems in the challenge.</p>
     </details>
     <div class="ask" id="a-kernel" data-right="3">
-      <p>Three kernels have accepted every step of the 18 million lines. What does this show?</p>
+      <p>Four kernels have accepted every step of the 18 million lines. What does this show?</p>
       <ol>
         <li>That Langlands reciprocity for all matrix sizes is proved.</li>
         <li>That experts have read and understood the proof.</li>
@@ -564,8 +572,8 @@ function drawC(){
 /* Lines: Sutherland's page, 29 December 2026. */
 var LIB=18164373,SPEC=37779;
 var QUEST=[
-  {t:'Claim 1: every step is valid',a:'Confirmed by three kernels. A fourth kernel checked 69 % and then ran out of room. A fifth one still ran on 29 December.',hot:'big'},
-  {t:'Claim 2: the proofs prove the statement file',a:'Confirmed by one comparison tool. A second one still ran on 29 December, and a third one ran out of room.',hot:'link'},
+  {t:'Claim 1: every step is valid',a:'Confirmed by four kernels. A fifth kernel checked 72 % and then ran out of room.',hot:'big'},
+  {t:'Claim 2: the proofs prove the statement file',a:'Confirmed by two comparison tools. A third one ran out of room.',hot:'link'},
   {t:'Claim 3: the statement file says what Langlands meant',a:'Open. No program can test this. People must read the 37,779 lines of definitions and compare them with the literature.',hot:'small'}
 ];
 var questNo=2;
