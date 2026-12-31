@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What is arithmetic tensor geometry?</title>
+<script type="application/json" id="explainer-meta">
+{
+ "title": {"en": "What is arithmetic tensor geometry?"},
+ "summary": {"en": "In December 2026, OpenAI named one new tool behind its proofs of the abc conjecture, Schanuel's conjecture and the extended Riemann hypothesis. It comes from a theory about the cost of matrix multiplication, and a number theorist says that he thinks no mathematician would claim to understand it yet. What the tool measures, where whole numbers enter it, and what the program checks do and do not cover."},
+ "published": "2026-12-31",
+ "updated": "2026-12-31",
+ "languages": ["en"],
+ "tags": ["mathematics", "ai"],
+ "model": "Claude Fable 5.2"
+}
+</script>
+<!-- learn:head -->
+<style>
+/* Styles that only this explainer uses. Shared parts are in assets/theme.css. */
+.lay{fill:var(--tint);stroke:var(--rule);stroke-width:1.2}
+.lay-on{fill:var(--band);stroke:var(--c3);stroke-width:2}
+.t-ink{fill:var(--ink);font:600 12px var(--font-ui)}
+.t-mut{fill:var(--muted);font:500 11px var(--font-ui)}
+.halo{paint-order:stroke;stroke:var(--surface);stroke-width:4}
+.l-arrow{fill:none;stroke:var(--muted);stroke-width:1.3}
+.hull{fill:var(--band);stroke:var(--c1);stroke-width:2}
+.l-two{fill:none;stroke:var(--c2);stroke-width:2;stroke-dasharray:5 4}
+.d-site{fill:var(--ink)}
+.l-mark{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:2 3}
+.fig-note{font-family:var(--font-ui);font-size:.92rem;margin:.6rem 0 0}
+table.claims{border-collapse:collapse;width:100%;font-family:var(--font-ui);font-size:.92rem}
+table.claims th,table.claims td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--rule);vertical-align:top}
+table.claims th{color:var(--muted);font-weight:600}
+</style>
+</head>
+<body>
+<!-- learn:header -->
+<main class="explainer">
+<header>
+  <span class="eyebrow">Mathematics &middot; status of 31 December 2026</span>
+  <h1>What is arithmetic tensor geometry?</h1>
+  <!-- learn:byline -->
+  <p class="lead">A <a class="term" href="#t-tensor">tensor</a> is an array of numbers with several indices, as a matrix is an array with two. Arithmetic tensor geometry is a way to measure such arrays, and it is less than three weeks old. OpenAI published it on 12 December 2026, together with proofs of old <a class="term" href="#t-conj">conjectures</a> about whole numbers that name it as their tool. Among them are the abc conjecture and Schanuel&rsquo;s conjecture. Its roots lie in a question about the cost of an algorithm: how many multiplications a matrix product needs. On 31 December, a number theorist of Graz University of Technology told the newspaper Der Standard that he does not fully understand it, and that he thinks no mathematician would claim to. This page explains what the tool measures, where whole numbers enter it, and what has been checked.</p>
+  <div class="status">
+    <b>Status: programs accept the results, nobody has reviewed the theory</b>
+    <span>The papers are <a class="term" href="#t-preprint">preprints</a>, written by a model of OpenAI that the company does not name. This page found no review of them by a journal or by an outside expert. For the main results, OpenAI also published proofs for the proof checker <a class="term" href="#t-lean">Lean</a>, and Andrew Sutherland of MIT reports that these proofs pass his independent checks. The checks cover the final statements. They do not cover the general theorems of arithmetic tensor geometry. Status of 31 December 2026.</span>
+  </div>
+  <details class="changes">
+    <summary><span>What changed on this page</span></summary>
+    <ol>
+      <li><time>31 Dec 2026</time><span>First version.</span></li>
+    </ol>
+  </details>
+  <div class="short">
+    <div><h3>The measure</h3><span>A cost for tensors that no operation on a single index can raise. Arithmetic tensor geometry puts the indices at points of a plane, and the cost of a shared index is then a length.</span></div>
+    <div><h3>The arithmetic</h3><span>A whole number that is not zero and that a high power of two divides must be large. The theory proves that its cost for tensors obeys a rule of this kind, and the proofs turn a counterexample to a conjecture into a tensor that breaks the rule.</span></div>
+    <div><h3>The check</h3><span>Programs accept proofs of the main results, as an independent checker reports. No person has reviewed the theory behind them, and its own general theorems are not among the checked statements.</span></div>
+  </div>
+</header>
+
+<section>
+  <span class="num">01</span>
+  <h2>The state of each part</h2>
+  <p>Der Standard lists under this name everything that OpenAI&rsquo;s model has proved with tensors since November. The papers themselves describe three layers, and each layer rests on the one below it. The oldest is 38 years old and comes from a person.</p>
+  <figure>
+    <div class="fig-title">Three layers, each built on the one below</div>
+    <div class="ctl">
+      <div class="seg" id="layer" role="group" aria-label="Layer to describe">
+        <button type="button" aria-pressed="false">1988</button>
+        <button type="button" aria-pressed="false">November</button>
+        <button type="button" aria-pressed="true">December</button>
+      </div>
+    </div>
+    <svg class="chart" id="cA" role="img" aria-label="Three bars stacked on each other. The lowest is Strassen's theory of 1988, the middle one is the Euclidean tensor geometry of November 2026, and the top one is the arithmetic tensor geometry of December 2026. The chosen bar is marked."></svg>
+    <div class="stats">
+      <div><small>Author</small><b id="aWho">a model of OpenAI</b></div>
+      <div><small>Main paper</small><b id="aPages">104 pages</b></div>
+      <div><small>Published as</small><b id="aRev">preprint</b></div>
+    </div>
+    <p class="fig-note" id="aText">Adds whole numbers: the cost keeps its lower limit under an error that a high power of two divides. Results that name it: Schanuel&rsquo;s conjecture, the abc conjecture, the extended Riemann hypothesis, Beal&rsquo;s conjecture.</p>
+    <figcaption>Each layer uses the theorems of the layer below it. Sources: the paper of Volker Strassen from 1988 and the history file of OpenAI&rsquo;s repository, read on 31 December 2026. The page counts are those of the PDF files.</figcaption>
+  </figure>
+  <ul class="checks">
+    <li><span class="pill rep">Preprint</span>
+      <span><span>The theory: the paper <a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf">Arithmetic tensor geometry</a> with 104 pages, and a companion paper for larger systems of numbers.</span><span class="d">No review. OpenAI&rsquo;s note on the Lean proofs of this family says that the checked statements do not cover the general tensor bounds of the papers.</span></span></li>
+    <li><span class="pill done">Checks passed</span>
+      <span><span><a class="term" href="#t-schanuel">Schanuel&rsquo;s conjecture</a>. The paper has 21 pages and rests on the theory papers.</span><span class="d">Sutherland&rsquo;s page of 19 December: every statement passes every check. One extra replay of the whole build ran out of memory, and the same replay with a second checker passed.</span></span></li>
+    <li><span class="pill done">Checks passed</span>
+      <span><span>The <a class="term" href="#t-abc">abc conjecture</a>, in a paper of 82 pages, and the <a class="term" href="#t-rh">extended Riemann hypothesis</a>, in a paper of 145 pages.</span><span class="d">Sutherland&rsquo;s pages of 15 and 24 December: all checks pass.</span></span></li>
+    <li><span class="pill done">Checks passed</span>
+      <span><span><a class="term" href="#t-beal">Beal&rsquo;s conjecture</a>, released on 14 December.</span><span class="d">Sutherland&rsquo;s page of 15 December: all checks pass. OpenAI&rsquo;s note says that the Lean proof differs from the proof in the paper.</span></span></li>
+    <li><span class="pill done">Checks passed</span>
+      <span><span>The rank part of the <a class="term" href="#t-bsd">conjecture of Birch and Swinnerton-Dyer</a>, released on 19 December.</span><span class="d">Sutherland&rsquo;s page: 48 of 48 checks passed. A survey preprint counts this proof among those that rest on arithmetic tensor geometry. This page did not read the paper.</span></span></li>
+    <li><span class="pill prog">Open</span>
+      <span><span>Whether Levent Alp&ouml;ge of Anthropic found the same tool. He announced proofs of 41 statements on 7 December, among them abc and the extended Riemann hypothesis.</span><span class="d">His Lean proofs pass all checks (Sutherland, 16 December). Der Standard reports that they are still not fully published. Section 06 gives what is known about the method.</span></span></li>
+  </ul>
+  <ol class="steps">
+    <li><time>1988</time><span>Volker Strassen publishes &ldquo;The asymptotic spectrum of tensors&rdquo;, a theory for the cost of matrix multiplication.</span></li>
+    <li><time>24 Nov</time><span>OpenAI releases seven manuscripts on a Euclidean tensor geometry. Two of them claim that matrix multiplication has the exponent 9/4 and that <a class="term" href="#t-valiant">Valiant&rsquo;s conjecture</a> holds.</span></li>
+    <li><time>7 Dec</time><span>Alp&ouml;ge announces his 41 statements as Lean files, without proofs.</span></li>
+    <li><time>12 Dec</time><span>OpenAI adds twelve manuscripts: the theory of arithmetic tensor geometry, Schanuel&rsquo;s conjecture, the abc conjecture and the extended Riemann hypothesis. The title page of the theory paper carries the date 9 December. Sutherland receives Alp&ouml;ge&rsquo;s proofs on the same day.</span></li>
+    <li><time>13 Dec</time><span>Alp&ouml;ge posts a list of short answers on X, among them &ldquo;yes same, strassen&rdquo;. Readers take it as a sign that his method rests on Strassen&rsquo;s theory too.</span></li>
+    <li><time>14 Dec</time><span>OpenAI adds four manuscripts that develop the theory further and claim Beal&rsquo;s conjecture.</span></li>
+    <li><time>19 Dec</time><span>OpenAI adds the rank part of the conjecture of Birch and Swinnerton-Dyer. The full conjecture follows on 25 December and brings one more new name, a &ldquo;synthetic arithmetic cohomology&rdquo;.</span></li>
+    <li><time>21 Dec</time><span>David Bryant and Paul Tupper publish a preprint that writes concepts of the November layer in the terms of their older theory of diversities.</span></li>
+    <li><time>23 Dec</time><span>A survey preprint by Tokuhiro Eto compares the tools of OpenAI and of Alp&ouml;ge.</span></li>
+    <li><time>31 Dec</time><span>Der Standard prints the assessment of the number theorist Christopher Frei of Graz University of Technology.</span></li>
+  </ol>
+  <p>Two results that the newspaper lists under the new name belong to the layer of November: the exponent of matrix multiplication and Valiant&rsquo;s conjecture. The next three sections build the layers from the bottom.</p>
+</section>
+
+<section>
+  <span class="num">02</span>
+  <h2>A cost that no local step can raise</h2>
+  <p>The lowest layer starts with a question about algorithms. The product of two square matrices is itself a tensor. It has three groups of indices, one for each input matrix and one for the output. The page on the <a href="../2026-11-25-matrix-multiplication-exponent/#s05">exponent of matrix multiplication</a> calls these groups <a class="term" href="#t-site">sites</a>. An algorithm that multiplies two matrices with <math><mi>r</mi></math> multiplications of numbers corresponds to a way to write this tensor as a sum of <math><mi>r</mi></math> simple pieces. The smallest possible number of pieces is the <a class="term" href="#t-rank">rank</a> of the tensor.</p>
+  <p>An upper bound for the rank needs one algorithm. A lower bound must exclude every algorithm, also those that nobody has thought of. This is the hard direction.</p>
+  <p>Volker Strassen&rsquo;s answer of 1988 was to look for a quantity that cannot go up. Take the operations that cost nothing in this model: a linear map at one site, applied without a look at the other sites. A tensor that such maps produce from another tensor is a <a class="term" href="#t-restriction">restriction</a> of it. A <a class="term" href="#t-spectral">spectral point</a> is a function that gives each tensor a number that is not negative and that obeys three rules. It is never larger on a restriction than on the tensor before. It multiplies when two tensors are combined as independent parts. It adds when two tensors are put side by side as alternatives.</p>
+  <p>An engineer knows this pattern as an invariant: a quantity that every permitted step keeps on one side of a line, so a state on the other side cannot be reached. Each spectral point is a tool for proofs of this kind. If it gives a target a larger number than a starting tensor, no sequence of local operations makes the target from the start. The rank of a matrix is the simplest example, with the rows as one site and the columns as the other.</p>
+  <figure>
+    <div class="fig-title">The three rules, tested on the rank of a matrix</div>
+    <div class="scroll-x"><table class="claims">
+      <thead><tr><th>Rule of a spectral point</th><th>For the rank of a matrix</th></tr></thead>
+      <tbody>
+        <tr><td>A local map cannot raise it.</td><td>For all matrices <math><mi>A</mi></math> and <math><mi>B</mi></math>, the product <math><mi>A</mi><mi>X</mi><mi>B</mi></math> has at most the rank of <math><mi>X</mi></math>.</td></tr>
+        <tr><td>Independent parts multiply.</td><td>The Kronecker product of <math><mi>X</mi></math> and <math><mi>Y</mi></math> has the rank of <math><mi>X</mi></math> times the rank of <math><mi>Y</mi></math>.</td></tr>
+        <tr><td>Alternatives add.</td><td>The block matrix with <math><mi>X</mi></math> and <math><mi>Y</mi></math> on its diagonal has the rank of <math><mi>X</mi></math> plus the rank of <math><mi>Y</mi></math>.</td></tr>
+      </tbody>
+    </table></div>
+    <figcaption>The rank of a matrix obeys all three rules. For a tensor with three or more sites, the rank obeys only the first rule in general, and functions that obey all three are hard to find. The facts in the table are textbook linear algebra.</figcaption>
+  </figure>
+  <p>Strassen also proved that the spectral points together miss nothing in the long run. Suppose that every spectral point gives one tensor a smaller number than a second one. Then a combination of many copies of the second can be turned into the combination of as many copies of the first, apart from a fixed factor. The set of all spectral points is the <a class="term" href="#t-spectrum">asymptotic spectrum</a>. Whoever knows all of its points knows what tensors can do. But the rules only say what a spectral point must do. They do not hand one over, and the two newer layers are constructions of such points.</p>
+</section>
+
+<section>
+  <span class="num">03</span>
+  <h2>Positions turn the cost into a length</h2>
+  <p>The layer of 24 November 2026 gives each index a place. Put the sites of a tensor at points of a plane, and take the logarithm of a spectral point as the cost of the tensor. A product of independent parts then costs the sum of the costs. The paper on the <a href="https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf">Euclidean geometry of tensors</a> proves that costs exist which agree with the distances in the plane. An index that two sites share is called a <a class="term" href="#t-wire">wire</a>. A wire costs the distance of its two sites times the number of bits of the index.</p>
+  <p>The first surprise comes with an index that three sites share. In every such system of costs, its cost per bit is half the perimeter of the triangle of the three sites. For more sites, the triangle becomes the <a class="term" href="#t-hull">convex hull</a> of the points. For an index with <math><mi>d</mi></math> values:</p>
+  <div class="formula"><math display="block">
+    <mtext>cost</mtext><mo>=</mo><mfrac><mtext>perimeter</mtext><mn>2</mn></mfrac><mo>&middot;</mo><msub><mi>log</mi><mn>2</mn></msub><mi data-term="t-d" tabindex="0">d</mi>
+  </math></div>
+  <p>Take a triangle with three sides of length 1. A bit on a wire between two corners costs 1. A bit that all three corners share costs 3/2. The plain way to share it is a chain: the first corner sends the bit over one wire to the second, and the second passes it over another wire to the third. This uses two wires and costs 2. The theory says that no scheme of wires and local operations gets below 3/2 per bit, also not when it handles many bits at once.</p>
+  <figure>
+    <div class="fig-title">What a bit costs that three sites share</div>
+    <div class="ctl">
+      <label for="tri"><span>Height of the corner <math><mi>W</mi></math></span> <output id="triO">100&nbsp;%</output></label>
+      <input type="range" id="tri" min="0" max="150" step="1" value="100">
+    </div>
+    <div class="legend">
+      <span><i class="sw band"></i><span>triangle of the three sites</span></span>
+      <span><i class="sw c2"></i><span>chain of two wires</span></span>
+    </div>
+    <svg class="chart" id="cB" role="img" aria-label="A triangle with the corners X, Y and W. X and Y are one unit apart. The slider moves W up and down. A dashed line shows the chain of two wires from X over W to Y."></svg>
+    <div class="stats">
+      <div><small>Wire from <math><mi>X</mi></math> to <math><mi>Y</mi></math></small><b id="bWire">1.00</b></div>
+      <div><small>Shared by all three: half the perimeter</small><b id="bHalf">1.50</b></div>
+      <div><small>Chain of two wires</small><b id="bChain">2.00</b></div>
+      <div><small>Chain &divide; lower limit</small><b id="bRatio">1.33</b></div>
+    </div>
+    <figcaption>Cost per bit. At 100&nbsp;%, the three sides have the length 1. At 0&nbsp;%, the corner <math><mi>W</mi></math> lies on the wire between <math><mi>X</mi></math> and <math><mi>Y</mi></math>, and a copy for it costs nothing more than the wire. The rule of half the perimeter is from the paper. The cost of the chain is computed on this page as the sum of the two sides that meet in <math><mi>W</mi></math>.</figcaption>
+  </figure>
+  <p>The limit can be reached for long indices. Strassen showed in 1987 that three wires with <math><mi>n</mi></math> bits each, one along each side, can be turned into about 2<math><mi>n</mi></math> bits that all three corners share. This statement comes from the textbook knowledge of the field and not from the new papers.</p>
+  <p>Matrix multiplication fits into this picture. Each index of the product belongs to two of the three sites, so the tensor is three wires along the sides of the triangle. An algorithm with <math><mi>r</mi></math> multiplications builds these wires from one index with <math><mi>r</mi></math> values that all three sites share. The cost cannot rise on the way, so three times the bits of a wire is at most 3/2 times the bits of the shared index. Solved for <math><mi>r</mi></math>, this gives at least <math><msup><mi>n</mi><mn>2</mn></msup></math> multiplications. This page computed that from the rule above. It is only the bound that was known before. The December paper says that the bound 9/4 needed a different geometry: <a href="../2026-11-25-matrix-multiplication-exponent/#s05">three arms that meet in a centre</a>. David Bryant and Paul Tupper give the general rule in a preprint of 21 December: the exponent is the largest value, over all permitted systems of costs, of the three distances together divided by the cost of an index that all three sites share.</p>
+  <p>One sentence of the paper explains why this geometry holds new information. A test that splits the sites into two groups and takes the rank of the resulting matrix can miss the extra cost of a shared index completely. Until here, nothing in the theory is about whole numbers. The costs exist for tensors with entries from any system of numbers in which one can add, multiply and divide.</p>
+</section>
+
+<section>
+  <span class="num">04</span>
+  <h2>Where whole numbers enter</h2>
+  <p><a class="term" href="#t-nt">Number theory</a> has an old tool of its own, and it is a fact about size. A whole number <math><mi>D</mi></math> that is not zero and that <math><msup><mn>2</mn><mi>q</mi></msup></math> divides has at least this absolute value:</p>
+  <div class="formula"><math display="block">
+    <mo stretchy="false">|</mo><mi data-term="t-bigd" tabindex="0">D</mi><mo stretchy="false">|</mo><mo>&ge;</mo><msup><mn>2</mn><mi data-term="t-q" tabindex="0">q</mi></msup>
+  </math></div>
+  <p>The paper on arithmetic tensor geometry starts its estimates with this sentence. Many proofs of number theory follow from it in three steps. Build a whole number. Show that many primes divide it many times. Show that it is small. A number cannot be both, so a limit follows for whatever forced the divisions.</p>
+  <p>OpenAI&rsquo;s paper on the <a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf">extended Riemann hypothesis</a> opens with an example of this kind. Take the numbers from 0 to <math><mi>M</mi></math> and multiply the differences of all pairs. The result <math><mi>D</mi></math> is the determinant of a matrix that holds the powers of these numbers, a <a class="term" href="#t-vand">Vandermonde determinant</a>. For the numbers 0 to 4 there are 10 pairs, and <math><mi>D</mi></math> is 288. The paper then shows, without factoring <math><mi>D</mi></math>, that every prime up to <math><mi>M</mi></math> divides it many times. It changes the columns of the matrix in a way that keeps the determinant and makes whole columns divisible by the prime. For the numbers 0 to 4, this argument shows that <span class="nw"><math><msup><mn>2</mn><mn>4</mn></msup><mo>&middot;</mo><msup><mn>3</mn><mn>2</mn></msup><mo>=</mo><mn>144</mn></math></span> divides <math><mi>D</mi></math>, and 144 is indeed at most 288.</p>
+  <p>The size has a simple limit too. Each difference is at most <math><mi>M</mi></math>, so <math><mi>D</mi></math> is at most <math><mi>M</mi></math> to the power of the number of pairs. Divisions on one side and size on the other limit how many primes can exist up to <math><mi>M</mi></math>. Each prime <math><mi>p</mi></math> counts with the weight <span class="nw"><math><mo stretchy="false">(</mo><mi>log</mi><mi>p</mi><mo stretchy="false">)</mo><mo>/</mo><mi>p</mi></math></span>, and the sum of these weights is at most the logarithm of <math><mi>M</mi></math> plus a constant. Franz Mertens found this bound in 1874. One whole number has measured all primes up to <math><mi>M</mi></math> at once.</p>
+  <figure>
+    <div class="fig-title">One determinant measures all primes up to <math><mi>M</mi></math></div>
+    <div class="ctl">
+      <label for="mm"><span>Largest number</span> <output id="mmO">M = 30</output></label>
+      <input type="range" id="mm" min="4" max="200" step="1" value="30">
+    </div>
+    <div class="legend">
+      <span><i class="sw c3"></i><span>divisions that the argument shows</span></span>
+      <span><i class="sw"></i><span>true size of the determinant</span></span>
+      <span><i class="sw c2"></i><span>simple limit of the size</span></span>
+    </div>
+    <svg class="chart" id="cC" role="img" aria-label="Three rising curves against the largest number M from 4 to 200, in bits per pair of numbers. The lowest curve is the number of divisions by primes that the argument shows, the middle curve is the true size of the determinant, and the highest curve is the simple limit of the size. A vertical line marks the chosen M."></svg>
+    <div class="stats">
+      <div><small>Pairs of numbers</small><b id="cPairs">465</b></div>
+      <div><small>Divisions shown, in bits</small><b id="cDiv">1,134</b></div>
+      <div><small>Size of the determinant, in bits</small><b id="cSize">1,381</b></div>
+      <div><small>Limit of the size, in bits</small><b id="cLim">2,282</b></div>
+    </div>
+    <figcaption>All three curves are in bits for each pair of numbers, against <math><mi>M</mi></math>. The lowest curve never passes the middle one, because a number is at least as large as its divisors. The gap to the highest curve is the slack of the argument. Computed on this page from the construction in OpenAI&rsquo;s paper.</figcaption>
+  </figure>
+  <p>For a matrix, the same tool works through determinants, because every determinant inside a matrix of whole numbers is a whole number. The matrices <span class="nw"><math><mo stretchy="false">(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo stretchy="false">)</mo></math></span> and <span class="nw"><math><mo stretchy="false">(</mo><mtable><mtr><mtd><mo form="prefix">&minus;</mo><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo stretchy="false">)</mo></math></span> show what is at stake. Their entries agree modulo 2, and their ranks are 1 and 2. So an error that a power of two divides can change a rank. For matrices, a theorem of the paper limits this effect with the help of a determinant. A tensor with three or more sites has no determinant, and the survey preprint notes that no known substitute works for index sets of every size.</p>
+  <p>The main theorem of the paper fills this place. Take many copies of a tensor that is made of shared indices and that has the plane cost of section 03. Replace it by an approximation, and allow two errors at once: one that is small in size, and one whose entries are all divisible by <math><msup><mn>2</mn><mi>q</mi></msup></math>. An engineer knows both kinds: a rounding error, and a result that is right only in its lowest <math><mi>q</mi></math> bits, as after an overflow. The theorem says that the approximation still costs nearly as much as the original for each copy, as long as its entries need few binary places behind the point compared with <math><mi>q</mi></math>. This explains the name: geometry for a cost that is a length, and arithmetic for the divisions.</p>
+</section>
+
+<section>
+  <span class="num">05</span>
+  <h2>From a conjecture to a contradiction</h2>
+  <p>Frei told Der Standard that the results in number theory seem to be proved by contradiction, and that he cannot yet say how this works in each case. The paper on the extended Riemann hypothesis gives a sketch for its case, with the determinant of section 04 as the model.</p>
+  <p>The Riemann hypothesis says how evenly the primes are spread, as the page on the <a href="../2026-11-21-riemann-hypothesis-claim/">first claimed proof</a> explains. Suppose that it is false. The paper then finds ranges of numbers that hold a few more primes than the bound of section 04 expects, by a small <a class="term" href="#t-eps">excess <math><mi>&epsilon;</mi></math></a>. A small excess is not yet a contradiction, because the bound is not sharp enough to see it.</p>
+  <p>The way out is to count each prime <math><mi>m</mi></math> times and to let the limit of the size grow only by the expected part. The expected parts then cancel on both sides. What remains is <math><mi>m</mi></math> times <math><mi>&epsilon;</mi></math> on one side and, on the other, an allowance that does not depend on <math><mi>m</mi></math>. For a large <math><mi>m</mi></math>, the first exceeds the second, and the assumption fails. A power of the determinant does not do this: it multiplies both sides by <math><mi>m</mi></math> and gains nothing.</p>
+  <figure>
+    <div class="fig-title">A small excess, counted many times</div>
+    <div class="ctl">
+      <label for="ex"><span>Excess for each count</span> <output id="exO">&epsilon; = 0.10</output></label>
+      <input type="range" id="ex" min="0.04" max="0.5" step="0.01" value="0.1">
+    </div>
+    <div class="legend">
+      <span><i class="sw"></i><span>excess, counted <math><mi>m</mi></math> times</span></span>
+      <span><i class="sw c2"></i><span>allowance that does not grow</span></span>
+    </div>
+    <svg class="chart" id="cD" role="img" aria-label="A straight line through the origin shows the excess multiplied by the number of counts m, from 0 to 200. A horizontal dashed line shows a fixed allowance of 6. The rising line crosses the allowance at a number of counts that the slider changes."></svg>
+    <div class="stats">
+      <div><small>Excess <math><mi>&epsilon;</mi></math></small><b id="dEps">0.10</b></div>
+      <div><small>Allowance</small><b id="dAll">6</b></div>
+      <div><small>Counts until the contradiction</small><b id="dM">61</b></div>
+    </div>
+    <figcaption>However small the excess is, enough counts lift it above an allowance that stays fixed. The horizontal axis is the number of counts <math><mi>m</mi></math>. The numbers are examples chosen on this page, and the paper shows that the multiplied excess can be made larger than the allowance.</figcaption>
+  </figure>
+  <p>The paper says that it uses a tensor in the place of the determinant, and the plane cost in the place of the logarithm of the rank. The positions of the indices in the plane select the terms that count a prime <math><mi>m</mi></math> times. This step is the long part of the paper, and this page does not explain it.</p>
+  <p>Eto&rsquo;s survey reads the same pattern in several of the proofs. A construction that belongs to the problem produces a tensor. Many copies of it cost exactly that many times the cost of one, because costs add. One inequality of the theory then limits the total gain from the divisions at all primes by the size of the entries. In the end the argument divides by the number of copies, so every error must grow more slowly than this number. Eto calls this &ldquo;a common structure, not an identity of proofs&rdquo;. The paper on Schanuel&rsquo;s conjecture, for example, says that the theory enters through estimates for certain integrals.</p>
+  <p>Computer science returns at one more place. The paper must prove that its cost functions exist at all, and it does so one dimension at a time. If the next dimension failed, a certain computation could be made shorter than a proven limit allows. The page on matrix multiplication shows the <a href="../2026-11-25-matrix-multiplication-exponent/#s04">same kind of argument</a> for the exponent 9/4.</p>
+</section>
+
+<section>
+  <span class="num">06</span>
+  <h2>What is understood, and what is checked</h2>
+  <p>&ldquo;Nobody understands it&rdquo; and &ldquo;programs have checked it&rdquo; are both true, because they are about different things.</p>
+  <div class="worlds">
+    <div class="world done">
+      <span class="tag">Checked</span>
+      <h3>By programs</h3>
+      <dl>
+        <dt>What</dt><dd>the final statements, for example abc and Schanuel&rsquo;s conjecture</dd>
+        <dt>How</dt><dd>the proof checker Lean and further checkers, on separate machines</dd>
+        <dt>Size</dt><dd>1.4 million lines of Lean for the statements around Schanuel&rsquo;s conjecture</dd>
+        <dt>Limit</dt><dd>the statement files are OpenAI&rsquo;s own</dd>
+      </dl>
+    </div>
+    <div class="world open">
+      <span class="tag">Open</span>
+      <h3>By people</h3>
+      <dl>
+        <dt>What</dt><dd>the theory papers, and how each result follows from them</dd>
+        <dt>How</dt><dd>reading, review, texts that explain</dd>
+        <dt>Size</dt><dd>104 pages for the theory, 145 for one use of it</dd>
+        <dt>State</dt><dd>preprints and first surveys</dd>
+      </dl>
+    </div>
+  </div>
+  <p>The checks answer one question: does a proof of the stated theorem exist that the kernel of Lean accepts. Sutherland&rsquo;s pages add that the statements are those of OpenAI&rsquo;s files, and &ldquo;whether they say what the papers claim is a separate question&rdquo;. The checks also say little about the route. OpenAI&rsquo;s notes state that the checked statements of the transcendence family do not cover the general tensor bounds, and that the Lean proof of Beal&rsquo;s conjecture differs from the proof in its paper. So a passed check confirms a result. It does not confirm that the paper gives the reason.</p>
+  <p>Understanding needs people who have read the whole proof and can follow it, Frei said, and hundreds of pages do not allow that in a short time. He does not doubt the theorems, and he points to the Lean checks. The mathematical physicist John Baez wrote on 13 December that good explanations were hard to find and added: &ldquo;I&rsquo;m not even sure it makes sense!&rdquo; In the forum of the Lean community, one participant found the work alien next to the proofs of Alp&ouml;ge, and another found the idea exciting. People have started to use the theory all the same. On 31 December, arXiv listed eleven preprints that name it in their abstract. Among them are a text that explains the triangle of section 03, a proof of a conjecture about whole numbers that assumes two results of the theory, and first uses in quantum computing and machine learning. None of them has a review, and this page read only their abstracts.</p>
+  <p>How new the tool is, is disputed, as Der Standard reports. The mathematician Abhishek Saha wrote that the proof of the extended Riemann hypothesis seems to have built &ldquo;an entirely new and rather alien mathematical theory&rdquo;. Parts of it are known. The lowest layer is Strassen&rsquo;s. And on 21 December, David Bryant and Paul Tupper published a preprint that writes key concepts of the November layer in the terms of diversities. A diversity gives a value to a whole set of points, as a distance gives one to a pair. The two have published on this theory since at least 2014, and the December paper cites them. They write that the November manuscript made the connection only implicitly.</p>
+  <p>The case of Alp&ouml;ge is open too. His post of 13 December contains the words &ldquo;yes same, strassen&rdquo;, and Der Standard reports that his proofs are still not fully published. Eto compared the Lean files of Alp&ouml;ge with OpenAI&rsquo;s papers. By his reading, both measure tensors at positions in a plane with functions that are spectral points, and both need one statement about whole numbers for one such function. These two statements are different theorems, and the functions are not known to be equal. OpenAI&rsquo;s paper says that its work was done independently of Alp&ouml;ge&rsquo;s proofs.</p>
+  <p>The opening asked how a tool for the cost of algorithms can say something about primes. The answer of the papers has two parts. A lower bound for an algorithm and a theorem of number theory are both statements that something cannot be built from limited means. And the oldest tool of number theory, size against divisions, can be said for tensors once their cost is a length. Three things are open. Nobody has confirmed the theory papers. It is not known whether the rules of the geometry alone force the statement about whole numbers, a question that Eto&rsquo;s survey poses. And it will take time to see whether this is a theory of the rank of Alexander Grothendieck&rsquo;s rebuilding of geometry in the last century. Frei finds the comparison fair for the weight of the results, and says that only time can settle it. The next new names are already there: the &ldquo;synthetic arithmetic cohomology&rdquo; of 25 December, and an <a href="../2026-12-30-anonymous-langlands-proof/">anonymous claim of a proof</a> for a part of the Langlands programme.</p>
+</section>
+
+<section>
+  <span class="num">07</span>
+  <h2>What this means in practice</h2>
+  <p>For software, nothing changes today. The results are lower bounds and statements about numbers. A lower bound says that no faster algorithm exists, so it gives no faster program. This page found no new algorithm for daily work in the papers that it read. One preprint tries a cost in the style of the theory for the fine-tuning of language models. Its abstract reports small gains for the two smallest of four models and none for the largest.</p>
+  <p>The use for a reader is a way to read the next report of this kind, with three questions. Which layer does the claim belong to: an old theory, a new tool, or one result. What did a program check: the final statement, or also the tool. And who has read the text. On 31 December 2026 the answers for arithmetic tensor geometry are: a new tool, the final statements only, and nobody who would claim to understand all of it, by Frei&rsquo;s account.</p>
+</section>
+
+<section>
+  <span class="num">08</span>
+  <h2>Terms</h2>
+  <dl class="gloss">
+    <div id="t-tensor"><dt>Tensor</dt><dd>An array of numbers with several indices. A vector has one index, a matrix has two, and the tensors of this page have three or more groups of them. <a href="https://en.wikipedia.org/wiki/Tensor_(intrinsic_definition)">Wikipedia: Tensor</a></dd></div>
+    <div id="t-conj"><dt>Conjecture</dt><dd>A statement that mathematicians expect to be true and that nobody has proved.</dd></div>
+    <div id="t-nt"><dt>Number theory</dt><dd>The part of mathematics that studies whole numbers, and above all primes and equations in whole numbers.</dd></div>
+    <div id="t-preprint"><dt>Preprint</dt><dd>A research paper that its authors publish themselves, before a journal has had it reviewed by experts.</dd></div>
+    <div id="t-lean"><dt>Lean</dt><dd>A programming language in which a proof is a program. A small core, the kernel, checks every step of a proof. <a href="https://lean-lang.org/">lean-lang.org</a></dd></div>
+    <div id="t-site"><dt>Site</dt><dd>One group of indices of a tensor, for example the indices of one input matrix. A local operation acts on one site only.</dd></div>
+    <div id="t-rank"><dt>Rank (of a tensor)</dt><dd>The smallest number of simple pieces whose sum is the tensor. A simple piece is a product of one vector for each site. For the tensor of matrix multiplication, the rank is the number of multiplications that an algorithm needs.</dd></div>
+    <div id="t-restriction"><dt>Restriction</dt><dd>A tensor that results from another tensor when a linear map is applied at each site, each map without a look at the other sites.</dd></div>
+    <div id="t-spectral"><dt>Spectral point</dt><dd>A function that gives each tensor a number that is not negative, never grows on a restriction, multiplies on independent parts and adds on alternatives. Volker Strassen introduced these functions in 1988.</dd></div>
+    <div id="t-spectrum"><dt>Asymptotic spectrum</dt><dd>The set of all spectral points. By a theorem of Strassen, it decides what many copies of one tensor can be turned into. <a href="https://en.wikipedia.org/wiki/Asymptotic_spectrum_of_tensors">Wikipedia: Asymptotic spectrum of tensors</a></dd></div>
+    <div id="t-wire"><dt>Wire</dt><dd>An index that exactly two sites share. As a tensor it is an identity matrix between the two sites.</dd></div>
+    <div id="t-hull"><dt>Convex hull</dt><dd>The smallest shape without dents that contains given points. For three points it is their triangle.</dd></div>
+    <div id="t-vand"><dt>Vandermonde determinant</dt><dd>The determinant of the matrix whose rows are the powers 1, <math><mi>y</mi></math>, <math><msup><mi>y</mi><mn>2</mn></msup></math> and so on of given numbers <math><mi>y</mi></math>. It equals the product of the differences of all pairs of these numbers.</dd></div>
+    <div id="t-abc"><dt>abc conjecture</dt><dd>A statement about three whole numbers without a common divisor with <math><mi>a</mi><mo>+</mo><mi>b</mi><mo>=</mo><mi>c</mi></math>: the product of the different primes in the three numbers is seldom much smaller than <math><mi>c</mi></math>. <a href="../2026-12-09-abc-and-exotic-spheres/#s02">The page on abc</a> explains it.</dd></div>
+    <div id="t-schanuel"><dt>Schanuel&rsquo;s conjecture</dt><dd>A statement about numbers and their exponentials, proposed by Stephen Schanuel in the 1960s. Among its consequences: no polynomial equation with whole-number coefficients links the numbers e and &pi;.</dd></div>
+    <div id="t-rh"><dt>Extended Riemann hypothesis</dt><dd>The Riemann hypothesis says where the zeros of the zeta function lie, and with this how evenly the primes are spread. The extended form says the same for the zeta function of every number field, a larger system of numbers in which primes also exist.</dd></div>
+    <div id="t-beal"><dt>Beal&rsquo;s conjecture</dt><dd>If a power plus a power equals a power, all three in positive whole numbers and with exponents of at least 3, then the three bases have a common prime divisor. Equal exponents give Fermat&rsquo;s Last Theorem.</dd></div>
+    <div id="t-bsd"><dt>Conjecture of Birch and Swinnerton-Dyer</dt><dd>A statement about the solutions of certain cubic equations in fractions, the points of an elliptic curve. Its rank part says that a function built from the curve knows how many independent solutions exist. It is one of the seven Millennium Prize Problems.</dd></div>
+    <div id="t-valiant"><dt>Valiant&rsquo;s conjecture</dt><dd>The statement that two classes of polynomials differ, written VP &ne; VNP. It is a relative of P versus NP for circuits that add and multiply.</dd></div>
+    <div id="t-d"><dt><math><mi>d</mi></math></dt><dd>The number of values that an index can take. An index with <math><mi>d</mi></math> values holds <math><msub><mi>log</mi><mn>2</mn></msub><mi>d</mi></math> bits.</dd></div>
+    <div id="t-bigd"><dt><math><mi>D</mi></math></dt><dd>On this page: a whole number that is not zero, in section 04 the Vandermonde determinant of the numbers from 0 to <math><mi>M</mi></math>.</dd></div>
+    <div id="t-eps"><dt><math><mi>&epsilon;</mi></math></dt><dd>On this page: the small amount by which a count of primes would exceed its bound if the Riemann hypothesis were false.</dd></div>
+    <div id="t-q"><dt><math><mi>q</mi></math></dt><dd>The exponent of the power of two that divides a number or an error.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <span class="num">09</span>
+  <h2>How sure is this?</h2>
+  <ul class="checks">
+    <li><span class="pill done">Sourced</span>
+      <span><span>What the papers state, their dates and page counts, the release history, and the three rules of a spectral point: read in OpenAI&rsquo;s repository on 31 December 2026. The results of the program checks: Sutherland&rsquo;s pages at MIT. The limits of the Lean proofs: OpenAI&rsquo;s scope notes.</span><span class="d">The statements of Christopher Frei rest on one newspaper article. The post of Alp&ouml;ge was read as it is quoted in the forum of the Lean community and in a news report, not on X.</span></span></li>
+    <li><span class="pill done">Sourced</span>
+      <span><span>The common pattern of the proofs and the comparison with Alp&ouml;ge: the survey preprint of Tokuhiro Eto. The link to diversities: the preprint of Bryant and Tupper.</span><span class="d">Both have no review. Eto&rsquo;s text is the reading of one author, and this page read its abstract, its introduction and its conclusion. Of the second preprint, and of the later preprints that section 06 and section 07 name, it read the abstract.</span></span></li>
+    <li><span class="pill rep">Inferred</span>
+      <span><span>The picture of three layers, the bound of <math><msup><mi>n</mi><mn>2</mn></msup></math> multiplications in section 03, the cost of the chain of two wires, and all numbers in the figures of sections 03 to 05 are computed on this page. The sentence that a passed check does not confirm the reason in the paper is a conclusion of this page from the scope notes.</span></span></li>
+    <li><span class="pill rep">Inferred</span>
+      <span><span>From stable textbook knowledge, without a source in the list: the facts about the rank of a matrix, that the rank of a tensor breaks two of the three rules, the link between the rank of a tensor and the number of multiplications, Strassen&rsquo;s result of 1987 on shared bits, the year of Mertens&rsquo; bound, and the content of the conjectures in the glossary.</span></span></li>
+    <li><span class="pill prog">Uncertain</span>
+      <span><span>Whether the theory papers are correct as written, whether each result follows from them in the way the papers say, and whether Alp&ouml;ge&rsquo;s method is the same. No person has confirmed any of the three.</span><span class="d">This page read the abstracts and introductions of the papers and not their proofs. It did not read the papers on Beal&rsquo;s conjecture and on the conjecture of Birch and Swinnerton-Dyer.</span></span></li>
+  </ul>
+</section>
+
+<section>
+  <span class="num">10</span>
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://www.derstandard.at/story/3000000356362/die-groesste-mathe-entdeckung-2026-die-niemand-versteht-arithmetic-tensor-geometry">Reinhard Kleindl, Der Standard: Die gr&ouml;&szlig;te Mathe-Entdeckung 2026, die niemand versteht</a> &middot; newspaper article in German with the statements of Christopher Frei, 31 December 2026</li>
+    <li><a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf">OpenAI: Arithmetic tensor geometry</a> &middot; preprint written by an AI model, 104 pages, title page of 9 December 2026, edition of 11 December; abstract, introduction and outline read</li>
+    <li><a href="https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf">OpenAI: Euclidean geometry in the asymptotic spectrum of tensors</a> &middot; preprint written by an AI model, 86 pages, 24 November 2026; abstract read</li>
+    <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf">OpenAI: The extended Riemann hypothesis for Dedekind zeta functions</a> &middot; preprint written by an AI model, 145 pages, edition of 11 December 2026; introduction read</li>
+    <li><a href="https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf">OpenAI: Schanuel&rsquo;s conjecture</a> &middot; preprint written by an AI model, 21 pages, edition of 11 December 2026; introduction read</li>
+    <li><a href="https://github.com/openai/math/blob/main/history.md">OpenAI: history of the repository openai/math</a> &middot; release notes of the company, entries from 24 November to 25 December 2026, read on 31 December 2026</li>
+    <li><a href="https://github.com/openai/math/blob/main/README.md">OpenAI: README of the repository openai/math</a> &middot; statement of the company on how the manuscripts were made, read on 31 December 2026</li>
+    <li><a href="https://github.com/openai/math/blob/main/lean/docs/382.md">OpenAI: scope of the Lean proofs, family 382</a> and <a href="https://github.com/openai/math/blob/main/lean/docs/385.md">family 385</a> &middot; notes of the company on what the Lean proofs cover, read on 31 December 2026</li>
+    <li><a href="https://math.mit.edu/~drew/schanuel/">Andrew V. Sutherland: Verification files for Lean proofs of Schanuel&rsquo;s conjecture and related results</a> &middot; record of independent checks, page of 19 December 2026</li>
+    <li><a href="https://math.mit.edu/~drew/abc/">Andrew V. Sutherland: Verification files for a Lean proof of the ABC conjecture</a> &middot; record of independent checks, page of 15 December 2026. The pages for <a href="https://math.mit.edu/~drew/beal/">Beal&rsquo;s conjecture</a> (15 December), the <a href="https://math.mit.edu/~drew/erh/">extended Riemann hypothesis</a> (24 December) and the <a href="https://math.mit.edu/~drew/openai-bsd/">conjecture of Birch and Swinnerton-Dyer</a> (24 December) have the same form</li>
+    <li><a href="https://math.mit.edu/~drew/alpoge-anon-claude/">Andrew V. Sutherland: Verification files for Lean proofs of the Alp&ouml;ge&ndash;Anonymous&ndash;Claude results</a> &middot; record of independent checks, page of 16 December 2026</li>
+    <li><a href="https://arxiv.org/abs/2612.39031">Tokuhiro Eto: The Integers We Thought We Knew. Arithmetic Tensor Geometry through the Proofs of Alp&ouml;ge and OpenAI</a> &middot; survey preprint without review, arXiv:2612.39031, 23 December 2026; abstract, introduction and conclusion read</li>
+    <li><a href="https://arxiv.org/abs/2612.34058">David Bryant, Paul Tupper: Euclidean Tensor Geometry and Diversity Theory</a> &middot; preprint without review, arXiv:2612.34058, 19 pages, 21 December 2026; abstract read</li>
+    <li><a href="https://arxiv.org/search/?query=%22arithmetic+tensor+geometry%22&amp;searchtype=abstract">arXiv: preprints with &ldquo;arithmetic tensor geometry&rdquo; in the abstract</a> &middot; search result, eleven preprints without review on 31 December 2026; abstracts read</li>
+    <li><a href="https://arxiv.org/abs/2612.34957">Takuya Fukatsu: ATG for LLMs. A Lightweight Approach to Backpropagation-Free Fine-Tuning Inspired by Arithmetic Tensor Geometry</a> &middot; preprint without review, arXiv:2612.34957, 21 December 2026; abstract read</li>
+    <li><a href="https://doi.org/10.1515/crll.1988.384.102">Volker Strassen: The asymptotic spectrum of tensors</a> &middot; journal article, Journal f&uuml;r die reine und angewandte Mathematik 384, pages 102 to 152, 1988; cited here as the papers above describe it</li>
+    <li><a href="https://johncarlosbaez.wordpress.com/2026/12/13/new-number-theory-results/">John Baez: New Number Theory Results</a> &middot; blog post of a mathematical physicist, 13 December 2026</li>
+    <li><a href="https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/New.20openAI.20results">Lean community forum: New openAI results</a> &middot; public discussion, 12 to 28 December 2026, read through its public interface on 31 December 2026</li>
+    <li><a href="https://www.rawstory.com/riemann-hypothesis/">Raw Story: &lsquo;Psychedelic dream&rsquo;: Expert spots &lsquo;alien&rsquo; math used to crack world&rsquo;s most famous problem</a> &middot; news report with the statements of Abhishek Saha and the post of Levent Alp&ouml;ge, 14 December 2026</li>
+  </ul>
+</section>
+
+<p class="page-note">This page simplifies. It describes the costs for points in a plane and leaves out the spaces of other shapes and dimensions that the papers use. It gives the main theorem without its exact conditions, and it explains the step from a conjecture to a tensor only for a model with one whole number. It read the abstracts and introductions of the papers and not their proofs. Status of the facts: 31 December 2026, 11:00&nbsp;UTC.</p>
+
+<section>
+  <span class="num">11</span>
+  <h2>Test yourself</h2>
+  <div class="study">
+    <details class="q" id="q-invariant">
+      <summary>Why is a spectral point a tool for lower bounds?</summary>
+      <p>A spectral point never grows when local operations turn one tensor into another. If it gives a target tensor a larger number than a starting tensor, no sequence of local operations reaches the target. An algorithm is such a sequence, so the function excludes all algorithms below a certain cost at once.</p>
+    </details>
+    <details class="q" id="q-triangle">
+      <summary>Three sites are the corners of a triangle with sides of length 1. Why is the cost of 3/2 for a bit that all three share a surprise?</summary>
+      <p>The plain way to share the bit is a chain of two wires, which costs 2. The theory says that the true lower limit is half the perimeter, 3/2, so sharing among three is cheaper than two separate wires and dearer than one. A test that only looks at ranks between two groups of sites can miss this cost.</p>
+    </details>
+    <details class="q" id="q-size">
+      <summary>How does one whole number limit the number of primes up to <math><mi>M</mi></math>, in the example of section 04?</summary>
+      <p>The product of the differences of all pairs of the numbers 0 to <math><mi>M</mi></math> is a whole number that is not zero. Every prime up to <math><mi>M</mi></math> divides it many times, and each difference is at most <math><mi>M</mi></math>, so the number is not large. A number is at least as large as its divisors, so the primes cannot demand more divisions than the size allows.</p>
+    </details>
+    <details class="q" id="q-two">
+      <summary>Which two errors does the main theorem of arithmetic tensor geometry allow at the same time, and what does it conclude?</summary>
+      <p>An error that is small in size, like a rounding error, and an error whose entries are all divisible by a high power of two, like a result that is right only in its lowest bits. The approximation still costs nearly as much as the original for each copy, if its entries need few binary places behind the point.</p>
+    </details>
+    <details class="q" id="q-source">
+      <summary>Open <a href="https://math.mit.edu/~drew/schanuel/">Sutherland&rsquo;s page on Schanuel&rsquo;s conjecture</a> and find the number of lines of Lean that the proofs need on top of the standard library.</summary>
+      <p>The page gives 1,410,020 lines of Lean in 5,993 modules. This page rounds it to 1.4 million lines.</p>
+    </details>
+    <div class="ask" id="a-check" data-right="2">
+      <p>What do the passed Lean checks of the results of December 2026 confirm?</p>
+      <ol>
+        <li>That the papers on arithmetic tensor geometry are correct as written.</li>
+        <li>That a proof of each final statement exists that Lean accepts.</li>
+        <li>That mathematicians have read the proofs and follow them.</li>
+      </ol>
+      <p class="why">The second answer is right. The checks cover the final statements in OpenAI&rsquo;s own statement files. OpenAI&rsquo;s notes say that they do not cover the general tensor bounds, and that the Lean proof of Beal&rsquo;s conjecture differs from the paper.</p>
+    </div>
+    <div class="ask" id="a-false" data-right="3">
+      <p>One of these statements is false. Which one?</p>
+      <ol>
+        <li>The lowest layer of the theory is a paper of Volker Strassen from 1988.</li>
+        <li>In the plane, an index shared by three sites costs half the perimeter of their triangle for each bit.</li>
+        <li>The plane costs alone give the exponent 9/4 for matrix multiplication.</li>
+      </ol>
+      <p class="why">The third statement is false. In the plane, the costs give only the known bound of <math><msup><mi>n</mi><mn>2</mn></msup></math> multiplications. The bound 9/4 needed a space of another shape, three arms that meet in a centre.</p>
+    </div>
+    <div class="debate">
+      <p>A position to argue against: <q>Programs have checked the proofs, so arithmetic tensor geometry is confirmed mathematics.</q></p>
+    </div>
+  </div>
+</section>
+</main>
+<!-- learn:footer -->
+<script>
+(function(){
+'use strict';
+var L=window.Learn;
+function $(id){return document.getElementById(id);}
+
+/* ---------- Figure A: three layers ---------- */
+var LAYERS=[
+  {bar:'1988: a cost for tensors',who:'Volker Strassen',pages:'51 pages',rev:'journal article',
+   text:'Adds functions that measure a tensor and that no local operation can raise. Strassen built them to study the cost of matrix multiplication.'},
+  {bar:'November 2026: positions',who:'a model of OpenAI',pages:'86 pages',rev:'preprint',
+   text:'Adds positions for the indices, so that the cost of a shared index is a length. Results that name it: the exponent 9/4 of matrix multiplication and Valiant\u2019s conjecture.'},
+  {bar:'December 2026: whole numbers',who:'a model of OpenAI',pages:'104 pages',rev:'preprint',
+   text:'Adds whole numbers: the cost keeps its lower limit under an error that a high power of two divides. Results that name it: Schanuel\u2019s conjecture, the abc conjecture, the extended Riemann hypothesis, Beal\u2019s conjecture.'}
+];
+var layerNo=2;
+function drawA(){
+  var svg=$('cA'),bh=40,gap=14,h=3*bh+2*gap+8,w=L.frame(svg,h),pad=6;
+  var bw=Math.min(w-2*pad,460),x0=(w-bw)/2;
+  for(var i=0;i<3;i++){
+    var y=4+(2-i)*(bh+gap);
+    L.mk('rect',{x:x0,y:y,width:bw,height:bh,rx:6,'class':i===layerNo?'lay-on':'lay'},svg);
+    L.label(svg,w/2,y+bh/2+4,LAYERS[i].bar,'t-ink','middle');
+    if(i<2){
+      var ya=y-gap,xm=w/2;
+      L.mk('path',{d:'M'+xm+' '+(y-2)+'V'+(ya+3)+'M'+(xm-4)+' '+(ya+8)+'L'+xm+' '+(ya+3)+'L'+(xm+4)+' '+(ya+8),'class':'l-arrow'},svg);
+    }
+  }
+  var d=LAYERS[layerNo];
+  $('aWho').textContent=d.who;$('aPages').textContent=d.pages;$('aRev').textContent=d.rev;$('aText').textContent=d.text;
+}
+[].forEach.call($('layer').querySelectorAll('button'),function(b,i){
+  b.addEventListener('click',function(){layerNo=i;L.press($('layer'),b);drawA();});
+});
+
+/* ---------- Figure B: triangle of three sites ---------- */
+var tri=$('tri');
+function drawB(){
+  var t=+tri.value,hh=t/100*Math.sqrt(3)/2;
+  var svg=$('cB'),w=L.frame(svg,238),u=Math.min(150,(w-60)/1.2);
+  var xX=w/2-u/2,xY=w/2+u/2,yB=216,xW=w/2,yW=yB-hh*u;
+  var side=Math.sqrt(0.25+hh*hh);
+  L.mk('path',{d:'M'+xX+' '+yB+'L'+xY+' '+yB+'L'+xW+' '+yW+'Z','class':'hull'},svg);
+  L.mk('path',{d:'M'+xX+' '+yB+'L'+xW+' '+yW+'L'+xY+' '+yB,'class':'l-two'},svg);
+  [[xX,yB],[xY,yB],[xW,yW]].forEach(function(p){L.mk('circle',{cx:p[0],cy:p[1],r:4.5,'class':'d-site'},svg);});
+  L.label(svg,xX-10,yB+5,'X','t-ink','end');
+  L.label(svg,xY+10,yB+5,'Y','t-ink','start');
+  L.label(svg,xW,yW-10,'W','t-ink','middle');
+  var half=(1+2*side)/2,chain=2*side;
+  $('triO').innerHTML=L.fmt(t)+'&nbsp;%';
+  $('bWire').textContent=L.sgn(1,2);
+  $('bHalf').textContent=L.sgn(half,2);
+  $('bChain').textContent=L.sgn(chain,2);
+  $('bRatio').textContent=L.sgn(chain/half,2);
+}
+tri.addEventListener('input',drawB);
+
+/* ---------- Figure C: the determinant of the numbers 0 .. M ---------- */
+/* For the numbers 0..M: pairs = M(M+1)/2. Size: log2 of the product of all differences,
+   which is the sum of (M+1-k)*log2(k) for k = 1..M. Divisions shown: for each prime p <= M,
+   the sum of floor(j/p) for j = 0..M, times log2(p). Limit: pairs * log2(M). */
+var MMAX=200,PR=[];
+(function(){for(var n=2;n<=MMAX;n++){var ok=true;for(var d=2;d*d<=n;d++)if(n%d===0){ok=false;break;}if(ok)PR.push(n);}})();
+function detData(M){
+  var pairs=M*(M+1)/2,size=0,div=0,k,j;
+  for(k=1;k<=M;k++)size+=(M+1-k)*Math.log2(k);
+  PR.forEach(function(p){if(p>M)return;var s=0;for(j=0;j<=M;j++)s+=Math.floor(j/p);div+=s*Math.log2(p);});
+  return {pairs:pairs,size:size,div:div,lim:pairs*Math.log2(M)};
+}
+var CURVE=[];
+(function(){for(var M=4;M<=MMAX;M++)CURVE.push(detData(M));})();
+var mm=$('mm');
+function drawC(){
+  var M=+mm.value,svg=$('cC');
+  var p=L.plot(svg,{h:230,x0:0,x1:MMAX,y0:0,y1:8});
+  function path(key,cls){
+    var d='';CURVE.forEach(function(c,i){d+=(i?'L':'M')+p.sx(i+4).toFixed(1)+' '+p.sy(c[key]/c.pairs).toFixed(1);});
+    L.mk('path',{d:d,'class':cls},svg);
+  }
+  L.mk('line',{x1:p.sx(M),x2:p.sx(M),y1:p.sy(0),y2:p.sy(8),'class':'l-mark'},svg);
+  path('lim','l-c2');path('size','l-c1');path('div','l-c3');
+  var c=CURVE[M-4];
+  ['div','size','lim'].forEach(function(key){L.mk('circle',{cx:p.sx(M),cy:p.sy(c[key]/c.pairs),r:3.5,'class':'d-site'},svg);});
+  $('mmO').textContent='M = '+L.fmt(M);
+  $('cPairs').textContent=L.fmt(c.pairs);
+  $('cDiv').textContent=L.fmt(Math.round(c.div));
+  $('cSize').textContent=L.fmt(Math.round(c.size));
+  $('cLim').textContent=L.fmt(Math.round(c.lim));
+}
+mm.addEventListener('input',drawC);
+
+/* ---------- Figure D: an excess, counted m times ---------- */
+/* Example numbers chosen on this page: a fixed allowance of 6, and the excess of the slider. */
+var ALLOW=6,ex=$('ex');
+function drawD(){
+  var e=+ex.value,svg=$('cD');
+  var p=L.plot(svg,{h:210,x0:0,x1:200,y0:0,y1:12});
+  var mEnd=Math.min(200,12/e);
+  L.mk('line',{x1:p.sx(0),x2:p.sx(200),y1:p.sy(ALLOW),y2:p.sy(ALLOW),'class':'l-c2'},svg);
+  L.mk('line',{x1:p.sx(0),x2:p.sx(mEnd),y1:p.sy(0),y2:p.sy(mEnd*e),'class':'l-c1'},svg);
+  var m=Math.floor(ALLOW/e+1e-9)+1;
+  if(m<=200){
+    L.mk('line',{x1:p.sx(ALLOW/e),x2:p.sx(ALLOW/e),y1:p.sy(0),y2:p.sy(ALLOW),'class':'l-mark'},svg);
+    L.mk('circle',{cx:p.sx(ALLOW/e),cy:p.sy(ALLOW),r:4,'class':'d-site'},svg);
+  }
+  $('exO').innerHTML='&epsilon; = '+L.sgn(e,2);
+  $('dEps').textContent=L.sgn(e,2);
+  $('dAll').textContent=L.fmt(ALLOW);
+  $('dM').textContent=L.fmt(m);
+}
+ex.addEventListener('input',drawD);
+
+L.onChange(function(){drawA();drawB();drawC();drawD();});
+})();
+</script>
+</body>
+</html>
